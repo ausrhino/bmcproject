@@ -90,12 +90,6 @@ npm run build
 
 This produces a static export in `out/`.
 
-If you are deploying to a platform with a per-file static asset limit, set
-`NEXT_PUBLIC_DOWNLOADS_BASE_URL` before building. When it resolves to an
-absolute URL, the site will link to
-`<NEXT_PUBLIC_DOWNLOADS_BASE_URL>/BMC-Capability-Statement-2026.pdf` and omit
-the local capability statement PDF from `out/`.
-
 ### Serve the exported site
 
 ```bash
@@ -182,25 +176,6 @@ Typical flow:
 
 1. `npm run build`
 2. Deploy the generated `out/` directory to your static hosting platform
-
-### Cloudflare Pages / Workers
-
-Cloudflare Pages rejects individual static files larger than 25 MiB. The local
-capability statement PDF at `public/downloads/BMC-Capability-Statement-2026.pdf`
-is larger than that limit, so Cloudflare deployments should set:
-
-```bash
-NEXT_PUBLIC_DOWNLOADS_BASE_URL=https://<your-r2-public-domain>
-```
-
-Then upload the file to this object key in R2:
-
-```text
-BMC-Capability-Statement-2026.pdf
-```
-
-With that variable set at build time, the generated site links to the R2-hosted
-PDF and the local copy is removed from `out/` after `next build`.
 
 ## Reference Material
 

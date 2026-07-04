@@ -10,16 +10,19 @@ import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
 import { guidingPrinciples, site, values } from "@/data/site";
+import { buildPageMetadata } from "@/lib/metadata";
+import { mainContentId } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Who We Are",
   description:
     "BMC Group is a maintenance and construction services contractor delivering positive project outcomes across Victoria for more than 20 years.",
-};
+  path: "/about/",
+});
 
 export default function AboutPage() {
   return (
-    <main>
+    <main id={mainContentId}>
       <PageHero
         eyebrow="Who we are"
         title="Twenty years of positive project outcomes"

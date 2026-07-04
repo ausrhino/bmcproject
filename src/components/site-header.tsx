@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -54,6 +55,7 @@ function ListItem({
 
 export function SiteHeader() {
   const [open, setOpen] = React.useState(false);
+  const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md">
@@ -106,7 +108,12 @@ export function SiteHeader() {
                   asChild
                   className={cn(navigationMenuTriggerStyle(), "bg-transparent")}
                 >
-                  <Link href={item.href}>{item.title}</Link>
+                  <Link
+                    href={item.href}
+                    aria-current={pathname === item.href ? "page" : undefined}
+                  >
+                    {item.title}
+                  </Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
             ))}
@@ -126,7 +133,13 @@ export function SiteHeader() {
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild className="lg:hidden">
-              <Button variant="outline" size="icon" aria-label="Open menu">
+              <Button
+                variant="outline"
+                size="icon"
+                aria-label="Open menu"
+                aria-controls="mobile-navigation"
+                aria-expanded={open}
+              >
                 <Menu />
               </Button>
             </SheetTrigger>
@@ -136,7 +149,11 @@ export function SiteHeader() {
                   Menu
                 </SheetTitle>
               </SheetHeader>
-              <nav className="flex flex-col gap-1 px-4 pb-8">
+              <nav
+                id="mobile-navigation"
+                aria-label="Mobile navigation"
+                className="flex flex-col gap-1 px-4 pb-8"
+              >
                 <p className="px-3 pb-1 pt-2 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">
                   Capabilities
                 </p>
@@ -145,6 +162,7 @@ export function SiteHeader() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
+                    aria-current={pathname === item.href ? "page" : undefined}
                     className="rounded-md px-3 py-2 font-display text-sm font-semibold transition-all duration-300 ease-in-out hover:bg-accent"
                   >
                     {item.title}
@@ -159,6 +177,7 @@ export function SiteHeader() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
+                    aria-current={pathname === item.href ? "page" : undefined}
                     className="rounded-md px-3 py-2 font-display text-sm font-semibold transition-all duration-300 ease-in-out hover:bg-accent"
                   >
                     {item.title}

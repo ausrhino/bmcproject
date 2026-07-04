@@ -10,6 +10,8 @@ import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { capabilities, getCapability } from "@/data/capabilities";
+import { buildPageMetadata } from "@/lib/metadata";
+import { mainContentId } from "@/lib/site-config";
 
 export function generateStaticParams() {
   return capabilities.map((c) => ({ slug: c.slug }));
@@ -22,10 +24,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const cap = getCapability((await params).slug);
   if (!cap) return {};
-  return {
+  return buildPageMetadata({
     title: cap.name,
     description: cap.intro,
-  };
+    path: `/capabilities/${cap.slug}/`,
+  });
 }
 
 export default async function CapabilityPage({
@@ -39,7 +42,7 @@ export default async function CapabilityPage({
   const related = capabilities.filter((c) => c.slug !== cap.slug);
 
   return (
-    <main>
+    <main id={mainContentId}>
       <PageHero
         index={cap.index}
         eyebrow="Capability"
