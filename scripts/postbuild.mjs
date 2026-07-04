@@ -3,10 +3,8 @@ import { join } from "node:path";
 
 const capabilityStatementFilename = "BMC-Capability-Statement-2026.pdf";
 const outputPdf = join(process.cwd(), "out", "downloads", capabilityStatementFilename);
-const downloadsBaseUrl = process.env.NEXT_PUBLIC_DOWNLOADS_BASE_URL?.replace(/\/$/, "");
-const configuredCapabilityStatementUrl = downloadsBaseUrl
-  ? `${downloadsBaseUrl}/${capabilityStatementFilename}`
-  : undefined;
+const configuredCapabilityStatementUrl =
+  "https://www.monadelphous.com.au/media/5882621/BMC-Capability-Statement-2026.pdf";
 const usesExternalCapabilityStatement =
   Boolean(configuredCapabilityStatementUrl) &&
   !configuredCapabilityStatementUrl.startsWith("/");

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AnimatedStat } from "@/components/animated-stat";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -42,6 +43,14 @@ const bentoSpans = [
   "md:col-span-1", // E&I
   "md:col-span-2", // Fleet — wide with image
 ];
+
+const animatedProofBarLabels = new Set([
+  "Years delivering",
+  "Local employees",
+  "On-time delivery",
+  "Acres of workshops",
+  "Welding procedures",
+]);
 
 export default function Home() {
   return (
@@ -133,7 +142,15 @@ export default function Home() {
           <div className="grid grid-cols-2 divide-border sm:grid-cols-3 md:grid-cols-6 md:divide-x">
             {stats.proofBar.map((s) => (
               <div key={s.label} className="px-4 py-8 text-center md:px-6">
-                <Stat value={s.value} label={s.label} className="mx-auto" />
+                {animatedProofBarLabels.has(s.label) ? (
+                  <AnimatedStat
+                    value={s.value}
+                    label={s.label}
+                    className="mx-auto"
+                  />
+                ) : (
+                  <Stat value={s.value} label={s.label} className="mx-auto" />
+                )}
               </div>
             ))}
           </div>
