@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "test": "tsc --noEmit",
     "build": "next build",
     "start": "next start",
-    "serve": "npx serve out"
+    "serve": "npx serve out",
+    "push": "node scripts/push.mjs",
+    "hooks:install": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+echo "Running pre-push checks..."
+
+npm run test
+npm run build
+
+echo "Pre-push checks passed."
