@@ -105,7 +105,13 @@ export default function CareersPage() {
                 {values.map((v) => (
                   <div key={v.name} className="flex flex-col items-center gap-2 text-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={v.icon} alt="" className="size-9 object-contain" />
+                    <img
+                      src={v.icon.src}
+                      alt=""
+                      width={v.icon.width}
+                      height={v.icon.height}
+                      className="size-9 object-contain"
+                    />
                     <span className="text-[0.6rem] leading-tight text-muted-foreground">
                       {v.name}
                     </span>

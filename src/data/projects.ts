@@ -1,3 +1,5 @@
+import { imageAsset, type ImageAsset } from "@/data/image-assets";
+
 export type Project = {
   client: string;
   title: string;
@@ -5,7 +7,7 @@ export type Project = {
   period: string;
   market: string;
   description: string;
-  image: string;
+  image: ImageAsset;
 };
 
 /** From BMC Combined Capability Statement 2026, pp.16–18. */
@@ -18,7 +20,7 @@ export const projects: Project[] = [
     market: "Power",
     description:
       "Mechanical, electrical and instrumentation services including HV and LV under an ongoing agreement — with 10 HV/LV RICs authorised on site, capital projects, shutdowns and rapid mobilisation for unplanned outages.",
-    image: "/assets/images/projects/bmc-group-project-loy-yang-a-electrical-services.webp",
+    image: imageAsset("/assets/images/projects/bmc-group-project-loy-yang-a-electrical-services.webp", 3024, 3024),
   },
   {
     client: "Alinta Energy",
@@ -28,7 +30,7 @@ export const projects: Project[] = [
     market: "Power",
     description:
       "Experienced LV and HV trades and supervision for ongoing maintenance and outages — HV electrical maintenance and capital works across the power station and mine, HV testing and transformer refurbishments.",
-    image: "/assets/images/projects/bmc-group-project-2-loy-yang-b-tech-labour-hire.webp",
+    image: imageAsset("/assets/images/projects/bmc-group-project-2-loy-yang-b-tech-labour-hire.webp", 752, 430),
   },
   {
     client: "Jemena",
@@ -38,7 +40,7 @@ export const projects: Project[] = [
     market: "Oil & Gas",
     description:
       "Awarded the project facilities' SMPE&I construction scope across all three locations — construction, fabrication, installation, inspection and testing — enabling reverse gas flow from NSW and the ACT back to Victoria.",
-    image: "/assets/images/services/mechanical/bmc-group-mechanical-jemena.webp",
+    image: imageAsset("/assets/images/services/mechanical/bmc-group-mechanical-jemena.webp", 1272, 1272),
   },
   {
     client: "Snowy Hydro",
@@ -48,7 +50,7 @@ export const projects: Project[] = [
     market: "Power",
     description:
       "Fabrication, installation and HV electrical scope for the gas yard, plus lighting upgrades, EEHA audit, tank inspections and HV maintenance and testing.",
-    image: "/assets/images/projects/bmc-group-project-valley-power-mechanical-electrical.webp",
+    image: imageAsset("/assets/images/projects/bmc-group-project-valley-power-mechanical-electrical.webp", 1229, 923),
   },
   {
     client: "EnergyAustralia",
@@ -58,7 +60,7 @@ export const projects: Project[] = [
     market: "Power",
     description:
       "Comprehensive bushing replacement program across Jeeralang A and B Power Stations — cable bolt modification, bushing replacement, electrical testing and oil sampling, executed with precision to maintain transformer integrity.",
-    image: "/assets/images/services/electrical/bmc-group-electrical-energyaustralia-bushing.webp",
+    image: imageAsset("/assets/images/services/electrical/bmc-group-electrical-energyaustralia-bushing.webp", 322, 430),
   },
   {
     client: "Watersure",
@@ -68,7 +70,7 @@ export const projects: Project[] = [
     market: "Water",
     description:
       "Over ten years on site — from initial workshop fabrication through construction and commissioning to ongoing mechanical, fabrication, structural and electrical maintenance at the 150GL/year plant.",
-    image: "/assets/images/projects/bmc-group-project-6-vic-desal-plant.webp",
+    image: imageAsset("/assets/images/projects/bmc-group-project-6-vic-desal-plant.webp", 1193, 734),
   },
   {
     client: "Lochard Energy",
@@ -78,7 +80,7 @@ export const projects: Project[] = [
     market: "Oil & Gas",
     description:
       "15+ years at the Iona Gas Plant supporting fluctuating resource demands and technical requirements of major shutdowns and expansion projects, alongside ongoing maintenance and stay-in-business works.",
-    image: "/assets/images/services/mechanical/bmc-group-mechanical-lochard-energy-iona-gas-shutdown.webp",
+    image: imageAsset("/assets/images/services/mechanical/bmc-group-mechanical-lochard-energy-iona-gas-shutdown.webp", 2763, 2072),
   },
   {
     client: "APA Group",
@@ -88,7 +90,7 @@ export const projects: Project[] = [
     market: "Oil & Gas",
     description:
       "Preferred supplier for in-service welding and repair sleeve installations — hot tapping, golden welds, Type B repair sleeves and Tremco PetroSleeve installation, with yearly APA qualifications maintained.",
-    image: "/assets/images/projects/bmc-group-project-8-in-service-weld-panel.webp",
+    image: imageAsset("/assets/images/projects/bmc-group-project-8-in-service-weld-panel.webp", 600, 471),
   },
   {
     client: "Zenviron",
@@ -98,7 +100,7 @@ export const projects: Project[] = [
     market: "Renewable Energy",
     description:
       "Civil and earthworks plus electrical and overhead transmission scopes for a landmark four-hour, 350MW utility-scale battery — enough to power ~230,000 homes and strengthen grid stability.",
-    image: "/assets/images/services/electrical/bmc-group-electrical-wess-photo-03.webp",
+    image: imageAsset("/assets/images/services/electrical/bmc-group-electrical-wess-photo-03.webp", 2856, 2142),
   },
   {
     client: "GranSolar",
@@ -108,7 +110,7 @@ export const projects: Project[] = [
     market: "Renewable Energy",
     description:
       "Civil and earthworks for the BESS foundation and screw piles, plus substation HV installation, for an 80MW solar farm DC-coupled with up to 128MWh of battery storage.",
-    image: "/assets/images/projects/bmc-group-project-fulham-solar-farm.webp",
+    image: imageAsset("/assets/images/projects/bmc-group-project-fulham-solar-farm.webp", 862, 485),
   },
   {
     client: "APA Group",
@@ -118,7 +120,7 @@ export const projects: Project[] = [
     market: "Infrastructure",
     description:
       "Relocation and diversion of APA's DN750 gas transmission pipeline — 300m of below-ground pipeline including stringing, welding, NDT, hydrotesting, hot tap fittings, in-service welding, tie-ins and removal of ~70m of abandoned pipeline.",
-    image: "/assets/images/services/mechanical/bmc-group-mechanical-webster-street-apa-works.webp",
+    image: imageAsset("/assets/images/services/mechanical/bmc-group-mechanical-webster-street-apa-works.webp", 6145, 4097),
   },
   {
     client: "Origin Energy",
@@ -128,6 +130,6 @@ export const projects: Project[] = [
     market: "Power",
     description:
       "Circuit breaker retrofit, HV generator and rotor testing, HV electrical maintenance and protection relay validation testing across generator, transformer and feeder systems.",
-    image: "/assets/images/projects/bmc-group-project-roma-power-station.webp",
+    image: imageAsset("/assets/images/projects/bmc-group-project-roma-power-station.webp", 4000, 2667),
   },
 ];

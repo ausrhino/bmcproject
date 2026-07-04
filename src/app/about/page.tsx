@@ -75,7 +75,13 @@ export default function AboutPage() {
               >
                 <CardContent className="flex flex-col items-center gap-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={v.icon} alt="" className="size-14 object-contain" />
+                  <img
+                    src={v.icon.src}
+                    alt=""
+                    width={v.icon.width}
+                    height={v.icon.height}
+                    className="size-14 object-contain"
+                  />
                   <p className="font-display text-sm font-semibold tracking-tight">
                     {v.name}
                   </p>
@@ -113,6 +119,8 @@ export default function AboutPage() {
               <img
                 src="/assets/brand/partner-logos/monadelphous-logo-horizontal-white.png"
                 alt="Monadelphous Group"
+                width={1030}
+                height={131}
                 className="h-8 w-auto"
               />
               <Button

@@ -68,6 +68,8 @@ export function SiteHeader() {
           <img
             src="/assets/brand/logos/bmc-group-logo-primary.png"
             alt="BMC Group — A Monadelphous Business"
+            width={2582}
+            height={1378}
             className="h-9 w-auto"
           />
         </Link>

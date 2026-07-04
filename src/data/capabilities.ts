@@ -1,3 +1,5 @@
+import { imageAsset, type ImageAsset } from "@/data/image-assets";
+
 export type Capability = {
   slug: string;
   name: string;
@@ -7,8 +9,8 @@ export type Capability = {
   intro: string;
   outcome: string;
   services: string[];
-  heroImage: string;
-  gallery: { src: string; alt: string }[];
+  heroImage: ImageAsset;
+  gallery: ImageAsset[];
   markets: string[];
   cta?: { label: string; href: string };
 };
@@ -32,14 +34,18 @@ export const capabilities: Capability[] = [
       "Access solutions including rope access and scaffold services",
       "Specialist welding — hot tapping, PetroSleeve installation, golden welds and exotic materials",
     ],
-    heroImage: "/assets/images/services/mechanical/bmc-group-mechanical-welding-sparks-close-up.webp",
+    heroImage: imageAsset(
+      "/assets/images/services/mechanical/bmc-group-mechanical-welding-sparks-close-up.webp",
+      2000,
+      1333,
+    ),
     gallery: [
-      { src: "/assets/images/services/mechanical/bmc-group-mechanical-pipe-fabrication.webp", alt: "Pipe fabrication in the Morwell workshop" },
-      { src: "/assets/images/services/mechanical/bmc-group-mechanical-workshop-welding.webp", alt: "Workshop welding" },
-      { src: "/assets/images/services/mechanical/bmc-group-mechanical-lochard-energy-iona-gas-shutdown.webp", alt: "Iona Gas Plant shutdown works" },
-      { src: "/assets/images/services/mechanical/bmc-group-mechanical-pipe-installation-overhead-view.webp", alt: "Pipe installation, overhead view" },
-      { src: "/assets/images/services/mechanical/bmc-group-mechanical-webster-street-apa-works.webp", alt: "Webster Street APA pipeline works" },
-      { src: "/assets/images/services/mechanical/bmc-group-mechanical-2402-industry-sc-32-ret.webp", alt: "Mechanical services on industrial site" },
+      imageAsset("/assets/images/services/mechanical/bmc-group-mechanical-pipe-fabrication.webp", 3024, 4032, "Pipe fabrication in the Morwell workshop"),
+      imageAsset("/assets/images/services/mechanical/bmc-group-mechanical-workshop-welding.webp", 700, 400, "Workshop welding"),
+      imageAsset("/assets/images/services/mechanical/bmc-group-mechanical-lochard-energy-iona-gas-shutdown.webp", 2763, 2072, "Iona Gas Plant shutdown works"),
+      imageAsset("/assets/images/services/mechanical/bmc-group-mechanical-pipe-installation-overhead-view.webp", 4624, 2604, "Pipe installation, overhead view"),
+      imageAsset("/assets/images/services/mechanical/bmc-group-mechanical-webster-street-apa-works.webp", 6145, 4097, "Webster Street APA pipeline works"),
+      imageAsset("/assets/images/services/mechanical/bmc-group-mechanical-2402-industry-sc-32-ret.webp", 3780, 2521, "Mechanical services on industrial site"),
     ],
     markets: ["Oil & Gas", "Power", "Water", "Pulp & Paper"],
   },
@@ -61,14 +67,18 @@ export const capabilities: Capability[] = [
       "Site remediation and rehabilitation",
       "Hydro excavation and non-destructive digging",
     ],
-    heroImage: "/assets/images/services/civil/bmc-group-civil-concrete-pour-at-dusk.webp",
+    heroImage: imageAsset(
+      "/assets/images/services/civil/bmc-group-civil-concrete-pour-at-dusk.webp",
+      2626,
+      1969,
+    ),
     gallery: [
-      { src: "/assets/images/services/civil/bmc-group-civil-excavator-site-works-victoria.webp", alt: "Excavator site works in Victoria" },
-      { src: "/assets/images/services/civil/bmc-group-civil-road-crew-in-action.webp", alt: "Road crew in action" },
-      { src: "/assets/images/services/civil/bmc-group-civil-pipeline-installation-victoria.webp", alt: "Pipeline installation" },
-      { src: "/assets/images/services/civil/bmc-group-civil-tank-bund-construction.webp", alt: "Tank bund construction" },
-      { src: "/assets/images/services/civil/bmc-group-civil-crane-lift-rural-project.webp", alt: "Crane lift on rural project" },
-      { src: "/assets/images/services/civil/bmc-group-civil-reinforcement-concrete-works.webp", alt: "Reinforcement and concrete works" },
+      imageAsset("/assets/images/services/civil/bmc-group-civil-excavator-site-works-victoria.webp", 1848, 4000, "Excavator site works in Victoria"),
+      imageAsset("/assets/images/services/civil/bmc-group-civil-road-crew-in-action.webp", 5184, 3888, "Road crew in action"),
+      imageAsset("/assets/images/services/civil/bmc-group-civil-pipeline-installation-victoria.webp", 1848, 4000, "Pipeline installation"),
+      imageAsset("/assets/images/services/civil/bmc-group-civil-tank-bund-construction.webp", 3264, 2448, "Tank bund construction"),
+      imageAsset("/assets/images/services/civil/bmc-group-civil-crane-lift-rural-project.webp", 3000, 2000, "Crane lift on rural project"),
+      imageAsset("/assets/images/services/civil/bmc-group-civil-reinforcement-concrete-works.webp", 6000, 4000, "Reinforcement and concrete works"),
     ],
     markets: ["Infrastructure", "Renewable Energy", "Power", "Water"],
   },
@@ -98,14 +108,18 @@ export const capabilities: Capability[] = [
       "PLCs, DCS, ICMS and HMI platforms",
       "Transformer refurbishment",
     ],
-    heroImage: "/assets/images/services/electrical/bmc-group-electrical-substation-line-work.webp",
+    heroImage: imageAsset(
+      "/assets/images/services/electrical/bmc-group-electrical-substation-line-work.webp",
+      2040,
+      1530,
+    ),
     gallery: [
-      { src: "/assets/images/services/electrical/bmc-group-electrical-transformer-testing.webp", alt: "Transformer testing" },
-      { src: "/assets/images/services/electrical/bmc-group-electrical-switchboard-installation.webp", alt: "Switchboard installation" },
-      { src: "/assets/images/services/electrical/bmc-group-electrical-arc-flash-upgrade.webp", alt: "Arc flash upgrade works" },
-      { src: "/assets/images/services/electrical/bmc-group-electrical-insulator-bushing-testing.webp", alt: "Insulator bushing testing" },
-      { src: "/assets/images/services/electrical/bmc-group-electrical-powerline-upgrade-victoria.webp", alt: "Powerline upgrade in Victoria" },
-      { src: "/assets/images/services/electrical/bmc-group-electrical-technician.webp", alt: "Electrical technician at work" },
+      imageAsset("/assets/images/services/electrical/bmc-group-electrical-transformer-testing.webp", 2682, 3576, "Transformer testing"),
+      imageAsset("/assets/images/services/electrical/bmc-group-electrical-switchboard-installation.webp", 2728, 1604, "Switchboard installation"),
+      imageAsset("/assets/images/services/electrical/bmc-group-electrical-arc-flash-upgrade.webp", 3024, 4032, "Arc flash upgrade works"),
+      imageAsset("/assets/images/services/electrical/bmc-group-electrical-insulator-bushing-testing.webp", 3024, 4032, "Insulator bushing testing"),
+      imageAsset("/assets/images/services/electrical/bmc-group-electrical-powerline-upgrade-victoria.webp", 1652, 1239, "Powerline upgrade in Victoria"),
+      imageAsset("/assets/images/services/electrical/bmc-group-electrical-technician.webp", 700, 400, "Electrical technician at work"),
     ],
     markets: ["Power", "Renewable Energy", "Oil & Gas", "Infrastructure"],
   },
@@ -129,11 +143,15 @@ export const capabilities: Capability[] = [
       "Structural repairs and hard facing",
       "Air-conditioning re-gassing services",
     ],
-    heroImage: "/assets/images/equipment/bmc-group-plant-and-equipment-fleet.webp",
+    heroImage: imageAsset(
+      "/assets/images/equipment/bmc-group-plant-and-equipment-fleet.webp",
+      4032,
+      1908,
+    ),
     gallery: [
-      { src: "/assets/images/equipment/bmc-group-equipment-beccaseysportsphotography-1331.webp", alt: "Heavy equipment servicing" },
-      { src: "/assets/images/equipment/bmc-group-equipment-picture1.webp", alt: "Fleet servicing workshop" },
-      { src: "/assets/images/equipment/bmc-group-equipment-picture2.webp", alt: "Machining and fitting workshop" },
+      imageAsset("/assets/images/equipment/bmc-group-equipment-beccaseysportsphotography-1331.webp", 8099, 5402, "Heavy equipment servicing"),
+      imageAsset("/assets/images/equipment/bmc-group-equipment-picture1.webp", 1017, 1407, "Fleet servicing workshop"),
+      imageAsset("/assets/images/equipment/bmc-group-equipment-picture2.webp", 2345, 1212, "Machining and fitting workshop"),
     ],
     markets: ["Infrastructure", "Power", "Oil & Gas"],
     cta: { label: "Enquire about fleet servicing", href: "/contact/" },

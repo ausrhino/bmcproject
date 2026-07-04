@@ -20,7 +20,7 @@ export function buildPageMetadata({
   const imageUrl = canUsePublicOrigin ? absoluteSiteUrl("/icon.png") ?? undefined : undefined;
 
   return {
-    title,
+    ...(title ? { title } : {}),
     description,
     alternates: canonicalUrl ? { canonical: canonicalUrl } : undefined,
     openGraph: {

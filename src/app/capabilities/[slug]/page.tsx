@@ -48,7 +48,7 @@ export default async function CapabilityPage({
         eyebrow="Capability"
         title={cap.name}
         lead={cap.tagline}
-        image={cap.heroImage}
+        image={cap.heroImage.src}
       >
         <div className="mt-7 flex flex-wrap gap-2">
           {cap.markets.map((m) => (
@@ -125,6 +125,8 @@ export default async function CapabilityPage({
                 <img
                   src={img.src}
                   alt={img.alt}
+                  width={img.width}
+                  height={img.height}
                   className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
                   loading="lazy"
                 />

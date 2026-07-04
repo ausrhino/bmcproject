@@ -16,9 +16,11 @@ export function LogoMarquee() {
           /* eslint-disable-next-line @next/next/no-img-element */
           <img
             key={`${logo.name}-${i}`}
-            src={logo.src}
+            src={logo.image.src}
             alt={i < customerLogos.length ? logo.name : ""}
             aria-hidden={i >= customerLogos.length}
+            width={logo.image.width}
+            height={logo.image.height}
             className="h-9 w-auto max-w-32 object-contain opacity-60 grayscale transition-all duration-300 ease-in-out hover:opacity-100 hover:grayscale-0"
             loading="lazy"
           />
