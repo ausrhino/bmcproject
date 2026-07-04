@@ -16,12 +16,12 @@ export const site = {
   description:
     "BMC Group helps major industry and utility customers deliver critical works safely, reliably and with confidence. Based in Morwell and backed by Monadelphous.",
   contact: {
-    phone: "+61 3 0000 0000", // [REVIEW] placeholder
+    phone: "+61 03 5135 6211", // [REVIEW] placeholder
     email: "enquiries@bmcgroup.com.au", // [REVIEW] placeholder
-    address: "5 McQuade Street, Morwell VIC 3840",
+    address: "6 Minchington Road, Morwell VIC 3840",
     linkedin: "https://www.linkedin.com/company/bmcgroupmorwell/",
-    abn: "ABN 00 000 000 000", // [REVIEW] placeholder
-    electricalLicence: "REC No. 00000", // [REVIEW] placeholder
+    abn: "ABN 43 115 599 178", // [REVIEW] placeholder
+    electricalLicence: "REC No. 21220", // [REVIEW] placeholder
   },
   monadelphousUrl: "https://www.monadelphous.com.au/",
   capabilityStatement: externalCapabilityStatementUrl ?? `/downloads/${capabilityStatementFilename}`,
@@ -158,27 +158,27 @@ export const customerLogos = [
 
 export const howWeWork = [
   {
-    step: "01",
+    step: "",
     title: "Understand the environment",
     copy: "We start with your operating environment — access, timing, live-plant constraints and the outcomes that matter.",
   },
   {
-    step: "02",
+    step: "",
     title: "Plan around safety and site",
     copy: "Work is planned around safety, access windows, shutdown schedules and site conditions before anyone mobilises.",
   },
   {
-    step: "03",
+    step: "",
     title: "Prepare in our workshops",
     copy: "Where possible, work is fabricated and staged across 13 acres of Morwell workshop capacity, reducing site risk and interfaces.",
   },
   {
-    step: "04",
+    step: "",
     title: "Deliver with your systems",
     copy: "Our teams can integrate with your project, maintenance, safety and reporting systems — we work inside your environment, not around it.",
   },
   {
-    step: "05",
+    step: "",
     title: "Improve every time",
     copy: "Lessons learned feed back into our procedures, tools and training, so every delivery is sharper than the last.",
   },

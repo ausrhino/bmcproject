@@ -28,7 +28,7 @@ export function PageHero({
           />
           <div
             aria-hidden
-            className="absolute inset-0 bg-gradient-to-r from-background via-background/92 to-background/65"
+            className="absolute inset-0 bg-linear-to-r from-background via-background/92 to-background/65"
           />
         </>
       ) : (
