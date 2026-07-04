@@ -19,7 +19,7 @@ import { howWeWork } from "@/data/site";
 export const metadata: Metadata = {
   title: "How We Work",
   description:
-    "Safety driven through culture and process, ISO-backed quality, systems integration and continuous improvement — how BMC Group delivers reliably.",
+    "Safety driven through culture and process, backed by certified quality, environmental and occupational health and safety systems under ISO 9001, ISO 14001 and ISO 45001.",
 };
 
 const safetyPillars = [
@@ -51,7 +51,7 @@ export default function HowWeWorkPage() {
       <PageHero
         eyebrow="How we work"
         title="The Safe Way is the Only Way"
-        lead="No business objective comes before health and safety. Safety at BMC Group is driven through culture, systems and site practice — a simple expectation across the business: people must be kept safe."
+        lead="No business objective comes before health and safety. Safety at BMC Group is driven through culture, systems and site practice — a simple expectation across the business: people must be kept safe. That expectation is backed by certified management systems under ISO 9001, ISO 14001 and ISO 45001."
         image="/assets/images/general/bmc-group-team-site-walkthrough.webp"
       />
 
@@ -90,9 +90,9 @@ export default function HowWeWorkPage() {
           <div>
             <SectionHeading
               index="02"
-              eyebrow="Quality & welding"
-              title="ISO-assured quality, proven under the hardest conditions"
-              lead="BMC is an ISO 9001:2015 quality assured organisation with a robust quality framework across 2,100+ welding procedures and processes — backed by 50+ years of Monadelphous industry best practice."
+              eyebrow="Certified systems"
+              title="Quality, environmental and safety systems proven in practice"
+              lead="BMC holds certification to ISO 9001, ISO 14001 and ISO 45001, supporting a disciplined approach to quality, environmental responsibility and occupational health and safety across every stage of delivery, alongside a robust framework across 2,100+ welding procedures and processes."
             />
             <ul className="mt-8 space-y-4">
               {[
@@ -102,7 +102,7 @@ export default function HowWeWorkPage() {
                 },
                 {
                   icon: Network,
-                  copy: "Supported by the Monadelphous Central Welding Group — technical welding support for productivity, compliance and cost.",
+                  copy: "Certified systems are carried through planning, delivery, reporting and review, helping maintain consistent quality, environmental controls and safe working practices on every project.",
                 },
                 {
                   icon: ClipboardCheck,
@@ -122,16 +122,16 @@ export default function HowWeWorkPage() {
           </div>
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border">
             <div className="bg-background p-7">
-              <Stat value="ISO 9001" label="Quality assured" size="lg" />
+              <Stat value="ISO 9001" label="Quality certified" size="lg" />
+            </div>
+            <div className="bg-background p-7">
+              <Stat value="ISO 14001" label="Environmental certified" size="lg" />
+            </div>
+            <div className="bg-background p-7">
+              <Stat value="ISO 45001" label="Safety certified" size="lg" />
             </div>
             <div className="bg-background p-7">
               <Stat value="2,100+" label="Welding procedures" size="lg" />
-            </div>
-            <div className="bg-background p-7">
-              <Stat value="3–4×" label="Independent audits / year" size="lg" />
-            </div>
-            <div className="bg-background p-7">
-              <Stat value="24/7" label="Electrical response" size="lg" />
             </div>
           </div>
         </Container>
@@ -144,12 +144,12 @@ export default function HowWeWorkPage() {
             index="03"
             eyebrow="Delivery"
             title="From first conversation to safe handover"
-            lead="Where required, BMC works within customer systems and reporting requirements — smoother coordination across project controls, safety, maintenance, quality and delivery."
+            lead="Where required, BMC works within customer systems and reporting requirements, while maintaining its own certified quality, environmental, safety and delivery systems for smoother coordination across project controls, maintenance and site execution."
           />
           <ol className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
             {howWeWork.map((step) => (
               <li
-                key={step.step}
+                key={step.title}
                 className="group bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent"
               >
                 <p className="font-mono text-xs text-highlight">{step.step}</p>
@@ -177,9 +177,9 @@ export default function HowWeWorkPage() {
             </h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               Lessons learned from every project feed back into our business
-              processes, tools, safety outcomes and project delivery — an
-              integrated system of principles, operating practices and
-              innovative approaches that engage all employees.
+              processes, tools, environmental performance, safety outcomes and
+              project delivery — strengthening the certified systems behind ISO
+              9001, ISO 14001 and ISO 45001.
             </p>
           </div>
         </Container>

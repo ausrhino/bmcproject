@@ -297,7 +297,7 @@ export default function Home() {
           <ol className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
             {howWeWork.map((step) => (
               <li
-                key={step.step}
+                key={step.title}
                 className="group bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent"
               >
                 <p className="font-mono text-xs text-highlight">
