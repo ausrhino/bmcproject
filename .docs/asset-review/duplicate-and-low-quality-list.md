@@ -1,0 +1,53 @@
+# Duplicate and Low-quality File List
+
+- Images_Elec_Capability\DSC_0085.jpg - Unique - Low - Likely electrical infrastructure, testing, or technician work. Low resolution for modern website use
+- Images_Elec_Capability\Electrical Technician.jpg - Unique - Low - Likely electrical infrastructure, testing, or technician work. Low resolution for modern website use
+- Images_Elec_Capability\energyaustralia bushing.png - Unique - Low - Likely electrical infrastructure, testing, or technician work. Low resolution for modern website use
+- Images_Fleet_Service_Capability\Picture1.png - Unique - Low - Likely fleet, plant, or equipment asset. Low resolution for modern website use
+- Images_General\20210720_232719328_iOS-bw.jpg - Exact duplicate of 20210720_232719328_iOS-bw.jpg - High - Keep one master copy and archive the duplicate
+- Images_General\20260501_145308.jpg - Exact duplicate of 20260501_145308.jpg - High - Keep one master copy and archive the duplicate
+- Images_General\Image (15).jpg - Exact duplicate of Image (15).jpg - Needs Review - Keep one master copy and archive the duplicate
+- Images_Locations\Elec_Internal.jpg - Exact duplicate of 2402_Industry_SC_23.jpg - High - Keep one master copy and archive the duplicate
+- Images_Locations\Maching_Fitting_Internal.png - Exact duplicate of Picture2.png - High - Keep one master copy and archive the duplicate
+- Images_Mech_Capability\1. Poster Pic.jpg - Unique - Low - Likely mechanical workshop, fabrication, or gas infrastructure work. Low resolution for modern website use
+- Images_Mech_Capability\AdobeStock_222311548.jpeg - Exact duplicate of AdobeStock_222311548.jpeg - High - Keep one master copy and archive the duplicate
+- Images_Mech_Capability\Blackwater_Engineer 1.jpg - Unique - Low - Likely mechanical workshop, fabrication, or gas infrastructure work. Low resolution for modern website use
+- Images_Mech_Capability\IMG_0432.JPG - Exact duplicate of Fab_Mech_Internal.JPG - High - Keep one master copy and archive the duplicate
+- Images_Mech_Capability\IMG_5401.jpg - Exact duplicate of IMG_5401.jpg - High - Keep one master copy and archive the duplicate
+- Images_Mech_Capability\Workshop Exterior.png - Unique - Low - Likely mechanical workshop, fabrication, or gas infrastructure work. Low resolution for modern website use
+- Images_Mech_Capability\Workshop welding.jpg - Unique - Low - Likely mechanical workshop, fabrication, or gas infrastructure work. Low resolution for modern website use
+- Images_Mech_Capability\image1.jpg - Unique - Low - Likely mechanical workshop, fabrication, or gas infrastructure work. Low resolution for modern website use
+- Images_Mech_Capability\image4.jpg - Unique - Low - Likely mechanical workshop, fabrication, or gas infrastructure work. Low resolution for modern website use
+- Images_Our_Difference\BecCaseySportsPhotography-1443.jpg - Exact duplicate of BecCaseySportsPhotography-1443.jpg - High - Keep one master copy and archive the duplicate
+- Images_Our_Difference\IMG_9750 (1).jpg - Exact duplicate of IMG_9750 (1).jpg - High - Keep one master copy and archive the duplicate
+- Images_Our_Experience\10_Fulham_Solar_Farm.avif - Unique - Low - Aerial-style view of a solar farm project with extensive panel arrays. Low resolution for modern website use
+- Images_Our_Experience\11_Webster_St.jpg - Exact duplicate of Webster Street_13112025_APA works-9.jpg - High - Keep one master copy and archive the duplicate
+- Images_Our_Experience\2_Loy_Yang_B_Tech_Labour_Hire.jpg - Unique - Low - Project or experience image tied to a named client site or job. Low resolution for modern website use
+- Images_Our_Experience\3_EGP_Reversal_&_Exp.jpg - Exact duplicate of JEMENA.jpg - Medium - Keep one master copy and archive the duplicate
+- Images_Our_Experience\5_220kV_Bushing_Replacement.png - Exact duplicate of energyaustralia bushing.png - Low - Keep one master copy and archive the duplicate
+- Images_Our_Experience\6_Vic_Desal_Plant.png - Unique - Low - Likely fleet, plant, or equipment asset. Low resolution for modern website use
+- Images_Our_Experience\7_Iona_Gas_Plant.jpg - Exact duplicate of lochard energy iona gas shutdown.jpg - High - Keep one master copy and archive the duplicate
+- Images_Our_Experience\8_In_Service_Weld_Panel.jpg - Unique - Low - Project or experience image tied to a named client site or job. Low resolution for modern website use
+- Images_Our_Experience\9_Wooreen_BESS.jpg - Exact duplicate of WESS_Photo_03.jpg - High - Keep one master copy and archive the duplicate
+- Images_Who_We_Are\IMG_9750 (1).jpg - Exact duplicate of IMG_9750 (1).jpg - Needs Review - Keep one master copy and archive the duplicate
+- Logos_Customers\AGL.webp - Unique - Low - Logo graphic
+- Logos_Customers\Alinta_Energy.png - Unique - Low - Logo graphic
+- Logos_Customers\AusNet.png - Unique - Low - Logo graphic
+- Logos_Customers\Esso.png - Unique - Low - Logo graphic
+- Logos_Customers\GB_Energy.jpg - Unique - Low - Logo graphic
+- Logos_Customers\Gransolar.png - Unique - Low - Logo graphic
+- Logos_Customers\Origin_Energy.png - Unique - Low - Logo graphic
+- Logos_Customers\Potentia_Energy.webp - Unique - Low - Logo graphic
+- Logos_Customers\Powercor.png - Unique - Low - Logo graphic
+- Logos_Customers\WPA.webp - Unique - Low - Logo graphic
+- Logos_Customers\Watersure.webp - Unique - Low - Logo graphic
+- Logos_Customers\Zenviron.webp - Unique - Low - Logo graphic
+- Logos_Customers\Zinfra.png - Unique - Low - Logo graphic
+- Logos_Monadelphous\Monadelphous Logo Horizontal Mono (RGB).png - Unique - Low - Logo graphic
+- Logos_Monadelphous\Monadelphous Logo Horizontal Red and Black (RGB).png - Unique - Low - Logo graphic
+- Logos_Monadelphous\Monadelphous Logo Horizontal White (RGB).png - Unique - Low - Logo graphic
+- Logos_Monadelphous\Monadelphous Logo Vertical Mono (RGB).png - Unique - Low - Logo graphic
+- Logos_Monadelphous\Monadelphous Logo Vertical Red and Black (RGB).png - Unique - Low - Logo graphic
+- Logos_Monadelphous\Monadelphous Logo Vertical White (RGB).png - Unique - Low - Logo graphic
+- Logos_Monadelphous\mark-of-trust-multi-scheme-4801-9001-14001-45001-logo-En-GB-0320.jpg - Unique - Low - Logo graphic
+- Logos_Monadelphous\mark-of-trust-multi-scheme-4801-9001-14001-45001-logo-En-GB-0320.png - Unique - Low - Logo graphic

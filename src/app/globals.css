@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  BMC brand palette (Brand Guideline p.12 — colours remain current):
+  - BMC Teal   PMS 3155 C  #00788A  → primary
+  - BMC Green  PMS 377 C   #78A22F  → highlight
+  - Moss Green PMS 7494 C  #A9C398  → secondary / soft tints
+  These hex values live ONLY in this file. Components use semantic tokens.
+*/
+
+:root {
+  --radius: 0.3rem;
+
+  --background: #f7f9f8;
+  --foreground: #122b30;
+
+  --card: #ffffff;
+  --card-foreground: #122b30;
+  --popover: #ffffff;
+  --popover-foreground: #122b30;
+
+  --primary: #00788a;
+  --primary-foreground: #ffffff;
+
+  --secondary: #e2ecda;
+  --secondary-foreground: #33491b;
+
+  --muted: #edf1ef;
+  --muted-foreground: #53696e;
+
+  --accent: #e7f0f1;
+  --accent-foreground: #075d6b;
+
+  --highlight: #78a22f;
+  --highlight-foreground: #ffffff;
+
+  --destructive: #b3362a;
+  --destructive-foreground: #ffffff;
+
+  --border: #dce4e1;
+  --input: #cfdad7;
+  --ring: #00788a;
+
+  --chart-1: #00788a;
+  --chart-2: #78a22f;
+  --chart-3: #a9c398;
+  --chart-4: #53696e;
+  --chart-5: #122b30;
+}
+
+/* Deep-teal dark surface — used for hero, impact callout and footer wrappers */
+.dark {
+  --background: #06242b;
+  --foreground: #eaf3f3;
+
+  --card: #0a3540;
+  --card-foreground: #eaf3f3;
+  --popover: #0a3540;
+  --popover-foreground: #eaf3f3;
+
+  --primary: #f2f7f7;
+  --primary-foreground: #06333d;
+
+  --secondary: #0f4450;
+  --secondary-foreground: #d7e6e1;
+
+  --muted: #0c3a45;
+  --muted-foreground: #93b4ba;
+
+  --accent: #114a56;
+  --accent-foreground: #eaf3f3;
+
+  --highlight: #8fc63f;
+  --highlight-foreground: #06242b;
+
+  --destructive: #e2685c;
+  --destructive-foreground: #06242b;
+
+  --border: #16505c;
+  --input: #16505c;
+  --ring: #57b6c6;
+
+  --chart-1: #57b6c6;
+  --chart-2: #8fc63f;
+  --chart-3: #a9c398;
+  --chart-4: #93b4ba;
+  --chart-5: #eaf3f3;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --animate-marquee: marquee 45s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01" on;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+@layer utilities {
+  /* Engineering blueprint grid — tints from the semantic border token */
+  .bg-blueprint {
+    background-image: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--border) 55%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--border) 55%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 56px 56px;
+  }
+
+  /* Fine dotted texture for section separators */
+  .bg-dotgrid {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--muted-foreground) 28%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 20px 20px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .pause-on-hover:hover * {
+    animation-play-state: paused;
+  }
+}

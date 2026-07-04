@@ -1,0 +1,35 @@
+# BMC Group Website
+
+Premium static marketing website for BMC (a Monadelphous business) — a Morwell-based maintenance & construction contractor serving major industry and utilities across Victoria.
+
+## Stack
+
+- Next.js 15 (App Router), TypeScript, static export (`output: 'export'` → `out/`)
+- Tailwind CSS v4 (CSS-first config in `src/app/globals.css`), shadcn/ui (new-york), lucide-react
+- 100% static: no CMS, no backend, no runtime env vars
+
+## Commands
+
+- `npm run dev` — dev server
+- `npm run build` — static export to `out/`
+- `npm run serve` — serve the static export locally
+
+## Hard rules
+
+- **Semantic tokens only.** Never hardcode colors in components (`bg-background`, `text-foreground`, `bg-primary`, `bg-secondary`, `text-muted-foreground`, `border-border`, `bg-highlight`, …). Raw hex values are allowed ONLY in `src/app/globals.css`.
+- Brand palette (official): Teal `#00788A` (primary), Green `#78A22F` (highlight), Moss `#A9C398` (secondary tints). Dark sections use a `dark`-class wrapper (deep teal surface), not a site-wide dark mode.
+- Fonts: Archivo (`font-display`, headings), Instrument Sans (`font-sans`, body), IBM Plex Mono (`font-mono`, eyebrow labels/stats).
+- Interactive elements use `transition-all duration-300 ease-in-out`.
+
+## Layout
+
+- `src/app/` — routes (12 static pages: landing, 4 capability pages, about, people, how-we-work, projects, community, careers, contact)
+- `src/components/` — shared components; `src/components/ui/` — shadcn primitives
+- `src/data/` — page content data (capabilities, projects, people, testimonials)
+- `public/assets/` — brand logos, customer logos, photography (WebP preferred)
+- `.docs/` — source content, brand guideline, asset review, CONTENT-REVIEW.md (approval-needed items)
+- `.data/` — raw supplied assets (gitignored; large originals)
+
+## Content governance
+
+Before publishing, check `.docs/CONTENT-REVIEW.md` — several stats (99% on-time, $10k fabrication threshold, apprentice counts) and all contact details (phone/email/ABN/licence) are placeholders pending client approval. The 2013 brand guideline is valid for **colours only** — do not reuse its messaging or old logo rules.

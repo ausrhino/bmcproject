@@ -1,0 +1,28 @@
+import { customerLogos } from "@/data/site";
+
+export function LogoMarquee() {
+  return (
+    <div className="pause-on-hover relative overflow-hidden border-y border-border bg-card py-8">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-card to-transparent"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-card to-transparent"
+      />
+      <div className="flex w-max animate-marquee items-center gap-16 pr-16">
+        {[...customerLogos, ...customerLogos].map((logo, i) => (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            key={`${logo.name}-${i}`}
+            src={logo.src}
+            alt={logo.name}
+            className="h-9 w-auto max-w-32 object-contain opacity-60 grayscale transition-all duration-300 ease-in-out hover:opacity-100 hover:grayscale-0"
+            loading="lazy"
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

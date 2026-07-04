@@ -1,0 +1,52 @@
+# Needs Review List
+
+- BMC - Key Messages & Logo Guideline Overview_March_2013.pdf - Internal reference only - Older brand guideline dated 2013; keep for reference, not public download
+- BMC Combined Capability Statement 2026.pdf - Copy to reports - Suitable as a public capability statement after content approval
+- BMC_Website.docx - Internal reference only - Working document. Review for private or draft content before any public use. Extracted preview: Main Page / Top of Scroll Offering seamless project delivery solutions through specialist civil, structural, mechanical and HV electrical ex...
+- Icons_Values\Achievement.png - Copy and rename - Image content is not clear from the filename and needs visual confirmation. Low resolution for modern website use
+- Icons_Values\Integrity.png - Copy and rename - Image content is not clear from the filename and needs visual confirmation. Low resolution for modern website use
+- Icons_Values\Loyalty.png - Copy and rename - Image content is not clear from the filename and needs visual confirmation. Low resolution for modern website use
+- Icons_Values\Safety & Wellbeing.png - Copy and rename - Image content is not clear from the filename and needs visual confirmation. Low resolution for modern website use
+- Icons_Values\Teamwork.png - Copy and rename - Image content is not clear from the filename and needs visual confirmation. Low resolution for modern website use
+- Images_Elec_Capability\DSC_0085.jpg - Copy and rename - Likely electrical infrastructure, testing, or technician work. Low resolution for modern website use
+- Images_Elec_Capability\Electrical Technician.jpg - Copy and rename - Likely electrical infrastructure, testing, or technician work. Low resolution for modern website use
+- Images_Elec_Capability\energyaustralia bushing.png - Copy and rename - Likely electrical infrastructure, testing, or technician work. Low resolution for modern website use
+- Images_Fleet_Service_Capability\Picture1.png - Copy and rename - Likely fleet, plant, or equipment asset. Low resolution for modern website use
+- Images_General\AdobeStock_222311548.jpeg - Needs visual review - Stock image requiring licence verification before public use
+- Images_General\Image (15).jpg - Archive duplicate - Keep one master copy and archive the duplicate
+- Images_Mech_Capability\1. Poster Pic.jpg - Copy and rename - Likely mechanical workshop, fabrication, or gas infrastructure work. Low resolution for modern website use
+- Images_Mech_Capability\Blackwater_Engineer 1.jpg - Copy and rename - Likely mechanical workshop, fabrication, or gas infrastructure work. Low resolution for modern website use
+- Images_Mech_Capability\Workshop Exterior.png - Copy and rename - Likely mechanical workshop, fabrication, or gas infrastructure work. Low resolution for modern website use
+- Images_Mech_Capability\Workshop welding.jpg - Copy and rename - Likely mechanical workshop, fabrication, or gas infrastructure work. Low resolution for modern website use
+- Images_Mech_Capability\image1.jpg - Copy and rename - Likely mechanical workshop, fabrication, or gas infrastructure work. Low resolution for modern website use
+- Images_Mech_Capability\image4.jpg - Copy and rename - Likely mechanical workshop, fabrication, or gas infrastructure work. Low resolution for modern website use
+- Images_Our_Experience\10_Fulham_Solar_Farm.avif - Copy and rename - Aerial-style view of a solar farm project with extensive panel arrays. Low resolution for modern website use
+- Images_Our_Experience\2_Loy_Yang_B_Tech_Labour_Hire.jpg - Copy and rename - Project or experience image tied to a named client site or job. Low resolution for modern website use
+- Images_Our_Experience\5_220kV_Bushing_Replacement.png - Archive duplicate - Keep one master copy and archive the duplicate
+- Images_Our_Experience\6_Vic_Desal_Plant.png - Copy and rename - Likely fleet, plant, or equipment asset. Low resolution for modern website use
+- Images_Our_Experience\8_In_Service_Weld_Panel.jpg - Copy and rename - Project or experience image tied to a named client site or job. Low resolution for modern website use
+- Images_Who_We_Are\IMG_9750 (1).jpg - Archive duplicate - Keep one master copy and archive the duplicate
+- Logos_Customers\AGL.webp - Copy and rename - Logo graphic
+- Logos_Customers\APA.svg - Copy to organised brand folder - Logo asset
+- Logos_Customers\Alinta_Energy.png - Copy and rename - Logo graphic
+- Logos_Customers\AusNet.png - Copy and rename - Logo graphic
+- Logos_Customers\Esso.png - Copy and rename - Logo graphic
+- Logos_Customers\GB_Energy.jpg - Copy and rename - Logo graphic
+- Logos_Customers\Gransolar.png - Copy and rename - Logo graphic
+- Logos_Customers\Lochard_Energy.svg - Copy to organised brand folder - Logo asset
+- Logos_Customers\Origin_Energy.png - Copy and rename - Logo graphic
+- Logos_Customers\Potentia_Energy.webp - Copy and rename - Logo graphic
+- Logos_Customers\Powercor.png - Copy and rename - Logo graphic
+- Logos_Customers\WPA.webp - Copy and rename - Logo graphic
+- Logos_Customers\Watersure.webp - Copy and rename - Logo graphic
+- Logos_Customers\Zenviron.webp - Copy and rename - Logo graphic
+- Logos_Customers\Zinfra.png - Copy and rename - Logo graphic
+- Logos_Monadelphous\Monadelphous Logo Horizontal Mono (RGB).png - Copy and rename - Logo graphic
+- Logos_Monadelphous\Monadelphous Logo Horizontal Red and Black (RGB).png - Copy and rename - Logo graphic
+- Logos_Monadelphous\Monadelphous Logo Horizontal White (RGB).png - Copy and rename - Logo graphic
+- Logos_Monadelphous\Monadelphous Logo Vertical Mono (RGB).png - Copy and rename - Logo graphic
+- Logos_Monadelphous\Monadelphous Logo Vertical Red and Black (RGB).png - Copy and rename - Logo graphic
+- Logos_Monadelphous\Monadelphous Logo Vertical White (RGB).png - Copy and rename - Logo graphic
+- Logos_Monadelphous\mark-of-trust-multi-scheme-4801-9001-14001-45001-logo-En-GB-0320.jpg - Copy and rename - Logo graphic
+- Logos_Monadelphous\mark-of-trust-multi-scheme-4801-9001-14001-45001-logo-En-GB-0320.png - Copy and rename - Logo graphic
+- uploadfileshere.txt - Archive or ignore - Not a website asset
