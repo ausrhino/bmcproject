@@ -3,6 +3,12 @@
  * pending client approval — see .docs/CONTENT-REVIEW.md before publishing.
  */
 
+const capabilityStatementFilename = "BMC-Capability-Statement-2026.pdf";
+const downloadsBaseUrl = process.env.NEXT_PUBLIC_DOWNLOADS_BASE_URL?.replace(/\/$/, "");
+const externalCapabilityStatementUrl =
+  process.env.NEXT_PUBLIC_CAPABILITY_STATEMENT_URL ??
+  (downloadsBaseUrl ? `${downloadsBaseUrl}/${capabilityStatementFilename}` : undefined);
+
 export const site = {
   name: "BMC Group",
   legalName: "BMC Group — A Monadelphous Business",
@@ -18,7 +24,7 @@ export const site = {
     electricalLicence: "REC No. 00000", // [REVIEW] placeholder
   },
   monadelphousUrl: "https://www.monadelphous.com.au/",
-  capabilityStatement: "/downloads/BMC-Capability-Statement-2026.pdf",
+  capabilityStatement: externalCapabilityStatementUrl ?? `/downloads/${capabilityStatementFilename}`,
 };
 
 export const navigation = {
