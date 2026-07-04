@@ -43,8 +43,10 @@ export default function ProjectsPage() {
                 <div className="relative h-44 overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={p.image}
+                    src={p.image.src}
                     alt={`${p.client} — ${p.title}`}
+                    width={p.image.width}
+                    height={p.image.height}
                     className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
                     loading="lazy"
                   />

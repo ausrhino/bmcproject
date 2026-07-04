@@ -17,6 +17,8 @@ export function SiteFooter() {
             <img
               src="/assets/brand/logos/bmc-group-logo-white.png"
               alt="BMC Group — A Monadelphous Business"
+              width={2582}
+              height={1378}
               className="h-12 w-auto"
             />
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
@@ -107,6 +109,8 @@ export function SiteFooter() {
               <img
                 src="/assets/brand/partner-logos/monadelphous-logo-horizontal-white.png"
                 alt="Monadelphous Group"
+                width={1030}
+                height={131}
                 className="h-7 w-auto"
               />
             </a>
@@ -114,6 +118,8 @@ export function SiteFooter() {
             <img
               src="/assets/brand/partner-logos/bsi-mark-of-trust.png"
               alt="BSI Mark of Trust — ISO 9001, ISO 14001, ISO 45001, AS/NZS 4801"
+              width={3327}
+              height={650}
               className="h-14 w-auto rounded-sm bg-foreground p-1.5"
             />
           </div>

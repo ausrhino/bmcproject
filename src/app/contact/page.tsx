@@ -79,8 +79,10 @@ export default function ContactPage() {
                 <div className="relative h-44 overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={w.image}
+                    src={w.image.src}
                     alt=""
+                    width={w.image.width}
+                    height={w.image.height}
                     className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
                     loading="lazy"
                   />
@@ -163,6 +165,8 @@ export default function ContactPage() {
             <img
               src="/assets/images/locations/bmc-group-operating-locations-australia.webp"
               alt="Map of BMC and Monadelphous operating locations across Australia"
+              width={2753}
+              height={1836}
               className="w-full object-contain"
               loading="lazy"
             />
@@ -178,6 +182,8 @@ export default function ContactPage() {
             <img
               src="/assets/brand/partner-logos/bsi-mark-of-trust.png"
               alt="BSI Mark of Trust — ISO 9001, ISO 14001, ISO 45001, AS/NZS 4801"
+              width={3327}
+              height={650}
               className="h-16 w-auto"
             />
             <div className="text-xs leading-relaxed text-muted-foreground">

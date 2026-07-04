@@ -199,8 +199,10 @@ export default function Home() {
                     <div className="relative h-44 overflow-hidden">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={cap.heroImage}
+                        src={cap.heroImage.src}
                         alt=""
+                        width={cap.heroImage.width}
+                        height={cap.heroImage.height}
                         className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
                         loading="lazy"
                       />
@@ -397,6 +399,8 @@ export default function Home() {
                   <img
                     src="/assets/brand/partner-logos/monadelphous-logo-horizontal-white.png"
                     alt="Monadelphous Group"
+                    width={1030}
+                    height={131}
                     className="h-8 w-auto"
                   />
                 </a>

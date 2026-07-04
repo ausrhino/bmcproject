@@ -1,3 +1,5 @@
+import { imageAsset } from "@/data/image-assets";
+
 /**
  * Central site content. Items marked [REVIEW] are placeholders or claims
  * pending client approval — see .docs/CONTENT-REVIEW.md before publishing.
@@ -13,12 +15,12 @@ export const site = {
     "BMC Group helps major industry and utility customers deliver critical works safely, reliably and with confidence. Based in Morwell and backed by Monadelphous.",
   originEnvVar: "NEXT_PUBLIC_SITE_URL",
   contact: {
-    phone: "+61 3 0000 0000", // [REVIEW] placeholder
+    phone: "+61 03 5135 6211", // [REVIEW] placeholder
     email: "enquiries@bmcgroup.com.au", // [REVIEW] placeholder
     address: "5 McQuade Street, Morwell VIC 3840",
     linkedin: "https://www.linkedin.com/company/bmcgroupmorwell/",
-    abn: "ABN 00 000 000 000", // [REVIEW] placeholder
-    electricalLicence: "REC No. 00000", // [REVIEW] placeholder
+    abn: "ABN 43 115 599 178", // [REVIEW] placeholder
+    electricalLicence: "REC No. 21220", // [REVIEW] placeholder
   },
   monadelphousUrl: "https://www.monadelphous.com.au/",
   capabilityStatement: capabilityStatementUrl,
@@ -88,11 +90,30 @@ export const markets = [
 ] as const;
 
 export const values = [
-  { name: "Safety & Wellbeing", icon: "/assets/brand/icons/bmc-group-value-icon-safety-and-wellbeing.png" },
-  { name: "Achievement", icon: "/assets/brand/icons/bmc-group-value-icon-achievement.png" },
-  { name: "Integrity", icon: "/assets/brand/icons/bmc-group-value-icon-integrity.png" },
-  { name: "Loyalty", icon: "/assets/brand/icons/bmc-group-value-icon-loyalty.png" },
-  { name: "Teamwork", icon: "/assets/brand/icons/bmc-group-value-icon-teamwork.png" },
+  {
+    name: "Safety & Wellbeing",
+    icon: imageAsset(
+      "/assets/brand/icons/bmc-group-value-icon-safety-and-wellbeing.png",
+      312,
+      492,
+    ),
+  },
+  {
+    name: "Achievement",
+    icon: imageAsset("/assets/brand/icons/bmc-group-value-icon-achievement.png", 392, 426),
+  },
+  {
+    name: "Integrity",
+    icon: imageAsset("/assets/brand/icons/bmc-group-value-icon-integrity.png", 312, 424),
+  },
+  {
+    name: "Loyalty",
+    icon: imageAsset("/assets/brand/icons/bmc-group-value-icon-loyalty.png", 311, 424),
+  },
+  {
+    name: "Teamwork",
+    icon: imageAsset("/assets/brand/icons/bmc-group-value-icon-teamwork.png", 322, 433),
+  },
 ];
 
 export const guidingPrinciples = [
@@ -132,25 +153,40 @@ export const testimonials = [
 ];
 
 export const customerLogos = [
-  { name: "AGL", src: "/assets/brand/customer-logos/customer-logo-agl.webp" },
-  { name: "Alinta Energy", src: "/assets/brand/customer-logos/customer-logo-alinta-energy.png" },
-  { name: "Amplitude Energy", src: "/assets/brand/customer-logos/customer-logo-amplitude-energy.webp" },
-  { name: "APA Group", src: "/assets/brand/customer-logos/customer-logo-apa.svg" },
-  { name: "AusNet", src: "/assets/brand/customer-logos/customer-logo-ausnet.png" },
-  { name: "EnergyAustralia", src: "/assets/brand/customer-logos/customer-logo-energy-australia.jpg" },
-  { name: "Esso", src: "/assets/brand/customer-logos/customer-logo-esso.png" },
-  { name: "GB Energy", src: "/assets/brand/customer-logos/customer-logo-gb-energy.jpg" },
-  { name: "GranSolar", src: "/assets/brand/customer-logos/customer-logo-gransolar.png" },
-  { name: "Jemena", src: "/assets/brand/customer-logos/customer-logo-jemena.png" },
-  { name: "Lochard Energy", src: "/assets/brand/customer-logos/customer-logo-lochard-energy.svg" },
-  { name: "Origin Energy", src: "/assets/brand/customer-logos/customer-logo-origin-energy.png" },
-  { name: "Potentia Energy", src: "/assets/brand/customer-logos/customer-logo-potentia-energy.webp" },
-  { name: "Powercor", src: "/assets/brand/customer-logos/customer-logo-powercor.png" },
-  { name: "Snowy Hydro", src: "/assets/brand/customer-logos/customer-logo-snowy-hydro.png" },
-  { name: "Watersure", src: "/assets/brand/customer-logos/customer-logo-watersure.webp" },
-  { name: "WPA", src: "/assets/brand/customer-logos/customer-logo-wpa.webp" },
-  { name: "Zenviron", src: "/assets/brand/customer-logos/customer-logo-zenviron.webp" },
-  { name: "Zinfra", src: "/assets/brand/customer-logos/customer-logo-zinfra.png" },
+  { name: "AGL", image: imageAsset("/assets/brand/customer-logos/customer-logo-agl.webp", 400, 380) },
+  {
+    name: "Alinta Energy",
+    image: imageAsset("/assets/brand/customer-logos/customer-logo-alinta-energy.png", 400, 300),
+  },
+  {
+    name: "Amplitude Energy",
+    image: imageAsset("/assets/brand/customer-logos/customer-logo-amplitude-energy.webp", 2245, 893),
+  },
+  { name: "APA Group", image: imageAsset("/assets/brand/customer-logos/customer-logo-apa.svg", 500, 163) },
+  { name: "AusNet", image: imageAsset("/assets/brand/customer-logos/customer-logo-ausnet.png", 1999, 683) },
+  {
+    name: "EnergyAustralia",
+    image: imageAsset("/assets/brand/customer-logos/customer-logo-energy-australia.jpg", 3916, 2480),
+  },
+  { name: "Esso", image: imageAsset("/assets/brand/customer-logos/customer-logo-esso.png", 316, 160) },
+  { name: "GB Energy", image: imageAsset("/assets/brand/customer-logos/customer-logo-gb-energy.jpg", 200, 200) },
+  { name: "GranSolar", image: imageAsset("/assets/brand/customer-logos/customer-logo-gransolar.png", 250, 74) },
+  { name: "Jemena", image: imageAsset("/assets/brand/customer-logos/customer-logo-jemena.png", 2362, 1592) },
+  {
+    name: "Lochard Energy",
+    image: imageAsset("/assets/brand/customer-logos/customer-logo-lochard-energy.svg", 251, 97),
+  },
+  { name: "Origin Energy", image: imageAsset("/assets/brand/customer-logos/customer-logo-origin-energy.png", 840, 859) },
+  {
+    name: "Potentia Energy",
+    image: imageAsset("/assets/brand/customer-logos/customer-logo-potentia-energy.webp", 1000, 385),
+  },
+  { name: "Powercor", image: imageAsset("/assets/brand/customer-logos/customer-logo-powercor.png", 1181, 1181) },
+  { name: "Snowy Hydro", image: imageAsset("/assets/brand/customer-logos/customer-logo-snowy-hydro.png", 3772, 1153) },
+  { name: "Watersure", image: imageAsset("/assets/brand/customer-logos/customer-logo-watersure.webp", 832, 450) },
+  { name: "WPA", image: imageAsset("/assets/brand/customer-logos/customer-logo-wpa.webp", 510, 170) },
+  { name: "Zenviron", image: imageAsset("/assets/brand/customer-logos/customer-logo-zenviron.webp", 1024, 361) },
+  { name: "Zinfra", image: imageAsset("/assets/brand/customer-logos/customer-logo-zinfra.png", 541, 222) },
 ];
 
 export const howWeWork = [
@@ -189,7 +225,11 @@ export const workshops = [
       { label: "Workshop", value: "1,800m²" },
       { label: "Hardstand", value: "8,000m²" },
     ],
-    image: "/assets/images/locations/bmc-group-electrical-workshop-and-branch-office.webp",
+    image: imageAsset(
+      "/assets/images/locations/bmc-group-electrical-workshop-and-branch-office.webp",
+      1234,
+      908,
+    ),
   },
   {
     name: "Fabrication & Mechanical Workshop",
@@ -198,13 +238,21 @@ export const workshops = [
       { label: "Workshop", value: "3,100m²" },
       { label: "Laydown", value: "6,000m²" },
     ],
-    image: "/assets/images/locations/bmc-group-fabrication-and-mechanical-workshop.webp",
+    image: imageAsset(
+      "/assets/images/locations/bmc-group-fabrication-and-mechanical-workshop.webp",
+      3072,
+      2304,
+    ),
   },
   {
     name: "Fitting & Machining Workshop",
     address: "6A McQuade Street, Morwell VIC 3840",
     specs: [{ label: "Workshop", value: "2,000m²" }],
-    image: "/assets/images/locations/bmc-group-machining-and-fitting-workshop.webp",
+    image: imageAsset(
+      "/assets/images/locations/bmc-group-machining-and-fitting-workshop.webp",
+      7898,
+      5268,
+    ),
   },
 ];
 
