@@ -4,9 +4,9 @@ import { join } from "node:path";
 const capabilityStatementFilename = "BMC-Capability-Statement-2026.pdf";
 const outputPdf = join(process.cwd(), "out", "downloads", capabilityStatementFilename);
 const downloadsBaseUrl = process.env.NEXT_PUBLIC_DOWNLOADS_BASE_URL?.replace(/\/$/, "");
-const configuredCapabilityStatementUrl =
-  process.env.NEXT_PUBLIC_CAPABILITY_STATEMENT_URL ??
-  (downloadsBaseUrl ? `${downloadsBaseUrl}/${capabilityStatementFilename}` : undefined);
+const configuredCapabilityStatementUrl = downloadsBaseUrl
+  ? `${downloadsBaseUrl}/${capabilityStatementFilename}`
+  : undefined;
 const usesExternalCapabilityStatement =
   Boolean(configuredCapabilityStatementUrl) &&
   !configuredCapabilityStatementUrl.startsWith("/");

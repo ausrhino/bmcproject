@@ -5,9 +5,9 @@
 
 const capabilityStatementFilename = "BMC-Capability-Statement-2026.pdf";
 const downloadsBaseUrl = process.env.NEXT_PUBLIC_DOWNLOADS_BASE_URL?.replace(/\/$/, "");
-const externalCapabilityStatementUrl =
-  process.env.NEXT_PUBLIC_CAPABILITY_STATEMENT_URL ??
-  (downloadsBaseUrl ? `${downloadsBaseUrl}/${capabilityStatementFilename}` : undefined);
+const externalCapabilityStatementUrl = downloadsBaseUrl
+  ? `${downloadsBaseUrl}/${capabilityStatementFilename}`
+  : undefined;
 
 export const site = {
   name: "BMC Group",

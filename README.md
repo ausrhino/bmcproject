@@ -91,9 +91,10 @@ npm run build
 This produces a static export in `out/`.
 
 If you are deploying to a platform with a per-file static asset limit, set
-`NEXT_PUBLIC_DOWNLOADS_BASE_URL` or `NEXT_PUBLIC_CAPABILITY_STATEMENT_URL`
-before building. When either resolves to an absolute URL, the site will link to
-that external document and omit the local capability statement PDF from `out/`.
+`NEXT_PUBLIC_DOWNLOADS_BASE_URL` before building. When it resolves to an
+absolute URL, the site will link to
+`<NEXT_PUBLIC_DOWNLOADS_BASE_URL>/BMC-Capability-Statement-2026.pdf` and omit
+the local capability statement PDF from `out/`.
 
 ### Serve the exported site
 
@@ -189,13 +190,13 @@ capability statement PDF at `public/downloads/BMC-Capability-Statement-2026.pdf`
 is larger than that limit, so Cloudflare deployments should set:
 
 ```bash
-NEXT_PUBLIC_DOWNLOADS_BASE_URL=https://<your-r2-public-domain>/downloads
+NEXT_PUBLIC_DOWNLOADS_BASE_URL=https://<your-r2-public-domain>
 ```
 
 Then upload the file to this object key in R2:
 
 ```text
-downloads/BMC-Capability-Statement-2026.pdf
+BMC-Capability-Statement-2026.pdf
 ```
 
 With that variable set at build time, the generated site links to the R2-hosted
