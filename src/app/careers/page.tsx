@@ -9,16 +9,19 @@ import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
 import { site, values } from "@/data/site";
+import { buildPageMetadata } from "@/lib/metadata";
+import { mainContentId } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Careers",
   description:
     "Build a career with BMC Group in the Latrobe Valley — hands-on culture, real projects, strong retention and a growing apprentice program.",
-};
+  path: "/careers/",
+});
 
 export default function CareersPage() {
   return (
-    <main>
+    <main id={mainContentId}>
       <PageHero
         eyebrow="Careers"
         title="Do work that keeps Victoria running"
@@ -102,7 +105,7 @@ export default function CareersPage() {
                 {values.map((v) => (
                   <div key={v.name} className="flex flex-col items-center gap-2 text-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={v.icon} alt={v.name} className="size-9 object-contain" />
+                    <img src={v.icon} alt="" className="size-9 object-contain" />
                     <span className="text-[0.6rem] leading-tight text-muted-foreground">
                       {v.name}
                     </span>

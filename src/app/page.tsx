@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AnimatedStat } from "@/components/animated-stat";
 import {
@@ -26,6 +27,8 @@ import { Stat } from "@/components/stat";
 import { TestimonialCard } from "@/components/testimonial-card";
 import { capabilities } from "@/data/capabilities";
 import { howWeWork, markets, site, stats, testimonials } from "@/data/site";
+import { buildPageMetadata } from "@/lib/metadata";
+import { mainContentId } from "@/lib/site-config";
 
 const marketIcons: Record<string, LucideIcon> = {
   Wind,
@@ -52,9 +55,14 @@ const animatedProofBarLabels = new Set([
   "Welding procedures",
 ]);
 
+export const metadata: Metadata = buildPageMetadata({
+  description: site.description,
+  path: "/",
+});
+
 export default function Home() {
   return (
-    <main>
+    <main id={mainContentId}>
       {/* ============ HERO ============ */}
       <section className="dark relative overflow-hidden bg-background text-foreground">
         <div
@@ -192,7 +200,7 @@ export default function Home() {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={cap.heroImage}
-                        alt={cap.name}
+                        alt=""
                         className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
                         loading="lazy"
                       />

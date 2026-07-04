@@ -3,6 +3,7 @@ import { Archivo, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/data/site";
+import { absoluteSiteUrl, allowIndexing, mainContentId, siteUrl } from "@/lib/site-config";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -27,11 +28,49 @@ export const metadata: Metadata = {
     template: "%s | BMC Group",
   },
   description: site.description,
+  metadataBase: allowIndexing ? siteUrl ?? undefined : undefined,
+  alternates: allowIndexing ? { canonical: "/" } : undefined,
   appleWebApp: {
     title: site.name,
     capable: true,
     statusBarStyle: "default",
   },
+  openGraph: {
+    type: "website",
+    title: site.legalName,
+    description: site.description,
+    siteName: site.name,
+    url: allowIndexing ? absoluteSiteUrl("/") ?? undefined : undefined,
+    images: allowIndexing && siteUrl
+      ? [
+          {
+            url: absoluteSiteUrl("/icon.png") ?? "",
+            alt: site.legalName,
+          },
+        ]
+      : undefined,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.legalName,
+    description: site.description,
+    images: allowIndexing && siteUrl ? [absoluteSiteUrl("/icon.png") ?? ""] : undefined,
+  },
+  robots: allowIndexing
+    ? {
+        index: true,
+        follow: true,
+      }
+    : {
+        index: false,
+        follow: false,
+        nocache: true,
+        googleBot: {
+          index: false,
+          follow: false,
+          noimageindex: true,
+        },
+      },
 };
 
 export const viewport: Viewport = {
@@ -43,11 +82,52 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const organizationSchema = allowIndexing && siteUrl
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: site.name,
+        legalName: site.legalName,
+        description: site.description,
+        url: siteUrl.toString(),
+        logo: absoluteSiteUrl("/icon.png"),
+        sameAs: [site.contact.linkedin],
+      }
+    : null;
+
+  const websiteSchema = allowIndexing && siteUrl
+    ? {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: site.name,
+        description: site.description,
+        url: siteUrl.toString(),
+      }
+    : null;
+
   return (
     <html lang="en">
       <body
         className={`${archivo.variable} ${instrumentSans.variable} ${plexMono.variable} font-sans antialiased`}
       >
+        <a
+          href={`#${mainContentId}`}
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-background focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary"
+        >
+          Skip to main content
+        </a>
+        {organizationSchema ? (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          />
+        ) : null}
+        {websiteSchema ? (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+          />
+        ) : null}
         <SiteHeader />
         {children}
         <SiteFooter />

@@ -6,16 +6,19 @@ import { Container } from "@/components/container";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { site, workshops } from "@/data/site";
+import { buildPageMetadata } from "@/lib/metadata";
+import { mainContentId } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Contact",
   description:
     "Talk to BMC Group about your project — three major workshops over 13 acres in Morwell, Victoria, with crews ready for sites across the state and beyond.",
-};
+  path: "/contact/",
+});
 
 export default function ContactPage() {
   return (
-    <main>
+    <main id={mainContentId}>
       <PageHero
         eyebrow="Contact"
         title="Talk to a team that delivers what it promises"
@@ -77,7 +80,7 @@ export default function ContactPage() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={w.image}
-                    alt={w.name}
+                    alt=""
                     className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
                     loading="lazy"
                   />

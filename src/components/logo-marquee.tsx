@@ -17,7 +17,8 @@ export function LogoMarquee() {
           <img
             key={`${logo.name}-${i}`}
             src={logo.src}
-            alt={logo.name}
+            alt={i < customerLogos.length ? logo.name : ""}
+            aria-hidden={i >= customerLogos.length}
             className="h-9 w-auto max-w-32 object-contain opacity-60 grayscale transition-all duration-300 ease-in-out hover:opacity-100 hover:grayscale-0"
             loading="lazy"
           />

@@ -9,12 +9,15 @@ import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
 import { people } from "@/data/people";
+import { buildPageMetadata } from "@/lib/metadata";
+import { mainContentId } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Our People",
   description:
     "At BMC Group, our people are the key to our ongoing success — experienced leadership, excellent staff retention and a growing local apprentice program.",
-};
+  path: "/people/",
+});
 
 function initials(name: string) {
   return name
@@ -25,7 +28,7 @@ function initials(name: string) {
 
 export default function PeoplePage() {
   return (
-    <main>
+    <main id={mainContentId}>
       <PageHero
         eyebrow="Our people"
         title="Experienced people who know the work, the sites and the expectations"

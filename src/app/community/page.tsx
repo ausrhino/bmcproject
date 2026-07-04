@@ -15,16 +15,19 @@ import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { communityRelationships, communitySponsorship } from "@/data/site";
+import { buildPageMetadata } from "@/lib/metadata";
+import { mainContentId } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Community",
   description:
     "BMC Group is proud to be part of the Morwell and broader Gippsland community — local employment, apprenticeships, sporting club sponsorships and youth support.",
-};
+  path: "/community/",
+});
 
 export default function CommunityPage() {
   return (
-    <main>
+    <main id={mainContentId}>
       <PageHero
         eyebrow="Community"
         title="Part of the community, not just located in it"

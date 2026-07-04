@@ -7,16 +7,19 @@ import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { projects } from "@/data/projects";
+import { buildPageMetadata } from "@/lib/metadata";
+import { mainContentId } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Our Experience",
   description:
     "Technically complex projects delivered to the highest safety and quality standards — power, water, oil and gas, renewables and infrastructure across Victoria and beyond.",
-};
+  path: "/projects/",
+});
 
 export default function ProjectsPage() {
   return (
-    <main>
+    <main id={mainContentId}>
       <PageHero
         eyebrow="Our experience"
         title="A track record measured in decades, not deliverables"

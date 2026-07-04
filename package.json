@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "test": "tsc --noEmit",
-    "build": "next build && node scripts/postbuild.mjs",
+    "build": "next build",
     "start": "next start",
     "serve": "npx serve out",
     "push": "node scripts/push.mjs",

@@ -3,8 +3,7 @@
  * pending client approval — see .docs/CONTENT-REVIEW.md before publishing.
  */
 
-const capabilityStatementUrl =
-  "https://www.monadelphous.com.au/media/5882621/BMC-Capability-Statement-2026.pdf";
+const capabilityStatementUrl = "/downloads/BMC-Capability-Statement-2026.pdf";
 
 export const site = {
   name: "BMC Group",
@@ -12,6 +11,7 @@ export const site = {
   tagline: "Local delivery. National backing. Practical outcomes.",
   description:
     "BMC Group helps major industry and utility customers deliver critical works safely, reliably and with confidence. Based in Morwell and backed by Monadelphous.",
+  originEnvVar: "NEXT_PUBLIC_SITE_URL",
   contact: {
     phone: "+61 3 0000 0000", // [REVIEW] placeholder
     email: "enquiries@bmcgroup.com.au", // [REVIEW] placeholder

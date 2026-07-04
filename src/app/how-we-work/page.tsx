@@ -15,12 +15,15 @@ import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
 import { howWeWork } from "@/data/site";
+import { buildPageMetadata } from "@/lib/metadata";
+import { mainContentId } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "How We Work",
   description:
     "Safety driven through culture and process, ISO-backed quality, systems integration and continuous improvement — how BMC Group delivers reliably.",
-};
+  path: "/how-we-work/",
+});
 
 const safetyPillars = [
   {
@@ -47,7 +50,7 @@ const safetyPillars = [
 
 export default function HowWeWorkPage() {
   return (
-    <main>
+    <main id={mainContentId}>
       <PageHero
         eyebrow="How we work"
         title="The Safe Way is the Only Way"
