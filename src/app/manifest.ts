@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { site } from "@/data/site";
 
 export const dynamic = "force-static";
 
@@ -6,8 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "BMC Group",
     short_name: "BMC",
-    description:
-      "BMC Group helps major industry and utility customers deliver critical works safely and reliably. Civil, structural, mechanical, HV electrical and fleet servicing from Morwell, Victoria — backed by Monadelphous.",
+    description: site.description,
     start_url: "/",
     display: "standalone",
     theme_color: "#00788A",

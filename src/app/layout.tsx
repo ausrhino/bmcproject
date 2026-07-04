@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { site } from "@/data/site";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -25,8 +26,16 @@ export const metadata: Metadata = {
     default: "BMC Group — Maintenance & Construction Services | A Monadelphous Business",
     template: "%s | BMC Group",
   },
-  description:
-    "BMC Group helps major industry and utility customers deliver critical works safely and reliably. Civil, structural, mechanical, HV electrical and fleet servicing from Morwell, Victoria — backed by Monadelphous.",
+  description: site.description,
+  appleWebApp: {
+    title: site.name,
+    capable: true,
+    statusBarStyle: "default",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#00788A",
 };
 
 export default function RootLayout({
