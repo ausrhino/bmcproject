@@ -39,10 +39,13 @@ try {
   run("npm", ["run", "test"], "test");
   run("npm", ["run", "build"], "build");
 
-  run("git", ["push", "origin", branch], "push to origin");
-  run("git", ["push", "gitea", branch], "push to gitea");
+  run(
+    "git",
+    ["push", "--no-verify", "origin", branch],
+    "push to configured remotes",
+  );
 
-  process.stdout.write(`Pushed ${branch} to origin and gitea.\n`);
+  process.stdout.write(`Pushed ${branch} to the configured origin remotes.\n`);
 } catch (error) {
   const message = error instanceof Error ? error.message : String(error);
   process.stderr.write(`${message}\n`);
