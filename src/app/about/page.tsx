@@ -14,7 +14,7 @@ import { guidingPrinciples, site, values } from "@/data/site";
 export const metadata: Metadata = {
   title: "Who We Are",
   description:
-    "BMC is a maintenance and construction services contractor delivering positive project outcomes across Victoria for more than 20 years.",
+    "BMC Group is a maintenance and construction services contractor delivering positive project outcomes across Victoria for more than 20 years.",
 };
 
 export default function AboutPage() {
@@ -23,7 +23,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="Who we are"
         title="Twenty years of positive project outcomes"
-        lead="BMC is a maintenance and construction services contractor that has successfully delivered across Victoria for more than 20 years — with the personnel, knowledge, experience, facilities and equipment to execute projects from the ground up."
+        lead="BMC Group is a maintenance and construction services contractor that has successfully delivered across Victoria for more than 20 years — with the personnel, knowledge, experience, facilities and equipment to execute projects from the ground up."
         image="/assets/images/general/bmc-group-team-group-photo.webp"
       />
 

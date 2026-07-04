@@ -4,11 +4,11 @@
  */
 
 export const site = {
-  name: "BMC",
-  legalName: "BMC — A Monadelphous Business",
+  name: "BMC Group",
+  legalName: "BMC Group — A Monadelphous Business",
   tagline: "Local delivery. National backing. Practical outcomes.",
   description:
-    "BMC helps major industry and utility customers deliver critical works safely, reliably and with confidence. Based in Morwell and backed by Monadelphous.",
+    "BMC Group helps major industry and utility customers deliver critical works safely, reliably and with confidence. Based in Morwell and backed by Monadelphous.",
   contact: {
     phone: "+61 3 0000 0000", // [REVIEW] placeholder
     email: "enquiries@bmcgroup.com.au", // [REVIEW] placeholder

@@ -10,7 +10,7 @@ import { site, workshops } from "@/data/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Talk to BMC about your project — three major workshops over 13 acres in Morwell, Victoria, with crews ready for sites across the state and beyond.",
+    "Talk to BMC Group about your project — three major workshops over 13 acres in Morwell, Victoria, with crews ready for sites across the state and beyond.",
 };
 
 export default function ContactPage() {

@@ -65,7 +65,7 @@ export function SiteHeader() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/assets/brand/logos/bmc-group-logo-primary.png"
-            alt="BMC — A Monadelphous Business"
+            alt="BMC Group — A Monadelphous Business"
             className="h-9 w-auto"
           />
         </Link>

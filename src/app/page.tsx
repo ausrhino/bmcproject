@@ -66,15 +66,15 @@ export default function Home() {
         />
 
         <Container className="relative pb-16 pt-24 sm:pb-24 sm:pt-32">
-          <Eyebrow>Morwell, Victoria — A Monadelphous Business</Eyebrow>
+          <Eyebrow>BMC Group — A Monadelphous Business</Eyebrow>
           <h1 className="mt-6 max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-6xl">
             Seamless project delivery for major industry and key utilities.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Specialist civil, structural, mechanical and HV electrical expertise
-            — combining local knowledge, responsive delivery and 20+ years&rsquo;
-            experience with the backing of a leading national engineering
-            company.
+            BMC Group delivers specialist civil, structural, mechanical and HV
+            electrical expertise from Morwell, Victoria — combining local
+            knowledge, responsive delivery and 20+ years&rsquo; experience with
+            the backing of a leading national engineering company.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button

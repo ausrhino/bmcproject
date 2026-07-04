@@ -22,11 +22,11 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "BMC — Maintenance & Construction Services | A Monadelphous Business",
-    template: "%s | BMC",
+    default: "BMC Group — Maintenance & Construction Services | A Monadelphous Business",
+    template: "%s | BMC Group",
   },
   description:
-    "BMC helps major industry and utility customers deliver critical works safely and reliably. Civil, structural, mechanical, HV electrical and fleet servicing from Morwell, Victoria — backed by Monadelphous.",
+    "BMC Group helps major industry and utility customers deliver critical works safely and reliably. Civil, structural, mechanical, HV electrical and fleet servicing from Morwell, Victoria — backed by Monadelphous.",
 };
 
 export default function RootLayout({

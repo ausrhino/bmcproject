@@ -13,7 +13,7 @@ import { site, values } from "@/data/site";
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "Build a career with BMC in the Latrobe Valley — hands-on culture, real projects, strong retention and a growing apprentice program.",
+    "Build a career with BMC Group in the Latrobe Valley — hands-on culture, real projects, strong retention and a growing apprentice program.",
 };
 
 export default function CareersPage() {

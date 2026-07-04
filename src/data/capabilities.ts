@@ -21,7 +21,7 @@ export const capabilities: Capability[] = [
     index: "01",
     tagline: "Fabrication and mechanical delivery, from $10k works to major packages.",
     intro:
-      "BMC is a leader in safely delivering comprehensive mechanical, fabrication, piping and welding services for major industries and key utilities. From smaller fabrication requirements through to larger scoped packages, work is prepared across our Morwell workshops and delivered to site with controlled precision.",
+      "BMC Group is a leader in safely delivering comprehensive mechanical, fabrication, piping and welding services for major industries and key utilities. From smaller fabrication requirements through to larger scoped packages, work is prepared across our Morwell workshops and delivered to site with controlled precision.",
     outcome:
       "Customers get less downtime, better use of offsite fabrication and staging, and a single accountable team from workshop to commissioning.",
     services: [
@@ -50,7 +50,7 @@ export const capabilities: Capability[] = [
     index: "02",
     tagline: "In-house civil capability from bulk earthworks to precision concrete.",
     intro:
-      "BMC offers a broad range of in-house civil capability, executed by local crews who understand Victorian sites and conditions. From bulk earthworks to in-situ concrete and non-destructive digging, we deliver civil scopes that keep larger programs moving.",
+      "BMC Group offers a broad range of in-house civil capability, executed by local crews who understand Victorian sites and conditions. From bulk earthworks to in-situ concrete and non-destructive digging, we deliver civil scopes that keep larger programs moving.",
     outcome:
       "Customers get fewer contractor interfaces, responsive local crews, and civil works sequenced around live operating environments.",
     services: [
@@ -79,7 +79,7 @@ export const capabilities: Capability[] = [
     index: "03",
     tagline: "Registered electrical contractor for HV and LV assets, with 24/7 response.",
     intro:
-      "As a registered electrical contractor, BMC offers installation and maintenance for customers with high and low voltage assets, plus 24/7 electrical maintenance for large industrial sites with technically complex assets. Our teams hold site authorisations across the Latrobe Valley's major generators.",
+      "As a registered electrical contractor, BMC Group offers installation and maintenance for customers with high and low voltage assets, plus 24/7 electrical maintenance for large industrial sites with technically complex assets. Our teams hold site authorisations across the Latrobe Valley's major generators.",
     outcome:
       "Customers get faster response to failures, safer outage and shutdown execution, and one accountable partner across HV, LV and instrumentation.",
     services: [
@@ -116,7 +116,7 @@ export const capabilities: Capability[] = [
     index: "04",
     tagline: "Twenty years servicing heavy fleet — now available to your equipment.",
     intro:
-      "With 20 years' experience servicing our internal equipment fleet — including an extensive range of heavy equipment and light vehicles — BMC is well equipped with a team of experienced mechanics ready to service your fleet from our Morwell service centre or on site.",
+      "With 20 years' experience servicing our internal equipment fleet — including an extensive range of heavy equipment and light vehicles — BMC Group is well equipped with a team of experienced mechanics ready to service your fleet from our Morwell service centre or on site.",
     outcome:
       "Customers get their fleet back in service faster, with diagnostics, breakdown response and structural repairs handled by one local team.",
     services: [

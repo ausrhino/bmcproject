@@ -13,7 +13,7 @@ import { people } from "@/data/people";
 export const metadata: Metadata = {
   title: "Our People",
   description:
-    "At BMC, our people are the key to our ongoing success — experienced leadership, excellent staff retention and a growing local apprentice program.",
+    "At BMC Group, our people are the key to our ongoing success — experienced leadership, excellent staff retention and a growing local apprentice program.",
 };
 
 function initials(name: string) {
