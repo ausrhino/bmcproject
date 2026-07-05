@@ -104,14 +104,9 @@ export default function CareersPage() {
               <div className="mt-7 grid grid-cols-5 gap-2">
                 {values.map((v) => (
                   <div key={v.name} className="flex flex-col items-center gap-2 text-center">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={v.icon.src}
-                      alt=""
-                      width={v.icon.width}
-                      height={v.icon.height}
-                      className="size-9 object-contain"
-                    />
+                    <div className="flex size-10 items-center justify-center rounded-xl bg-secondary text-foreground">
+                      <v.icon className="size-7" />
+                    </div>
                     <span className="text-[0.6rem] leading-tight text-muted-foreground">
                       {v.name}
                     </span>

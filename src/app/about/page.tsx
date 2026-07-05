@@ -74,14 +74,9 @@ export default function AboutPage() {
                 className="border-border text-center transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5"
               >
                 <CardContent className="flex flex-col items-center gap-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={v.icon.src}
-                    alt=""
-                    width={v.icon.width}
-                    height={v.icon.height}
-                    className="size-14 object-contain"
-                  />
+                  <div className="flex size-16 items-center justify-center rounded-[1.35rem] bg-secondary text-foreground">
+                    <v.icon className="size-11" />
+                  </div>
                   <p className="font-display text-sm font-semibold tracking-tight">
                     {v.name}
                   </p>
