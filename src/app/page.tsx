@@ -321,9 +321,9 @@ export default function Home() {
             title="Outcomes, not just capabilities"
             lead="Customers work with BMC to reduce risk, meet timelines and keep critical assets operating. Here's how work moves from first conversation to safe delivery."
           />
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
             {howWeWork.map((step) => (
-              <li
+              <div
                 key={step.title}
                 className="group bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent"
               >
@@ -336,9 +336,9 @@ export default function Home() {
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {step.copy}
                 </p>
-              </li>
+              </div>
             ))}
-          </ol>
+          </div>
         </Container>
       </section>
 

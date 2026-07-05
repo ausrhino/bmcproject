@@ -195,27 +195,27 @@ export const customerLogos = [
 
 export const howWeWork = [
   {
-    step: "",
+    step: "01",
     title: "Understand the environment",
     copy: "We start with your operating environment — access, timing, live-plant constraints and the outcomes that matter.",
   },
   {
-    step: "",
+    step: "02",
     title: "Plan around safety and site",
     copy: "Work is planned around safety, access windows, shutdown schedules and site conditions before anyone mobilises.",
   },
   {
-    step: "",
+    step: "03",
     title: "Prepare in our workshops",
     copy: "Where possible, work is fabricated and staged across 13 acres of Morwell workshop capacity, reducing site risk and interfaces.",
   },
   {
-    step: "",
+    step: "04",
     title: "Deliver with your systems",
     copy: "Our teams can integrate with your project, maintenance, safety and reporting systems — we work inside your environment, not around it.",
   },
   {
-    step: "",
+    step: "05",
     title: "Improve every time",
     copy: "Lessons learned feed back into our procedures, tools and training, so every delivery is sharper than the last.",
   },

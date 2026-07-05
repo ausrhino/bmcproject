@@ -149,9 +149,9 @@ export default function HowWeWorkPage() {
             title="From first conversation to safe handover"
             lead="Where required, BMC works within customer systems and reporting requirements — smoother coordination across project controls, safety, maintenance, quality and delivery."
           />
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
             {howWeWork.map((step) => (
-              <li
+              <div
                 key={step.step}
                 className="group bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent"
               >
@@ -162,9 +162,9 @@ export default function HowWeWorkPage() {
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {step.copy}
                 </p>
-              </li>
+              </div>
             ))}
-          </ol>
+          </div>
         </Container>
       </section>
 

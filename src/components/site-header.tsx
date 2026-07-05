@@ -1,19 +1,11 @@
 "use client";
 
 import * as React from "react";
+import { cva } from "class-variance-authority";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
 import {
   Sheet,
   SheetContent,
@@ -25,37 +17,91 @@ import { Separator } from "@/components/ui/separator";
 import { navigation } from "@/data/site";
 import { cn } from "@/lib/utils";
 
-function ListItem({
-  title,
-  href,
-  children,
-}: {
+const navigationMenuTriggerStyle = cva(
+  "group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-[color,box-shadow] outline-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-accent/50 data-[state=open]:text-accent-foreground data-[state=open]:hover:bg-accent data-[state=open]:focus:bg-accent"
+);
+
+type NavItem = {
   title: string;
   href: string;
-  children: React.ReactNode;
-}) {
+  description?: string;
+};
+
+function DropdownListItem({
+  title,
+  href,
+  description,
+}: NavItem) {
   return (
     <li>
-      <NavigationMenuLink asChild>
-        <Link
-          href={href}
-          className="block select-none rounded-md p-3 leading-none no-underline outline-none transition-all duration-300 ease-in-out hover:bg-accent hover:text-accent-foreground focus:bg-accent"
-        >
-          <p className="font-display text-sm font-semibold leading-none">
-            {title}
-          </p>
+      <Link
+        href={href}
+        className="block select-none rounded-md p-3 leading-none no-underline outline-none transition-all duration-300 ease-in-out hover:bg-accent hover:text-accent-foreground focus:bg-accent"
+      >
+        <p className="font-display text-sm font-semibold leading-none">
+          {title}
+        </p>
+        {description ? (
           <p className="mt-1.5 line-clamp-2 text-xs leading-snug text-muted-foreground">
-            {children}
+            {description}
           </p>
-        </Link>
-      </NavigationMenuLink>
+        ) : null}
+      </Link>
     </li>
   );
 }
 
 export function SiteHeader() {
   const [open, setOpen] = React.useState(false);
+  const [desktopMenu, setDesktopMenu] = React.useState<string | null>(null);
+  const closeMenuTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(
+    null
+  );
   const pathname = usePathname();
+
+  const closeDesktopMenu = React.useCallback(() => {
+    if (closeMenuTimeoutRef.current) {
+      clearTimeout(closeMenuTimeoutRef.current);
+      closeMenuTimeoutRef.current = null;
+    }
+    setDesktopMenu(null);
+  }, []);
+
+  const scheduleDesktopMenuClose = React.useCallback(() => {
+    if (closeMenuTimeoutRef.current) {
+      clearTimeout(closeMenuTimeoutRef.current);
+    }
+
+    closeMenuTimeoutRef.current = setTimeout(() => {
+      setDesktopMenu(null);
+      closeMenuTimeoutRef.current = null;
+    }, 120);
+  }, []);
+
+  const openDesktopMenu = React.useCallback((menu: string) => {
+    if (closeMenuTimeoutRef.current) {
+      clearTimeout(closeMenuTimeoutRef.current);
+      closeMenuTimeoutRef.current = null;
+    }
+    setDesktopMenu(menu);
+  }, []);
+
+  const handleDesktopBlur = React.useCallback(
+    (event: React.FocusEvent<HTMLDivElement>) => {
+      if (!event.currentTarget.contains(event.relatedTarget)) {
+        closeDesktopMenu();
+      }
+    },
+    [closeDesktopMenu]
+  );
+
+  React.useEffect(() => {
+    return () => {
+      if (closeMenuTimeoutRef.current) {
+        clearTimeout(closeMenuTimeoutRef.current);
+      }
+    };
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md">
@@ -74,53 +120,83 @@ export function SiteHeader() {
           />
         </Link>
 
-        <NavigationMenu viewport={false} className="hidden lg:flex">
-          <NavigationMenuList>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger className="bg-transparent">
-                Capabilities
-              </NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <ul className="grid w-[480px] gap-1 p-2 md:grid-cols-2">
-                  {navigation.capabilities.map((item) => (
-                    <ListItem key={item.href} title={item.title} href={item.href}>
-                      {item.description}
-                    </ListItem>
-                  ))}
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger className="bg-transparent">
-                Company
-              </NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <ul className="grid w-[440px] gap-1 p-2 md:grid-cols-2">
-                  {navigation.company.map((item) => (
-                    <ListItem key={item.href} title={item.title} href={item.href}>
-                      {item.description}
-                    </ListItem>
-                  ))}
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            {navigation.primary.map((item) => (
-              <NavigationMenuItem key={item.href}>
-                <NavigationMenuLink
-                  asChild
-                  className={cn(navigationMenuTriggerStyle(), "bg-transparent")}
-                >
-                  <Link
-                    href={item.href}
-                    aria-current={pathname === item.href ? "page" : undefined}
-                  >
-                    {item.title}
-                  </Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            ))}
-          </NavigationMenuList>
-        </NavigationMenu>
+        <nav aria-label="Primary" className="hidden lg:flex lg:items-center lg:gap-1">
+          <div
+            className="relative"
+            onMouseEnter={() => openDesktopMenu("capabilities")}
+            onMouseLeave={scheduleDesktopMenuClose}
+            onBlur={handleDesktopBlur}
+          >
+            <button
+              type="button"
+              className={cn(navigationMenuTriggerStyle(), "bg-transparent")}
+              aria-expanded={desktopMenu === "capabilities"}
+              aria-controls="desktop-menu-capabilities"
+              onFocus={() => openDesktopMenu("capabilities")}
+            >
+              Capabilities
+            </button>
+            {desktopMenu === "capabilities" ? (
+              <div
+                id="desktop-menu-capabilities"
+                className="absolute left-0 top-full w-[480px] pt-1.5"
+              >
+                <div className="rounded-md border bg-popover p-2 text-popover-foreground shadow">
+                  <ul className="grid gap-1 md:grid-cols-2">
+                      {navigation.capabilities.map((item) => (
+                      <DropdownListItem
+                        key={item.href}
+                        {...item}
+                      />
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ) : null}
+          </div>
+
+          <div
+            className="relative"
+            onMouseEnter={() => openDesktopMenu("company")}
+            onMouseLeave={scheduleDesktopMenuClose}
+            onBlur={handleDesktopBlur}
+          >
+            <button
+              type="button"
+              className={cn(navigationMenuTriggerStyle(), "bg-transparent")}
+              aria-expanded={desktopMenu === "company"}
+              aria-controls="desktop-menu-company"
+              onFocus={() => openDesktopMenu("company")}
+            >
+              Company
+            </button>
+            {desktopMenu === "company" ? (
+              <div
+                id="desktop-menu-company"
+                className="absolute left-0 top-full w-[440px] pt-1.5"
+              >
+                <div className="rounded-md border bg-popover p-2 text-popover-foreground shadow">
+                  <ul className="grid gap-1 md:grid-cols-2">
+                    {navigation.company.map((item) => (
+                      <DropdownListItem key={item.href} {...item} />
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ) : null}
+          </div>
+
+          {navigation.primary.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={pathname === item.href ? "page" : undefined}
+              className={cn(navigationMenuTriggerStyle(), "bg-transparent")}
+            >
+              {item.title}
+            </Link>
+          ))}
+        </nav>
 
         <div className="flex items-center gap-3">
           <Button
