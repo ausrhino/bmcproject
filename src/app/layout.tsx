@@ -1,9 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
+import { SiteAccessGate } from "@/components/site-access-gate";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/data/site";
-import { absoluteSiteUrl, allowIndexing, mainContentId, siteUrl } from "@/lib/site-config";
+import {
+  absoluteSiteUrl,
+  allowIndexing,
+  mainContentId,
+  siteGateEnabled,
+  siteGatePassword,
+  siteUrl,
+} from "@/lib/site-config";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -110,12 +118,6 @@ export default function RootLayout({
       <body
         className={`${archivo.variable} ${instrumentSans.variable} ${plexMono.variable} font-sans antialiased`}
       >
-        <a
-          href={`#${mainContentId}`}
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-background focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary"
-        >
-          Skip to main content
-        </a>
         {organizationSchema ? (
           <script
             type="application/ld+json"
@@ -128,9 +130,17 @@ export default function RootLayout({
             dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
           />
         ) : null}
-        <SiteHeader />
-        {children}
-        <SiteFooter />
+        <SiteAccessGate enabled={siteGateEnabled} password={siteGatePassword}>
+          <a
+            href={`#${mainContentId}`}
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-background focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary"
+          >
+            Skip to main content
+          </a>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </SiteAccessGate>
       </body>
     </html>
   );
