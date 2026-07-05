@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { MapPin } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
+import { ProjectGallery } from "@/components/project-gallery";
 import { SectionHeading } from "@/components/section-heading";
 import { projects } from "@/data/projects";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -34,49 +32,7 @@ export default function ProjectsPage() {
             title="Recent and ongoing works"
             lead="Long-term agreements and repeat engagements are the strongest proof of trust — many of these relationships span a decade or more."
           />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p) => (
-              <Card
-                key={`${p.client}-${p.title}`}
-                className="group gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10"
-              >
-                <div className="relative h-44 overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={p.image.src}
-                    alt={`${p.client} — ${p.title}`}
-                    width={p.image.width}
-                    height={p.image.height}
-                    className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
-                    loading="lazy"
-                  />
-                  <Badge className="absolute left-3 top-3 font-mono text-[0.6rem] uppercase tracking-[0.14em]">
-                    {p.market}
-                  </Badge>
-                </div>
-                <CardContent className="flex flex-1 flex-col p-6">
-                  <p className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-primary">
-                    {p.client}
-                  </p>
-                  <h3 className="mt-2 font-display text-lg font-semibold leading-snug tracking-tight">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
-                    {p.description}
-                  </p>
-                  <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
-                    <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <MapPin className="size-3.5" />
-                      {p.location}
-                    </p>
-                    <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground">
-                      {p.period}
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          <ProjectGallery projects={projects} />
         </Container>
       </section>
 

@@ -5,6 +5,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { CapabilityGallery } from "@/components/capability-gallery";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
@@ -115,27 +116,7 @@ export default async function CapabilityPage({
       <section className="border-y border-border bg-card py-16 sm:py-20">
         <Container>
           <SectionHeading eyebrow="On the job" title="Recent works in the field" />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {cap.gallery.map((img) => (
-              <figure
-                key={img.src}
-                className="group relative aspect-[4/3] overflow-hidden rounded-md border border-border"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  width={img.width}
-                  height={img.height}
-                  className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
-                  loading="lazy"
-                />
-                <figcaption className="absolute inset-x-0 bottom-0 translate-y-full bg-foreground/80 px-4 py-2.5 text-xs text-background backdrop-blur-sm transition-all duration-300 ease-in-out group-hover:translate-y-0">
-                  {img.alt}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <CapabilityGallery images={cap.gallery} title={cap.name} />
         </Container>
       </section>
 
