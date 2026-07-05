@@ -12,7 +12,7 @@ import { mainContentId } from "@/lib/site-config";
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact",
   description:
-    "Talk to BMC Group about your project — three major workshops over 13 acres in Morwell, Victoria, with crews ready for sites across the state and beyond.",
+    "Talk to BMC Group about your project, three major workshops over 13 acres in Morwell, Victoria, with crews ready for sites across the state and beyond.",
   path: "/contact/",
 });
 
@@ -21,8 +21,8 @@ export default function ContactPage() {
     <main id={mainContentId}>
       <PageHero
         eyebrow="Contact"
-        title="Talk to a team that delivers what it promises"
-        lead="Whether it's an urgent breakdown, a shutdown scope or a multi-year program — start the conversation and we'll bring the right people."
+        title="Talk to a team that delivers what they promise"
+        lead="Whether it's an urgent breakdown, a shutdown scope or a multi-year program, start the conversation and we'll bring the right people."
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <Button
