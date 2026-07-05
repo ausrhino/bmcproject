@@ -89,7 +89,7 @@ export default function Home() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
             BMC Group delivers specialist civil, structural, mechanical and HV
-            electrical expertise from Morwell, Victoria — combining local
+            electrical expertise from Morwell, Victoria - combining local
             knowledge, responsive delivery and 20+ years&rsquo; experience with
             the backing of a leading national engineering company.
           </p>
@@ -173,7 +173,7 @@ export default function Home() {
               index="01"
               eyebrow="What we do"
               title="A true turnkey partner, from the ground up"
-              lead="Integrated civil, structural, mechanical, HV electrical and instrumentation capability — whole-of-life asset support from small repair works to major projects."
+              lead="Integrated civil, structural, mechanical, HV electrical and instrumentation capability, whole-of-life asset support from small repair works to major projects."
             />
             <Button
               asChild
@@ -263,7 +263,7 @@ export default function Home() {
                         13 acres of workshop capacity in Morwell
                       </h3>
                       <p className="mt-2.5 max-w-md text-sm leading-relaxed text-muted-foreground">
-                        Three major workshops with significant laydown capacity —
+                        Three major workshops with significant laydown capacity, 
                         prepare, fabricate and stage offsite, then deliver to
                         site on a controlled program.
                       </p>
