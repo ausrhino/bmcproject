@@ -40,7 +40,7 @@ export const projects: Project[] = [
     market: "Oil & Gas",
     description:
       "Awarded the project facilities' SMPE&I construction scope across all three locations — construction, fabrication, installation, inspection and testing — enabling reverse gas flow from NSW and the ACT back to Victoria.",
-    image: imageAsset("/assets/images/services/mechanical/bmc-group-mechanical-jemena.webp", 1272, 1272),
+    image: imageAsset("/assets/images/services/mechanical/bmc-group-mechanical-pipe-welding-workshop.webp", 1272, 1272),
   },
   {
     client: "Snowy Hydro",
@@ -100,7 +100,7 @@ export const projects: Project[] = [
     market: "Renewable Energy",
     description:
       "Civil and earthworks plus electrical and overhead transmission scopes for a landmark four-hour, 350MW utility-scale battery — enough to power ~230,000 homes and strengthen grid stability.",
-    image: imageAsset("/assets/images/services/electrical/bmc-group-electrical-wess-photo-03.webp", 2856, 2142),
+    image: imageAsset("/assets/images/services/electrical/bmc-group-electrical-bess-installation-row.webp", 2856, 2142),
   },
   {
     client: "GranSolar",
