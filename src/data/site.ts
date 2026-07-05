@@ -24,7 +24,7 @@ export const site = {
   originEnvVar: "NEXT_PUBLIC_SITE_URL",
   contact: {
     phone: "+61 03 5135 6211", // [REVIEW] placeholder
-    email: "enquiries@bmcgroup.com.au", // [REVIEW] placeholder
+    email: "bmcestimators@monadel.com.au", // [REVIEW] placeholder
     address: "6 Minchington Road, Morwell VIC 3840",
     linkedin: "https://www.linkedin.com/company/bmcgroupmorwell/",
     abn: "ABN 43 115 599 178", // [REVIEW] placeholder
