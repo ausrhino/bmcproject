@@ -1,3 +1,11 @@
+import type { ValueIconComponent } from "@/components/value-icons";
+import {
+  AchievementValueIcon,
+  IntegrityValueIcon,
+  LoyaltyValueIcon,
+  SafetyValueIcon,
+  TeamworkValueIcon,
+} from "@/components/value-icons";
 import { imageAsset } from "@/data/image-assets";
 
 /**
@@ -92,29 +100,25 @@ export const markets = [
 export const values = [
   {
     name: "Safety & Wellbeing",
-    icon: imageAsset(
-      "/assets/brand/icons/bmc-group-value-icon-safety-and-wellbeing.png",
-      312,
-      492,
-    ),
+    icon: SafetyValueIcon,
   },
   {
     name: "Achievement",
-    icon: imageAsset("/assets/brand/icons/bmc-group-value-icon-achievement.png", 392, 426),
+    icon: AchievementValueIcon,
   },
   {
     name: "Integrity",
-    icon: imageAsset("/assets/brand/icons/bmc-group-value-icon-integrity.png", 312, 424),
+    icon: IntegrityValueIcon,
   },
   {
     name: "Loyalty",
-    icon: imageAsset("/assets/brand/icons/bmc-group-value-icon-loyalty.png", 311, 424),
+    icon: LoyaltyValueIcon,
   },
   {
     name: "Teamwork",
-    icon: imageAsset("/assets/brand/icons/bmc-group-value-icon-teamwork.png", 322, 433),
+    icon: TeamworkValueIcon,
   },
-];
+] satisfies ReadonlyArray<{ name: string; icon: ValueIconComponent }>;
 
 export const guidingPrinciples = [
   {
