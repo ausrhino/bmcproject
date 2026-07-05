@@ -1,11 +1,11 @@
-import type { ValueIconComponent } from "@/components/value-icons";
+import type { IconType } from "react-icons";
+import { BsFillBarChartLineFill } from "react-icons/bs";
 import {
-  AchievementValueIcon,
-  IntegrityValueIcon,
-  LoyaltyValueIcon,
-  SafetyValueIcon,
-  TeamworkValueIcon,
-} from "@/components/value-icons";
+  FaHandshakeAngle,
+  FaHelmetSafety,
+  FaPeopleGroup,
+  FaThumbsUp,
+} from "react-icons/fa6";
 import { imageAsset } from "@/data/image-assets";
 
 /**
@@ -100,25 +100,25 @@ export const markets = [
 export const values = [
   {
     name: "Safety & Wellbeing",
-    icon: SafetyValueIcon,
+    icon: FaHelmetSafety,
   },
   {
     name: "Achievement",
-    icon: AchievementValueIcon,
+    icon: BsFillBarChartLineFill,
   },
   {
     name: "Integrity",
-    icon: IntegrityValueIcon,
+    icon: FaHandshakeAngle,
   },
   {
     name: "Loyalty",
-    icon: LoyaltyValueIcon,
+    icon: FaThumbsUp,
   },
   {
     name: "Teamwork",
-    icon: TeamworkValueIcon,
+    icon: FaPeopleGroup,
   },
-] satisfies ReadonlyArray<{ name: string; icon: ValueIconComponent }>;
+] satisfies ReadonlyArray<{ name: string; icon: IconType }>;
 
 export const guidingPrinciples = [
   {
