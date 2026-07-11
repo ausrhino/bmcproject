@@ -194,35 +194,35 @@ export default function Home() {
                 href={`/capabilities/${cap.slug}/`}
                 className={`group ${bentoSpans[i]}`}
               >
-                <Card className="h-full gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10">
-                  {bentoSpans[i] === "md:col-span-2" ? (
-                    <div className="relative h-44 overflow-hidden">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={cap.heroImage.src}
-                        alt=""
-                        width={cap.heroImage.width}
-                        height={cap.heroImage.height}
-                        className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
-                        loading="lazy"
-                      />
-                      <div
-                        aria-hidden
-                        className="absolute inset-0 bg-gradient-to-t from-foreground/50 to-transparent"
-                      />
+                <Card className="flex h-[360px] flex-col gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10">
+                  <div className="relative h-48 shrink-0 overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={cap.heroImage.src}
+                      alt=""
+                      width={cap.heroImage.width}
+                      height={cap.heroImage.height}
+                      className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <div
+                      aria-hidden
+                      className="absolute inset-0 bg-gradient-to-t from-foreground/50 to-transparent"
+                    />
+                  </div>
+                  <CardContent className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <p className="font-mono text-[0.65rem] uppercase tracking-[0.28em] text-highlight">
+                        {cap.index}
+                      </p>
+                      <h3 className="mt-2 font-display text-lg font-semibold tracking-tight">
+                        {cap.name}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                        {cap.tagline}
+                      </p>
                     </div>
-                  ) : null}
-                  <CardContent className="flex h-full flex-col p-6">
-                    <p className="font-mono text-[0.65rem] uppercase tracking-[0.28em] text-highlight">
-                      {cap.index}
-                    </p>
-                    <h3 className="mt-3 font-display text-xl font-semibold tracking-tight">
-                      {cap.name}
-                    </h3>
-                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
-                      {cap.tagline}
-                    </p>
-                    <p className="mt-5 inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-primary transition-all duration-300 ease-in-out group-hover:gap-3">
+                    <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-primary transition-all duration-300 ease-in-out group-hover:gap-3">
                       View capability
                       <ArrowRight className="size-3.5" />
                     </p>
@@ -233,17 +233,19 @@ export default function Home() {
 
             {/* Safety culture card */}
             <Link href="/how-we-work/" className="group md:col-span-1">
-              <Card className="h-full border-border bg-secondary text-secondary-foreground transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
-                <CardContent className="flex h-full flex-col p-6">
-                  <ShieldCheck className="size-7 text-highlight" />
-                  <h3 className="mt-4 font-display text-xl font-semibold tracking-tight">
-                    The Safe Way is the Only Way
-                  </h3>
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed opacity-80">
-                    Nine golden safety rules, independent audits three to four
-                    times a year, and a culture where people must be kept safe.
-                  </p>
-                  <p className="mt-5 inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] transition-all duration-300 ease-in-out group-hover:gap-3">
+              <Card className="flex h-[360px] flex-col justify-between border-border bg-secondary text-secondary-foreground transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
+                <CardContent className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <ShieldCheck className="size-7 text-highlight" />
+                    <h3 className="mt-4 font-display text-lg font-semibold tracking-tight">
+                      The Safe Way is the Only Way
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed opacity-80">
+                      Nine golden safety rules, independent audits three to four
+                      times a year, and a culture where people must be kept safe.
+                    </p>
+                  </div>
+                  <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] transition-all duration-300 ease-in-out group-hover:gap-3">
                     How we work
                     <ArrowRight className="size-3.5" />
                   </p>

@@ -138,6 +138,15 @@ export function SiteFooter() {
         <p className="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-muted-foreground">
           © {new Date().getFullYear()} BMC Group — A Monadelphous Business. All
           rights reserved.
+          <span aria-hidden className="mx-2">
+            ·
+          </span>
+          <Link
+            href="/privacy/"
+            className="transition-all duration-300 ease-in-out hover:text-foreground"
+          >
+            Privacy Policy
+          </Link>
         </p>
       </Container>
     </footer>

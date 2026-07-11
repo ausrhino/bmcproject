@@ -12,6 +12,7 @@ const staticRoutes = [
   "/contact/",
   "/how-we-work/",
   "/people/",
+  "/privacy/",
   "/projects/",
 ];
 

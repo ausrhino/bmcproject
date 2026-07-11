@@ -121,6 +121,13 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:flex lg:items-center lg:gap-1">
+          <Link
+            href="/"
+            aria-current={pathname === "/" ? "page" : undefined}
+            className={cn(navigationMenuTriggerStyle(), "bg-transparent")}
+          >
+            Home
+          </Link>
           <div
             className="relative"
             onMouseEnter={() => openDesktopMenu("capabilities")}
@@ -232,6 +239,15 @@ export function SiteHeader() {
                 aria-label="Mobile navigation"
                 className="flex flex-col gap-1 px-4 pb-8"
               >
+                <Link
+                  href="/"
+                  onClick={() => setOpen(false)}
+                  aria-current={pathname === "/" ? "page" : undefined}
+                  className="rounded-md px-3 py-2 font-display text-sm font-semibold transition-all duration-300 ease-in-out hover:bg-accent"
+                >
+                  Home
+                </Link>
+                <Separator className="my-2 lg:hidden" />
                 <p className="px-3 pb-1 pt-2 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">
                   Capabilities
                 </p>
