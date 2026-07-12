@@ -12,6 +12,7 @@ import {
   siteGatePassword,
   siteUrl,
 } from "@/lib/site-config";
+// @ts-ignore: Global CSS import is handled by Next.js
 import "./globals.css";
 
 const archivo = Archivo({

@@ -1,7 +1,10 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/* @custom-variant dark (&:is(.dark *));
+  Disabled to avoid "Unknown at rule @custom-variant" parsing errors.
+  Tailwind's custom-variant directive can be enabled via PostCSS plugin
+  if/when the build supports it. */
 
 /*
   BMC brand palette (Brand Guideline p.12 — colours remain current):
