@@ -61,8 +61,8 @@ export function CapabilityGallery({
               </figcaption>
             </figure>
 
-            <DialogContent className="overflow-hidden p-0">
-              <div className="grid max-h-[92vh] gap-0 lg:grid-cols-[minmax(0,1fr)_20rem]">
+            <DialogContent className="max-h-[92vh] overflow-y-auto p-0">
+              <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_20rem]">
                 <div className="relative flex min-h-[20rem] items-center justify-center bg-black/20 p-4 sm:p-6">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
