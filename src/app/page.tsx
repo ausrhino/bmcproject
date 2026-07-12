@@ -431,31 +431,43 @@ export default function Home() {
 
       {/* ============ COMMUNITY TEASER ============ */}
       <section className="border-b border-border py-16 sm:py-20">
-        <Container className="flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-start gap-5">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-md bg-secondary">
-              <HeartHandshake className="size-6 text-secondary-foreground" />
+        <Container>
+          <Link
+            href="/community/"
+            className="group block overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+          <div className="grid md:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.2fr)]">
+            <div className="relative min-h-64 overflow-hidden md:min-h-80">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/assets/images/general/bmc-group-team-group-photo.webp"
+                alt="BMC Group team gathered together"
+                className="absolute inset-0 size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
+                loading="lazy"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-linear-to-t from-foreground/25 to-transparent"
+              />
             </div>
-            <div className="max-w-xl">
-              <h2 className="font-display text-2xl font-semibold tracking-tight">
+            <div className="flex flex-col items-start justify-center p-7 sm:p-10 lg:p-12">
+              <div className="flex size-12 items-center justify-center rounded-md bg-secondary">
+                <HeartHandshake className="size-6 text-secondary-foreground" />
+              </div>
+              <h2 className="mt-6 max-w-xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
                 Part of the community, not just located in it
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
                 Local employment, 16 apprentices, sporting club sponsorships and
                 support for youth organisations across Morwell and Gippsland.
               </p>
+              <span className="mt-7 inline-flex h-10 items-center justify-center gap-2 rounded-md border border-input bg-background px-6 text-sm font-medium transition-all duration-300 ease-in-out group-hover:border-primary/50">
+                Our community
+                <ArrowRight className="size-4 transition-all duration-300 ease-in-out group-hover:translate-x-1" />
+              </span>
             </div>
           </div>
-          <Button
-            asChild
-            variant="outline"
-            className="shrink-0 transition-all duration-300 ease-in-out"
-          >
-            <Link href="/community/">
-              Our community
-              <ArrowRight />
-            </Link>
-          </Button>
+          </Link>
         </Container>
       </section>
 

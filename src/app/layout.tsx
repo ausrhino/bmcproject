@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
-import { SiteAccessGate } from "@/components/site-access-gate";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/data/site";
@@ -8,8 +7,6 @@ import {
   absoluteSiteUrl,
   allowIndexing,
   mainContentId,
-  siteGateEnabled,
-  siteGatePassword,
   siteUrl,
 } from "@/lib/site-config";
 // @ts-ignore: Global CSS import is handled by Next.js
@@ -131,17 +128,15 @@ export default function RootLayout({
             dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
           />
         ) : null}
-        <SiteAccessGate enabled={siteGateEnabled} password={siteGatePassword}>
-          <a
-            href={`#${mainContentId}`}
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-background focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary"
-          >
-            Skip to main content
-          </a>
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-        </SiteAccessGate>
+        <a
+          href={`#${mainContentId}`}
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-background focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary"
+        >
+          Skip to main content
+        </a>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
       </body>
     </html>
   );
