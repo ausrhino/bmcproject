@@ -65,14 +65,25 @@ export default function Home() {
     <main id={mainContentId}>
       {/* ============ HERO ============ */}
       <section className="dark relative overflow-hidden bg-background text-foreground">
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage:
-              "url(/assets/images/general/bmc-group-team-overlooking-industrial-facility.webp)",
-          }}
-        />
+        {[
+          "bmc-group-team-overlooking-industrial-facility.webp",
+          "bmc-group-team-on-industrial-site.webp",
+          "bmc-group-team-site-walkthrough.webp",
+          "bmc-group-team-walking-on-site.webp",
+          "bmc-group-team-members-on-site.webp",
+          "bmc-group-industrial-pipework-facility.webp",
+          "bmc-group-civil-road-crew-in-action.webp",
+        ].map((image, index) => (
+          <div
+            key={image}
+            aria-hidden
+            className="hero-rotating-image absolute inset-0 bg-cover bg-center"
+            style={{
+              backgroundImage: `url(/assets/images/general/${image})`,
+              animationDelay: `${index * 10}s`,
+            }}
+          />
+        ))}
         <div
           aria-hidden
           className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/55"

@@ -188,4 +188,34 @@
   .pause-on-hover:hover * {
     animation-play-state: paused;
   }
+
+  .hero-rotating-image {
+    animation: hero-image-rotation 70s ease-in-out infinite;
+    opacity: 0;
+    animation-fill-mode: both;
+  }
+
+  @keyframes hero-image-rotation {
+    0%,
+    3%,
+    20%,
+    100% {
+      opacity: 0;
+    }
+    6%,
+    17% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-rotating-image {
+      animation: none;
+      opacity: 0;
+    }
+
+    .hero-rotating-image:first-child {
+      opacity: 1;
+    }
+  }
 }
