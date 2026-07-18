@@ -98,12 +98,12 @@ export function SiteFooter() {
         <Separator className="my-10" />
 
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-8">
+          <div className="flex flex-col items-start gap-8 shrink-0 md:flex-row md:items-center">
             <a
               href={site.monadelphousUrl}
               target="_blank"
               rel="noopener"
-              className="transition-all duration-300 ease-in-out hover:opacity-80"
+              className="shrink-0 transition-all duration-300 ease-in-out hover:opacity-80"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -111,7 +111,7 @@ export function SiteFooter() {
                 alt="Monadelphous Group"
                 width={1030}
                 height={131}
-                className="h-7 w-auto"
+                className="h-7 w-auto shrink-0"
               />
             </a>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -120,7 +120,7 @@ export function SiteFooter() {
               alt="BSI Mark of Trust — ISO 9001, ISO 14001, ISO 45001, AS/NZS 4801"
               width={3327}
               height={650}
-              className="h-14 w-auto rounded-sm bg-foreground p-1.5"
+              className="h-14 w-auto shrink-0 rounded-sm bg-foreground p-1.5"
             />
           </div>
           <div className="text-xs leading-relaxed text-muted-foreground">
