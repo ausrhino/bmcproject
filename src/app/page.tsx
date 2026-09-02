@@ -94,13 +94,13 @@ export default function Home() {
         />
 
         <Container className="relative pb-16 pt-24 sm:pb-24 sm:pt-32">
-          <Eyebrow>BMC Group — A Monadelphous Business</Eyebrow>
+          <Eyebrow>BMC Group, A Monadelphous Business</Eyebrow>
           <h1 className="mt-6 max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-6xl">
             Seamless project delivery for major industry and key utilities.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
             BMC Group delivers specialist civil, structural, mechanical and HV
-            electrical expertise from Morwell, Victoria - combining local
+            electrical expertise from Morwell, Victoria, combining local
             knowledge, responsive delivery and 20+ years&rsquo; experience with
             the backing of a leading national engineering company.
           </p>
@@ -318,7 +318,7 @@ export default function Home() {
           </div>
           <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
             With electrical, mechanical, civil and fabrication capability, BMC is
-            positioned for the energy transition — wind farms, batteries,
+            positioned for the energy transition, wind farms, batteries,
             transformers, industrial fitouts and emerging critical
             infrastructure, including future data centre development.
           </p>
@@ -362,7 +362,7 @@ export default function Home() {
             index="04"
             eyebrow="Who we work with"
             title="A trusted delivery partner"
-            lead="Much of BMC's growth has come through repeat work, referrals and long-standing customer relationships — trust built through safe delivery and practical problem solving."
+            lead="Much of BMC's growth has come through repeat work, referrals and long-standing customer relationships, trust built through safe delivery and practical problem solving."
           />
         </Container>
         <LogoMarquee />
@@ -396,7 +396,7 @@ export default function Home() {
               </h2>
               <p className="mt-6 max-w-lg leading-relaxed text-muted-foreground">
                 BMC remains locally based and strongly connected to the Latrobe
-                Valley — with the added backing, systems and resources of the
+                Valley, with the added backing, systems and resources of the
                 Monadelphous Group, trusted for over 50 years to deliver
                 engineering construction, maintenance and industrial services
                 across Australia and overseas.
