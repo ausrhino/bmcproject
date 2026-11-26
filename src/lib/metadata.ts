@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/data/site";
+import { openGraphSocialImage, twitterSocialImage } from "@/lib/social-image";
 import { absoluteSiteUrl, allowIndexing, siteUrl } from "@/lib/site-config";
 
 type PageMetadataInput = {
@@ -17,7 +18,6 @@ export function buildPageMetadata({
   const canUsePublicOrigin = allowIndexing && siteUrl !== null;
   const canonicalUrl = canUsePublicOrigin ? path : undefined;
   const openGraphUrl = canUsePublicOrigin ? absoluteSiteUrl(path) ?? undefined : undefined;
-  const imageUrl = canUsePublicOrigin ? absoluteSiteUrl("/icon.png") ?? undefined : undefined;
 
   return {
     ...(title ? { title } : {}),
@@ -29,20 +29,13 @@ export function buildPageMetadata({
       description,
       url: openGraphUrl,
       siteName: site.name,
-      images: imageUrl
-        ? [
-            {
-              url: imageUrl,
-              alt: site.fullName,
-            },
-          ]
-        : undefined,
+      images: openGraphSocialImage(),
     },
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
       description,
-      images: imageUrl ? [imageUrl] : undefined,
+      images: twitterSocialImage(),
     },
     robots: allowIndexing ? undefined : { index: false, follow: false },
   };

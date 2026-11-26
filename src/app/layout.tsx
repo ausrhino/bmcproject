@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { contact } from "@/data/contact";
 import { site } from "@/data/site";
+import { openGraphSocialImage, twitterSocialImage } from "@/lib/social-image";
 import {
   absoluteSiteUrl,
   allowIndexing,
@@ -37,20 +38,13 @@ export const metadata: Metadata = {
     description: site.description,
     siteName: site.name,
     url: allowIndexing ? absoluteSiteUrl("/") ?? undefined : undefined,
-    images: allowIndexing && siteUrl
-      ? [
-          {
-            url: absoluteSiteUrl("/icon.png") ?? "",
-            alt: site.fullName,
-          },
-        ]
-      : undefined,
+    images: openGraphSocialImage(),
   },
   twitter: {
     card: "summary_large_image",
     title: site.fullName,
     description: site.description,
-    images: allowIndexing && siteUrl ? [absoluteSiteUrl("/icon.png") ?? ""] : undefined,
+    images: twitterSocialImage(),
   },
   robots: allowIndexing
     ? {

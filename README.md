@@ -184,6 +184,7 @@ A plain `git push` targets `origin`, which is Gitea. Pushing never triggers a de
 - `npm run promote` - fast-forward `main` to `origin/staging` and push it
 - `npm run deploy` - build and publish to production on Cloudflare Pages
 - `npm run deploy:preview` - build and publish a preview for the current branch
+- `npm run social-image` - regenerate the 1200x630 social share card from `public/assets/`
 - `npm run hooks:install` - point git at the repo-managed hook directory (also run automatically by `npm install`)
 
 ## Build Notes
