@@ -19,6 +19,7 @@ Premium static marketing website for BMC (a Monadelphous business) — a Morwell
 
 ## Delivery
 
+- Work the milestones in order: `1 - Structural` before `2 - Design system` before `3 - Client content`. `0 - Enablement` runs alongside because it unblocks others.
 - Work one ticket at a time from the Gitea board; each ticket lands on `main` as its own commit. No long-lived rebuild branches — the site is noindex until launch, so `main` is free to move.
 - The repo owner reviews each ticket's diff before the next one starts, so keep a ticket small enough to review in one pass.
 - Reference the ticket in the commit subject, e.g. `Fix tel: links (#4)`.
