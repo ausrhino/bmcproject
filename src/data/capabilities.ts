@@ -39,7 +39,7 @@ export const capabilities: Capability[] = [
     // [REVIEW] Placeholder copy for the Fabrication content ticket.
     tagline: "In-house workshop fabrication, welding and assembly.",
     intro:
-      "BMC Group fabricates pipe spools, structural steel and skids in our Morwell workshops, with welding and assembly completed offsite before delivery to site.",
+      "BMC fabricates pipe spools, structural steel and skids in our Morwell workshops, with welding and assembly completed offsite before delivery to site.",
     outcome:
       "Customers get workshop-controlled quality, less site time and fewer interfaces between fabrication and installation.",
     services: [
@@ -70,7 +70,7 @@ export const capabilities: Capability[] = [
     homeTile: "wide",
     tagline: "In-house civil capability from bulk earthworks to precision concrete.",
     intro:
-      "BMC Group offers a broad range of in-house civil capability, executed by local crews who understand Victorian sites and conditions. From bulk earthworks to in-situ concrete and non-destructive digging, we deliver civil scopes that keep larger programs moving.",
+      "BMC offers a broad range of in-house civil capability, executed by local crews who understand Victorian sites and conditions. From bulk earthworks to in-situ concrete and non-destructive digging, we deliver civil scopes that keep larger programs moving.",
     outcome:
       "Customers get fewer contractor interfaces, responsive local crews, and civil works sequenced around live operating environments.",
     services: [
@@ -105,7 +105,7 @@ export const capabilities: Capability[] = [
     homeTile: "wide",
     tagline: "Fabrication and mechanical delivery, from $10k works to major packages.",
     intro:
-      "BMC Group is a leader in safely delivering comprehensive mechanical, fabrication, piping and welding services for major industries and key utilities. From smaller fabrication requirements through to larger scoped packages, work is prepared across our Morwell workshops and delivered to site with controlled precision.",
+      "BMC is a leader in safely delivering comprehensive mechanical, fabrication, piping and welding services for major industries and key utilities. From smaller fabrication requirements through to larger scoped packages, work is prepared across our Morwell workshops and delivered to site with controlled precision.",
     outcome:
       "Customers get less downtime, better use of offsite fabrication and staging, and a single accountable team from workshop to commissioning.",
     services: [
@@ -140,7 +140,7 @@ export const capabilities: Capability[] = [
     homeTile: "wide",
     tagline: "Registered electrical contractor for HV and LV assets, with 24/7 response.",
     intro:
-      "As a registered electrical contractor, BMC Group offers installation and maintenance for customers with high and low voltage assets, plus 24/7 electrical maintenance for large industrial sites with technically complex assets. Our teams hold site authorisations across the Latrobe Valley's major generators.",
+      "As a registered electrical contractor, BMC offers installation and maintenance for customers with high and low voltage assets, plus 24/7 electrical maintenance for large industrial sites with technically complex assets. Our teams hold site authorisations across the Latrobe Valley's major generators.",
     outcome:
       "Customers get faster response to failures, safer outage and shutdown execution, and one accountable partner across HV, LV and instrumentation.",
     services: [
@@ -184,7 +184,7 @@ export const capabilities: Capability[] = [
     // [REVIEW] Placeholder copy for the High Voltage Plant Services content ticket.
     tagline: "High voltage plant maintenance, from transformers to switchyard equipment.",
     intro:
-      "BMC Group maintains and refurbishes high voltage plant for generators, networks and large industrial sites, including transformers, bushings and associated electrical equipment.",
+      "BMC maintains and refurbishes high voltage plant for generators, networks and large industrial sites, including transformers, bushings and associated electrical equipment.",
     outcome:
       "Customers get plant returned to service with inspection, testing and refurbishment handled by one electrical team.",
     services: [
@@ -216,7 +216,7 @@ export const capabilities: Capability[] = [
     // [REVIEW] Placeholder copy for the Testing and Commissioning Services content ticket.
     tagline: "Testing and commissioning support for new and upgraded electrical assets.",
     intro:
-      "BMC Group provides testing and commissioning services for electrical plant, protection systems and substation equipment, with results documented and reviewed against project requirements.",
+      "BMC provides testing and commissioning services for electrical plant, protection systems and substation equipment, with results documented and reviewed against project requirements.",
     outcome:
       "Customers get assets verified before energisation, with test results and defects captured in one handover record.",
     services: [
@@ -248,7 +248,7 @@ export const capabilities: Capability[] = [
     // [REVIEW] Placeholder copy for the Access Solutions content ticket.
     tagline: "Rope access for inspection, maintenance and repair at height.",
     intro:
-      "BMC Group provides rope access teams for work at height on industrial plant, structures and vessels, supporting inspection, maintenance and repair scopes.",
+      "BMC provides rope access teams for work at height on industrial plant, structures and vessels, supporting inspection, maintenance and repair scopes.",
     outcome:
       "Customers get access without heavy scaffolding, with work planned and delivered by trained rope access technicians.",
     services: [
@@ -277,7 +277,7 @@ export const capabilities: Capability[] = [
     homeTile: "small",
     tagline: "Two decades servicing heavy fleet, now available to your equipment.",
     intro:
-      "With two decades' experience servicing our internal equipment fleet — including an extensive range of heavy equipment and light vehicles — BMC Group is well equipped with a team of experienced mechanics ready to service your fleet from our Morwell service centre or on site.",
+      "With two decades' experience servicing our internal equipment fleet — including an extensive range of heavy equipment and light vehicles — BMC is well equipped with a team of experienced mechanics ready to service your fleet from our Morwell service centre or on site.",
     outcome:
       "Customers get their fleet back in service faster, with diagnostics, breakdown response and structural repairs handled by one local team.",
     services: [

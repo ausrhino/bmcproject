@@ -187,7 +187,7 @@ export const workshopCopy = {
   cardBody: `${workshopFacts.undercoverArea} of undercover workshop area and ${workshopFacts.hardstandArea} of hardstand and laydown — prepare, fabricate and stage offsite, then deliver to site on a controlled program.`,
   contactTitle: `${workshopFacts.countWord} major workshops. ${workshopFacts.acresWord} acres. One postcode.`,
   contactLead: `${workshopFacts.hardstandArea} of hardstand and laydown lets BMC prepare and transport items to site as required, on a controlled and managed delivery program.`,
-  contactMeta: `Talk to BMC Group about your project — ${workshopFacts.countWordLower} major workshops on a ${workshopFacts.acres}-acre site in Morwell, Victoria, with crews ready for sites across the state and beyond.`,
+  contactMeta: `Talk to BMC about your project — ${workshopFacts.countWordLower} major workshops on a ${workshopFacts.acres}-acre site in Morwell, Victoria, with crews ready for sites across the state and beyond.`,
 } as const;
 
 export function workshopSpecs(
@@ -275,5 +275,5 @@ export const snapshotStats = [
 export const impactStats = [
   { value: headcount.display, label: "people employed in the Latrobe Valley" },
   { value: String(apprentices.current), label: "apprentices building local skills" },
-  { value: monadelphous.peopleDisplay, label: "people across the Monadelphous Group" },
+  { value: monadelphous.peopleDisplay, label: "people across Monadelphous" },
 ] as const;

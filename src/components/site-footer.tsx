@@ -21,7 +21,7 @@ export function SiteFooter() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/brand/logos/bmc-group-logo-white.png"
-              alt="BMC Group — A Monadelphous Business"
+              alt="BMC — A Monadelphous Business"
               width={2582}
               height={1378}
               className="h-12 w-auto"
@@ -33,7 +33,7 @@ export function SiteFooter() {
               href={contact.linkedin}
               target="_blank"
               rel="noopener"
-              aria-label="BMC Group on LinkedIn"
+              aria-label="BMC on LinkedIn"
               className="mt-5 inline-flex size-9 items-center justify-center rounded-md border border-border text-muted-foreground transition-all duration-300 ease-in-out hover:border-primary hover:text-foreground"
             >
               <Linkedin className="size-4" />
@@ -113,7 +113,7 @@ export function SiteFooter() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/assets/brand/partner-logos/monadelphous-logo-horizontal-white.png"
-                alt="Monadelphous Group"
+                alt="Monadelphous"
                 width={1030}
                 height={131}
                 className="h-7 w-auto shrink-0"
@@ -136,13 +136,13 @@ export function SiteFooter() {
         </div>
 
         <p className="mt-10 max-w-3xl text-xs leading-relaxed text-muted-foreground">
-          BMC Group acknowledges the Traditional Custodians of the lands on which we
+          BMC acknowledges the Traditional Custodians of the lands on which we
           live and work throughout Gippsland and Australia, and we pay our
           respects to Elders past and present.
         </p>
 
         <p className="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-muted-foreground">
-          © {new Date().getFullYear()} BMC Group — A Monadelphous Business. All
+          © {new Date().getFullYear()} BMC — A Monadelphous Business. All
           rights reserved.
           <span aria-hidden className="mx-2">
             ·

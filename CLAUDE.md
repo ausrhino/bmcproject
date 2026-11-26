@@ -1,4 +1,4 @@
-# BMC Group Website
+# BMC Website
 
 Premium static marketing website for BMC (a Monadelphous business) — a Morwell-based maintenance & construction contractor serving major industry and utilities across Victoria.
 

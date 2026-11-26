@@ -22,7 +22,7 @@ import { mainContentId } from "@/lib/site-config";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Who We Are",
-  description: `BMC Group is a maintenance and construction services contractor delivering positive project outcomes across Victoria for more than ${yearsDelivering.count} years.`,
+  description: `BMC is a maintenance and construction services contractor delivering positive project outcomes across Victoria for more than ${yearsDelivering.count} years.`,
   path: "/about/",
 });
 
@@ -32,7 +32,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="Who we are"
         title={`More than ${yearsDelivering.count} years of positive project outcomes`}
-        lead={`BMC Group is a maintenance and construction services contractor that has successfully delivered across Victoria for more than ${yearsDelivering.count} years — with the personnel, knowledge, experience, facilities and equipment to execute projects from the ground up.`}
+        lead={`BMC is a maintenance and construction services contractor that has successfully delivered across Victoria for more than ${yearsDelivering.count} years — with the personnel, knowledge, experience, facilities and equipment to execute projects from the ground up.`}
         image="/assets/images/general/bmc-group-team-group-photo.webp"
       />
 
@@ -100,7 +100,7 @@ export default function AboutPage() {
           <div>
             <Eyebrow index="03">National backing</Eyebrow>
             <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              A wholly owned subsidiary of the Monadelphous Group
+              A wholly owned subsidiary of Monadelphous
             </h2>
             <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
               For over {monadelphous.years} years, Monadelphous has been trusted to
@@ -119,7 +119,7 @@ export default function AboutPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/assets/brand/partner-logos/monadelphous-logo-horizontal-white.png"
-                alt="Monadelphous Group"
+                alt="Monadelphous"
                 width={1030}
                 height={131}
                 className="h-8 w-auto"

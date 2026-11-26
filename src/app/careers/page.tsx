@@ -17,7 +17,7 @@ import { mainContentId } from "@/lib/site-config";
 export const metadata: Metadata = buildPageMetadata({
   title: "Careers",
   description:
-    "Build a career with BMC Group in the Latrobe Valley — hands-on culture, real projects, strong retention and a growing apprentice program.",
+    "Build a career with BMC in the Latrobe Valley — hands-on culture, real projects, strong retention and a growing apprentice program.",
   path: "/careers/",
 });
 
@@ -39,7 +39,7 @@ export default function CareersPage() {
               { value: headcount.display, label: `Local ${headcount.label}` },
               { value: String(apprentices.current), label: "Apprentices right now" },
               { value: apprentices.intakePerYear, label: "Apprentice intakes / year" },
-              { value: monadelphous.peopleDisplay, label: "Monadelphous Group network" },
+              { value: monadelphous.peopleDisplay, label: "Monadelphous network" },
             ].map((s) => (
               <div key={s.label} className="px-4 py-8 text-center md:px-6">
                 <Stat value={s.value} label={s.label} className="mx-auto" />

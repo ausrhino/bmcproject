@@ -28,7 +28,7 @@ import { mainContentId } from "@/lib/site-config";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "How We Work",
-  description: `Safety driven through culture and process, ${certificationList} certification, systems integration and continuous improvement — how BMC Group delivers reliably.`,
+  description: `Safety driven through culture and process, ${certificationList} certification, systems integration and continuous improvement — how BMC delivers reliably.`,
   path: "/how-we-work/",
 });
 
@@ -61,7 +61,7 @@ export default function HowWeWorkPage() {
       <PageHero
         eyebrow="How we work"
         title="The Safe Way is the Only Way"
-        lead="No business objective comes before health and safety. Safety at BMC Group is driven through culture, systems and site practice — a simple expectation across the business: people must be kept safe."
+        lead="No business objective comes before health and safety. Safety at BMC is driven through culture, systems and site practice — a simple expectation across the business: people must be kept safe."
         image="/assets/images/general/bmc-group-team-site-walkthrough.webp"
       />
 

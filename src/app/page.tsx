@@ -97,12 +97,12 @@ export default function Home() {
         />
 
         <Container className="relative pb-16 pt-24 sm:pb-24 sm:pt-32">
-          <Eyebrow>BMC Group, A Monadelphous Business</Eyebrow>
+          <Eyebrow>BMC, A Monadelphous Business</Eyebrow>
           <h1 className="mt-6 max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-6xl">
             Seamless project delivery for major industry and key utilities.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            BMC Group delivers specialist civil, structural, mechanical and HV
+            BMC delivers specialist civil, structural, mechanical and HV
             electrical expertise from Morwell, Victoria, combining local
             knowledge, responsive delivery and {yearsDelivering.display} years&rsquo;
             experience with the backing of a leading national engineering
@@ -392,8 +392,8 @@ export default function Home() {
               </h2>
               <p className="mt-6 max-w-lg leading-relaxed text-muted-foreground">
                 BMC remains locally based and strongly connected to the Latrobe
-                Valley, with the added backing, systems and resources of the
-                Monadelphous Group, trusted for over {monadelphous.years} years to
+                Valley, with the added backing, systems and resources of
+                Monadelphous, trusted for over {monadelphous.years} years to
                 deliver engineering construction, maintenance and industrial
                 services across Australia and overseas.
               </p>
@@ -407,7 +407,7 @@ export default function Home() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/assets/brand/partner-logos/monadelphous-logo-horizontal-white.png"
-                    alt="Monadelphous Group"
+                    alt="Monadelphous"
                     width={1030}
                     height={131}
                     className="h-8 w-auto"
@@ -448,7 +448,7 @@ export default function Home() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/assets/images/general/bmc-group-team-group-photo.webp"
-                alt="BMC Group team gathered together"
+                alt="BMC team gathered together"
                 className="absolute inset-0 size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
                 loading="lazy"
               />

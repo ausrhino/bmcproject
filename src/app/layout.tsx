@@ -31,8 +31,8 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "BMC Group — Maintenance & Construction Services | A Monadelphous Business",
-    template: "%s | BMC Group",
+    default: "BMC — Maintenance & Construction Services | A Monadelphous Business",
+    template: "%s | BMC",
   },
   description: site.description,
   metadataBase: allowIndexing ? siteUrl ?? undefined : undefined,

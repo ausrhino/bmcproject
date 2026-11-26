@@ -154,7 +154,7 @@ export default function ContactPage() {
               index="02"
               eyebrow="National network"
               title="Backed by a network across Australia and beyond"
-              lead="The Monadelphous Group operates major offices in Perth and Brisbane with regional facilities across Australia — including BMC's workshops in Morwell — plus overseas operations in China, Mongolia, Papua New Guinea, Vietnam and the Philippines."
+              lead="Monadelphous operates major offices in Perth and Brisbane with regional facilities across Australia — including BMC's workshops in Morwell — plus overseas operations in China, Mongolia, Papua New Guinea, Vietnam and the Philippines."
             />
             <Button
               asChild

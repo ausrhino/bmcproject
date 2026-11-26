@@ -11,7 +11,7 @@ const estimatingEmail = emailLink(contact.email.estimating);
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "How BMC Group collects, uses and protects personal information in accordance with the Privacy Act 1988 (Cth) and the Australian Privacy Principles.",
+    "How BMC collects, uses and protects personal information in accordance with the Privacy Act 1988 (Cth) and the Australian Privacy Principles.",
   path: "/privacy/",
 });
 
@@ -41,7 +41,7 @@ const sections = [
     title: "4. How we use and disclose personal information",
     paragraphs: [
       "We only use personal information for the purpose for which it was provided — for example, responding to an enquiry about our services or a career opportunity.",
-      "We do not sell, rent or trade personal information. We may share information within the Monadelphous Group where relevant to your enquiry, or disclose it where required or authorised by law.",
+      "We do not sell, rent or trade personal information. We may share information within Monadelphous where relevant to your enquiry, or disclose it where required or authorised by law.",
     ],
   },
   {
@@ -54,7 +54,7 @@ const sections = [
   {
     title: "6. Links to other websites",
     paragraphs: [
-      "This website contains links to external websites, including Monadelphous Group and LinkedIn. We are not responsible for the privacy practices or content of those websites, and we encourage you to review their privacy policies.",
+      "This website contains links to external websites, including Monadelphous and LinkedIn. We are not responsible for the privacy practices or content of those websites, and we encourage you to review their privacy policies.",
     ],
   },
   {
@@ -78,7 +78,7 @@ export default function PrivacyPage() {
       <PageHero
         eyebrow="Privacy"
         title="Privacy Policy"
-        lead="How BMC Group collects, uses and protects personal information in accordance with the Privacy Act 1988 (Cth) and the Australian Privacy Principles."
+        lead="How BMC collects, uses and protects personal information in accordance with the Privacy Act 1988 (Cth) and the Australian Privacy Principles."
       />
 
       <section className="py-16 sm:py-24">

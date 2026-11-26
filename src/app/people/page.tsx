@@ -16,7 +16,7 @@ import { mainContentId } from "@/lib/site-config";
 export const metadata: Metadata = buildPageMetadata({
   title: "Our People",
   description:
-    "At BMC Group, our people are the key to our ongoing success — experienced leadership, excellent staff retention and a growing local apprentice program.",
+    "At BMC, our people are the key to our ongoing success — experienced leadership, excellent staff retention and a growing local apprentice program.",
   path: "/people/",
 });
 

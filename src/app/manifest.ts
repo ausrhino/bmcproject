@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "BMC Group",
+    name: "BMC",
     short_name: "BMC",
     description: site.description,
     start_url: "/",

@@ -22,7 +22,7 @@ import { mainContentId } from "@/lib/site-config";
 export const metadata: Metadata = buildPageMetadata({
   title: "Community",
   description:
-    "BMC Group is proud to be part of the Morwell and broader Gippsland community — local employment, apprenticeships, sporting club sponsorships and youth support.",
+    "BMC is proud to be part of the Morwell and broader Gippsland community — local employment, apprenticeships, sporting club sponsorships and youth support.",
   path: "/community/",
 });
 
@@ -32,7 +32,7 @@ export default function CommunityPage() {
       <PageHero
         eyebrow="Community"
         title="Part of the community, not just located in it"
-        lead="Through local employment, apprenticeships, sporting club sponsorships and support for youth and community organisations, BMC Group continues to invest in the region where its people live and work."
+        lead="Through local employment, apprenticeships, sporting club sponsorships and support for youth and community organisations, BMC continues to invest in the region where its people live and work."
         image="/assets/images/general/bmc-group-team-walking-on-site.webp"
       />
 
