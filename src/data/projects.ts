@@ -40,7 +40,7 @@ export const projects: Project[] = [
     market: "Oil & Gas",
     description:
       "Awarded the project facilities' SMPE&I construction scope across all three locations — construction, fabrication, installation, inspection and testing — enabling reverse gas flow from NSW and the ACT back to Victoria.",
-    image: imageAsset("/assets/images/services/mechanical/bmc-group-mechanical-pipe-welding-workshop.webp", 1272, 1272),
+    image: imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-egp-pipe-welding.webp", 1272, 1272),
   },
   {
     client: "Snowy Hydro",
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     market: "Power",
     description:
       "Comprehensive bushing replacement program across Jeeralang A and B Power Stations — cable bolt modification, bushing replacement, electrical testing and oil sampling, executed with precision to maintain transformer integrity.",
-    image: imageAsset("/assets/images/services/electrical/bmc-group-electrical-energyaustralia-bushing.webp", 322, 430),
+    image: imageAsset("/assets/images/services/high-voltage-plant-services/bmc-group-hv-plant-energyaustralia-bushing-replacement.webp", 322, 430),
   },
   {
     client: "Watersure",
@@ -80,7 +80,7 @@ export const projects: Project[] = [
     market: "Oil & Gas",
     description:
       "15+ years at the Iona Gas Plant supporting fluctuating resource demands and technical requirements of major shutdowns and expansion projects, alongside ongoing maintenance and stay-in-business works.",
-    image: imageAsset("/assets/images/services/mechanical/bmc-group-mechanical-lochard-energy-iona-gas-shutdown.webp", 2763, 2072),
+    image: imageAsset("/assets/images/services/structural-mechanical-piping/bmc-group-smp-iona-gas-plant-shutdown.webp", 2763, 2072),
   },
   {
     client: "APA Group",
@@ -100,7 +100,7 @@ export const projects: Project[] = [
     market: "Renewable Energy",
     description:
       "Civil and earthworks plus electrical and overhead transmission scopes for a landmark four-hour, 350MW utility-scale battery — enough to power ~230,000 homes and strengthen grid stability.",
-    image: imageAsset("/assets/images/services/electrical/bmc-group-electrical-bess-installation-row.webp", 2856, 2142),
+    image: imageAsset("/assets/images/services/electrical-instrumentation/bmc-group-ei-wooreen-bess-installation.webp", 2856, 2142),
   },
   {
     client: "GranSolar",
@@ -120,7 +120,7 @@ export const projects: Project[] = [
     market: "Infrastructure",
     description:
       "Relocation and diversion of APA's DN750 gas transmission pipeline — 300m of below-ground pipeline including stringing, welding, NDT, hydrotesting, hot tap fittings, in-service welding, tie-ins and removal of ~70m of abandoned pipeline.",
-    image: imageAsset("/assets/images/services/mechanical/bmc-group-mechanical-webster-street-apa-works.webp", 6145, 4097),
+    image: imageAsset("/assets/images/services/structural-mechanical-piping/bmc-group-smp-webster-street-apa-works.webp", 6145, 4097),
   },
   {
     client: "Origin Energy",

@@ -71,7 +71,7 @@ export default function Home() {
           "general/bmc-group-team-site-walkthrough.webp",
           "general/bmc-group-team-walking-on-site.webp",
           "general/bmc-group-team-members-on-site.webp",
-          "general/bmc-group-industrial-pipework-facility.webp",
+          "services/fabrication/bmc-group-fabrication-egp-valve-skids.webp",
           "services/civil/bmc-group-civil-road-crew-in-action.webp",
         ].map((image, index) => (
           <div
@@ -382,7 +382,7 @@ export default function Home() {
           className="absolute inset-0 bg-cover bg-center opacity-15"
           style={{
             backgroundImage:
-              "url(/assets/images/general/bmc-group-industrial-pipework-facility.webp)",
+              "url(/assets/images/services/fabrication/bmc-group-fabrication-egp-valve-skids.webp)",
           }}
         />
         <Container className="relative">
