@@ -24,12 +24,21 @@ code, the file is noted — most content is centralised in `src/data/`.
 
 ## Placeholders that MUST be replaced
 
-All in `src/data/site.ts`:
+All contact and compliance details live in `src/data/contact.ts`. Links and
+display text are derived from these stored values, so each one needs
+confirming only once:
 
-- Phone: `+61 3 0000 0000`
-- Email: `enquiries@bmcgroup.com.au` (assumed — verify)
-- ABN: `ABN 00 000 000 000`
-- Electrical licence: `REC No. 00000`
+- Phone: stored as E.164 `+61351356211`. It displays as `(03) 5135 6211` and
+  dials as `tel:+61351356211`. Confirm the number.
+- Email (two inboxes): estimating `bmcestimators@monadel.com.au` (used site-wide
+  today) and service centre `bmcservicecentre@monadel.com.au` (not yet linked;
+  where it is used is decided in #17/#20). Confirm both.
+- Legal entity: `BMC Holdings (Vic) Pty Ltd`, shown once in the footer and in
+  the Organization JSON-LD. Confirm.
+- ABN: `43 115 599 178` (the `ABN` label is added on render). Confirm.
+- Electrical licence: `REC No. 21220`. Confirm.
+- Careers URL: pending. The client still needs to supply it (`careersUrl` is
+  empty; it gets wired in #22).
 - Site URL in `.env.example` (assumed bmcgroup.com.au)
 
 ## Testimonials

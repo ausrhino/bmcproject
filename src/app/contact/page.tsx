@@ -5,9 +5,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Container } from "@/components/container";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
+import { contact, emailLink, phoneLink } from "@/data/contact";
 import { site, workshops } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
+
+const estimatingEmail = emailLink(contact.email.estimating);
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact",
@@ -30,9 +33,9 @@ export default function ContactPage() {
             size="lg"
             className="transition-all duration-300 ease-in-out hover:opacity-90"
           >
-            <a href={`mailto:${site.contact.email}`}>
+            <a href={estimatingEmail.href}>
               <Mail />
-              {site.contact.email}
+              {estimatingEmail.label}
             </a>
           </Button>
           <Button
@@ -41,9 +44,9 @@ export default function ContactPage() {
             variant="outline"
             className="transition-all duration-300 ease-in-out"
           >
-            <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`}>
+            <a href={phoneLink.href}>
               <Phone />
-              {site.contact.phone}
+              {phoneLink.label}
             </a>
           </Button>
           <Button
@@ -52,7 +55,7 @@ export default function ContactPage() {
             variant="ghost"
             className="transition-all duration-300 ease-in-out"
           >
-            <a href={site.contact.linkedin} target="_blank" rel="noopener">
+            <a href={contact.linkedin} target="_blank" rel="noopener">
               <Linkedin />
               LinkedIn
               <ArrowUpRight />
@@ -130,7 +133,11 @@ export default function ContactPage() {
                 asChild
                 className="shrink-0 transition-all duration-300 ease-in-out hover:opacity-90"
               >
-                <a href={`mailto:${site.contact.email}?subject=Fleet servicing enquiry`}>
+                <a
+                  href={
+                    emailLink(contact.email.estimating, { subject: "Fleet servicing enquiry" }).href
+                  }
+                >
                   Enquire now
                 </a>
               </Button>
@@ -177,20 +184,14 @@ export default function ContactPage() {
       {/* Downloads / compliance strip */}
       <section className="py-12">
         <Container className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-6">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/assets/brand/partner-logos/bsi-mark-of-trust.png"
-              alt="BSI Mark of Trust — ISO 9001, ISO 14001, ISO 45001, AS/NZS 4801"
-              width={3327}
-              height={650}
-              className="h-16 w-auto"
-            />
-            <div className="text-xs leading-relaxed text-muted-foreground">
-              <p>{site.contact.abn}</p>
-              <p>{site.contact.electricalLicence}</p>
-            </div>
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/assets/brand/partner-logos/bsi-mark-of-trust.png"
+            alt="BSI Mark of Trust — ISO 9001, ISO 14001, ISO 45001, AS/NZS 4801"
+            width={3327}
+            height={650}
+            className="h-16 w-auto"
+          />
           <Button
             asChild
             variant="outline"

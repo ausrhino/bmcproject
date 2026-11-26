@@ -8,7 +8,8 @@ import { Eyebrow } from "@/components/eyebrow";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
-import { site, values } from "@/data/site";
+import { contact, emailLink } from "@/data/contact";
+import { values } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 
@@ -67,7 +68,7 @@ export default function CareersPage() {
                 asChild
                 className="transition-all duration-300 ease-in-out hover:opacity-90"
               >
-                <a href={`mailto:${site.contact.email}?subject=Careers at BMC`}>
+                <a href={emailLink(contact.email.estimating, { subject: "Careers at BMC" }).href}>
                   <Mail />
                   Register your interest
                 </a>
@@ -77,7 +78,7 @@ export default function CareersPage() {
                 variant="outline"
                 className="transition-all duration-300 ease-in-out"
               >
-                <a href={site.contact.linkedin} target="_blank" rel="noopener">
+                <a href={contact.linkedin} target="_blank" rel="noopener">
                   <Linkedin />
                   Follow us on LinkedIn
                   <ArrowUpRight />

@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import { PageHero } from "@/components/page-hero";
+import { contact, emailLink, phoneLink } from "@/data/contact";
 import { site } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
+
+const estimatingEmail = emailLink(contact.email.estimating);
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
@@ -106,22 +109,22 @@ export default function PrivacyPage() {
                 information:
               </p>
               <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-                <li>{site.legalName}</li>
-                <li>{site.contact.address}</li>
+                <li>{contact.legalEntity}</li>
+                <li>{contact.address}</li>
                 <li>
                   <a
-                    href={`tel:${site.contact.phone.replace(/\s/g, "")}`}
+                    href={phoneLink.href}
                     className="font-medium text-foreground transition-all duration-300 ease-in-out hover:text-primary"
                   >
-                    {site.contact.phone}
+                    {phoneLink.label}
                   </a>
                 </li>
                 <li>
                   <a
-                    href={`mailto:${site.contact.email}`}
+                    href={estimatingEmail.href}
                     className="font-medium text-foreground transition-all duration-300 ease-in-out hover:text-primary"
                   >
-                    {site.contact.email}
+                    {estimatingEmail.label}
                   </a>
                 </li>
               </ul>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { contact } from "@/data/contact";
 import { site } from "@/data/site";
 import {
   absoluteSiteUrl,
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: site.legalName,
+    title: site.fullName,
     description: site.description,
     siteName: site.name,
     url: allowIndexing ? absoluteSiteUrl("/") ?? undefined : undefined,
@@ -51,14 +52,14 @@ export const metadata: Metadata = {
       ? [
           {
             url: absoluteSiteUrl("/icon.png") ?? "",
-            alt: site.legalName,
+            alt: site.fullName,
           },
         ]
       : undefined,
   },
   twitter: {
     card: "summary_large_image",
-    title: site.legalName,
+    title: site.fullName,
     description: site.description,
     images: allowIndexing && siteUrl ? [absoluteSiteUrl("/icon.png") ?? ""] : undefined,
   },
@@ -93,11 +94,11 @@ export default function RootLayout({
         "@context": "https://schema.org",
         "@type": "Organization",
         name: site.name,
-        legalName: site.legalName,
+        legalName: contact.legalEntity,
         description: site.description,
         url: siteUrl.toString(),
         logo: absoluteSiteUrl("/icon.png"),
-        sameAs: [site.contact.linkedin],
+        sameAs: [contact.linkedin],
       }
     : null;
 

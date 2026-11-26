@@ -13,7 +13,7 @@ export function buildPageMetadata({
   path,
   title,
 }: PageMetadataInput): Metadata {
-  const pageTitle = title ? `${title} | ${site.name}` : site.legalName;
+  const pageTitle = title ? `${title} | ${site.name}` : site.fullName;
   const canUsePublicOrigin = allowIndexing && siteUrl !== null;
   const canonicalUrl = canUsePublicOrigin ? path : undefined;
   const openGraphUrl = canUsePublicOrigin ? absoluteSiteUrl(path) ?? undefined : undefined;
@@ -33,7 +33,7 @@ export function buildPageMetadata({
         ? [
             {
               url: imageUrl,
-              alt: site.legalName,
+              alt: site.fullName,
             },
           ]
         : undefined,

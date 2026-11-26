@@ -16,20 +16,14 @@ import { imageAsset } from "@/data/image-assets";
 const capabilityStatementUrl = "/downloads/BMC-Capability-Statement-2026.pdf";
 
 export const site = {
+  /** Short brand name, e.g. title suffixes and body copy. */
   name: "BMC Group",
-  legalName: "BMC Group — A Monadelphous Business",
+  /** Full brand line, for default titles and image alt text. */
+  fullName: "BMC Group — A Monadelphous Business",
   tagline: "Local delivery. National backing. Practical outcomes.",
   description:
     "BMC Group helps major industry and utility customers deliver critical works safely, reliably and with confidence. Based in Morwell and backed by Monadelphous.",
   originEnvVar: "NEXT_PUBLIC_SITE_URL",
-  contact: {
-    phone: "+61 03 5135 6211", // [REVIEW] placeholder
-    email: "bmcestimators@monadel.com.au", // [REVIEW] placeholder
-    address: "6 Minchington Road, Morwell VIC 3840",
-    linkedin: "https://www.linkedin.com/company/bmcgroupmorwell/",
-    abn: "ABN 43 115 599 178", // [REVIEW] placeholder
-    electricalLicence: "REC No. 21220", // [REVIEW] placeholder
-  },
   monadelphousUrl: "https://www.monadelphous.com.au/",
   capabilityStatement: capabilityStatementUrl,
 };

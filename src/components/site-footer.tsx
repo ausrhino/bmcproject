@@ -2,7 +2,10 @@ import Link from "next/link";
 import { Linkedin } from "lucide-react";
 import { Container } from "@/components/container";
 import { Separator } from "@/components/ui/separator";
+import { contact, emailLink, formatAbn, phoneLink } from "@/data/contact";
 import { navigation, site } from "@/data/site";
+
+const estimatingEmail = emailLink(contact.email.estimating);
 
 const footerLinkClass =
   "text-sm text-muted-foreground transition-all duration-300 ease-in-out hover:text-foreground";
@@ -25,7 +28,7 @@ export function SiteFooter() {
               {site.description}
             </p>
             <a
-              href={site.contact.linkedin}
+              href={contact.linkedin}
               target="_blank"
               rel="noopener"
               aria-label="BMC Group on LinkedIn"
@@ -70,15 +73,15 @@ export function SiteFooter() {
               Contact
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-              <li>{site.contact.address}</li>
+              <li>{contact.address}</li>
               <li>
-                <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className={footerLinkClass}>
-                  {site.contact.phone}
+                <a href={phoneLink.href} className={footerLinkClass}>
+                  {phoneLink.label}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${site.contact.email}`} className={footerLinkClass}>
-                  {site.contact.email}
+                <a href={estimatingEmail.href} className={footerLinkClass}>
+                  {estimatingEmail.label}
                 </a>
               </li>
               <li>
@@ -124,8 +127,9 @@ export function SiteFooter() {
             />
           </div>
           <div className="text-xs leading-relaxed text-muted-foreground">
-            <p>{site.contact.abn}</p>
-            <p>{site.contact.electricalLicence}</p>
+            <p>{contact.legalEntity}</p>
+            <p>{formatAbn(contact.abn)}</p>
+            <p>{contact.electricalLicence}</p>
           </div>
         </div>
 
