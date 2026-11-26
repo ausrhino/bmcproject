@@ -89,19 +89,15 @@ export default function Home() {
         ))}
         <div
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/55"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent"
+          className="absolute inset-0 bg-linear-to-b from-background from-0% via-background/95 via-65% to-transparent lg:bg-linear-to-r lg:from-background lg:from-0% lg:via-background/90 lg:via-70% lg:to-transparent"
         />
 
         <Container className="relative pb-16 pt-24 sm:pb-24 sm:pt-32">
           <Eyebrow>BMC, A Monadelphous Business</Eyebrow>
-          <h1 className="mt-6 max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-6xl">
+          <h1 className="mt-6 max-w-2xl text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-6xl xl:max-w-3xl">
             Seamless project delivery for major industry and key utilities.
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-6 max-w-xl text-lg text-muted-foreground">
             BMC delivers specialist civil, structural, mechanical and HV
             electrical expertise from Morwell, Victoria, combining local
             knowledge, responsive delivery and {yearsDelivering.display} years&rsquo;
@@ -133,12 +129,12 @@ export default function Home() {
           </div>
 
           {/* Delivery snapshot — minimalist spec-sheet frame */}
-          <div className="relative mt-16 max-w-3xl border border-border bg-card/70 backdrop-blur-sm">
+          <div className="relative mt-16 max-w-3xl border border-border bg-card/95 backdrop-blur-sm">
             <span aria-hidden className="absolute -left-px -top-px size-2 border-l-2 border-t-2 border-highlight" />
             <span aria-hidden className="absolute -right-px -top-px size-2 border-r-2 border-t-2 border-highlight" />
             <span aria-hidden className="absolute -bottom-px -left-px size-2 border-b-2 border-l-2 border-highlight" />
             <span aria-hidden className="absolute -bottom-px -right-px size-2 border-b-2 border-r-2 border-highlight" />
-            <p className="border-b border-border px-6 py-3 font-mono text-[0.65rem] uppercase tracking-[0.28em] text-muted-foreground">
+            <p className="border-b border-border px-6 py-3 text-xs font-medium text-muted-foreground">
               Delivery snapshot
             </p>
             <div className="grid grid-cols-1 divide-border sm:grid-cols-3 sm:divide-x">
@@ -202,7 +198,7 @@ export default function Home() {
                 href={capabilityHref(cap.slug)}
                 className={`group ${homeTileSpan[cap.homeTile]}`}
               >
-                <Card className="flex h-[360px] flex-col gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10">
+                <Card className="flex h-[360px] flex-col gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10">
                   <div className="relative h-48 shrink-0 overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -215,22 +211,22 @@ export default function Home() {
                     />
                     <div
                       aria-hidden
-                      className="absolute inset-0 bg-gradient-to-t from-foreground/50 to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-foreground/20 to-transparent"
                     />
                   </div>
                   <CardContent className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <p className="font-mono text-[0.65rem] uppercase tracking-[0.28em] text-highlight">
+                      <p className="text-xs font-medium text-link">
                         {cap.index}
                       </p>
-                      <h3 className="mt-2 font-display text-lg font-semibold tracking-tight">
+                      <h3 className="mt-2 text-lg font-semibold tracking-tight">
                         {cap.name}
                       </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                      <p className="mt-1.5 text-xs text-muted-foreground">
                         {cap.tagline}
                       </p>
                     </div>
-                    <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-primary transition-all duration-300 ease-in-out group-hover:gap-3">
+                    <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-link transition-all duration-300 ease-in-out group-hover:gap-3">
                       View capability
                       <ArrowRight className="size-3.5" />
                     </p>
@@ -244,17 +240,17 @@ export default function Home() {
               <Card className="flex h-[360px] flex-col justify-between border-border bg-secondary text-secondary-foreground transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
                 <CardContent className="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    <ShieldCheck className="size-7 text-highlight" />
-                    <h3 className="mt-4 font-display text-lg font-semibold tracking-tight">
+                    <ShieldCheck className="size-7 text-link" />
+                    <h3 className="mt-4 text-lg font-semibold tracking-tight">
                       The Safe Way is the Only Way
                     </h3>
-                    <p className="mt-2 text-xs leading-relaxed opacity-80">
+                    <p className="mt-2 text-xs opacity-80">
                       Nine golden safety rules, independent audits{" "}
                       {audits.perYearWords}, and a culture where people must be
                       kept safe.
                     </p>
                   </div>
-                  <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] transition-all duration-300 ease-in-out group-hover:gap-3">
+                  <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium transition-all duration-300 ease-in-out group-hover:gap-3">
                     How we work
                     <ArrowRight className="size-3.5" />
                   </p>
@@ -270,10 +266,10 @@ export default function Home() {
                   <div className="relative flex items-start justify-between gap-4">
                     <div>
                       <Warehouse className="size-7 text-highlight" />
-                      <h3 className="mt-4 font-display text-xl font-semibold tracking-tight">
+                      <h3 className="mt-4 text-xl font-semibold tracking-tight">
                         {workshopCopy.heading}
                       </h3>
-                      <p className="mt-2.5 max-w-md text-sm leading-relaxed text-muted-foreground">
+                      <p className="mt-2.5 max-w-md text-sm text-muted-foreground">
                         {workshopCopy.cardBody}
                       </p>
                     </div>
@@ -304,15 +300,15 @@ export default function Home() {
               return (
                 <div
                   key={m.name}
-                  className="flex items-center gap-2.5 rounded-md border border-border bg-background px-4 py-2.5 transition-all duration-300 ease-in-out hover:border-primary/50 hover:shadow-md hover:shadow-primary/5"
+                  className="flex items-center gap-2.5 rounded-md border border-border bg-background px-4 py-2.5 transition-all duration-300 ease-in-out hover:border-link hover:shadow-md hover:shadow-primary/5"
                 >
-                  <Icon className="size-4 text-primary" />
+                  <Icon className="size-4 text-link" />
                   <span className="text-sm font-medium">{m.name}</span>
                 </div>
               );
             })}
           </div>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted-foreground">
             With electrical, mechanical, civil and fabrication capability, BMC is
             positioned for the energy transition, wind farms, batteries,
             transformers, industrial fitouts and emerging critical
@@ -336,13 +332,13 @@ export default function Home() {
                 key={step.title}
                 className="group bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent"
               >
-                <p className="font-mono text-xs text-highlight">
+                <p className="text-xs font-medium text-link">
                   {step.step}
                 </p>
-                <h3 className="mt-3 font-display text-base font-semibold tracking-tight">
+                <h3 className="mt-3 text-base font-semibold tracking-tight">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-sm text-muted-foreground">
                   {step.copy}
                 </p>
               </div>
@@ -375,7 +371,7 @@ export default function Home() {
       <section className="dark relative overflow-hidden bg-background py-20 text-foreground sm:py-28">
         <div
           aria-hidden
-          className="absolute inset-0 bg-cover bg-center opacity-15"
+          className="absolute inset-0 bg-cover bg-center opacity-30"
           style={{
             backgroundImage:
               "url(/assets/images/services/fabrication/bmc-group-fabrication-egp-valve-skids.webp)",
@@ -385,12 +381,12 @@ export default function Home() {
           <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:items-center">
             <div>
               <Eyebrow index="05">Our difference</Eyebrow>
-              <h2 className="mt-5 font-display text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+              <h2 className="mt-5 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
                 Local delivery.
                 <br />
                 National backing.
               </h2>
-              <p className="mt-6 max-w-lg leading-relaxed text-muted-foreground">
+              <p className="mt-6 max-w-lg text-muted-foreground">
                 BMC remains locally based and strongly connected to the Latrobe
                 Valley, with the added backing, systems and resources of
                 Monadelphous, trusted for over {monadelphous.years} years to
@@ -441,7 +437,7 @@ export default function Home() {
         <Container>
           <Link
             href="/community/"
-            className="group block overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="group block overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
           <div className="grid md:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.2fr)]">
             <div className="relative min-h-64 overflow-hidden md:min-h-80">
@@ -454,22 +450,22 @@ export default function Home() {
               />
               <div
                 aria-hidden
-                className="absolute inset-0 bg-linear-to-t from-foreground/25 to-transparent"
+                className="absolute inset-0 bg-linear-to-t from-foreground/15 to-transparent"
               />
             </div>
             <div className="flex flex-col items-start justify-center p-7 sm:p-10 lg:p-12">
               <div className="flex size-12 items-center justify-center rounded-md bg-secondary">
                 <HeartHandshake className="size-6 text-secondary-foreground" />
               </div>
-              <h2 className="mt-6 max-w-xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+              <h2 className="mt-6 max-w-xl text-2xl font-semibold tracking-tight sm:text-3xl">
                 Part of the community, not just located in it
               </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
                 Local employment, {apprentices.current} apprentices, sporting club
                 sponsorships and support for youth organisations across Morwell
                 and Gippsland.
               </p>
-              <span className="mt-7 inline-flex h-10 items-center justify-center gap-2 rounded-md border border-input bg-background px-6 text-sm font-medium transition-all duration-300 ease-in-out group-hover:border-primary/50">
+              <span className="mt-7 inline-flex h-10 items-center justify-center gap-2 rounded-md border border-input bg-background px-6 text-sm font-medium transition-all duration-300 ease-in-out group-hover:border-link">
                 Our community
                 <ArrowRight className="size-4 transition-all duration-300 ease-in-out group-hover:translate-x-1" />
               </span>

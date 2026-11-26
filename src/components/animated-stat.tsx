@@ -127,13 +127,13 @@ export function AnimatedStat({
     <div ref={rootRef} className={cn("min-w-0", className)}>
       <p
         className={cn(
-          "font-display font-semibold tracking-tight text-foreground tabular-nums",
+          "font-semibold tracking-tight text-foreground tabular-nums",
           size === "lg" ? "text-4xl sm:text-5xl" : "text-2xl sm:text-3xl"
         )}
       >
         {renderedValue}
       </p>
-      <p className="mt-1.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-muted-foreground">
+      <p className="mt-1.5 text-xs font-medium text-muted-foreground">
         {label}
       </p>
     </div>

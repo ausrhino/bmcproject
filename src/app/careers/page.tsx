@@ -59,7 +59,7 @@ export default function CareersPage() {
               title="Start your trade where trades are respected"
               lead={`BMC reinvests in its workforce through apprenticeships and training — ${apprentices.current} apprentices across the business today, with ${apprentices.intakeWords} new apprentices taken on each year.`}
             />
-            <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-6 text-sm text-muted-foreground">
               You&rsquo;ll learn across {workshopCopy.count} and live sites,
               alongside tradespeople with decades of experience — in a business
               with excellent staff retention and a genuine learning culture.
@@ -93,11 +93,11 @@ export default function CareersPage() {
                 <div className="flex size-12 items-center justify-center rounded-md bg-secondary">
                   <GraduationCap className="size-6 text-secondary-foreground" />
                 </div>
-                <p className="font-display text-lg font-semibold tracking-tight">
+                <p className="text-lg font-semibold tracking-tight">
                   What we look for
                 </p>
               </div>
-              <ul className="mt-6 space-y-3 text-sm leading-relaxed text-muted-foreground">
+              <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                 <li>— People who are highly competent, or hungry to become so</li>
                 <li>— A genuine commitment to safety, every day, every task</li>
                 <li>— Team players who live the values below</li>
@@ -109,7 +109,7 @@ export default function CareersPage() {
                     <div className="flex size-10 items-center justify-center rounded-xl bg-secondary text-foreground">
                       <v.icon className="size-7" />
                     </div>
-                    <span className="text-[0.6rem] leading-tight text-muted-foreground">
+                    <span className="text-xs leading-tight text-muted-foreground">
                       {v.name}
                     </span>
                   </div>
@@ -125,7 +125,7 @@ export default function CareersPage() {
         <Container className="flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">
             <Eyebrow>Work with us</Eyebrow>
-            <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
               No open role listed? Talk to us anyway.
             </h2>
             <p className="mt-3 text-muted-foreground">

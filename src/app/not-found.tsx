@@ -56,20 +56,20 @@ export default function NotFound() {
         />
         <div
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-r from-background via-background/94 to-background/80"
+          className="absolute inset-0 bg-linear-to-b from-background from-0% via-background/95 via-65% to-transparent lg:bg-linear-to-r lg:from-background lg:from-0% lg:via-background/90 lg:via-70% lg:to-transparent"
         />
         <div aria-hidden className="absolute inset-0 bg-blueprint opacity-30" />
 
         <Container className="relative py-20 sm:py-28">
-          <p className="font-mono text-[0.7rem] uppercase tracking-[0.32em] text-highlight">
+          <p className="text-xs font-medium text-highlight">
             Error 404
           </p>
           <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
             <div>
-              <h1 className="max-w-3xl font-display text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+              <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
                 This page is off the plan, not in the program.
               </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
                 The link may be out of date, the address may be incorrect, or the
                 page may have moved. Use the routes below to get back to active
                 workstreams across {site.name}.
@@ -90,7 +90,7 @@ export default function NotFound() {
               </div>
             </div>
 
-            <div className="relative border border-border bg-card/75 backdrop-blur-sm">
+            <div className="relative border border-border bg-card/95 backdrop-blur-sm">
               <span
                 aria-hidden
                 className="absolute -left-px -top-px size-2 border-l-2 border-t-2 border-highlight"
@@ -108,7 +108,7 @@ export default function NotFound() {
                 className="absolute -bottom-px -right-px size-2 border-b-2 border-r-2 border-highlight"
               />
               <div className="border-b border-border px-6 py-3">
-                <p className="font-mono text-[0.65rem] uppercase tracking-[0.28em] text-muted-foreground">
+                <p className="text-xs font-medium text-muted-foreground">
                   Recovery routes
                 </p>
               </div>
@@ -124,13 +124,13 @@ export default function NotFound() {
                         <Icon className="size-4" />
                       </div>
                       <div>
-                        <p className="font-display text-lg font-semibold tracking-tight">
+                        <p className="text-lg font-semibold tracking-tight">
                           {title}
                         </p>
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        <p className="mt-2 text-sm text-muted-foreground">
                           {copy}
                         </p>
-                        <p className="mt-4 inline-flex items-center gap-1.5 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-primary transition-all duration-300 ease-in-out group-hover:gap-3">
+                        <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-link transition-all duration-300 ease-in-out group-hover:gap-3">
                           Open page
                           <ArrowRight className="size-3.5" />
                         </p>
@@ -148,10 +148,10 @@ export default function NotFound() {
         <Container>
           <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:items-start">
             <div>
-              <p className="font-mono text-[0.7rem] uppercase tracking-[0.24em] text-highlight">
+              <p className="text-xs font-medium text-link">
                 Common destinations
               </p>
-              <h2 className="mt-4 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+              <h2 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">
                 Pick up the right path quickly.
               </h2>
             </div>
@@ -163,7 +163,7 @@ export default function NotFound() {
                   className="group flex items-center justify-between bg-background px-5 py-4 transition-all duration-300 ease-in-out hover:bg-accent"
                 >
                   <div>
-                    <p className="font-display text-base font-semibold tracking-tight">
+                    <p className="text-base font-semibold tracking-tight">
                       {item.title}
                     </p>
                     {item.description ? (
@@ -172,7 +172,7 @@ export default function NotFound() {
                       </p>
                     ) : null}
                   </div>
-                  <Compass className="size-4 shrink-0 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
+                  <Compass className="size-4 shrink-0 text-link transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                 </Link>
               ))}
             </div>

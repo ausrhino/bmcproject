@@ -77,7 +77,7 @@ export default function ContactPage() {
             {workshops.map((w) => (
               <Card
                 key={w.name}
-                className="group gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10"
+                className="group gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10"
               >
                 <div className="relative h-44 overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -91,7 +91,7 @@ export default function ContactPage() {
                   />
                 </div>
                 <CardContent className="p-6">
-                  <h3 className="font-display text-lg font-semibold leading-snug tracking-tight">
+                  <h3 className="text-lg font-semibold leading-snug tracking-tight">
                     {w.name}
                   </h3>
                   <p className="mt-2 flex items-start gap-1.5 text-sm text-muted-foreground">
@@ -101,8 +101,8 @@ export default function ContactPage() {
                   <div className="mt-4 flex gap-6 border-t border-border pt-4">
                     {workshopSpecs(w).map((s) => (
                       <div key={s.label}>
-                        <p className="font-display text-base font-semibold">{s.value}</p>
-                        <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground">
+                        <p className="text-base font-semibold">{s.value}</p>
+                        <p className="text-xs font-medium text-muted-foreground">
                           {s.label}
                         </p>
                       </div>
@@ -119,10 +119,10 @@ export default function ContactPage() {
               <div className="flex items-start gap-4">
                 <Wrench className="mt-1 size-6 shrink-0" />
                 <div>
-                  <p className="font-display text-lg font-semibold tracking-tight">
+                  <p className="text-lg font-semibold tracking-tight">
                     Fleet servicing enquiries
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed opacity-80">
+                  <p className="mt-1 text-sm opacity-80">
                     Booking heavy equipment or vehicle servicing at our Morwell
                     service centre? Mention &ldquo;fleet servicing&rdquo; in your
                     enquiry and our mechanics will get back to you directly.

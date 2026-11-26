@@ -13,7 +13,7 @@ export function Eyebrow({
   return (
     <p
       className={cn(
-        "flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.28em] text-primary",
+        "flex items-center gap-3 text-xs font-medium text-link",
         className
       )}
     >

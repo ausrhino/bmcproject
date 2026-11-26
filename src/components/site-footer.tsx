@@ -26,7 +26,7 @@ export function SiteFooter() {
               height={1378}
               className="h-12 w-auto"
             />
-            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-5 text-sm text-muted-foreground">
               {site.description}
             </p>
             <a
@@ -34,14 +34,14 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener"
               aria-label="BMC on LinkedIn"
-              className="mt-5 inline-flex size-9 items-center justify-center rounded-md border border-border text-muted-foreground transition-all duration-300 ease-in-out hover:border-primary hover:text-foreground"
+              className="mt-5 inline-flex size-9 items-center justify-center rounded-md border border-border text-muted-foreground transition-all duration-300 ease-in-out hover:border-link hover:text-foreground"
             >
               <Linkedin className="size-4" />
             </a>
           </div>
 
           <nav aria-label="Capabilities">
-            <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="text-xs font-medium text-foreground">
               Capabilities
             </p>
             <ul className="mt-4 space-y-2.5">
@@ -56,7 +56,7 @@ export function SiteFooter() {
           </nav>
 
           <nav aria-label="Company">
-            <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="text-xs font-medium text-foreground">
               Company
             </p>
             <ul className="mt-4 space-y-2.5">
@@ -71,7 +71,7 @@ export function SiteFooter() {
           </nav>
 
           <div>
-            <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="text-xs font-medium text-foreground">
               Contact
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
@@ -128,20 +128,20 @@ export function SiteFooter() {
               className="h-14 w-auto shrink-0 rounded-sm bg-foreground p-1.5"
             />
           </div>
-          <div className="text-xs leading-relaxed text-muted-foreground">
+          <div className="text-xs text-muted-foreground">
             <p>{contact.legalEntity}</p>
             <p>{formatAbn(contact.abn)}</p>
             <p>{contact.electricalLicence}</p>
           </div>
         </div>
 
-        <p className="mt-10 max-w-3xl text-xs leading-relaxed text-muted-foreground">
+        <p className="mt-10 max-w-3xl text-xs text-muted-foreground">
           BMC acknowledges the Traditional Custodians of the lands on which we
           live and work throughout Gippsland and Australia, and we pay our
           respects to Elders past and present.
         </p>
 
-        <p className="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-muted-foreground">
+        <p className="mt-6 text-xs text-muted-foreground">
           © {new Date().getFullYear()} BMC — A Monadelphous Business. All
           rights reserved.
           <span aria-hidden className="mx-2">

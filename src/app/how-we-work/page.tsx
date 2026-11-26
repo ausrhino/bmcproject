@@ -77,14 +77,14 @@ export default function HowWeWorkPage() {
             {safetyPillars.map((p) => (
               <Card
                 key={p.title}
-                className="border-border transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5"
+                className="border-border transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5"
               >
                 <CardContent>
-                  <p.icon className="size-7 text-highlight" />
-                  <h3 className="mt-4 font-display text-base font-semibold tracking-tight">
+                  <p.icon className="size-7 text-link" />
+                  <h3 className="mt-4 text-base font-semibold tracking-tight">
                     {p.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-sm text-muted-foreground">
                     {p.copy}
                   </p>
                 </CardContent>
@@ -123,7 +123,7 @@ export default function HowWeWorkPage() {
                   <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-secondary">
                     <item.icon className="size-5 text-secondary-foreground" />
                   </div>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
+                  <p className="text-sm text-muted-foreground">
                     {item.copy}
                   </p>
                 </li>
@@ -162,11 +162,11 @@ export default function HowWeWorkPage() {
                 key={step.step}
                 className="group bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent"
               >
-                <p className="font-mono text-xs text-highlight">{step.step}</p>
-                <h3 className="mt-3 font-display text-base font-semibold tracking-tight">
+                <p className="text-xs text-link">{step.step}</p>
+                <h3 className="mt-3 text-base font-semibold tracking-tight">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-sm text-muted-foreground">
                   {step.copy}
                 </p>
               </div>
@@ -182,10 +182,10 @@ export default function HowWeWorkPage() {
             <RefreshCcw className="size-6 text-highlight" />
           </div>
           <div className="max-w-2xl">
-            <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
               A learning culture, applied
             </h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">
+            <p className="mt-3 text-muted-foreground">
               Lessons learned from every project feed back into our business
               processes, tools, safety outcomes and project delivery — an
               integrated system of principles, operating practices and

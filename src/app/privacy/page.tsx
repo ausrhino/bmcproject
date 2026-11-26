@@ -86,13 +86,13 @@ export default function PrivacyPage() {
           <div>
             {sections.map((section) => (
               <div key={section.title} className="mt-10 first:mt-0">
-                <h2 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">
+                <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
                   {section.title}
                 </h2>
                 {section.paragraphs.map((paragraph) => (
                   <p
                     key={paragraph}
-                    className="mt-4 text-base leading-relaxed text-muted-foreground"
+                    className="mt-4 text-base text-muted-foreground"
                   >
                     {paragraph}
                   </p>
@@ -101,10 +101,10 @@ export default function PrivacyPage() {
             ))}
 
             <div className="mt-12 rounded-md border border-border bg-card p-6">
-              <h2 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">
+              <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
                 9. Contact us
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              <p className="mt-4 text-base text-muted-foreground">
                 For any questions about this policy or how we handle personal
                 information:
               </p>
@@ -114,7 +114,7 @@ export default function PrivacyPage() {
                 <li>
                   <a
                     href={phoneLink.href}
-                    className="font-medium text-foreground transition-all duration-300 ease-in-out hover:text-primary"
+                    className="font-medium text-foreground transition-all duration-300 ease-in-out hover:text-link"
                   >
                     {phoneLink.label}
                   </a>
@@ -122,7 +122,7 @@ export default function PrivacyPage() {
                 <li>
                   <a
                     href={estimatingEmail.href}
-                    className="font-medium text-foreground transition-all duration-300 ease-in-out hover:text-primary"
+                    className="font-medium text-foreground transition-all duration-300 ease-in-out hover:text-link"
                   >
                     {estimatingEmail.label}
                   </a>
@@ -130,7 +130,7 @@ export default function PrivacyPage() {
               </ul>
             </div>
 
-            <p className="mt-10 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-muted-foreground">
+            <p className="mt-10 text-xs font-medium text-muted-foreground">
               Last updated: July 2026
             </p>
           </div>

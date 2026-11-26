@@ -1,96 +1,107 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* @custom-variant dark (&:is(.dark *));
-  Disabled to avoid "Unknown at rule @custom-variant" parsing errors.
-  Tailwind's custom-variant directive can be enabled via PostCSS plugin
-  if/when the build supports it. */
+/* Dark utilities follow the .dark section wrapper, never the operating system.
+   A visitor with OS dark mode enabled sees the same light site. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  BMC brand palette (Brand Guideline p.12 — colours remain current):
-  - BMC Teal   PMS 3155 C  #00788A  → primary
-  - BMC Green  PMS 377 C   #78A22F  → highlight
-  - Moss Green PMS 7494 C  #A9C398  → secondary / soft tints
+  BMC palette (Brand Guideline p.12 — colours remain current):
+  - BMC Green  PMS 377 C   #78A22F  → primary fill / decorative lime
+  - Moss Green PMS 7494 C  #A9C398  → soft tints and dark-section lime
+  BMC Teal is no longer an interface colour: ADR 0002 gives action to green.
   These hex values live ONLY in this file. Components use semantic tokens.
+  --link is the contrast-safe green for text; --primary stays the brand fill.
 */
 
 :root {
+  color-scheme: light;
+
   --radius: 0.3rem;
 
-  --background: #f7f9f8;
-  --foreground: #122b30;
+  --background: #ffffff;
+  --foreground: #172015;
 
-  --card: #ffffff;
-  --card-foreground: #122b30;
+  --card: #f4f6f1;
+  --card-foreground: #172015;
   --popover: #ffffff;
-  --popover-foreground: #122b30;
+  --popover-foreground: #172015;
 
-  --primary: #00788a;
-  --primary-foreground: #ffffff;
+  --primary: #78a22f;
+  --primary-foreground: #142008;
 
-  --secondary: #e2ecda;
-  --secondary-foreground: #33491b;
+  --secondary: #e9efdf;
+  --secondary-foreground: #23300f;
 
-  --muted: #edf1ef;
-  --muted-foreground: #53696e;
+  --muted: #eef1ea;
+  --muted-foreground: #4d5648;
 
-  --accent: #e7f0f1;
-  --accent-foreground: #075d6b;
+  --accent: #f0f4e9;
+  --accent-foreground: #2c3a12;
+
+  --link: #476310;
 
   --highlight: #78a22f;
-  --highlight-foreground: #ffffff;
+  --highlight-foreground: #142008;
 
-  --destructive: #b3362a;
+  --destructive: #a63122;
   --destructive-foreground: #ffffff;
 
-  --border: #dce4e1;
-  --input: #cfdad7;
-  --ring: #00788a;
+  --border: #dbe1d5;
+  --input: #c9d1c1;
+  --ring: #476310;
 
-  --chart-1: #00788a;
+  --overlay: #0c150a;
+  --overlay-foreground: #f5f8f1;
+
+  --chart-1: #476310;
   --chart-2: #78a22f;
   --chart-3: #a9c398;
-  --chart-4: #53696e;
-  --chart-5: #122b30;
+  --chart-4: #4d5648;
+  --chart-5: #172015;
 }
 
-/* Deep-teal dark surface — used for hero, impact callout and footer wrappers */
+/* Deep-green dark surface — used for hero, impact callout and footer wrappers */
 .dark {
-  --background: #06242b;
-  --foreground: #eaf3f3;
+  color-scheme: dark;
 
-  --card: #0a3540;
-  --card-foreground: #eaf3f3;
-  --popover: #0a3540;
-  --popover-foreground: #eaf3f3;
+  --background: #0f1a0d;
+  --foreground: #f2f6ec;
 
-  --primary: #f2f7f7;
-  --primary-foreground: #06333d;
+  --card: #182615;
+  --card-foreground: #f2f6ec;
+  --popover: #182615;
+  --popover-foreground: #f2f6ec;
 
-  --secondary: #0f4450;
-  --secondary-foreground: #d7e6e1;
+  --primary: #78a22f;
+  --primary-foreground: #142008;
 
-  --muted: #0c3a45;
-  --muted-foreground: #93b4ba;
+  --secondary: #22331c;
+  --secondary-foreground: #e6efd9;
 
-  --accent: #114a56;
-  --accent-foreground: #eaf3f3;
+  --muted: #1b2a18;
+  --muted-foreground: #e2ead9;
 
-  --highlight: #8fc63f;
-  --highlight-foreground: #06242b;
+  --accent: #263a1e;
+  --accent-foreground: #f2f6ec;
 
-  --destructive: #e2685c;
-  --destructive-foreground: #06242b;
+  --link: #c3df98;
 
-  --border: #16505c;
-  --input: #16505c;
-  --ring: #57b6c6;
+  --highlight: #a9c398;
+  --highlight-foreground: #0f1a0d;
 
-  --chart-1: #57b6c6;
-  --chart-2: #8fc63f;
+  --destructive: #f08a7a;
+  --destructive-foreground: #2a0e08;
+
+  --border: #2c3d26;
+  --input: #33452c;
+  --ring: #c3df98;
+
+  --chart-1: #c3df98;
+  --chart-2: #78a22f;
   --chart-3: #a9c398;
-  --chart-4: #93b4ba;
-  --chart-5: #eaf3f3;
+  --chart-4: #e2ead9;
+  --chart-5: #f2f6ec;
 }
 
 @theme inline {
@@ -108,8 +119,11 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-link: var(--link);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
+  --color-overlay: var(--overlay);
+  --color-overlay-foreground: var(--overlay-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -127,8 +141,6 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
   --animate-marquee: marquee 45s linear infinite;
 
@@ -148,6 +160,7 @@
   }
   body {
     @apply bg-background text-foreground;
+    line-height: 1.5;
     font-feature-settings: "ss01" on;
   }
   ::selection {

@@ -68,23 +68,23 @@ export default function PeoplePage() {
             {people.map((person) => (
               <Card
                 key={person.name}
-                className="border-border transition-all duration-300 ease-in-out hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5"
+                className="border-border transition-all duration-300 ease-in-out hover:border-link hover:shadow-lg hover:shadow-primary/5"
               >
                 <CardContent className="flex gap-5">
                   <div
                     aria-hidden
-                    className="flex size-14 shrink-0 items-center justify-center rounded-md bg-primary font-display text-lg font-semibold text-primary-foreground"
+                    className="flex size-14 shrink-0 items-center justify-center rounded-md bg-primary text-lg font-semibold text-primary-foreground"
                   >
                     {initials(person.name)}
                   </div>
                   <div>
-                    <h3 className="font-display text-lg font-semibold tracking-tight">
+                    <h3 className="text-lg font-semibold tracking-tight">
                       {person.name}
                     </h3>
-                    <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-primary">
+                    <p className="text-xs font-medium text-link">
                       {person.role}
                     </p>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-3 text-sm text-muted-foreground">
                       {person.bio}
                     </p>
                   </div>
@@ -105,7 +105,7 @@ export default function PeoplePage() {
             lead="Strong staff retention, experienced tradespeople and a growing apprentice program mean customers deal with people who understand the work — and who stay."
           />
           <div className="flex flex-col gap-4">
-            <p className="leading-relaxed text-muted-foreground">
+            <p className="text-muted-foreground">
               We are committed to attracting, developing and retaining people
               who are highly competent, live the Monadelphous values, and
               actively contribute to the long-term success of the business —

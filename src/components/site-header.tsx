@@ -51,7 +51,7 @@ function DropdownListItem({
         href={href}
         className="block select-none rounded-md p-3 leading-none no-underline outline-none transition-all duration-300 ease-in-out hover:bg-accent hover:text-accent-foreground focus:bg-accent"
       >
-        <p className="font-display text-sm font-semibold leading-none">
+        <p className="text-sm font-semibold leading-none">
           {title}
         </p>
         {description ? (
@@ -324,7 +324,7 @@ export function SiteHeader() {
             </SheetTrigger>
             <SheetContent side="right" className="w-80 overflow-y-auto">
               <SheetHeader>
-                <SheetTitle className="text-left font-mono text-xs uppercase tracking-[0.28em] text-primary">
+                <SheetTitle className="text-left text-xs font-medium text-link">
                   Menu
                 </SheetTitle>
               </SheetHeader>
@@ -337,12 +337,12 @@ export function SiteHeader() {
                   href="/"
                   onClick={() => setOpen(false)}
                   aria-current={pathname === "/" ? "page" : undefined}
-                  className="rounded-md px-3 py-2 font-display text-sm font-semibold transition-all duration-300 ease-in-out hover:bg-accent"
+                  className="rounded-md px-3 py-2 text-sm font-semibold transition-all duration-300 ease-in-out hover:bg-accent"
                 >
                   Home
                 </Link>
                 <Separator className="my-2 lg:hidden" />
-                <p className="px-3 pb-1 pt-2 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">
+                <p className="px-3 pb-1 pt-2 text-xs font-medium text-muted-foreground">
                   Capabilities
                 </p>
                 {capabilityNavigation.map((item) => (
@@ -351,13 +351,13 @@ export function SiteHeader() {
                     href={item.href}
                     onClick={() => setOpen(false)}
                     aria-current={pathname === item.href ? "page" : undefined}
-                    className="rounded-md px-3 py-2 font-display text-sm font-semibold transition-all duration-300 ease-in-out hover:bg-accent"
+                    className="rounded-md px-3 py-2 text-sm font-semibold transition-all duration-300 ease-in-out hover:bg-accent"
                   >
                     {item.title}
                   </Link>
                 ))}
                 <Separator className="my-3" />
-                <p className="px-3 pb-1 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">
+                <p className="px-3 pb-1 text-xs font-medium text-muted-foreground">
                   Company
                 </p>
                 {[...navigation.company, ...navigation.primary].map((item) => (
@@ -366,7 +366,7 @@ export function SiteHeader() {
                     href={item.href}
                     onClick={() => setOpen(false)}
                     aria-current={pathname === item.href ? "page" : undefined}
-                    className="rounded-md px-3 py-2 font-display text-sm font-semibold transition-all duration-300 ease-in-out hover:bg-accent"
+                    className="rounded-md px-3 py-2 text-sm font-semibold transition-all duration-300 ease-in-out hover:bg-accent"
                   >
                     {item.title}
                   </Link>

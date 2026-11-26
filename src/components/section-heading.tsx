@@ -30,11 +30,11 @@ export function SectionHeading({
       >
         {eyebrow}
       </Eyebrow>
-      <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+      <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
         {title}
       </h2>
       {lead ? (
-        <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+        <p className="mt-4 text-base text-muted-foreground sm:text-lg">
           {lead}
         </p>
       ) : null}

@@ -17,7 +17,7 @@ export function CtaBanner({
       <Container className="flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
         <div className="max-w-xl">
           <Eyebrow>Start a conversation</Eyebrow>
-          <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             {title}
           </h2>
           <p className="mt-3 text-muted-foreground">{copy}</p>

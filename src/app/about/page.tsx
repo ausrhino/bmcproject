@@ -50,11 +50,11 @@ export default function AboutPage() {
                 key={p.title}
                 className="group bg-background p-8 transition-all duration-300 ease-in-out hover:bg-accent"
               >
-                <p className="font-mono text-xs text-highlight">0{i + 1}</p>
-                <h3 className="mt-3 font-display text-xl font-semibold tracking-tight">
+                <p className="text-xs font-medium text-link">0{i + 1}</p>
+                <h3 className="mt-3 text-xl font-semibold tracking-tight">
                   {p.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-2.5 text-sm text-muted-foreground">
                   {p.copy}
                 </p>
               </div>
@@ -77,13 +77,13 @@ export default function AboutPage() {
             {values.map((v) => (
               <Card
                 key={v.name}
-                className="border-border text-center transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5"
+                className="border-border text-center transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5"
               >
                 <CardContent className="flex flex-col items-center gap-4">
                   <div className="flex size-16 items-center justify-center rounded-[1.35rem] bg-secondary text-foreground">
                     <v.icon className="size-11" />
                   </div>
-                  <p className="font-display text-sm font-semibold tracking-tight">
+                  <p className="text-sm font-semibold tracking-tight">
                     {v.name}
                   </p>
                 </CardContent>
@@ -99,10 +99,10 @@ export default function AboutPage() {
         <Container className="relative grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
             <Eyebrow index="03">National backing</Eyebrow>
-            <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            <h2 className="mt-5 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
               A wholly owned subsidiary of Monadelphous
             </h2>
-            <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
+            <p className="mt-5 max-w-xl text-muted-foreground">
               For over {monadelphous.years} years, Monadelphous has been trusted to
               deliver engineering construction, maintenance and industrial
               services to leading companies in the resources, energy and
@@ -110,7 +110,7 @@ export default function AboutPage() {
               engineers, tradespeople and problem-solvers who construct and
               maintain critical assets across all stages of the asset lifecycle.
             </p>
-            <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-xl text-muted-foreground">
               BMC remains locally based and strongly connected to the Latrobe
               Valley, with the added backing, systems and resources of a Tier 1
               Australian company.
@@ -167,17 +167,17 @@ export default function AboutPage() {
             },
           ].map((item) => (
             <Link key={item.href} href={item.href} className="group">
-              <Card className="h-full border-border transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5">
+              <Card className="h-full border-border transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5">
                 <CardContent className="flex items-center justify-between gap-6">
                   <div>
-                    <h3 className="font-display text-xl font-semibold tracking-tight">
+                    <h3 className="text-xl font-semibold tracking-tight">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-2 text-sm text-muted-foreground">
                       {item.copy}
                     </p>
                   </div>
-                  <ArrowRight className="size-5 shrink-0 text-primary transition-all duration-300 ease-in-out group-hover:translate-x-1.5" />
+                  <ArrowRight className="size-5 shrink-0 text-link transition-all duration-300 ease-in-out group-hover:translate-x-1.5" />
                 </CardContent>
               </Card>
             </Link>

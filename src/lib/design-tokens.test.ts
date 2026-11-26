@@ -1,0 +1,266 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+
+/**
+ * Guards the design system at its public interface: the tokens in the global
+ * stylesheet. Contrast is calculated here rather than eyeballed, so a palette
+ * change that quietly drops below WCAG 2.2 AA fails the build.
+ */
+const stylesheet = readFileSync(
+  new URL("../app/globals.css", import.meta.url),
+  "utf8",
+);
+
+function tokenBlock(selector: string): Map<string, string> {
+  const match = stylesheet.match(
+    new RegExp(`${selector.replace(".", "\\.")}\\s*\\{([\\s\\S]*?)\\n\\}`),
+  );
+  assert.ok(match, `globals.css declares ${selector}`);
+  return new Map(
+    [...match[1].matchAll(/--([\w-]+):\s*([^;]+);/g)].map((entry) => [
+      entry[1],
+      entry[2].trim(),
+    ]),
+  );
+}
+
+const light = tokenBlock(":root");
+const dark = tokenBlock(".dark");
+
+type Rgb = [number, number, number];
+
+function rgb(value: string): Rgb {
+  const hex = value.replace("#", "");
+  assert.equal(hex.length, 6, `${value} is a six-digit hex colour`);
+  return [0, 2, 4].map((offset) => Number.parseInt(hex.slice(offset, offset + 2), 16)) as Rgb;
+}
+
+function luminance(value: string): number {
+  const channels = rgb(value).map((channel) => {
+    const unit = channel / 255;
+    return unit <= 0.04045 ? unit / 12.92 : ((unit + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
+function contrast(foreground: string, background: string): number {
+  const a = luminance(foreground);
+  const b = luminance(background);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+/** Composite a colour over another at the given alpha, as CSS does. */
+function over(foreground: string, background: string, alpha: number): string {
+  const front = rgb(foreground);
+  const back = rgb(background);
+  return `#${front
+    .map((channel, index) =>
+      Math.round(channel * alpha + back[index] * (1 - alpha))
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("")}`;
+}
+
+function token(set: Map<string, string>, name: string): string {
+  const value = set.get(name);
+  assert.ok(value, `token --${name} exists`);
+  return value;
+}
+
+test("the page surface is white and cards sit on a light grey", () => {
+  assert.equal(token(light, "background"), "#ffffff");
+  assert.notEqual(token(light, "card"), token(light, "background"));
+  assert.ok(
+    luminance(token(light, "card")) > 0.85,
+    "the card surface is light, not a second page tint",
+  );
+});
+
+test("brand green is the interactive fill and takes dark text", () => {
+  assert.equal(token(light, "primary"), "#78a22f");
+  assert.equal(token(light, "highlight"), "#78a22f");
+  assert.ok(
+    contrast(token(light, "primary-foreground"), token(light, "primary")) >= 4.5,
+    "solid green carries at least 4.5:1 for its dark label",
+  );
+  assert.ok(
+    contrast(token(light, "highlight-foreground"), token(light, "highlight")) >= 4.5,
+    "dark text on the decorative lime fill passes",
+  );
+});
+
+test("the contrast-safe green clears AA on every light surface", () => {
+  const link = token(light, "link");
+  for (const surface of ["background", "card", "muted", "secondary", "accent"]) {
+    const ratio = contrast(link, token(light, surface));
+    assert.ok(
+      ratio >= 4.5,
+      `--link on --${surface} is ${ratio.toFixed(2)}:1, expected at least 4.5:1`,
+    );
+  }
+});
+
+test("muted body copy clears AA on the page and on cards", () => {
+  for (const surface of ["background", "card", "muted", "secondary", "accent"]) {
+    const ratio = contrast(token(light, "muted-foreground"), token(light, surface));
+    assert.ok(
+      ratio >= 4.5,
+      `--muted-foreground on --${surface} is ${ratio.toFixed(2)}:1, expected at least 4.5:1`,
+    );
+  }
+});
+
+test("dark sections keep near-white body copy above AA, even over a 30% image", () => {
+  const background = token(dark, "background");
+  const worstCase = over("#ffffff", background, 0.3);
+
+  for (const surface of [background, token(dark, "card"), worstCase]) {
+    for (const copy of ["foreground", "muted-foreground"]) {
+      const ratio = contrast(token(dark, copy), surface);
+      assert.ok(
+        ratio >= 4.5,
+        `--${copy} on ${surface} is ${ratio.toFixed(2)}:1, expected at least 4.5:1`,
+      );
+    }
+  }
+
+  assert.ok(
+    contrast(token(dark, "link"), background) >= 4.5,
+    "dark-section links clear AA",
+  );
+});
+
+const srcRoot = fileURLToPath(new URL("..", import.meta.url));
+
+function sourceFiles(directory: string): string[] {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) return sourceFiles(path);
+    return /\.(ts|tsx)$/.test(entry.name) ? [path] : [];
+  });
+}
+
+/**
+ * Browser metadata has to hand the platform a literal value. Those two files
+ * may only repeat a colour already declared in globals.css; every other source
+ * file must use semantic utilities.
+ */
+const tokenConsumers = new Set(["app/layout.tsx", "app/manifest.ts"]);
+
+// This guard states the approved values as independent expectations, so it is
+// the one source file allowed to spell them out.
+const guardFile = "lib/design-tokens.test.ts";
+
+const colourLiteral = new RegExp("#[0-9a-fA-F]{3,8}\\b", "g");
+const colourFunction = new RegExp("\\b(?:rgb|rgba|hsl|hsla)\\(", "g");
+const transparentLiteral = new RegExp("\\b(?:white|black)/", "g");
+const paletteUtility = new RegExp(
+  "\\b(?:bg|text|border|from|via|to|ring|fill|stroke|shadow|divide|outline|decoration|placeholder|caret|accent)-(?:white|black|(?:slate|gray|grey|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\\d{2,3})\\b",
+  "g",
+);
+
+const tokenValues = new Set(
+  [...light.values(), ...dark.values()].map((value) => value.toLowerCase()),
+);
+
+function offenders(pattern: RegExp): string[] {
+  return sourceFiles(srcRoot).flatMap((file) =>
+    readFileSync(file, "utf8")
+      .split(/\r?\n/)
+      .flatMap((line, index) =>
+        [...line.matchAll(pattern)].map(
+          (match) => `${relative(srcRoot, file)}:${index + 1}: ${match[0]}`,
+        ),
+      ),
+  );
+}
+
+test("no source file introduces a colour literal", () => {
+  const patterns: Array<[string, RegExp]> = [
+    ["hex", colourLiteral],
+    ["colour function", colourFunction],
+    ["white or black alpha", transparentLiteral],
+    ["palette utility", paletteUtility],
+  ];
+
+  for (const [name, pattern] of patterns) {
+    const found = offenders(pattern).filter((offender) => {
+      const file = offender.split(":")[0].replace(/\\/g, "/");
+      if (file === guardFile) return false;
+      // Metadata may repeat a token value, but still may not use utilities or
+      // functions outside the stylesheet.
+      return !(name === "hex" && tokenConsumers.has(file));
+    });
+    assert.deepEqual(found, [], `${name} in ${found.length} place(s)`);
+  }
+});
+
+test("browser metadata reuses token values instead of inventing colours", () => {
+  for (const consumer of tokenConsumers) {
+    const source = readFileSync(join(srcRoot, consumer), "utf8");
+    const literals = [...source.matchAll(colourLiteral)].map((match) =>
+      match[0].toLowerCase(),
+    );
+    assert.ok(literals.length > 0, `${consumer} declares its platform colours`);
+    for (const literal of literals) {
+      assert.ok(
+        tokenValues.has(literal),
+        `${consumer} uses ${literal}, which is not declared in globals.css`,
+      );
+    }
+  }
+});
+
+function sourceOffenders(pattern: RegExp): string[] {
+  return sourceFiles(srcRoot)
+    .filter((file) => !/\.test\.ts$/.test(file))
+    .flatMap((file) =>
+      readFileSync(file, "utf8")
+        .split(/\r?\n/)
+        .flatMap((line, index) =>
+          pattern.test(line)
+            ? [`${relative(srcRoot, file)}:${index + 1}: ${line.trim()}`]
+            : [],
+        ),
+    );
+}
+
+test("one sans-serif family replaces the display and mono voices", () => {
+  const layout = readFileSync(join(srcRoot, "app/layout.tsx"), "utf8");
+  assert.match(layout, /Instrument_Sans/);
+  assert.doesNotMatch(layout, /Archivo|IBM_Plex_Mono/);
+  assert.doesNotMatch(stylesheet, /--font-display|--font-mono/);
+  assert.match(stylesheet, /--font-sans:\s*var\(--font-instrument-sans\)/);
+});
+
+test("mono labels and routine uppercase tracking are gone", () => {
+  assert.deepEqual(sourceOffenders(/font-display|font-mono/), []);
+  assert.deepEqual(sourceOffenders(/uppercase/), []);
+  assert.deepEqual(sourceOffenders(/tracking-\[|tracking-wide|tracking-wider|tracking-widest/), []);
+});
+
+test("body copy gets its line height from one central rule", () => {
+  const bodyRule = stylesheet.match(/\n\s*body\s*\{([\s\S]*?)\n\s*\}/);
+  assert.ok(bodyRule, "globals.css styles the body");
+  assert.match(bodyRule[1], /line-height:\s*1\.5;/);
+  assert.deepEqual(sourceOffenders(/leading-relaxed/), []);
+});
+
+test("dark utilities follow the .dark wrapper, not the operating system", () => {
+  assert.match(
+    stylesheet,
+    /@custom-variant dark \(&:where\(\.dark, \.dark \*\)\);/,
+    "the dark variant is an active custom variant scoped to .dark",
+  );
+  assert.doesNotMatch(
+    stylesheet,
+    /prefers-color-scheme\s*:\s*dark/,
+    "no utility falls back to the OS colour scheme",
+  );
+  assert.match(stylesheet, /:root\s*\{[\s\S]*?color-scheme:\s*light;/, "the page opts out of OS dark form controls");
+  assert.match(stylesheet, /\.dark\s*\{[\s\S]*?color-scheme:\s*dark;/, "the wrapper opts its own subtree in");
+});

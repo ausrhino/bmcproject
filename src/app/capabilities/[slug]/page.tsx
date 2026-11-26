@@ -61,7 +61,7 @@ export default async function CapabilityPage({
             <Badge
               key={m}
               variant="outline"
-              className="font-mono text-[0.65rem] uppercase tracking-[0.16em]"
+              className="text-xs"
             >
               {m}
             </Badge>
@@ -79,10 +79,10 @@ export default async function CapabilityPage({
               lead={cap.intro}
             />
             <div className="mt-8 border-l-2 border-highlight bg-secondary/50 p-6">
-              <p className="font-mono text-[0.65rem] uppercase tracking-[0.28em] text-muted-foreground">
+              <p className="text-xs font-medium text-muted-foreground">
                 The outcome
               </p>
-              <p className="mt-2.5 leading-relaxed text-foreground">
+              <p className="mt-2.5 text-foreground">
                 {cap.outcome}
               </p>
             </div>
@@ -90,13 +90,13 @@ export default async function CapabilityPage({
 
           <Card className="h-fit border-border">
             <CardContent>
-              <p className="font-mono text-[0.65rem] uppercase tracking-[0.28em] text-muted-foreground">
+              <p className="text-xs font-medium text-muted-foreground">
                 Services include
               </p>
               <ul className="mt-5 space-y-3">
                 {cap.services.map((s) => (
-                  <li key={s} className="flex items-start gap-3 text-sm leading-relaxed">
-                    <Check className="mt-0.5 size-4 shrink-0 text-highlight" />
+                  <li key={s} className="flex items-start gap-3 text-sm">
+                    <Check className="mt-0.5 size-4 shrink-0 text-link" />
                     {s}
                   </li>
                 ))}
@@ -132,18 +132,18 @@ export default async function CapabilityPage({
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {related.map((c) => (
               <Link key={c.slug} href={capabilityHref(c.slug)} className="group">
-                <Card className="h-full border-border transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5">
+                <Card className="h-full border-border transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5">
                   <CardContent>
-                    <p className="font-mono text-[0.65rem] uppercase tracking-[0.28em] text-highlight">
+                    <p className="text-xs font-medium text-link">
                       {c.index}
                     </p>
-                    <h3 className="mt-3 font-display text-lg font-semibold tracking-tight">
+                    <h3 className="mt-3 text-lg font-semibold tracking-tight">
                       {c.name}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-2 text-sm text-muted-foreground">
                       {c.tagline}
                     </p>
-                    <p className="mt-4 inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-primary transition-all duration-300 ease-in-out group-hover:gap-3">
+                    <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-link transition-all duration-300 ease-in-out group-hover:gap-3">
                       View capability
                       <ArrowRight className="size-3.5" />
                     </p>

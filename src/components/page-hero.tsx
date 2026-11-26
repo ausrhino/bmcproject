@@ -28,7 +28,7 @@ export function PageHero({
           />
           <div
             aria-hidden
-            className="absolute inset-0 bg-linear-to-r from-background via-background/92 to-background/65"
+            className="absolute inset-0 bg-linear-to-b from-background from-0% via-background/95 via-70% to-transparent lg:bg-linear-to-r lg:from-background lg:from-0% lg:via-background/90 lg:via-70% lg:to-transparent"
           />
         </>
       ) : (
@@ -36,11 +36,11 @@ export function PageHero({
       )}
       <Container className="relative py-20 sm:py-28">
         <Eyebrow index={index}>{eyebrow}</Eyebrow>
-        <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+        <h1 className="mt-5 max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl xl:max-w-3xl">
           {title}
         </h1>
         {lead ? (
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
             {lead}
           </p>
         ) : null}

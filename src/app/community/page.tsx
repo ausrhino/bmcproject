@@ -50,9 +50,9 @@ export default function CommunityPage() {
               {communitySponsorship.map((club) => (
                 <li
                   key={club}
-                  className="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3 text-sm font-medium transition-all duration-300 ease-in-out hover:border-primary/50"
+                  className="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3 text-sm font-medium transition-all duration-300 ease-in-out hover:border-link"
                 >
-                  <Trophy className="size-4 shrink-0 text-highlight" />
+                  <Trophy className="size-4 shrink-0 text-link" />
                   {club}
                 </li>
               ))}
@@ -69,9 +69,9 @@ export default function CommunityPage() {
               {communityRelationships.map((org) => (
                 <li
                   key={org}
-                  className="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3 text-sm font-medium transition-all duration-300 ease-in-out hover:border-primary/50"
+                  className="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3 text-sm font-medium transition-all duration-300 ease-in-out hover:border-link"
                 >
-                  <Users className="size-4 shrink-0 text-primary" />
+                  <Users className="size-4 shrink-0 text-link" />
                   {org}
                 </li>
               ))}
@@ -79,7 +79,7 @@ export default function CommunityPage() {
             <Card className="mt-6 border-border bg-secondary text-secondary-foreground">
               <CardContent className="flex items-start gap-4">
                 <HeartHandshake className="mt-0.5 size-6 shrink-0" />
-                <p className="text-sm leading-relaxed">
+                <p className="text-sm">
                   We deliver our initiatives through partnerships, in-kind
                   support, volunteering, grassroots sponsorships and donations —
                   as outlined in the{" "}
@@ -129,14 +129,14 @@ export default function CommunityPage() {
             ].map((item) => (
               <Card
                 key={item.title}
-                className="border-border transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5"
+                className="border-border transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5"
               >
                 <CardContent>
-                  <item.icon className="size-7 text-highlight" />
-                  <h3 className="mt-4 font-display text-lg font-semibold tracking-tight">
+                  <item.icon className="size-7 text-link" />
+                  <h3 className="mt-4 text-lg font-semibold tracking-tight">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2.5 text-sm text-muted-foreground">
                     {item.copy}
                   </p>
                 </CardContent>
