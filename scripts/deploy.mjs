@@ -1,52 +1,81 @@
 import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 /**
- * Publish the static export in `out/` to the Cloudflare Pages project.
+ * Build the static export for a mode, then publish `out/` to the Cloudflare
+ * Pages project.
  *
- *   node scripts/deploy.mjs production        -> production deployment (main)
- *   node scripts/deploy.mjs preview [branch]  -> preview deployment for a branch
+ *   node scripts/deploy.mjs production        -> release build, production deployment (main)
+ *   node scripts/deploy.mjs preview [branch]  -> noindex build, preview deployment for a branch
  *
  * The repo lives on self-hosted Gitea, which Cloudflare Pages cannot read, so
  * deploys are pushed by CLI rather than triggered by a Git integration.
  */
 
+const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
+const requireFromRoot = createRequire(join(repoRoot, "package.json"));
+
 const PROJECT = process.env.CLOUDFLARE_PAGES_PROJECT ?? "bmc";
 const PRODUCTION_BRANCH = process.env.CLOUDFLARE_PAGES_PRODUCTION_BRANCH ?? "main";
 
+// Indexing is baked into the static export at build time, so the build runs
+// here with the mode's env. Cloudflare Pages env vars never reach it.
+//   production: BMC_RELEASE=true, which fails the build if NEXT_PUBLIC_SITE_URL
+//               is missing or NEXT_PUBLIC_ALLOW_INDEXING=false.
+//   preview:    NEXT_PUBLIC_ALLOW_INDEXING=false, so previews are noindex
+//               (public/_headers adds X-Robots-Tag on *.pages.dev as well).
+const MODES = {
+  production: {
+    buildEnv: { BMC_RELEASE: "true" },
+    branch: () => PRODUCTION_BRANCH,
+    done: () => `Production deploy complete for project "${PROJECT}".`,
+  },
+  preview: {
+    buildEnv: { BMC_RELEASE: "", NEXT_PUBLIC_ALLOW_INDEXING: "false" },
+    branch: () => process.argv[3] ?? git(["branch", "--show-current"]),
+    done: (branch) =>
+      `Preview deploy complete for branch "${branch}". The URL is printed above; previews are noindexed by public/_headers.`,
+  },
+};
+
 const mode = process.argv[2] ?? "preview";
-if (mode !== "production" && mode !== "preview") {
-  fail(`Unknown mode "${mode}". Use "production" or "preview".`);
-}
+const config = Object.hasOwn(MODES, mode) ? MODES[mode] : null;
+if (!config) fail(`Unknown mode "${mode}". Use "production" or "preview".`);
 
 function fail(message) {
   process.stderr.write(`\n${message}\n\n`);
   process.exit(1);
 }
 
-function run(command, args, label) {
-  const result = spawnSync(command, args, { stdio: "inherit", shell: false });
+// Run a package's JS bin with this Node, resolved from the repo root. Spawning
+// node directly avoids `.cmd` shims, which spawnSync refuses on Windows
+// without a shell (EINVAL), and pins the locally installed version.
+function binPath(pkg, name = pkg) {
+  const manifestPath = requireFromRoot.resolve(`${pkg}/package.json`);
+  const { bin } = requireFromRoot(manifestPath);
+  const relative = typeof bin === "string" ? bin : bin?.[name];
+  if (!relative) fail(`${pkg} has no "${name}" bin in its package.json.`);
+  return join(dirname(manifestPath), relative);
+}
+
+function runBin(pkg, args, label, env = process.env) {
+  const result = spawnSync(process.execPath, [binPath(pkg), ...args], {
+    stdio: "inherit",
+    shell: false,
+    cwd: repoRoot,
+    env,
+  });
   if (result.error) fail(`${label} could not start: ${result.error.message}`);
   if (result.status !== 0) fail(`${label} failed with exit code ${result.status ?? 1}.`);
 }
 
 function git(args) {
-  const result = spawnSync("git", args, { encoding: "utf8", shell: false });
+  const result = spawnSync("git", args, { encoding: "utf8", shell: false, cwd: repoRoot });
   if (result.error) fail(`git could not start: ${result.error.message}`);
   if (result.status !== 0) fail(`git ${args.join(" ")} failed.`);
   return (result.stdout ?? "").trim();
-}
-
-// A deploy without a build is the most common mistake, so check it first and
-// say exactly what to do about it.
-const buildIndex = "out/index.html";
-try {
-  const { statSync } = await import("node:fs");
-  statSync(buildIndex);
-} catch {
-  fail(
-    "No build output found in out/.\n" +
-      "Run `npm run build` first — or use `npm run deploy` / `npm run deploy:preview`, which build for you.",
-  );
 }
 
 const missing = ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"].filter((key) => !process.env[key]);
@@ -59,40 +88,20 @@ if (missing.length) {
   );
 }
 
-let branch;
-if (mode === "production") {
-  branch = PRODUCTION_BRANCH;
-} else {
-  branch = process.argv[3] ?? git(["branch", "--show-current"]);
-  if (!branch) fail("Could not determine a branch. Pass one explicitly: node scripts/deploy.mjs preview <branch>.");
-}
+const branch = config.branch();
+if (!branch) fail("Could not determine a branch. Pass one explicitly: node scripts/deploy.mjs preview <branch>.");
+
+process.stdout.write(`\nBuilding the static export for ${mode}.\n\n`);
+runBin("next", ["build"], "next build", { ...process.env, ...config.buildEnv });
 
 process.stdout.write(
   `\nDeploying out/ to Cloudflare Pages project "${PROJECT}" as ${mode} (branch: ${branch}).\n\n`,
 );
 
-// `npx --no-install` keeps this on the pinned local wrangler instead of
-// reaching for a different version from the network.
-const npx = process.platform === "win32" ? "npx.cmd" : "npx";
-run(
-  npx,
-  [
-    "--no-install",
-    "wrangler",
-    "pages",
-    "deploy",
-    "out",
-    "--project-name",
-    PROJECT,
-    "--branch",
-    branch,
-    "--commit-dirty=true",
-  ],
+runBin(
+  "wrangler",
+  ["pages", "deploy", "out", "--project-name", PROJECT, "--branch", branch, "--commit-dirty=true"],
   "wrangler pages deploy",
 );
 
-process.stdout.write(
-  mode === "production"
-    ? `\nProduction deploy complete for project "${PROJECT}".\n`
-    : `\nPreview deploy complete for branch "${branch}". The URL is printed above; previews are noindexed by public/_headers.\n`,
-);
+process.stdout.write(`\n${config.done(branch)}\n`);

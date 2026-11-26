@@ -12,7 +12,7 @@ Premium static marketing website for BMC (a Monadelphous business) — a Morwell
 
 - `npm run dev` — dev server
 - `npm run build` — static export to `out/`
-- `npm run test` — type-check (`next typegen && tsc --noEmit`); works on a clean clone, no prior build needed
+- `npm run test` — type-check (`next typegen && tsc --noEmit`), then the `node:test` unit suites (`src/**/*.test.ts`); works on a clean clone, no prior build needed
 - `npm run verify` — the pre-push gate: `test` then `build`. `npm install` installs the pre-push hook that runs it
 - `npm run push` — push the current branch to `origin` through that hook (refuses if the hook is not installed)
 - `npm run serve` — serve the static export locally

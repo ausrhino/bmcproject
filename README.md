@@ -89,18 +89,18 @@ This keeps page components relatively thin and makes content updates easier to m
 
 ## Environment Configuration
 
-The site supports optional production metadata configuration through `.env`:
+Configuration is read from `.env` and the shell **when the site is built**, on the machine running the build. The static export bakes the values in; nothing is read at runtime, and Cloudflare Pages env vars never reach it.
 
-- `NEXT_PUBLIC_SITE_URL` - canonical public site URL used for metadata, sitemap, robots, and structured data
-- `NEXT_PUBLIC_ALLOW_INDEXING` - set to `true` to emit indexable metadata and canonical URLs; otherwise pages emit no-index metadata
+- `NEXT_PUBLIC_SITE_URL` - canonical public site URL used for metadata, sitemap, robots, and structured data. With it set, a build is indexable by default.
+- `NEXT_PUBLIC_ALLOW_INDEXING` - optional. Set to `false` to make a build deliberately non-indexable; any value other than `true` or `false` fails the build.
 
-If `NEXT_PUBLIC_SITE_URL` is not set, absolute metadata URLs and production indexing features are intentionally suppressed.
+If `NEXT_PUBLIC_SITE_URL` is not set, absolute metadata URLs and indexing are suppressed. See [Indexing](#indexing) for the release rules.
 
 ## Local Development
 
 ### Prerequisites
 
-- Node.js 18+ recommended
+- Node.js 22.18 or newer (`engines` in `package.json`): the `node:test` suites run on Node's built-in TypeScript type stripping
 - npm
 
 ### Install
@@ -139,7 +139,7 @@ This serves the contents of `out/` locally for a production-style preview.
 npm run verify
 ```
 
-This is the gate: `npm run test` (generates Next's route/env types with `next typegen`, then runs `tsc --noEmit`) followed by `npm run build`. It works on a clean clone with no `.next/` or `out/` present.
+This is the gate: `npm run test` (generates Next's route/env types with `next typegen`, runs `tsc --noEmit`, then the `node:test` suites) followed by `npm run build`. It works on a clean clone with no `.next/` or `out/` present.
 
 `npm install` installs the repo-managed `pre-push` hook automatically (it sets `core.hooksPath` to `.githooks`; `npm run hooks:install` does the same by hand). With the hook active, every `git push` runs `npm run verify` and is blocked if it fails.
 
@@ -154,7 +154,7 @@ A plain `git push` targets `origin`, which is Gitea. Pushing never triggers a de
 ## Scripts
 
 - `npm run dev` - start the Next.js development server
-- `npm run test` - generate Next types (`next typegen`) and run the TypeScript no-emit check; no prior build needed
+- `npm run test` - generate Next types (`next typegen`), run the TypeScript no-emit check, then the `node:test` suites; no prior build needed
 - `npm run verify` - the pre-push gate: `test` then `build`
 - `npm run build` - create the static export
 - `npm run start` - start the Next.js production server
@@ -196,12 +196,12 @@ The repo follows a fixed visual system:
 
 ## Testing
 
-There is no automated unit test suite in this repo. Current verification is:
+Pure logic modules have `node:test` suites next to them (`src/**/*.test.ts`), run by Node's built-in type stripping with no extra dependencies. Current verification is:
 
-- `npm run verify`, which runs `npm run test` (TypeScript no-emit check) and `npm run build` (static production build and export)
+- `npm run verify`, which runs `npm run test` (TypeScript no-emit check, then the `node:test` suites) and `npm run build` (static production build and export)
 - a browser check of the affected pages, and a preview deploy when a change needs showing to someone
 
-`tests/README.md` says the same thing and no more — there is no Playwright suite in this repo.
+`tests/README.md` says the same: unit suites under `src/**/*.test.ts`, and no Playwright suite.
 
 ## Deployment
 
@@ -224,7 +224,7 @@ Two environment variables are required wherever a deploy runs:
 npm run deploy
 ```
 
-Builds, then publishes `out/` as a production deployment on `main`.
+Runs a release build (`BMC_RELEASE=true`, see [Indexing](#indexing)), then publishes `out/` as a production deployment on `main`.
 
 ### Preview
 
@@ -237,12 +237,19 @@ wrangler prints the deployment URL when it finishes. Preview hosts are noindexed
 
 ### Indexing
 
-Production indexing is controlled by Cloudflare Pages environment variables, not by the committed `.env`:
+Indexing is decided at **local build time**. `npm run deploy` builds on the workstation and uploads `out/` with wrangler, so the env of that build (shell plus `.env`) is baked into the export. Environment variables set on the Cloudflare Pages project have no effect on this site.
 
-- `NEXT_PUBLIC_SITE_URL` - canonical URL used for metadata, sitemap and robots
-- `NEXT_PUBLIC_ALLOW_INDEXING` - must be `true` for the site to be indexable
+| Variable | Effect |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata, sitemap and robots. Set: the build is indexable unless the flag below says `false`. Unset: no absolute URLs, and the build is noindex. |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | Optional. Unset or `true`: indexable. `false`: robots `Disallow: /`, an empty sitemap and noindex meta, chosen on purpose for a preview or pre-release build. Any other value fails the build. |
+| `BMC_RELEASE` | Set to `true` by `npm run deploy`. The build fails before writing output if `NEXT_PUBLIC_SITE_URL` is missing or `NEXT_PUBLIC_ALLOW_INDEXING` is `false`. |
 
-Both are currently set for a pre-launch state (dev URL, indexing off), so a production deploy stays invisible to search until they are changed at launch.
+A release must therefore have `NEXT_PUBLIC_SITE_URL` set to the launch domain, and must not set `NEXT_PUBLIC_ALLOW_INDEXING=false`.
+
+`npm run deploy:preview` builds with `NEXT_PUBLIC_ALLOW_INDEXING=false`, and `public/_headers` adds `X-Robots-Tag: noindex` on preview hosts as well, so previews are never indexed.
+
+The sitemap is derived: every static `page.tsx` under `src/app/` is listed (route groups and `_private` folders are handled). Dynamic pages are expanded through the map in `src/app/sitemap.ts` (`/capabilities/[slug]/` from `src/data/capabilities`); a dynamic page with no entry there fails the build rather than going missing. A new static page reaches the sitemap without editing a list.
 
 ### Response headers
 

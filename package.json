@@ -2,16 +2,19 @@
   "name": "bmc-website",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "dev": "next dev",
-    "test": "next typegen && tsc --noEmit",
+    "test": "next typegen && tsc --noEmit && node --test \"src/**/*.test.ts\"",
     "verify": "npm run test && npm run build",
     "build": "next build",
     "start": "next start",
     "serve": "npx serve out",
     "push": "node scripts/push.mjs",
-    "deploy": "npm run build && node scripts/deploy.mjs production",
-    "deploy:preview": "npm run build && node scripts/deploy.mjs preview",
+    "deploy": "node scripts/deploy.mjs production",
+    "deploy:preview": "node scripts/deploy.mjs preview",
     "hooks:install": "git config core.hooksPath .githooks",
     "prepare": "node -e \"try{require('child_process').execSync('git config core.hooksPath .githooks',{stdio:'ignore'})}catch{}\""
   },

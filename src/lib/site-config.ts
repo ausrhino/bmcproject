@@ -1,13 +1,16 @@
-const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "");
+import { resolveIndexingFromEnv } from "./indexing-policy.ts";
+
 export const mainContentId = "main-content";
 
-export const siteUrl = configuredSiteUrl ? new URL(configuredSiteUrl) : null;
+// Read at build time: the static export bakes these in, so only the env of
+// the machine running `next build` counts (see README "Indexing").
+const policy = resolveIndexingFromEnv();
 
-export const allowIndexing =
-  process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true" && siteUrl !== null;
+export const siteUrl = policy.siteUrl;
+
+export const allowIndexing = policy.allowIndexing;
 
 export function absoluteSiteUrl(path = "/") {
   if (!siteUrl) return null;
   return new URL(path, siteUrl).toString();
 }
-
