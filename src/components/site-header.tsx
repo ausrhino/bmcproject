@@ -16,6 +16,13 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { capabilityNavigation } from "@/data/capabilities";
 import { navigation } from "@/data/site";
+import {
+  closeMenu,
+  openMenu,
+  shouldOpenOnFocus,
+  toggleMenu,
+  type MenuState,
+} from "@/lib/desktop-menu";
 import { cn } from "@/lib/utils";
 
 const navigationMenuTriggerStyle = cva(
@@ -27,6 +34,11 @@ type NavItem = {
   href: string;
   description?: string;
 };
+
+type DesktopMenuKey = "capabilities" | "company";
+
+/** Grace period so a pointer crossing the panel's top padding keeps it open. */
+const MENU_CLOSE_DELAY_MS = 120;
 
 function DropdownListItem({
   title,
@@ -52,57 +64,178 @@ function DropdownListItem({
   );
 }
 
-export function SiteHeader() {
-  const [open, setOpen] = React.useState(false);
-  const [desktopMenu, setDesktopMenu] = React.useState<string | null>(null);
-  const closeMenuTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(
-    null
-  );
-  const pathname = usePathname();
+type DesktopMenuProps = {
+  menuKey: DesktopMenuKey;
+  label: string;
+  panelWidthClass: string;
+  menuState: MenuState<DesktopMenuKey>;
+  setMenuState: React.Dispatch<
+    React.SetStateAction<MenuState<DesktopMenuKey>>
+  >;
+  children: React.ReactNode;
+};
 
-  const closeDesktopMenu = React.useCallback(() => {
-    if (closeMenuTimeoutRef.current) {
-      clearTimeout(closeMenuTimeoutRef.current);
-      closeMenuTimeoutRef.current = null;
+/**
+ * One desktop disclosure: trigger plus panel, with its own refs, hover close
+ * timer and Escape handling. Openness itself belongs to the parent's shared
+ * state so only one menu can be open at a time.
+ */
+function DesktopMenu({
+  menuKey,
+  label,
+  panelWidthClass,
+  menuState,
+  setMenuState,
+  children,
+}: DesktopMenuProps) {
+  const triggerRef = React.useRef<HTMLButtonElement | null>(null);
+  const wrapperRef = React.useRef<HTMLDivElement | null>(null);
+  const closeTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Set when Escape returns focus programmatically, so that focus does not
+  // immediately reopen the menu it just closed.
+  const suppressFocusOpenRef = React.useRef(false);
+
+  const isOpen = menuState.open === menuKey;
+  const panelId = `desktop-menu-${menuKey}`;
+
+  const clearCloseTimer = React.useCallback(() => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
     }
-    setDesktopMenu(null);
   }, []);
-
-  const scheduleDesktopMenuClose = React.useCallback(() => {
-    if (closeMenuTimeoutRef.current) {
-      clearTimeout(closeMenuTimeoutRef.current);
-    }
-
-    closeMenuTimeoutRef.current = setTimeout(() => {
-      setDesktopMenu(null);
-      closeMenuTimeoutRef.current = null;
-    }, 120);
-  }, []);
-
-  const openDesktopMenu = React.useCallback((menu: string) => {
-    if (closeMenuTimeoutRef.current) {
-      clearTimeout(closeMenuTimeoutRef.current);
-      closeMenuTimeoutRef.current = null;
-    }
-    setDesktopMenu(menu);
-  }, []);
-
-  const handleDesktopBlur = React.useCallback(
-    (event: React.FocusEvent<HTMLDivElement>) => {
-      if (!event.currentTarget.contains(event.relatedTarget)) {
-        closeDesktopMenu();
-      }
-    },
-    [closeDesktopMenu]
-  );
 
   React.useEffect(() => {
-    return () => {
-      if (closeMenuTimeoutRef.current) {
-        clearTimeout(closeMenuTimeoutRef.current);
+    return clearCloseTimer;
+  }, [clearCloseTimer]);
+
+  const handlePointerEnter = (event: React.PointerEvent<HTMLDivElement>) => {
+    // Touch synthesises a pointer enter before the tap's click; ignoring it
+    // keeps the first tap opening the menu instead of toggling it shut.
+    if (event.pointerType === "touch") return;
+    clearCloseTimer();
+    setMenuState((current) =>
+      current.open === menuKey ? current : openMenu(current, menuKey, "hover")
+    );
+  };
+
+  const handlePointerLeave = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch") return;
+    clearCloseTimer();
+    closeTimerRef.current = setTimeout(() => {
+      closeTimerRef.current = null;
+      setMenuState((current) => {
+        // A click-opened menu stays put until it is clicked again, Escape is
+        // pressed, or focus leaves.
+        if (current.open === menuKey && current.openedBy === "click") {
+          return current;
+        }
+        return closeMenu(current, menuKey);
+      });
+    }, MENU_CLOSE_DELAY_MS);
+  };
+
+  const handleBlur = (event: React.FocusEvent<HTMLDivElement>) => {
+    if (event.currentTarget.contains(event.relatedTarget)) return;
+    clearCloseTimer();
+    setMenuState((current) => closeMenu(current, menuKey));
+  };
+
+  const handleClick = () => {
+    clearCloseTimer();
+    setMenuState((current) => toggleMenu(current, menuKey));
+  };
+
+  const handleFocus = (event: React.FocusEvent<HTMLButtonElement>) => {
+    const suppressed = suppressFocusOpenRef.current;
+    suppressFocusOpenRef.current = false;
+    if (
+      !shouldOpenOnFocus({
+        focusVisible: event.currentTarget.matches(":focus-visible"),
+        suppressed,
+      })
+    ) {
+      return;
+    }
+    clearCloseTimer();
+    setMenuState((current) =>
+      current.open === menuKey ? current : openMenu(current, menuKey, "focus")
+    );
+  };
+
+  React.useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      const trigger = triggerRef.current;
+      const wrapper = wrapperRef.current;
+      const active = document.activeElement;
+      const focusInside =
+        !!active && (active === trigger || !!wrapper?.contains(active));
+
+      setMenuState((current) => closeMenu(current, menuKey));
+
+      // Only pull focus back when it was in this menu. A hover-opened menu with
+      // focus elsewhere on the page just closes.
+      if (focusInside) {
+        suppressFocusOpenRef.current = true;
+        trigger?.focus();
       }
     };
-  }, []);
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      // Clear a suppression that no focus change consumed, so the trigger can
+      // never be left permanently refusing keyboard focus.
+      suppressFocusOpenRef.current = false;
+    };
+  }, [isOpen, menuKey, setMenuState]);
+
+  return (
+    <div
+      ref={wrapperRef}
+      className="relative"
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+      onBlur={handleBlur}
+    >
+      <button
+        ref={triggerRef}
+        type="button"
+        className={cn(navigationMenuTriggerStyle(), "bg-transparent")}
+        aria-expanded={isOpen}
+        aria-controls={panelId}
+        onClick={handleClick}
+        onFocus={handleFocus}
+      >
+        {label}
+      </button>
+      {isOpen ? (
+        <div
+          id={panelId}
+          className={cn(
+            "absolute left-0 top-full max-w-[calc(100vw-2rem)] pt-1.5",
+            panelWidthClass
+          )}
+        >
+          <div className="max-h-[calc(100vh-5rem)] overflow-y-auto rounded-md border bg-popover p-2 text-popover-foreground shadow">
+            <ul className="grid gap-1 md:grid-cols-2">{children}</ul>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function SiteHeader() {
+  const [open, setOpen] = React.useState(false);
+  const [menuState, setMenuState] = React.useState<MenuState<DesktopMenuKey>>({
+    open: null,
+    openedBy: null,
+  });
+  const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md">
@@ -129,70 +262,30 @@ export function SiteHeader() {
           >
             Home
           </Link>
-          <div
-            className="relative"
-            onMouseEnter={() => openDesktopMenu("capabilities")}
-            onMouseLeave={scheduleDesktopMenuClose}
-            onBlur={handleDesktopBlur}
-          >
-            <button
-              type="button"
-              className={cn(navigationMenuTriggerStyle(), "bg-transparent")}
-              aria-expanded={desktopMenu === "capabilities"}
-              aria-controls="desktop-menu-capabilities"
-              onFocus={() => openDesktopMenu("capabilities")}
-            >
-              Capabilities
-            </button>
-            {desktopMenu === "capabilities" ? (
-              <div
-                id="desktop-menu-capabilities"
-                className="absolute left-0 top-full w-[480px] pt-1.5"
-              >
-                <div className="rounded-md border bg-popover p-2 text-popover-foreground shadow">
-                  <ul className="grid gap-1 md:grid-cols-2">
-                    {capabilityNavigation.map((item) => (
-                      <DropdownListItem
-                        key={item.href}
-                        {...item}
-                      />
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ) : null}
-          </div>
 
-          <div
-            className="relative"
-            onMouseEnter={() => openDesktopMenu("company")}
-            onMouseLeave={scheduleDesktopMenuClose}
-            onBlur={handleDesktopBlur}
+          <DesktopMenu
+            menuKey="capabilities"
+            label="Capabilities"
+            panelWidthClass="w-[480px]"
+            menuState={menuState}
+            setMenuState={setMenuState}
           >
-            <button
-              type="button"
-              className={cn(navigationMenuTriggerStyle(), "bg-transparent")}
-              aria-expanded={desktopMenu === "company"}
-              aria-controls="desktop-menu-company"
-              onFocus={() => openDesktopMenu("company")}
-            >
-              Company
-            </button>
-            {desktopMenu === "company" ? (
-              <div
-                id="desktop-menu-company"
-                className="absolute left-0 top-full w-[440px] pt-1.5"
-              >
-                <div className="rounded-md border bg-popover p-2 text-popover-foreground shadow">
-                  <ul className="grid gap-1 md:grid-cols-2">
-                    {navigation.company.map((item) => (
-                      <DropdownListItem key={item.href} {...item} />
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ) : null}
-          </div>
+            {capabilityNavigation.map((item) => (
+              <DropdownListItem key={item.href} {...item} />
+            ))}
+          </DesktopMenu>
+
+          <DesktopMenu
+            menuKey="company"
+            label="Company"
+            panelWidthClass="w-[440px]"
+            menuState={menuState}
+            setMenuState={setMenuState}
+          >
+            {navigation.company.map((item) => (
+              <DropdownListItem key={item.href} {...item} />
+            ))}
+          </DesktopMenu>
 
           {navigation.primary.map((item) => (
             <Link
