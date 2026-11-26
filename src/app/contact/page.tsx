@@ -5,8 +5,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Container } from "@/components/container";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
+import { bsiMarkAlt, workshopCopy, workshopSpecs, workshops } from "@/data/claims";
 import { contact, emailLink, phoneLink } from "@/data/contact";
-import { site, workshops } from "@/data/site";
+import { site } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 
@@ -14,8 +15,7 @@ const estimatingEmail = emailLink(contact.email.estimating);
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact",
-  description:
-    "Talk to BMC Group about your project, three major workshops over 13 acres in Morwell, Victoria, with crews ready for sites across the state and beyond.",
+  description: workshopCopy.contactMeta,
   path: "/contact/",
 });
 
@@ -70,8 +70,8 @@ export default function ContactPage() {
           <SectionHeading
             index="01"
             eyebrow="Our locations"
-            title="Three major workshops. Thirteen acres. One postcode."
-            lead="Significant laydown capacity lets BMC prepare and transport items to site as required, on a controlled and managed delivery program."
+            title={workshopCopy.contactTitle}
+            lead={workshopCopy.contactLead}
           />
           <div className="mt-12 grid gap-4 md:grid-cols-3">
             {workshops.map((w) => (
@@ -99,7 +99,7 @@ export default function ContactPage() {
                     {w.address}
                   </p>
                   <div className="mt-4 flex gap-6 border-t border-border pt-4">
-                    {w.specs.map((s) => (
+                    {workshopSpecs(w).map((s) => (
                       <div key={s.label}>
                         <p className="font-display text-base font-semibold">{s.value}</p>
                         <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground">
@@ -187,7 +187,7 @@ export default function ContactPage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/assets/brand/partner-logos/bsi-mark-of-trust.png"
-            alt="BSI Mark of Trust — ISO 9001, ISO 14001, ISO 45001, AS/NZS 4801"
+            alt={bsiMarkAlt}
             width={3327}
             height={650}
             className="h-16 w-auto"

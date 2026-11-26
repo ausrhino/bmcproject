@@ -48,7 +48,7 @@ Premium static marketing website for BMC (a Monadelphous business) — a Morwell
 
 ## Content governance
 
-Before publishing, check `.docs/CONTENT-REVIEW.md` — several stats (99% on-time, $10k fabrication threshold, apprentice counts) and all contact details (phone/email/ABN/licence) are placeholders pending client approval. The 2013 brand guideline is valid for **colours only** — do not reuse its messaging or old logo rules.
+Before publishing, check `.docs/CONTENT-REVIEW.md` — several stats ($10k fabrication threshold, apprentice counts) and all contact details (phone/email/ABN/licence) are placeholders pending client approval. The 2013 brand guideline is valid for **colours only** — do not reuse its messaging or old logo rules.
 
 ## Agent skills
 

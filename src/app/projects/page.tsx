@@ -4,6 +4,7 @@ import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
 import { ProjectGallery } from "@/components/project-gallery";
 import { SectionHeading } from "@/components/section-heading";
+import { yearsDelivering } from "@/data/claims";
 import { projects } from "@/data/projects";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
@@ -21,7 +22,7 @@ export default function ProjectsPage() {
       <PageHero
         eyebrow="Our experience"
         title="A track record measured in decades, not deliverables"
-        lead="Having delivered exceptional results for more than 20 years, BMC Group has earned a reputation for delivering technically complex projects to the highest safety and quality standards."
+        lead={`Having delivered exceptional results for more than ${yearsDelivering.count} years, BMC Group has earned a reputation for delivering technically complex projects to the highest safety and quality standards.`}
         image="/assets/images/projects/bmc-group-project-loy-yang-a-electrical-services.webp"
       />
 

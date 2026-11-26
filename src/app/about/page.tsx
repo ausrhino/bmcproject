@@ -9,14 +9,20 @@ import { Eyebrow } from "@/components/eyebrow";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
+import {
+  certificationList,
+  established,
+  headcount,
+  monadelphous,
+  yearsDelivering,
+} from "@/data/claims";
 import { guidingPrinciples, site, values } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Who We Are",
-  description:
-    "BMC Group is a maintenance and construction services contractor delivering positive project outcomes across Victoria for more than 20 years.",
+  description: `BMC Group is a maintenance and construction services contractor delivering positive project outcomes across Victoria for more than ${yearsDelivering.count} years.`,
   path: "/about/",
 });
 
@@ -25,8 +31,8 @@ export default function AboutPage() {
     <main id={mainContentId}>
       <PageHero
         eyebrow="Who we are"
-        title="Twenty years of positive project outcomes"
-        lead="BMC Group is a maintenance and construction services contractor that has successfully delivered across Victoria for more than 20 years — with the personnel, knowledge, experience, facilities and equipment to execute projects from the ground up."
+        title={`More than ${yearsDelivering.count} years of positive project outcomes`}
+        lead={`BMC Group is a maintenance and construction services contractor that has successfully delivered across Victoria for more than ${yearsDelivering.count} years — with the personnel, knowledge, experience, facilities and equipment to execute projects from the ground up.`}
         image="/assets/images/general/bmc-group-team-group-photo.webp"
       />
 
@@ -97,12 +103,12 @@ export default function AboutPage() {
               A wholly owned subsidiary of the Monadelphous Group
             </h2>
             <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
-              For over 50 years, Monadelphous has been trusted to deliver
-              engineering construction, maintenance and industrial services to
-              leading companies in the resources, energy and infrastructure
-              sectors across Australia and overseas — with engineers,
-              tradespeople and problem-solvers who construct and maintain
-              critical assets across all stages of the asset lifecycle.
+              For over {monadelphous.years} years, Monadelphous has been trusted to
+              deliver engineering construction, maintenance and industrial
+              services to leading companies in the resources, energy and
+              infrastructure sectors across Australia and overseas — with
+              engineers, tradespeople and problem-solvers who construct and
+              maintain critical assets across all stages of the asset lifecycle.
             </p>
             <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
               BMC remains locally based and strongly connected to the Latrobe
@@ -131,18 +137,16 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border">
-            <div className="bg-card p-7">
-              <Stat value="50+" label="Years of Monadelphous" size="lg" />
-            </div>
-            <div className="bg-card p-7">
-              <Stat value="9,000+" label="People incl. subcontractors" size="lg" />
-            </div>
-            <div className="bg-card p-7">
-              <Stat value="2003" label="BMC established" size="lg" />
-            </div>
-            <div className="bg-card p-7">
-              <Stat value="140+" label="BMC local employees" size="lg" />
-            </div>
+            {[
+              { value: monadelphous.yearsDisplay, label: "Years of Monadelphous" },
+              { value: monadelphous.peopleDisplay, label: "People incl. subcontractors" },
+              { value: established.display, label: "BMC established" },
+              { value: headcount.display, label: `BMC ${headcount.label}` },
+            ].map((stat) => (
+              <div key={stat.label} className="bg-card p-7">
+                <Stat value={stat.value} label={stat.label} size="lg" />
+              </div>
+            ))}
           </div>
         </Container>
       </section>
@@ -159,7 +163,7 @@ export default function AboutPage() {
             {
               href: "/how-we-work/",
               title: "How we work",
-              copy: "Safety as culture, ISO-backed quality and systems that integrate with yours.",
+              copy: `Safety as culture, ${certificationList} certification and systems that integrate with yours.`,
             },
           ].map((item) => (
             <Link key={item.href} href={item.href} className="group">

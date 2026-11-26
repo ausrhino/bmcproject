@@ -26,7 +26,18 @@ import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
 import { TestimonialCard } from "@/components/testimonial-card";
 import { capabilities } from "@/data/capabilities";
-import { howWeWork, markets, site, stats, testimonials } from "@/data/site";
+import {
+  apprentices,
+  audits,
+  buildProofBar,
+  impactStats,
+  monadelphous,
+  snapshotStats,
+  workshopCopy,
+  workshopFacts,
+  yearsDelivering,
+} from "@/data/claims";
+import { howWeWork, markets, site, testimonials } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 
@@ -47,13 +58,7 @@ const bentoSpans = [
   "md:col-span-2", // Fleet — wide with image
 ];
 
-const animatedProofBarLabels = new Set([
-  "Years delivering",
-  "Local employees",
-  "On-time delivery",
-  "Acres of workshops",
-  "Welding procedures",
-]);
+const proofBar = buildProofBar();
 
 export const metadata: Metadata = buildPageMetadata({
   description: site.description,
@@ -101,8 +106,9 @@ export default function Home() {
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
             BMC Group delivers specialist civil, structural, mechanical and HV
             electrical expertise from Morwell, Victoria, combining local
-            knowledge, responsive delivery and 20+ years&rsquo; experience with
-            the backing of a leading national engineering company.
+            knowledge, responsive delivery and {yearsDelivering.display} years&rsquo;
+            experience with the backing of a leading national engineering
+            company.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button
@@ -137,19 +143,12 @@ export default function Home() {
             <p className="border-b border-border px-6 py-3 font-mono text-[0.65rem] uppercase tracking-[0.28em] text-muted-foreground">
               Delivery snapshot
             </p>
-            <div className="grid grid-cols-2 divide-border sm:grid-cols-4 sm:divide-x">
-              <div className="px-6 py-5">
-                <Stat value="99%" label="On-time delivery" />
-              </div>
-              <div className="px-6 py-5">
-                <Stat value="140+" label="Local employees" />
-              </div>
-              <div className="px-6 py-5">
-                <Stat value="3" label="Morwell workshops" />
-              </div>
-              <div className="px-6 py-5">
-                <Stat value="ISO 9001" label="Quality assured" />
-              </div>
+            <div className="grid grid-cols-1 divide-border sm:grid-cols-3 sm:divide-x">
+              {snapshotStats.map((s) => (
+                <div key={s.label} className="px-6 py-5">
+                  <Stat value={s.value} label={s.label} />
+                </div>
+              ))}
             </div>
           </div>
         </Container>
@@ -158,10 +157,10 @@ export default function Home() {
       {/* ============ PROOF BAR ============ */}
       <section className="border-b border-border bg-card">
         <Container>
-          <div className="grid grid-cols-2 divide-border sm:grid-cols-3 md:grid-cols-6 md:divide-x">
-            {stats.proofBar.map((s) => (
+          <div className="grid grid-cols-1 divide-border sm:grid-cols-3 sm:divide-x">
+            {proofBar.map((s) => (
               <div key={s.label} className="px-4 py-8 text-center md:px-6">
-                {animatedProofBarLabels.has(s.label) ? (
+                {s.animate ? (
                   <AnimatedStat
                     value={s.value}
                     label={s.label}
@@ -252,8 +251,9 @@ export default function Home() {
                       The Safe Way is the Only Way
                     </h3>
                     <p className="mt-2 text-xs leading-relaxed opacity-80">
-                      Nine golden safety rules, independent audits three to four
-                      times a year, and a culture where people must be kept safe.
+                      Nine golden safety rules, independent audits{" "}
+                      {audits.perYearWords}, and a culture where people must be
+                      kept safe.
                     </p>
                   </div>
                   <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] transition-all duration-300 ease-in-out group-hover:gap-3">
@@ -273,18 +273,16 @@ export default function Home() {
                     <div>
                       <Warehouse className="size-7 text-highlight" />
                       <h3 className="mt-4 font-display text-xl font-semibold tracking-tight">
-                        13 acres of workshop capacity in Morwell
+                        {workshopCopy.heading}
                       </h3>
                       <p className="mt-2.5 max-w-md text-sm leading-relaxed text-muted-foreground">
-                        Three major workshops with significant laydown capacity, 
-                        prepare, fabricate and stage offsite, then deliver to
-                        site on a controlled program.
+                        {workshopCopy.cardBody}
                       </p>
                     </div>
                   </div>
                   <div className="relative mt-6 flex flex-wrap gap-x-8 gap-y-3">
-                    <Stat value="6,900m²" label="Workshop floor" />
-                    <Stat value="14,000m²" label="Hardstand & laydown" />
+                    <Stat value={workshopFacts.undercoverArea} label="Workshop floor" />
+                    <Stat value={workshopFacts.hardstandArea} label="Hardstand & laydown" />
                   </div>
                 </CardContent>
               </Card>
@@ -397,9 +395,9 @@ export default function Home() {
               <p className="mt-6 max-w-lg leading-relaxed text-muted-foreground">
                 BMC remains locally based and strongly connected to the Latrobe
                 Valley, with the added backing, systems and resources of the
-                Monadelphous Group, trusted for over 50 years to deliver
-                engineering construction, maintenance and industrial services
-                across Australia and overseas.
+                Monadelphous Group, trusted for over {monadelphous.years} years to
+                deliver engineering construction, maintenance and industrial
+                services across Australia and overseas.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-6">
                 <a
@@ -429,8 +427,8 @@ export default function Home() {
                 </Button>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border">
-              {stats.impact.map((s) => (
+            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3">
+              {impactStats.map((s) => (
                 <div key={s.label} className="bg-card p-7">
                   <Stat value={s.value} label={s.label} size="lg" />
                 </div>
@@ -469,8 +467,9 @@ export default function Home() {
                 Part of the community, not just located in it
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Local employment, 16 apprentices, sporting club sponsorships and
-                support for youth organisations across Morwell and Gippsland.
+                Local employment, {apprentices.current} apprentices, sporting club
+                sponsorships and support for youth organisations across Morwell
+                and Gippsland.
               </p>
               <span className="mt-7 inline-flex h-10 items-center justify-center gap-2 rounded-md border border-input bg-background px-6 text-sm font-medium transition-all duration-300 ease-in-out group-hover:border-primary/50">
                 Our community

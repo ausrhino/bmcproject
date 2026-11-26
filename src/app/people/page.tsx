@@ -8,6 +8,7 @@ import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
+import { apprentices, headcount, yearsDelivering } from "@/data/claims";
 import { people } from "@/data/people";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
@@ -41,10 +42,10 @@ export default function PeoplePage() {
         <Container>
           <div className="grid grid-cols-2 divide-border md:grid-cols-4 md:divide-x">
             {[
-              { value: "140+", label: "Local employees" },
-              { value: "16", label: "Apprentices today" },
-              { value: "3–4", label: "New apprentices each year" },
-              { value: "20+", label: "Years of local delivery" },
+              { value: headcount.display, label: `Local ${headcount.label}` },
+              { value: String(apprentices.current), label: "Apprentices today" },
+              { value: apprentices.intakePerYear, label: "New apprentices each year" },
+              { value: yearsDelivering.display, label: "Years of local delivery" },
             ].map((s) => (
               <div key={s.label} className="px-4 py-8 text-center md:px-6">
                 <Stat value={s.value} label={s.label} className="mx-auto" />

@@ -8,6 +8,7 @@ import { Eyebrow } from "@/components/eyebrow";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
+import { apprentices, headcount, monadelphous, workshopCopy } from "@/data/claims";
 import { contact, emailLink } from "@/data/contact";
 import { values } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -35,10 +36,10 @@ export default function CareersPage() {
         <Container>
           <div className="grid grid-cols-2 divide-border md:grid-cols-4 md:divide-x">
             {[
-              { value: "140+", label: "Local teammates" },
-              { value: "16", label: "Apprentices right now" },
-              { value: "3–4", label: "Apprentice intakes / year" },
-              { value: "9,000+", label: "Monadelphous Group network" },
+              { value: headcount.display, label: `Local ${headcount.label}` },
+              { value: String(apprentices.current), label: "Apprentices right now" },
+              { value: apprentices.intakePerYear, label: "Apprentice intakes / year" },
+              { value: monadelphous.peopleDisplay, label: "Monadelphous Group network" },
             ].map((s) => (
               <div key={s.label} className="px-4 py-8 text-center md:px-6">
                 <Stat value={s.value} label={s.label} className="mx-auto" />
@@ -56,10 +57,10 @@ export default function CareersPage() {
               index="01"
               eyebrow="Apprenticeships"
               title="Start your trade where trades are respected"
-              lead="BMC reinvests in its workforce through apprenticeships and training — 16 apprentices across the business today, with three to four new apprentices taken on each year."
+              lead={`BMC reinvests in its workforce through apprenticeships and training — ${apprentices.current} apprentices across the business today, with ${apprentices.intakeWords} new apprentices taken on each year.`}
             />
             <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-              You&rsquo;ll learn across three Morwell workshops and live sites,
+              You&rsquo;ll learn across {workshopCopy.count} and live sites,
               alongside tradespeople with decades of experience — in a business
               with excellent staff retention and a genuine learning culture.
             </p>

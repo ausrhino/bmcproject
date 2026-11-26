@@ -128,9 +128,9 @@ export const capabilities: Capability[] = [
     name: "Fleet Servicing",
     shortName: "Fleet",
     index: "04",
-    tagline: "Twenty years servicing heavy fleet, now available to your equipment.",
+    tagline: "Two decades servicing heavy fleet, now available to your equipment.",
     intro:
-      "With 20 years' experience servicing our internal equipment fleet — including an extensive range of heavy equipment and light vehicles — BMC Group is well equipped with a team of experienced mechanics ready to service your fleet from our Morwell service centre or on site.",
+      "With two decades' experience servicing our internal equipment fleet — including an extensive range of heavy equipment and light vehicles — BMC Group is well equipped with a team of experienced mechanics ready to service your fleet from our Morwell service centre or on site.",
     outcome:
       "Customers get their fleet back in service faster, with diagnostics, breakdown response and structural repairs handled by one local team.",
     services: [

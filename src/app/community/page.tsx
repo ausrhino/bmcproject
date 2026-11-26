@@ -14,6 +14,7 @@ import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
+import { apprentices } from "@/data/claims";
 import { communityRelationships, communitySponsorship } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
@@ -123,7 +124,7 @@ export default function CommunityPage() {
               {
                 icon: HeartHandshake,
                 title: "Local investment",
-                copy: "16 apprentices across the business and 3–4 taken on each year — building future skills for the Latrobe Valley and Morwell area.",
+                copy: `${apprentices.current} apprentices across the business and ${apprentices.intakePerYear} taken on each year — building future skills for the Latrobe Valley and Morwell area.`,
               },
             ].map((item) => (
               <Card

@@ -14,14 +14,21 @@ import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
+import {
+  audits,
+  certificationCodes,
+  certificationList,
+  certificationStandardList,
+  monadelphous,
+  weldingProcedures,
+} from "@/data/claims";
 import { howWeWork } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "How We Work",
-  description:
-    "Safety driven through culture and process, ISO-backed quality, systems integration and continuous improvement — how BMC Group delivers reliably.",
+  description: `Safety driven through culture and process, ${certificationList} certification, systems integration and continuous improvement — how BMC Group delivers reliably.`,
   path: "/how-we-work/",
 });
 
@@ -44,7 +51,7 @@ const safetyPillars = [
   {
     icon: ClipboardCheck,
     title: "Independent auditing",
-    copy: "Safety systems independently audited three to four times per year.",
+    copy: `Safety systems independently audited ${audits.perYearWords}.`,
   },
 ];
 
@@ -95,7 +102,7 @@ export default function HowWeWorkPage() {
               index="02"
               eyebrow="Quality & welding"
               title="ISO-assured quality, proven under the hardest conditions"
-              lead="BMC is an ISO 9001:2015 quality assured organisation with a robust quality framework across 2,100+ welding procedures and processes — backed by 50+ years of Monadelphous industry best practice."
+              lead={`BMC is certified to ${certificationStandardList}, with a robust framework across ${weldingProcedures.display} welding procedures and processes — backed by ${monadelphous.yearsDisplay} years of Monadelphous industry best practice.`}
             />
             <ul className="mt-8 space-y-4">
               {[
@@ -125,13 +132,13 @@ export default function HowWeWorkPage() {
           </div>
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border">
             <div className="bg-background p-7">
-              <Stat value="ISO 9001" label="Quality assured" size="lg" />
+              <Stat value="ISO" label={certificationCodes} size="lg" />
             </div>
             <div className="bg-background p-7">
-              <Stat value="2,100+" label="Welding procedures" size="lg" />
+              <Stat value={weldingProcedures.display} label="Welding procedures" size="lg" />
             </div>
             <div className="bg-background p-7">
-              <Stat value="3–4×" label="Independent audits / year" size="lg" />
+              <Stat value={audits.display} label="Independent audits / year" size="lg" />
             </div>
             <div className="bg-background p-7">
               <Stat value="24/7" label="Electrical response" size="lg" />

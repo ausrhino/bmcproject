@@ -8,19 +8,21 @@ code, the file is noted — most content is centralised in `src/data/`.
 
 | # | Claim | Where used | Source | Status |
 |---|-------|-----------|--------|--------|
-| 1 | **99% on-time delivery** | Landing hero snapshot, proof bar, impact stats (`src/data/site.ts`) | Meeting notes (Improvments.md) — "subject to approval and evidence" | ⚠️ Needs approval |
+| 1 | **99% on-time delivery** | Removed from the landing snapshot, proof bar and impact stats | Client withdrew it as unverifiable | ✅ Removed |
 | 2 | **16 apprentices / 3–4 per year** | Landing community teaser, /people, /careers, /community | Meeting notes | ⚠️ Confirm current numbers |
 | 3 | **Excellent staff retention** wording | /people, /careers | Meeting notes | ⚠️ Confirm comfortable publishing |
 | 4 | **Fabrication from ~$10,000** | NOT currently published (kept out per Improvments.md caution); SMP page says "from $10k works" in tagline | PromptAssistance.md §8 | ⚠️ Approve or reword SMP tagline (`src/data/capabilities.ts`) |
 | 5 | **Data centre positioning** | Landing markets strip closing paragraph | PromptAssistance.md §10 (deliberately soft wording) | ⚠️ Review tone |
+| 6 | **180+ people** | Landing snapshot and impact stats, /about, /careers, /people | Decision register — client adjusted headcount | ✅ Approved; always labelled "people" |
+| 7 | **Workshop facts: three workshops, 13-acre site, 6,900 m² undercover, 14,000 m² hardstand** | Landing workshop card, /contact, "How we work" step 03 | Supplied site records | ✅ Stored once in `src/data/claims.ts`; acreage and floor area kept separate |
 
 ## Accreditation checks
 
 | # | Item | Where used | Notes |
 |---|------|-----------|-------|
-| 6 | **ISO 9001:2015** | /how-we-work, footer BSI stamp | Confirmed in capability statement ✅ |
-| 7 | **ISO 14003 vs ISO 14001** | Not published | Meeting raised "ISO 14003" — almost certainly ISO 14001. BSI stamp image shows 4801/9001/14001/45001. Verify certificate scope before claiming beyond 9001. |
-| 8 | **BSI mark usage** | Footer, /contact | Confirm BMC (vs Monadelphous) is licensed to display this mark |
+| 8 | **ISO 9001:2015, ISO 14001, ISO 45001** | /how-we-work, footer and /contact BSI stamp, ISO tile | ✅ All three are named together wherever certification is claimed, from the claim set |
+| 9 | **ISO 14003 vs ISO 14001** | Resolved — ISO 14001 is the standard in the claim set | ✅ The BSI stamp and certificate scope use 14001 |
+| 10 | **BSI mark usage** | Footer, /contact | Confirm BMC (vs Monadelphous) is licensed to display this mark |
 
 ## Placeholders that MUST be replaced
 

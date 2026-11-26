@@ -80,7 +80,8 @@ It also generates:
 
 Most of the site content is stored in `src/data/` and imported into the pages:
 
-- `src/data/site.ts` - global site copy, navigation, stats, values, markets, and community content
+- `src/data/claims.ts` - the single source of approved figures, certifications and workshop facts
+- `src/data/site.ts` - global site copy, navigation, values, markets, and community content
 - `src/data/capabilities.ts` - capability page content and gallery assets
 - `src/data/people.ts` - team and leadership profiles
 - `src/data/projects.ts` - project listings and case-study content

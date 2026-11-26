@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Linkedin } from "lucide-react";
 import { Container } from "@/components/container";
 import { Separator } from "@/components/ui/separator";
+import { bsiMarkAlt } from "@/data/claims";
 import { contact, emailLink, formatAbn, phoneLink } from "@/data/contact";
 import { navigation, site } from "@/data/site";
 
@@ -120,7 +121,7 @@ export function SiteFooter() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/brand/partner-logos/bsi-mark-of-trust.png"
-              alt="BSI Mark of Trust — ISO 9001, ISO 14001, ISO 45001, AS/NZS 4801"
+              alt={bsiMarkAlt}
               width={3327}
               height={650}
               className="h-14 w-auto shrink-0 rounded-sm bg-foreground p-1.5"

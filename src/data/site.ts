@@ -7,6 +7,7 @@ import {
   FaThumbsUp,
 } from "react-icons/fa6";
 import { imageAsset } from "@/data/image-assets";
+import { workshopCopy } from "@/data/claims";
 
 /**
  * Central site content. Items marked [REVIEW] are placeholders or claims
@@ -60,24 +61,6 @@ export const navigation = {
   primary: [
     { title: "Projects", href: "/projects/" },
     { title: "Careers", href: "/careers/" },
-  ],
-};
-
-/** Proof bar + impact stats. */
-export const stats = {
-  proofBar: [
-    { value: "2003", label: "Established" },
-    { value: "20+", label: "Years delivering" },
-    { value: "140+", label: "Local employees" },
-    { value: "99%", label: "On-time delivery" }, // [REVIEW]
-    { value: "13", label: "Acres of workshops" },
-    { value: "2,100+", label: "Welding procedures" },
-  ],
-  impact: [
-    { value: "99%", label: "of works delivered on targeted timelines" }, // [REVIEW]
-    { value: "140+", label: "people employed in the Latrobe Valley" },
-    { value: "16", label: "apprentices building local skills" }, // [REVIEW]
-    { value: "9,000+", label: "people across the Monadelphous Group" },
   ],
 };
 
@@ -201,7 +184,7 @@ export const howWeWork = [
   {
     step: "03",
     title: "Prepare in our workshops",
-    copy: "Where possible, work is fabricated and staged across 13 acres of Morwell workshop capacity, reducing site risk and interfaces.",
+    copy: `Where possible, work is fabricated and staged across ${workshopCopy.capacity}, reducing site risk and interfaces.`,
   },
   {
     step: "04",
@@ -212,45 +195,6 @@ export const howWeWork = [
     step: "05",
     title: "Improve every time",
     copy: "Lessons learned feed back into our procedures, tools and training, so every delivery is sharper than the last.",
-  },
-];
-
-export const workshops = [
-  {
-    name: "Electrical Workshop & Branch Office",
-    address: "6 Minchington Road, Morwell VIC 3840",
-    specs: [
-      { label: "Workshop", value: "1,800m²" },
-      { label: "Hardstand", value: "8,000m²" },
-    ],
-    image: imageAsset(
-      "/assets/images/locations/bmc-group-electrical-workshop-and-branch-office.webp",
-      1234,
-      908,
-    ),
-  },
-  {
-    name: "Fabrication & Mechanical Workshop",
-    address: "5 McQuade Street, Morwell VIC 3840",
-    specs: [
-      { label: "Workshop", value: "3,100m²" },
-      { label: "Laydown", value: "6,000m²" },
-    ],
-    image: imageAsset(
-      "/assets/images/locations/bmc-group-fabrication-and-mechanical-workshop.webp",
-      3072,
-      2304,
-    ),
-  },
-  {
-    name: "Fitting & Machining Workshop",
-    address: "6A McQuade Street, Morwell VIC 3840",
-    specs: [{ label: "Workshop", value: "2,000m²" }],
-    image: imageAsset(
-      "/assets/images/locations/bmc-group-machining-and-fitting-workshop.webp",
-      7898,
-      5268,
-    ),
   },
 ];
 
