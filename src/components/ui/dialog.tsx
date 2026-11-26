@@ -59,7 +59,7 @@ function DialogContent({
       >
         {children}
         {showCloseButton ? (
-          <DialogPrimitive.Close className="absolute top-3 right-3 inline-flex size-10 items-center justify-center rounded-full border border-border bg-card/60 text-muted-foreground transition-all duration-300 ease-in-out hover:bg-accent hover:text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring/40">
+          <DialogPrimitive.Close className="absolute top-3 right-3 inline-flex size-10 items-center justify-center rounded-full border border-border bg-card/60 text-muted-foreground outline-none transition-all duration-300 ease-in-out hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
             <XIcon className="size-4" />
             <span className="sr-only">Close</span>
           </DialogPrimitive.Close>

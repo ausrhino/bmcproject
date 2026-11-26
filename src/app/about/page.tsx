@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { ActionLink, LinkArrow } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
 import { Eyebrow } from "@/components/eyebrow";
@@ -124,16 +122,14 @@ export default function AboutPage() {
                 height={131}
                 className="h-8 w-auto"
               />
-              <Button
-                asChild
-                variant="outline"
-                className="transition-all duration-300 ease-in-out"
+              <ActionLink
+                href={site.monadelphousUrl}
+                variant="secondary"
+                arrow
+                newTab
               >
-                <a href={site.monadelphousUrl} target="_blank" rel="noopener">
-                  monadelphous.com.au
-                  <ArrowUpRight />
-                </a>
-              </Button>
+                monadelphous.com.au
+              </ActionLink>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border">
@@ -166,7 +162,7 @@ export default function AboutPage() {
               copy: `Safety as culture, ${certificationList} certification and systems that integrate with yours.`,
             },
           ].map((item) => (
-            <Link key={item.href} href={item.href} className="group">
+            <ActionLink key={item.href} href={item.href} variant="card">
               <Card className="h-full border-border transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5">
                 <CardContent className="flex items-center justify-between gap-6">
                   <div>
@@ -177,10 +173,10 @@ export default function AboutPage() {
                       {item.copy}
                     </p>
                   </div>
-                  <ArrowRight className="size-5 shrink-0 text-link transition-all duration-300 ease-in-out group-hover:translate-x-1.5" />
+                  <LinkArrow className="shrink-0 text-xl text-link" />
                 </CardContent>
               </Card>
-            </Link>
+            </ActionLink>
           ))}
         </Container>
       </section>

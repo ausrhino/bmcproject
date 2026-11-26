@@ -1,9 +1,9 @@
-import Link from "next/link";
-import { ArrowLeft, ArrowRight, Compass, FolderKanban, HardHat, Phone } from "lucide-react";
+import { FolderKanban, HardHat, Phone } from "lucide-react";
 import { Container } from "@/components/container";
-import { Button } from "@/components/ui/button";
+import { ActionLink, LinkArrow, linkVariants } from "@/components/ui/link";
 import { capabilityNavigation } from "@/data/capabilities";
 import { navigation, site } from "@/data/site";
+import { cn } from "@/lib/utils";
 
 const recoveryLinks = [
   {
@@ -75,18 +75,12 @@ export default function NotFound() {
                 workstreams across {site.name}.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
-                <Button asChild size="lg">
-                  <Link href="/">
-                    Return home
-                    <ArrowLeft />
-                  </Link>
-                </Button>
-                <Button asChild size="lg" variant="ghost">
-                  <Link href="/contact/">
-                    Speak to the team
-                    <ArrowRight />
-                  </Link>
-                </Button>
+                <ActionLink href="/" variant="primary" size="lg" arrow>
+                  Return home
+                </ActionLink>
+                <ActionLink href="/contact/" variant="secondary" size="lg" arrow>
+                  Speak to the team
+                </ActionLink>
               </div>
             </div>
 
@@ -114,10 +108,11 @@ export default function NotFound() {
               </div>
               <div className="grid gap-px bg-border">
                 {recoveryLinks.map(({ title, href, copy, icon: Icon }) => (
-                  <Link
+                  <ActionLink
                     key={href}
                     href={href}
-                    className="group bg-card px-6 py-5 transition-all duration-300 ease-in-out hover:bg-accent"
+                    variant="card"
+                    className="rounded-none bg-card px-6 py-5 hover:bg-accent"
                   >
                     <div className="flex items-start gap-4">
                       <div className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
@@ -130,13 +125,18 @@ export default function NotFound() {
                         <p className="mt-2 text-sm text-muted-foreground">
                           {copy}
                         </p>
-                        <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-link transition-all duration-300 ease-in-out group-hover:gap-3">
+                        <span
+                          className={cn(
+                            linkVariants({ variant: "text" }),
+                            "mt-4 group-hover:underline",
+                          )}
+                        >
                           Open page
-                          <ArrowRight className="size-3.5" />
-                        </p>
+                          <LinkArrow />
+                        </span>
                       </div>
                     </div>
-                  </Link>
+                  </ActionLink>
                 ))}
               </div>
             </div>
@@ -157,10 +157,11 @@ export default function NotFound() {
             </div>
             <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
               {commonDestinations.map((item) => (
-                <Link
+                <ActionLink
                   key={item.href}
                   href={item.href}
-                  className="group flex items-center justify-between bg-background px-5 py-4 transition-all duration-300 ease-in-out hover:bg-accent"
+                  variant="card"
+                  className="flex items-center justify-between rounded-none bg-background px-5 py-4 hover:bg-accent"
                 >
                   <div>
                     <p className="text-base font-semibold tracking-tight">
@@ -172,8 +173,8 @@ export default function NotFound() {
                       </p>
                     ) : null}
                   </div>
-                  <Compass className="size-4 shrink-0 text-link transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
-                </Link>
+                  <LinkArrow className="shrink-0 text-lg text-link" />
+                </ActionLink>
               ))}
             </div>
           </div>

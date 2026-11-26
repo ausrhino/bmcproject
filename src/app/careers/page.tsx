@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight, GraduationCap, Linkedin, Mail } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { GraduationCap, Linkedin, Mail } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { ActionLink } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { Eyebrow } from "@/components/eyebrow";
 import { PageHero } from "@/components/page-hero";
@@ -65,26 +64,22 @@ export default function CareersPage() {
               with excellent staff retention and a genuine learning culture.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button
-                asChild
-                className="transition-all duration-300 ease-in-out hover:opacity-90"
+              <ActionLink
+                href={emailLink(contact.email.estimating, { subject: "Careers at BMC" }).href}
+                variant="primary"
               >
-                <a href={emailLink(contact.email.estimating, { subject: "Careers at BMC" }).href}>
-                  <Mail />
-                  Register your interest
-                </a>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="transition-all duration-300 ease-in-out"
+                <Mail aria-hidden />
+                Register your interest
+              </ActionLink>
+              <ActionLink
+                href={contact.linkedin}
+                variant="secondary"
+                arrow
+                newTab
               >
-                <a href={contact.linkedin} target="_blank" rel="noopener">
-                  <Linkedin />
-                  Follow us on LinkedIn
-                  <ArrowUpRight />
-                </a>
-              </Button>
+                <Linkedin aria-hidden />
+                Follow us on LinkedIn
+              </ActionLink>
             </div>
           </div>
           <Card className="border-border">
@@ -133,16 +128,9 @@ export default function CareersPage() {
               problem-solvers who want to build a career in the Latrobe Valley.
             </p>
           </div>
-          <Button
-            asChild
-            size="lg"
-            className="shrink-0 transition-all duration-300 ease-in-out hover:opacity-90"
-          >
-            <Link href="/contact/">
-              Get in touch
-              <ArrowRight />
-            </Link>
-          </Button>
+          <ActionLink href="/contact/" variant="primary" size="lg" arrow className="shrink-0">
+            Get in touch
+          </ActionLink>
         </Container>
       </section>
     </main>

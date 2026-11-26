@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Linkedin, Mail, MapPin, Phone, Wrench } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Linkedin, Mail, MapPin, Phone, Wrench } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { ActionLink } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
@@ -28,39 +28,24 @@ export default function ContactPage() {
         lead="Whether it's an urgent breakdown, a shutdown scope or a multi-year program, start the conversation and we'll bring the right people."
       >
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button
-            asChild
+          <ActionLink href={estimatingEmail.href} variant="primary" size="lg">
+            <Mail aria-hidden />
+            {estimatingEmail.label}
+          </ActionLink>
+          <ActionLink href={phoneLink.href} variant="secondary" size="lg">
+            <Phone aria-hidden />
+            {phoneLink.label}
+          </ActionLink>
+          <ActionLink
+            href={contact.linkedin}
+            variant="secondary"
             size="lg"
-            className="transition-all duration-300 ease-in-out hover:opacity-90"
+            arrow
+            newTab
           >
-            <a href={estimatingEmail.href}>
-              <Mail />
-              {estimatingEmail.label}
-            </a>
-          </Button>
-          <Button
-            asChild
-            size="lg"
-            variant="outline"
-            className="transition-all duration-300 ease-in-out"
-          >
-            <a href={phoneLink.href}>
-              <Phone />
-              {phoneLink.label}
-            </a>
-          </Button>
-          <Button
-            asChild
-            size="lg"
-            variant="ghost"
-            className="transition-all duration-300 ease-in-out"
-          >
-            <a href={contact.linkedin} target="_blank" rel="noopener">
-              <Linkedin />
-              LinkedIn
-              <ArrowUpRight />
-            </a>
-          </Button>
+            <Linkedin aria-hidden />
+            LinkedIn
+          </ActionLink>
         </div>
       </PageHero>
 
@@ -129,18 +114,15 @@ export default function ContactPage() {
                   </p>
                 </div>
               </div>
-              <Button
-                asChild
-                className="shrink-0 transition-all duration-300 ease-in-out hover:opacity-90"
+              <ActionLink
+                href={
+                  emailLink(contact.email.estimating, { subject: "Fleet servicing enquiry" }).href
+                }
+                variant="primary"
+                className="shrink-0"
               >
-                <a
-                  href={
-                    emailLink(contact.email.estimating, { subject: "Fleet servicing enquiry" }).href
-                  }
-                >
-                  Enquire now
-                </a>
-              </Button>
+                Enquire now
+              </ActionLink>
             </CardContent>
           </Card>
         </Container>
@@ -156,16 +138,15 @@ export default function ContactPage() {
               title="Backed by a network across Australia and beyond"
               lead="Monadelphous operates major offices in Perth and Brisbane with regional facilities across Australia — including BMC's workshops in Morwell — plus overseas operations in China, Mongolia, Papua New Guinea, Vietnam and the Philippines."
             />
-            <Button
-              asChild
-              variant="outline"
-              className="mt-7 transition-all duration-300 ease-in-out"
+            <ActionLink
+              href={site.monadelphousUrl}
+              variant="secondary"
+              arrow
+              newTab
+              className="mt-7"
             >
-              <a href={site.monadelphousUrl} target="_blank" rel="noopener">
-                Visit monadelphous.com.au
-                <ArrowUpRight />
-              </a>
-            </Button>
+              Visit monadelphous.com.au
+            </ActionLink>
           </div>
           <div className="overflow-hidden rounded-lg border border-border bg-background p-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -192,16 +173,15 @@ export default function ContactPage() {
             height={650}
             className="h-16 w-auto"
           />
-          <Button
-            asChild
-            variant="outline"
-            className="transition-all duration-300 ease-in-out"
+          <ActionLink
+            href={site.capabilityStatement}
+            variant="secondary"
+            arrow
+            newTab
+            fileType="PDF"
           >
-            <a href={site.capabilityStatement} target="_blank" rel="noopener">
-              Download capability statement (PDF)
-              <ArrowUpRight />
-            </a>
-          </Button>
+            Download capability statement
+          </ActionLink>
         </Container>
       </section>
     </main>

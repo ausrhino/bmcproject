@@ -34,7 +34,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                   <DialogTrigger asChild>
                     <button
                       type="button"
-                      className="absolute inset-0 z-10 cursor-zoom-in focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-card"
+                      className="absolute inset-0 z-10 cursor-zoom-in rounded-md outline-none transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
                       aria-label={`Open image for ${label}`}
                     >
                       <span className="sr-only">{`Open image for ${label}`}</span>

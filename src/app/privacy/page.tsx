@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
+import { ActionLink } from "@/components/ui/link";
 import { PageHero } from "@/components/page-hero";
 import { contact, emailLink, phoneLink } from "@/data/contact";
 import { site } from "@/data/site";
@@ -112,20 +113,14 @@ export default function PrivacyPage() {
                 <li>{contact.legalEntity}</li>
                 <li>{contact.address}</li>
                 <li>
-                  <a
-                    href={phoneLink.href}
-                    className="font-medium text-foreground transition-all duration-300 ease-in-out hover:text-link"
-                  >
+                  <ActionLink href={phoneLink.href} variant="inline">
                     {phoneLink.label}
-                  </a>
+                  </ActionLink>
                 </li>
                 <li>
-                  <a
-                    href={estimatingEmail.href}
-                    className="font-medium text-foreground transition-all duration-300 ease-in-out hover:text-link"
-                  >
+                  <ActionLink href={estimatingEmail.href} variant="inline">
                     {estimatingEmail.label}
-                  </a>
+                  </ActionLink>
                 </li>
               </ul>
             </div>

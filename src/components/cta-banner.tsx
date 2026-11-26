@@ -1,6 +1,4 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ActionLink } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { Eyebrow } from "@/components/eyebrow";
 import { site } from "@/data/site";
@@ -23,26 +21,19 @@ export function CtaBanner({
           <p className="mt-3 text-muted-foreground">{copy}</p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-3">
-          <Button
-            asChild
+          <ActionLink href="/contact/" variant="primary" size="lg" arrow>
+            Discuss your project
+          </ActionLink>
+          <ActionLink
+            href={site.capabilityStatement}
+            variant="secondary"
             size="lg"
-            className="transition-all duration-300 ease-in-out hover:opacity-90"
+            arrow
+            newTab
+            fileType="PDF"
           >
-            <Link href="/contact/">
-              Discuss your project
-              <ArrowRight />
-            </Link>
-          </Button>
-          <Button
-            asChild
-            size="lg"
-            variant="outline"
-            className="transition-all duration-300 ease-in-out"
-          >
-            <a href={site.capabilityStatement} target="_blank" rel="noopener">
-              Capability statement
-            </a>
-          </Button>
+            Capability statement
+          </ActionLink>
         </div>
       </Container>
     </section>

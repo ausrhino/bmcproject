@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { AnimatedStat } from "@/components/animated-stat";
 import {
-  ArrowRight,
-  ArrowUpRight,
   Building2,
   Droplets,
   FlaskConical,
@@ -16,8 +13,8 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { ActionLink, LinkArrow, linkVariants } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
 import { Eyebrow } from "@/components/eyebrow";
@@ -40,6 +37,7 @@ import {
 import { howWeWork, markets, site, testimonials } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
+import { cn } from "@/lib/utils";
 
 const marketIcons: Record<string, LucideIcon> = {
   Wind,
@@ -105,27 +103,17 @@ export default function Home() {
             company.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Button
-              asChild
+            <ActionLink href="/contact/" variant="primary" size="lg" arrow>
+              Discuss your project
+            </ActionLink>
+            <ActionLink
+              href={capabilityHref("structural-mechanical-piping")}
+              variant="secondary"
               size="lg"
-              className="transition-all duration-300 ease-in-out hover:opacity-90"
+              arrow
             >
-              <Link href="/contact/">
-                Discuss your project
-                <ArrowRight />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="ghost"
-              className="transition-all duration-300 ease-in-out"
-            >
-              <Link href={capabilityHref("structural-mechanical-piping")}>
-                Explore our capabilities
-                <ArrowUpRight />
-              </Link>
-            </Button>
+              Explore our capabilities
+            </ActionLink>
           </div>
 
           {/* Delivery snapshot — minimalist spec-sheet frame */}
@@ -179,24 +167,24 @@ export default function Home() {
               title="A true turnkey partner, from the ground up"
               lead="Integrated civil, structural, mechanical, HV electrical and instrumentation capability, whole-of-life asset support from small repair works to major projects."
             />
-            <Button
-              asChild
-              variant="outline"
-              className="transition-all duration-300 ease-in-out"
+            <ActionLink
+              href={site.capabilityStatement}
+              variant="secondary"
+              arrow
+              newTab
+              fileType="PDF"
             >
-              <a href={site.capabilityStatement} target="_blank" rel="noopener">
-                Capability statement
-                <ArrowUpRight />
-              </a>
-            </Button>
+              Capability statement
+            </ActionLink>
           </div>
 
           <div className="mt-12 grid gap-4 md:grid-cols-3">
             {publishedCapabilities.map((cap) => (
-              <Link
+              <ActionLink
                 key={cap.slug}
                 href={capabilityHref(cap.slug)}
-                className={`group ${homeTileSpan[cap.homeTile]}`}
+                variant="card"
+                className={homeTileSpan[cap.homeTile]}
               >
                 <Card className="flex h-[360px] flex-col gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10">
                   <div className="relative h-48 shrink-0 overflow-hidden">
@@ -226,17 +214,22 @@ export default function Home() {
                         {cap.tagline}
                       </p>
                     </div>
-                    <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-link transition-all duration-300 ease-in-out group-hover:gap-3">
+                    <span
+                      className={cn(
+                        linkVariants({ variant: "text" }),
+                        "mt-3 group-hover:underline",
+                      )}
+                    >
                       View capability
-                      <ArrowRight className="size-3.5" />
-                    </p>
+                      <LinkArrow />
+                    </span>
                   </CardContent>
                 </Card>
-              </Link>
+              </ActionLink>
             ))}
 
             {/* Safety culture card */}
-            <Link href="/how-we-work/" className="group md:col-span-1">
+            <ActionLink href="/how-we-work/" variant="card" className="md:col-span-1">
               <Card className="flex h-[360px] flex-col justify-between border-border bg-secondary text-secondary-foreground transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
                 <CardContent className="flex flex-1 flex-col justify-between p-5">
                   <div>
@@ -250,16 +243,21 @@ export default function Home() {
                       kept safe.
                     </p>
                   </div>
-                  <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium transition-all duration-300 ease-in-out group-hover:gap-3">
+                  <span
+                    className={cn(
+                      linkVariants({ variant: "text" }),
+                      "mt-3 group-hover:underline",
+                    )}
+                  >
                     How we work
-                    <ArrowRight className="size-3.5" />
-                  </p>
+                    <LinkArrow />
+                  </span>
                 </CardContent>
               </Card>
-            </Link>
+            </ActionLink>
 
             {/* Workshop capacity card */}
-            <Link href="/contact/" className="group md:col-span-2">
+            <ActionLink href="/contact/" variant="card" className="md:col-span-2">
               <Card className="dark h-full gap-0 overflow-hidden border-border bg-background py-0 text-foreground transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/20">
                 <CardContent className="relative flex h-full flex-col justify-between p-6">
                   <div aria-hidden className="absolute inset-0 bg-blueprint opacity-40" />
@@ -280,7 +278,7 @@ export default function Home() {
                   </div>
                 </CardContent>
               </Card>
-            </Link>
+            </ActionLink>
           </div>
         </Container>
       </section>
@@ -394,12 +392,7 @@ export default function Home() {
                 services across Australia and overseas.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-6">
-                <a
-                  href={site.monadelphousUrl}
-                  target="_blank"
-                  rel="noopener"
-                  className="transition-all duration-300 ease-in-out hover:opacity-80"
-                >
+                <ActionLink href={site.monadelphousUrl} variant="plain" newTab>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/assets/brand/partner-logos/monadelphous-logo-horizontal-white.png"
@@ -408,17 +401,10 @@ export default function Home() {
                     height={131}
                     className="h-8 w-auto"
                   />
-                </a>
-                <Button
-                  asChild
-                  variant="outline"
-                  className="transition-all duration-300 ease-in-out"
-                >
-                  <Link href="/about/">
-                    Our story
-                    <ArrowRight />
-                  </Link>
-                </Button>
+                </ActionLink>
+                <ActionLink href="/about/" variant="secondary" arrow>
+                  Our story
+                </ActionLink>
               </div>
             </div>
             <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3">
@@ -435,43 +421,49 @@ export default function Home() {
       {/* ============ COMMUNITY TEASER ============ */}
       <section className="border-b border-border py-16 sm:py-20">
         <Container>
-          <Link
+          <ActionLink
             href="/community/"
-            className="group block overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            variant="card"
+            className="overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10"
           >
-          <div className="grid md:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.2fr)]">
-            <div className="relative min-h-64 overflow-hidden md:min-h-80">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/assets/images/general/bmc-group-team-group-photo.webp"
-                alt="BMC team gathered together"
-                className="absolute inset-0 size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
-                loading="lazy"
-              />
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-linear-to-t from-foreground/15 to-transparent"
-              />
-            </div>
-            <div className="flex flex-col items-start justify-center p-7 sm:p-10 lg:p-12">
-              <div className="flex size-12 items-center justify-center rounded-md bg-secondary">
-                <HeartHandshake className="size-6 text-secondary-foreground" />
+            <div className="grid md:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.2fr)]">
+              <div className="relative min-h-64 overflow-hidden md:min-h-80">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/assets/images/general/bmc-group-team-group-photo.webp"
+                  alt="BMC team gathered together"
+                  className="absolute inset-0 size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div
+                  aria-hidden
+                  className="absolute inset-0 bg-linear-to-t from-foreground/15 to-transparent"
+                />
               </div>
-              <h2 className="mt-6 max-w-xl text-2xl font-semibold tracking-tight sm:text-3xl">
-                Part of the community, not just located in it
-              </h2>
-              <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
-                Local employment, {apprentices.current} apprentices, sporting club
-                sponsorships and support for youth organisations across Morwell
-                and Gippsland.
-              </p>
-              <span className="mt-7 inline-flex h-10 items-center justify-center gap-2 rounded-md border border-input bg-background px-6 text-sm font-medium transition-all duration-300 ease-in-out group-hover:border-link">
-                Our community
-                <ArrowRight className="size-4 transition-all duration-300 ease-in-out group-hover:translate-x-1" />
-              </span>
+              <div className="flex flex-col items-start justify-center p-7 sm:p-10 lg:p-12">
+                <div className="flex size-12 items-center justify-center rounded-md bg-secondary">
+                  <HeartHandshake className="size-6 text-secondary-foreground" />
+                </div>
+                <h2 className="mt-6 max-w-xl text-2xl font-semibold tracking-tight sm:text-3xl">
+                  Part of the community, not just located in it
+                </h2>
+                <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
+                  Local employment, {apprentices.current} apprentices, sporting club
+                  sponsorships and support for youth organisations across Morwell
+                  and Gippsland.
+                </p>
+                <span
+                  className={cn(
+                    linkVariants({ variant: "text" }),
+                    "mt-7 group-hover:underline",
+                  )}
+                >
+                  Our community
+                  <LinkArrow />
+                </span>
+              </div>
             </div>
-          </div>
-          </Link>
+          </ActionLink>
         </Container>
       </section>
 

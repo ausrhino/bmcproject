@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { ActionLink } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
@@ -112,15 +110,9 @@ export default function PeoplePage() {
               building local skills and capability across the Latrobe Valley.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Button
-                asChild
-                className="transition-all duration-300 ease-in-out hover:opacity-90"
-              >
-                <Link href="/careers/">
-                  Careers at BMC
-                  <ArrowRight />
-                </Link>
-              </Button>
+              <ActionLink href="/careers/" variant="primary" arrow>
+                Careers at BMC
+              </ActionLink>
             </div>
           </div>
         </Container>

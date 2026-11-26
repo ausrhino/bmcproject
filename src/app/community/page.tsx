@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
-  ArrowRight,
-  ArrowUpRight,
   HeartHandshake,
   Leaf,
   Trophy,
   Users,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { ActionLink } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
@@ -83,15 +80,15 @@ export default function CommunityPage() {
                   We deliver our initiatives through partnerships, in-kind
                   support, volunteering, grassroots sponsorships and donations —
                   as outlined in the{" "}
-                  <a
+                  <ActionLink
                     href="https://www.monadelphous.com.au/media/5698944/bms-pol-099-community-and-engagement-policy.pdf"
-                    target="_blank"
-                    rel="noopener"
-                    className="font-semibold underline underline-offset-4 transition-all duration-300 ease-in-out hover:opacity-80"
+                    variant="inline"
+                    arrow
+                    newTab
+                    fileType="PDF"
                   >
                     Monadelphous Community Engagement Policy
-                    <ArrowUpRight className="ml-0.5 inline size-3.5" />
-                  </a>
+                  </ActionLink>
                   .
                 </p>
               </CardContent>
@@ -144,15 +141,9 @@ export default function CommunityPage() {
             ))}
           </div>
           <div className="mt-10 text-center">
-            <Button
-              asChild
-              className="transition-all duration-300 ease-in-out hover:opacity-90"
-            >
-              <Link href="/careers/">
-                Join the team
-                <ArrowRight />
-              </Link>
-            </Button>
+            <ActionLink href="/careers/" variant="primary" arrow>
+              Join the team
+            </ActionLink>
           </div>
         </Container>
       </section>

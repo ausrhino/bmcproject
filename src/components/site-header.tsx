@@ -1,11 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { cva } from "class-variance-authority";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ActionLink, linkVariants } from "@/components/ui/link";
 import {
   Sheet,
   SheetContent,
@@ -26,10 +25,6 @@ import {
 } from "@/lib/desktop-menu";
 import { cn } from "@/lib/utils";
 
-const navigationMenuTriggerStyle = cva(
-  "group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-[color,box-shadow] outline-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-accent/50 data-[state=open]:text-accent-foreground data-[state=open]:hover:bg-accent data-[state=open]:focus:bg-accent"
-);
-
 type NavItem = {
   title: string;
   href: string;
@@ -48,11 +43,12 @@ function DropdownListItem({
 }: NavItem) {
   return (
     <li>
-      <Link
+      <ActionLink
         href={href}
-        className="block select-none rounded-md p-3 leading-none no-underline outline-none transition-all duration-300 ease-in-out hover:bg-accent hover:text-accent-foreground focus:bg-accent"
+        variant="card"
+        className="select-none rounded-md p-3 leading-none hover:bg-accent"
       >
-        <p className="text-sm font-semibold leading-none">
+        <p className="text-sm font-semibold leading-none group-hover:text-link">
           {title}
         </p>
         {description ? (
@@ -60,7 +56,7 @@ function DropdownListItem({
             {description}
           </p>
         ) : null}
-      </Link>
+      </ActionLink>
     </li>
   );
 }
@@ -205,7 +201,7 @@ function DesktopMenu({
       <button
         ref={triggerRef}
         type="button"
-        className={cn(navigationMenuTriggerStyle(), "bg-transparent")}
+        className={linkVariants({ variant: "nav" })}
         aria-expanded={isOpen}
         aria-controls={panelId}
         onClick={handleClick}
@@ -241,9 +237,10 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
-        <Link
+        <ActionLink
           href="/"
-          className="flex shrink-0 items-center transition-all duration-300 ease-in-out hover:opacity-80"
+          variant="plain"
+          className="flex shrink-0 items-center"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -253,16 +250,16 @@ export function SiteHeader() {
             height={1378}
             className="h-9 w-auto"
           />
-        </Link>
+        </ActionLink>
 
         <nav aria-label="Primary" className="hidden lg:flex lg:items-center lg:gap-1">
-          <Link
+          <ActionLink
             href="/"
+            variant="nav"
             aria-current={pathname === "/" ? "page" : undefined}
-            className={cn(navigationMenuTriggerStyle(), "bg-transparent")}
           >
             Home
-          </Link>
+          </ActionLink>
 
           <DesktopMenu
             menuKey="capabilities"
@@ -289,32 +286,31 @@ export function SiteHeader() {
           </DesktopMenu>
 
           {navigation.primary.map((item) => (
-            <Link
+            <ActionLink
               key={item.href}
               href={item.href}
+              variant="nav"
               aria-current={pathname === item.href ? "page" : undefined}
-              className={cn(navigationMenuTriggerStyle(), "bg-transparent")}
             >
               {item.title}
-            </Link>
+            </ActionLink>
           ))}
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button
-            asChild
-            className="hidden transition-all duration-300 ease-in-out hover:opacity-90 sm:inline-flex"
+          <ActionLink
+            href="/contact/"
+            variant="primary"
+            arrow
+            className="hidden sm:inline-flex"
           >
-            <Link href="/contact/">
-              Contact us
-              <ArrowRight />
-            </Link>
-          </Button>
+            Contact us
+          </ActionLink>
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild className="lg:hidden">
               <Button
-                variant="outline"
+                variant="secondary"
                 size="icon"
                 aria-label="Open menu"
                 aria-controls="mobile-navigation"
@@ -337,51 +333,57 @@ export function SiteHeader() {
                 aria-label="Mobile navigation"
                 className="flex flex-col gap-1 px-4 pb-8"
               >
-                <Link
+                <ActionLink
                   href="/"
                   onClick={() => setOpen(false)}
+                  variant="nav"
                   aria-current={pathname === "/" ? "page" : undefined}
-                  className="rounded-md px-3 py-2 text-sm font-semibold transition-all duration-300 ease-in-out hover:bg-accent"
+                  className="w-full justify-start"
                 >
                   Home
-                </Link>
+                </ActionLink>
                 <Separator className="my-2 lg:hidden" />
                 <p className="px-3 pb-1 pt-2 text-xs font-medium text-muted-foreground">
                   Capabilities
                 </p>
                 {capabilityNavigation.map((item) => (
-                  <Link
+                  <ActionLink
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
+                    variant="nav"
                     aria-current={pathname === item.href ? "page" : undefined}
-                    className="rounded-md px-3 py-2 text-sm font-semibold transition-all duration-300 ease-in-out hover:bg-accent"
+                    className="w-full justify-start"
                   >
                     {item.title}
-                  </Link>
+                  </ActionLink>
                 ))}
                 <Separator className="my-3" />
                 <p className="px-3 pb-1 text-xs font-medium text-muted-foreground">
                   Company
                 </p>
                 {[...navigation.company, ...navigation.primary].map((item) => (
-                  <Link
+                  <ActionLink
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
+                    variant="nav"
                     aria-current={pathname === item.href ? "page" : undefined}
-                    className="rounded-md px-3 py-2 text-sm font-semibold transition-all duration-300 ease-in-out hover:bg-accent"
+                    className="w-full justify-start"
                   >
                     {item.title}
-                  </Link>
+                  </ActionLink>
                 ))}
                 <Separator className="my-3" />
-                <Button asChild className="mt-1">
-                  <Link href="/contact/" onClick={() => setOpen(false)}>
-                    Contact us
-                    <ArrowRight />
-                  </Link>
-                </Button>
+                <ActionLink
+                  href="/contact/"
+                  variant="primary"
+                  arrow
+                  onClick={() => setOpen(false)}
+                  className="mt-1"
+                >
+                  Contact us
+                </ActionLink>
               </nav>
             </SheetContent>
           </Sheet>

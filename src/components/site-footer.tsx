@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { Linkedin } from "lucide-react";
 import { Container } from "@/components/container";
+import { ActionLink } from "@/components/ui/link";
 import { Separator } from "@/components/ui/separator";
 import { bsiMarkAlt } from "@/data/claims";
 import { capabilityNavigation } from "@/data/capabilities";
@@ -8,9 +8,6 @@ import { contact, emailLink, formatAbn, phoneLink } from "@/data/contact";
 import { navigation, site } from "@/data/site";
 
 const estimatingEmail = emailLink(contact.email.estimating);
-
-const footerLinkClass =
-  "text-sm text-muted-foreground transition-all duration-300 ease-in-out hover:text-foreground";
 
 export function SiteFooter() {
   return (
@@ -29,15 +26,16 @@ export function SiteFooter() {
             <p className="mt-5 text-sm text-muted-foreground">
               {site.description}
             </p>
-            <a
+            <ActionLink
               href={contact.linkedin}
-              target="_blank"
-              rel="noopener"
-              aria-label="BMC on LinkedIn"
-              className="mt-5 inline-flex size-9 items-center justify-center rounded-md border border-border text-muted-foreground transition-all duration-300 ease-in-out hover:border-link hover:text-foreground"
+              variant="secondary"
+              size="icon"
+              newTab
+              srLabel="BMC on LinkedIn"
+              className="mt-5"
             >
-              <Linkedin className="size-4" />
-            </a>
+              <Linkedin aria-hidden className="size-4" />
+            </ActionLink>
           </div>
 
           <nav aria-label="Capabilities">
@@ -47,9 +45,9 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2.5">
               {capabilityNavigation.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className={footerLinkClass}>
+                  <ActionLink href={item.href} variant="quiet">
                     {item.title}
-                  </Link>
+                  </ActionLink>
                 </li>
               ))}
             </ul>
@@ -62,9 +60,9 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2.5">
               {[...navigation.company, ...navigation.primary].map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className={footerLinkClass}>
+                  <ActionLink href={item.href} variant="quiet">
                     {item.title}
-                  </Link>
+                  </ActionLink>
                 </li>
               ))}
             </ul>
@@ -77,24 +75,24 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
               <li>{contact.address}</li>
               <li>
-                <a href={phoneLink.href} className={footerLinkClass}>
+                <ActionLink href={phoneLink.href} variant="quiet">
                   {phoneLink.label}
-                </a>
+                </ActionLink>
               </li>
               <li>
-                <a href={estimatingEmail.href} className={footerLinkClass}>
+                <ActionLink href={estimatingEmail.href} variant="quiet">
                   {estimatingEmail.label}
-                </a>
+                </ActionLink>
               </li>
               <li>
-                <a
+                <ActionLink
                   href={site.capabilityStatement}
-                  target="_blank"
-                  rel="noopener"
-                  className={footerLinkClass}
+                  variant="quiet"
+                  newTab
+                  fileType="PDF"
                 >
-                  Capability Statement (PDF)
-                </a>
+                  Capability statement
+                </ActionLink>
               </li>
             </ul>
           </div>
@@ -104,11 +102,11 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col items-start gap-8 shrink-0 md:flex-row md:items-center">
-            <a
+            <ActionLink
               href={site.monadelphousUrl}
-              target="_blank"
-              rel="noopener"
-              className="shrink-0 transition-all duration-300 ease-in-out hover:opacity-80"
+              variant="plain"
+              newTab
+              className="shrink-0"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -118,7 +116,7 @@ export function SiteFooter() {
                 height={131}
                 className="h-7 w-auto shrink-0"
               />
-            </a>
+            </ActionLink>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/brand/partner-logos/bsi-mark-of-trust.png"
@@ -147,12 +145,9 @@ export function SiteFooter() {
           <span aria-hidden className="mx-2">
             ·
           </span>
-          <Link
-            href="/privacy/"
-            className="transition-all duration-300 ease-in-out hover:text-foreground"
-          >
+          <ActionLink href="/privacy/" variant="quiet">
             Privacy Policy
-          </Link>
+          </ActionLink>
         </p>
       </Container>
     </footer>

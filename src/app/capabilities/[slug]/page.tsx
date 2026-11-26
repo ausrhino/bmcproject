@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { ActionLink, LinkArrow, linkVariants } from "@/components/ui/link";
 import { CapabilityGallery } from "@/components/capability-gallery";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
@@ -18,6 +17,7 @@ import {
 } from "@/data/capabilities";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
+import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
   return publishedCapabilities.map((c) => ({ slug: c.slug }));
@@ -102,15 +102,14 @@ export default async function CapabilityPage({
                 ))}
               </ul>
               {cap.cta ? (
-                <Button
-                  asChild
-                  className="mt-7 w-full transition-all duration-300 ease-in-out hover:opacity-90"
+                <ActionLink
+                  href={cap.cta.href}
+                  variant="primary"
+                  arrow
+                  className="mt-7 w-full"
                 >
-                  <Link href={cap.cta.href}>
-                    {cap.cta.label}
-                    <ArrowRight />
-                  </Link>
-                </Button>
+                  {cap.cta.label}
+                </ActionLink>
               ) : null}
             </CardContent>
           </Card>
@@ -131,7 +130,11 @@ export default async function CapabilityPage({
           <SectionHeading eyebrow="Explore more" title="Related capabilities" />
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {related.map((c) => (
-              <Link key={c.slug} href={capabilityHref(c.slug)} className="group">
+              <ActionLink
+                key={c.slug}
+                href={capabilityHref(c.slug)}
+                variant="card"
+              >
                 <Card className="h-full border-border transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5">
                   <CardContent>
                     <p className="text-xs font-medium text-link">
@@ -143,13 +146,18 @@ export default async function CapabilityPage({
                     <p className="mt-2 text-sm text-muted-foreground">
                       {c.tagline}
                     </p>
-                    <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-link transition-all duration-300 ease-in-out group-hover:gap-3">
+                    <span
+                      className={cn(
+                        linkVariants({ variant: "text" }),
+                        "mt-4 group-hover:underline",
+                      )}
+                    >
                       View capability
-                      <ArrowRight className="size-3.5" />
-                    </p>
+                      <LinkArrow />
+                    </span>
                   </CardContent>
                 </Card>
-              </Link>
+              </ActionLink>
             ))}
           </div>
         </Container>
