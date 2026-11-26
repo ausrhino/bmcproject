@@ -20,11 +20,9 @@ export const site = {
   /** Short brand name, e.g. title suffixes and body copy. */
   name: "BMC",
   /** Full brand line, for default titles and image alt text. */
-  fullName: "BMC — A Monadelphous Business",
-  tagline: "Local delivery. National backing. Practical outcomes.",
+  fullName: "BMC - A Monadelphous Business",
   description:
     "BMC helps major industry and utility customers deliver critical works safely, reliably and with confidence. Based in Morwell and backed by Monadelphous.",
-  originEnvVar: "NEXT_PUBLIC_SITE_URL",
   monadelphousUrl: "https://www.monadelphous.com.au/",
   capabilityStatement: capabilityStatementUrl,
 };

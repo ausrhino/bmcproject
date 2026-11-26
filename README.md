@@ -53,7 +53,7 @@ The current build includes:
 - `public/icons/` - installable app icons for the web manifest
 - `public/_headers` - static-host response header rules
 - `public/downloads/` - public documents such as the capability statement
-- `tests/` - visual verification notes
+- `tests/` - notes on the verification the repo runs; the suites themselves live beside the code in `src/`
 - `docs/` - local project documentation index
 
 ## Pages
@@ -223,7 +223,7 @@ Pure logic modules have `node:test` suites next to them (`src/**/*.test.ts`), ru
 - `npm run verify`, which runs `npm run test` (TypeScript no-emit check, then the `node:test` suites) and `npm run build` (static production build and export)
 - a browser check of the affected pages, and a preview deploy when a change needs showing to someone
 
-`tests/README.md` says the same: unit suites under `src/**/*.test.ts`, and no Playwright suite.
+`tests/README.md` describes the same checks.
 
 ## Deployment
 

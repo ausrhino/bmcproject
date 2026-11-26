@@ -1,7 +1,7 @@
 # Tests
 
-There is no Playwright suite in this repo, and nothing lives in this folder.
+This folder holds no runnable tests. The checks live with the code they cover, and the repo installs no test runner or browser automation.
 
-- Unit tests: `node:test` suites next to the pure logic modules they cover (`src/**/*.test.ts`), run by Node's built-in type stripping with no extra dependencies.
-- `npm run test` runs `next typegen`, `tsc --noEmit`, then those suites. `npm run verify` runs `test` then `build`.
-- Visual changes: a browser check of the affected pages, and a preview deploy when a change needs showing to someone.
+- `npm run test` runs `next typegen`, then `tsc --noEmit` (the whole project type-check), then the `node:test` suites in `src/**/*.test.ts` through Node's built-in TypeScript type stripping. Nothing else is installed.
+- `npm run verify` runs `test` and then `build` (the static export); the pre-push hook runs it on every push.
+- Visual changes are checked by loading the built site in a browser, and by a preview deploy when a change needs showing to someone.
