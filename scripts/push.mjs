@@ -32,6 +32,13 @@ try {
     throw new Error("Unable to determine the current branch.");
   }
 
+  // main only moves by promotion from staging (npm run promote).
+  if (branch === "main" && process.env.BMC_PROMOTE !== "1") {
+    throw new Error(
+      "Refusing to push main directly. Land work on staging through a PR, then run `npm run promote`.",
+    );
+  }
+
   const push = git(["push", "origin", branch]);
   if (push.status !== 0) {
     throw new Error(`Push failed with exit code ${push.status ?? 1} (the pre-push checks may have failed).`);

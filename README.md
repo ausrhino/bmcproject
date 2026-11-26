@@ -147,7 +147,27 @@ This is the gate: `npm run test` (generates Next's route/env types with `next ty
 npm run push
 ```
 
-This pushes the current branch to `origin`. It does not run the checks itself and never passes `--no-verify`: the pre-push hook runs them. If the hook is not installed, the script refuses to push and tells you to run `npm run hooks:install`.
+This pushes the current branch to `origin`. It does not run the checks itself and never passes `--no-verify`: the pre-push hook runs them. If the hook is not installed, the script refuses to push and tells you to run `npm run hooks:install`. It also refuses to push `main`, which only moves by promotion (below).
+
+### Branches
+
+| Branch | Role | Deploy |
+| --- | --- | --- |
+| `main` | Production. Moves only by fast-forward from `staging` | `npm run deploy` |
+| `staging` | Integration and client review | `npm run deploy:preview` → `staging.bmc-dfc.pages.dev` |
+| `feature/<n>-slug`, `fix/<n>-slug` | One ticket each, cut from `staging` | optional `npm run deploy:preview` |
+
+1. `git checkout -b feature/12-hero-copy origin/staging`, do the work, then `npm run push`.
+2. Open a Gitea PR into `staging`, titled with the ticket (`Hero copy (#12)`). After review it is **squash-merged**, so the ticket lands as one commit.
+3. Publish `staging` as the client preview: `git checkout staging && git pull && npm run deploy:preview`.
+4. Once the client signs off, release:
+
+```bash
+npm run promote   # fast-forward main to origin/staging and push it
+npm run deploy    # production build from main
+```
+
+`promote` is fast-forward only, so `main` is always a commit that `staging` already had. Hotfixes take the same path through `staging`. The reasoning is in [ADR 0001](docs/adr/0001-branch-model.md).
 
 A plain `git push` targets `origin`, which is Gitea. Pushing never triggers a deploy — see [Deployment](#deployment).
 
@@ -159,7 +179,8 @@ A plain `git push` targets `origin`, which is Gitea. Pushing never triggers a de
 - `npm run build` - create the static export
 - `npm run start` - start the Next.js production server
 - `npm run serve` - serve the exported static site from `out/`
-- `npm run push` - push the current branch to `origin` through the pre-push hook (refuses if the hook is not installed)
+- `npm run push` - push the current branch to `origin` through the pre-push hook (refuses if the hook is not installed, and refuses `main`)
+- `npm run promote` - fast-forward `main` to `origin/staging` and push it
 - `npm run deploy` - build and publish to production on Cloudflare Pages
 - `npm run deploy:preview` - build and publish a preview for the current branch
 - `npm run hooks:install` - point git at the repo-managed hook directory (also run automatically by `npm install`)
@@ -205,7 +226,7 @@ Pure logic modules have `node:test` suites next to them (`src/**/*.test.ts`), ru
 
 ## Deployment
 
-The site is a static export published to **Cloudflare Pages**, project `bmc`. Production is served from `bmc-dfc.pages.dev`, and `bmc-dev.sentdata.pro` is attached as the preview domain.
+The site is a static export published to **Cloudflare Pages**, project `bmc`. Production is served from `bmc-dfc.pages.dev`, and `bmc-dev.sentdata.pro` is attached as the preview domain, serving the `staging` branch alias (`staging.bmc-dfc.pages.dev`).
 
 Deploys are pushed by CLI from a workstation, not triggered by a Git integration: the repository lives on a self-hosted Gitea instance that Cloudflare cannot read. The Pages project still records a GitHub source from before that move. Pushing to Gitea never deploys anything on its own.
 
@@ -224,13 +245,13 @@ Two environment variables are required wherever a deploy runs:
 npm run deploy
 ```
 
-Runs a release build (`BMC_RELEASE=true`, see [Indexing](#indexing)), then publishes `out/` as a production deployment on `main`.
+Runs a release build (`BMC_RELEASE=true`, see [Indexing](#indexing)), then publishes `out/` as a production deployment on `main`. Before it builds, it refuses to run unless you are on `main` with a clean working tree that is level with `origin/main`.
 
 ### Preview
 
 ```bash
 npm run deploy:preview            # current branch
-npm run deploy:preview dev        # explicit branch
+npm run deploy:preview staging    # explicit branch
 ```
 
 wrangler prints the deployment URL when it finishes. Preview hosts are noindexed by `public/_headers`, so a preview is safe to share with a client.

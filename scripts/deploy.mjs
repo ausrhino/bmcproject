@@ -7,7 +7,8 @@ import { fileURLToPath } from "node:url";
  * Build the static export for a mode, then publish `out/` to the Cloudflare
  * Pages project.
  *
- *   node scripts/deploy.mjs production        -> release build, production deployment (main)
+ *   node scripts/deploy.mjs production        -> release build, production deployment (main only:
+ *                                                clean tree, level with origin/main)
  *   node scripts/deploy.mjs preview [branch]  -> noindex build, preview deployment for a branch
  *
  * The repo lives on self-hosted Gitea, which Cloudflare Pages cannot read, so
@@ -76,6 +77,24 @@ function git(args) {
   if (result.error) fail(`git could not start: ${result.error.message}`);
   if (result.status !== 0) fail(`git ${args.join(" ")} failed.`);
   return (result.stdout ?? "").trim();
+}
+
+// Production only ships what staging promoted to main: the production branch,
+// a clean tree, and level with origin. Checked before credentials or a build.
+if (mode === "production") {
+  const current = git(["branch", "--show-current"]);
+  if (current !== PRODUCTION_BRANCH) {
+    fail(
+      `Production deploys only from "${PRODUCTION_BRANCH}" (you are on "${current || "a detached HEAD"}").
+` +
+        "Promote staging first: npm run promote",
+    );
+  }
+  if (git(["status", "--porcelain"])) fail("The working tree has uncommitted changes. Commit or stash them before a production deploy.");
+  git(["fetch", "origin", PRODUCTION_BRANCH]);
+  if (git(["rev-parse", "HEAD"]) !== git(["rev-parse", `origin/${PRODUCTION_BRANCH}`])) {
+    fail(`Local "${PRODUCTION_BRANCH}" is not level with origin/${PRODUCTION_BRANCH}. Pull or push it first.`);
+  }
 }
 
 const missing = ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"].filter((key) => !process.env[key]);

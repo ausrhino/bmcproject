@@ -13,6 +13,7 @@
     "start": "next start",
     "serve": "npx serve out",
     "push": "node scripts/push.mjs",
+    "promote": "node scripts/promote.mjs",
     "deploy": "node scripts/deploy.mjs production",
     "deploy:preview": "node scripts/deploy.mjs preview",
     "hooks:install": "git config core.hooksPath .githooks",
