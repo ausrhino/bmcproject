@@ -33,3 +33,17 @@ Premium static marketing website for BMC (a Monadelphous business) — a Morwell
 ## Content governance
 
 Before publishing, check `.docs/CONTENT-REVIEW.md` — several stats (99% on-time, $10k fabrication threshold, apprentice counts) and all contact details (phone/email/ABN/licence) are placeholders pending client approval. The 2013 brand guideline is valid for **colours only** — do not reuse its messaging or old logo rules.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in Gitea at `cjdata/bmc`, reached through the `gitea` MCP server — not `gh`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five canonical roles map one-to-one: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` at the root, ADRs in `docs/adr/`. See `docs/agents/domain.md`.
