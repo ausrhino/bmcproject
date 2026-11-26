@@ -1,0 +1,134 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import ts from "typescript";
+
+/**
+ * Guards the two accessibility behaviours that markup and CSS own: the logo
+ * marquee has to stop when the visitor asks for less motion or holds it with
+ * hover or keyboard focus, and the two blocks that read as section headings
+ * have to be headings. The automated audit covers the rest.
+ */
+const read = (path: string) =>
+  readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+
+const stylesheet = read("src/app/globals.css").replace(/\/\*[\s\S]*?\*\//g, "");
+const marquee = read("src/components/logo-marquee.tsx");
+
+/** The declarations inside a single CSS rule, keyed by property. */
+function declarations(css: string, selector: string): Map<string, string> {
+  const rule = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find((match) =>
+    match[1]
+      .split(",")
+      .some((candidate) => candidate.trim() === selector),
+  );
+  assert.ok(rule, `globals.css declares ${selector}`);
+  return new Map(
+    [...rule[2].matchAll(/([\w-]+):\s*([^;]+);/g)].map((entry) => [
+      entry[1],
+      entry[2].trim(),
+    ]),
+  );
+}
+
+function reducedMotionBlock(): string {
+  const block = stylesheet.match(
+    /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{([\s\S]*?)\n  \}/,
+  );
+  assert.ok(block, "globals.css has a reduced-motion block");
+  return block[1];
+}
+
+test("the marquee stops when the visitor asks for reduced motion", () => {
+  const block = reducedMotionBlock();
+  assert.match(block, /\.logo-marquee-track\s*\{/);
+
+  const track = declarations(
+    block,
+    ".logo-marquee-track",
+  );
+  assert.equal(
+    track.get("animation"),
+    "none",
+    "reduced motion removes the marquee animation rather than slowing it",
+  );
+});
+
+test("the marquee pauses on hover and on keyboard focus, not one or the other", () => {
+  assert.match(marquee, /pause-on-hover/, "the strip opts into the pause utility");
+  assert.match(marquee, /tabIndex=\{0\}/, "the strip can receive keyboard focus");
+  assert.match(marquee, /aria-label=/, "the focusable strip announces itself");
+
+  for (const state of [":hover", ":focus-within"]) {
+    const rule = declarations(stylesheet, `.pause-on-hover${state} *`);
+    assert.equal(
+      rule.get("animation-play-state"),
+      "paused",
+      `${state} pauses the track`,
+    );
+  }
+});
+
+/**
+ * Finds the element that renders a piece of text, so the assertion is about
+ * the rendered tag rather than the file's formatting.
+ */
+function elementFor(file: string, text: string): string | null {
+  const source = ts.createSourceFile(
+    file,
+    read(file),
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX,
+  );
+  let found: string | null = null;
+
+  const visit = (node: ts.Node) => {
+    if (found) return;
+    if (ts.isJsxElement(node) && ts.isIdentifier(node.openingElement.tagName)) {
+      const content = node.children
+        .map((child) => child.getText(source))
+        .join("")
+        .replace(/[{}"'\s]/g, "");
+      if (content === text.replace(/\s/g, "")) {
+        found = node.openingElement.tagName.text;
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+
+  visit(source);
+  return found;
+}
+
+test("the blocks that read as section headings are headings, at the level below the section heading", () => {
+  const cases = [
+    ["src/app/careers/page.tsx", "What we look for"],
+    ["src/app/capabilities/[slug]/page.tsx", "Services include"],
+  ] as const;
+
+  for (const [file, text] of cases) {
+    assert.equal(
+      elementFor(file, text),
+      "h3",
+      `"${text}" in ${file} is a heading under the section's h2`,
+    );
+  }
+});
+
+test("the mobile navigation sheet supplies the description its dialog expects", () => {
+  const sheet = read("src/components/ui/sheet.tsx");
+  assert.match(
+    sheet,
+    /function SheetDescription/,
+    "the sheet primitive exposes a description element",
+  );
+  assert.match(sheet, /SheetDescription,?\n\}?/, "and exports it");
+
+  const header = read("src/components/site-header.tsx");
+  assert.match(
+    header,
+    /<SheetDescription[\s>]/,
+    "the navigation sheet renders a description instead of suppressing the warning",
+  );
+});

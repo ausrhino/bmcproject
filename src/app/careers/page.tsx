@@ -93,9 +93,9 @@ export default function CareersPage() {
                 <div className="flex size-12 items-center justify-center rounded-md bg-secondary">
                   <GraduationCap className="size-6 text-secondary-foreground" />
                 </div>
-                <p className="text-lg font-semibold tracking-tight">
+                <h3 className="text-lg font-semibold tracking-tight">
                   What we look for
-                </p>
+                </h3>
               </div>
               <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                 <li>— People who are highly competent, or hungry to become so</li>

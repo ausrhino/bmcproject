@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
+  SheetDescription,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
@@ -327,6 +328,9 @@ export function SiteHeader() {
                 <SheetTitle className="text-left text-xs font-medium text-link">
                   Menu
                 </SheetTitle>
+                <SheetDescription className="sr-only">
+                  Site navigation
+                </SheetDescription>
               </SheetHeader>
               <nav
                 id="mobile-navigation"

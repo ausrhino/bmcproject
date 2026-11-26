@@ -141,17 +141,6 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-
-  --animate-marquee: marquee 45s linear infinite;
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
 }
 
 @layer base {
@@ -198,8 +187,25 @@
     text-wrap: balance;
   }
 
-  .pause-on-hover:hover * {
+  /* Holding the pointer over a moving strip, or moving focus into it, stops it. */
+  .pause-on-hover:hover *,
+  .pause-on-hover:focus-within * {
     animation-play-state: paused;
+  }
+
+  /* Customer-logo strip. The logo set and sizing belong to the home page; this
+     class only carries the motion, so one media query can retire it. */
+  .logo-marquee-track {
+    animation: logo-marquee 45s linear infinite;
+  }
+
+  @keyframes logo-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
   }
 
   .hero-rotating-image {
@@ -229,6 +235,10 @@
 
     .hero-rotating-image:first-child {
       opacity: 1;
+    }
+
+    .logo-marquee-track {
+      animation: none;
     }
   }
 }

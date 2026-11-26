@@ -90,9 +90,9 @@ export default async function CapabilityPage({
 
           <Card className="h-fit border-border">
             <CardContent>
-              <p className="text-xs font-medium text-muted-foreground">
+              <h3 className="text-xs font-medium text-muted-foreground">
                 Services include
-              </p>
+              </h3>
               <ul className="mt-5 space-y-3">
                 {cap.services.map((s) => (
                   <li key={s} className="flex items-start gap-3 text-sm">
