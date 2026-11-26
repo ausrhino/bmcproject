@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ActionLink, LinkArrow } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
+import { CurveMotif } from "@/components/curve-motif";
 import { Eyebrow } from "@/components/eyebrow";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
@@ -26,7 +27,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function AboutPage() {
   return (
-    <main id={mainContentId}>
+    <main id={mainContentId} tabIndex={-1}>
       <PageHero
         eyebrow="Who we are"
         title={`More than ${yearsDelivering.count} years of positive project outcomes`}
@@ -38,17 +39,16 @@ export default function AboutPage() {
       <section className="py-16 sm:py-24">
         <Container>
           <SectionHeading
-            index="01"
             eyebrow="Guiding principles"
             title="What you can hold us to"
           />
           <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-3">
-            {guidingPrinciples.map((p, i) => (
+            {guidingPrinciples.map((p) => (
               <div
                 key={p.title}
                 className="group bg-background p-8 transition-all duration-300 ease-in-out hover:bg-accent"
               >
-                <p className="text-xs font-medium text-link">0{i + 1}</p>
+                <CurveMotif className="h-6" />
                 <h3 className="mt-3 text-xl font-semibold tracking-tight">
                   {p.title}
                 </h3>
@@ -65,7 +65,6 @@ export default function AboutPage() {
       <section className="border-y border-border bg-card py-16 sm:py-20">
         <Container>
           <SectionHeading
-            index="02"
             eyebrow="Our values"
             title="A compass at the core of our culture"
             lead="Our values are the documented standards and principles central to how things are done at BMC."
@@ -96,7 +95,7 @@ export default function AboutPage() {
         <div aria-hidden className="absolute inset-0 bg-blueprint opacity-50" />
         <Container className="relative grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
-            <Eyebrow index="03">National backing</Eyebrow>
+            <Eyebrow>National backing</Eyebrow>
             <h2 className="mt-5 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
               A wholly owned subsidiary of Monadelphous
             </h2>

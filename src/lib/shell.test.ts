@@ -1,0 +1,195 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import ts from "typescript";
+
+/**
+ * Guards the shared page frame: the header, the footer, the green curve that
+ * replaced panel numbering, the static figures and the 404's skip target.
+ *
+ * These are the parts a visitor meets on every route, so they are asserted at
+ * the source that renders them rather than per page.
+ */
+const srcRoot = fileURLToPath(new URL("..", import.meta.url));
+const read = (file: string) => readFileSync(join(srcRoot, file), "utf8");
+const stylesheet = read("app/globals.css").replace(/\/\*[\s\S]*?\*\//g, "");
+
+function sourceFiles(directory: string): string[] {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) return sourceFiles(path);
+    return /\.(ts|tsx)$/.test(entry.name) ? [path] : [];
+  });
+}
+
+const sourceLines = sourceFiles(srcRoot)
+  .filter((file) => !/\.test\.ts$/.test(file))
+  .flatMap((file) =>
+    readFileSync(file, "utf8")
+      .split(/\r?\n/)
+      .map((line, index) => ({
+        file: relative(srcRoot, file).replace(/\\/g, "/"),
+        text: `${relative(srcRoot, file).replace(/\\/g, "/")}:${index + 1}: ${line.trim()}`,
+      })),
+  );
+
+function offenders(pattern: RegExp, allowed: string[] = []): string[] {
+  return sourceLines
+    .filter(({ file, text }) => pattern.test(text) && !allowed.includes(file))
+    .map(({ text }) => text);
+}
+
+test("the green curve is the one section ornament, and it is decorative", () => {
+  const motif = read("components/curve-motif.tsx");
+  assert.match(motif, /aria-hidden/, "the ornament is hidden from assistive technology");
+  assert.match(motif, /focusable="false"/, "the inline SVG never joins the tab order");
+  assert.match(motif, /currentColor/, "the ornament takes its colour from a semantic token");
+  assert.match(
+    motif,
+    /viewBox="0 0 212\.16 180\.82"/,
+    "the ornament is the logo's green curve, extracted at its own proportions",
+  );
+  assert.equal(
+    [...motif.matchAll(/<path/g)].length,
+    1,
+    "the ornament is one filled path, not a rebuilt approximation",
+  );
+
+  for (const file of [
+    "components/section-heading.tsx",
+    "components/eyebrow.tsx",
+    "components/page-hero.tsx",
+  ]) {
+    assert.doesNotMatch(read(file), /\bindex\??:/, `${file} no longer takes a display index`);
+  }
+
+  assert.deepEqual(
+    offenders(/\bindex=\{/),
+    [],
+    "no page passes a numbering index to a heading",
+  );
+  assert.deepEqual(
+    offenders(/\bstep\s*:/),
+    [],
+    "How We Work steps carry no printed number, in the data or the pages",
+  );
+  assert.doesNotMatch(
+    read("data/capabilities.ts"),
+    /numberCapabilities|NumberedCapability/,
+    "capability numbering plumbing is removed",
+  );
+});
+
+test("the header is solid white and the logo scales 40 to 48 pixels", () => {
+  const header = read("components/site-header.tsx");
+  assert.doesNotMatch(header, /backdrop-blur/, "the header is opaque, not translucent");
+  assert.doesNotMatch(header, /bg-background\/\d+/, "the header surface is the background token");
+  assert.match(header, /bg-background\b/, "the header opts into the page surface");
+
+  const logo = header.match(/<img[\s\S]*?\/>/g)?.find((tag) => tag.includes("bmc-group-logo"));
+  assert.ok(logo, "the header renders the BMC logo");
+  assert.match(logo, /\bh-10\b/, "the logo is 40 px on mobile");
+  assert.match(logo, /\bsm:h-12\b/, "the logo is 48 px from the small breakpoint up");
+
+  assert.match(
+    read("components/site-header.tsx"),
+    /lg:flex-nowrap/,
+    "the desktop bar keeps its single row at lg",
+  );
+  assert.match(
+    stylesheet,
+    /scroll-padding-top:\s*[^;]+;/,
+    "in-page anchors clear the sticky header",
+  );
+});
+
+test("the footer holds the whole capability list and the governance slot", () => {
+  const footer = read("components/site-footer.tsx");
+  assert.match(footer, /capabilityNavigation/, "the footer reads the one capability list");
+  assert.match(footer, /grid-cols-2/, "the capability list is laid out to hold eight entries");
+  assert.match(footer, /Governance/, "the governance slot exists");
+  assert.match(footer, /\/governance\//, "the governance slot points at the page #18 publishes");
+});
+
+test("the copyright year is frozen at build time on purpose", () => {
+  const footer = read("components/site-footer.tsx");
+  assert.equal(
+    [...footer.matchAll(/new Date\(/g)].length,
+    1,
+    "the year is computed once, at module load",
+  );
+  assert.match(
+    footer,
+    /const COPYRIGHT_YEAR = new Date\(\)\.getFullYear\(\)/,
+    "the year is a build-time constant",
+  );
+  assert.match(
+    footer,
+    /built[^.]*static export|static export[^.]*build/i,
+    "the reason it is frozen is written next to it",
+  );
+});
+
+test("the count-up animation is gone and figures are static", () => {
+  assert.equal(
+    existsSync(join(srcRoot, "components/animated-stat.tsx")),
+    false,
+    "the count-up component is deleted, not orphaned",
+  );
+  assert.deepEqual(offenders(/AnimatedStat|animated-stat/), [], "nothing still renders the count-up");
+  assert.deepEqual(
+    offenders(/\banimate\b\s*:/, []),
+    [],
+    "the proof bar carries values, not animation flags",
+  );
+});
+
+test("the 404 carries the skip-link target", () => {
+  const source = read("app/not-found.tsx");
+  assert.match(source, /mainContentId/, "the 404 imports the shared target id");
+  assert.match(
+    source,
+    /<main id=\{mainContentId\} tabIndex=\{-1\}>/,
+    "the 404 main is the skip target and can receive focus",
+  );
+});
+
+/** Finds whether an element in a TSX file carries a given string `id` attribute. */
+function hasMainWithId(file: string): boolean {
+  const source = ts.createSourceFile(
+    file,
+    readFileSync(file, "utf8"),
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX,
+  );
+  let found = false;
+  const visit = (node: ts.Node) => {
+    if (found) return;
+    if (ts.isJsxOpeningElement(node) && node.tagName.getText(source) === "main") {
+      found = node.attributes.properties.some(
+        (property) =>
+          ts.isJsxAttribute(property) &&
+          property.name.getText(source) === "id" &&
+          property.initializer?.getText(source) === "{mainContentId}",
+      );
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return found;
+}
+
+test("every page-level main is the skip target the layout names", () => {
+  const pages = sourceFiles(join(srcRoot, "app")).filter((file) => file.endsWith("page.tsx"));
+  assert.ok(pages.length >= 8);
+  for (const page of pages) {
+    assert.ok(
+      hasMainWithId(page),
+      `${relative(srcRoot, page)} opens with the skip-link target`,
+    );
+  }
+  assert.ok(hasMainWithId(join(srcRoot, "app/not-found.tsx")));
+});

@@ -1,16 +1,14 @@
 import { Container } from "@/components/container";
 import { Eyebrow } from "@/components/eyebrow";
 
-/** Dark-wrapper hero for interior pages, with photography under a teal wash. */
+/** Dark-wrapper hero for interior pages, with photography under a deep-green wash. */
 export function PageHero({
-  index,
   eyebrow,
   title,
   lead,
   image,
   children,
 }: {
-  index?: string;
   eyebrow: string;
   title: string;
   lead?: string;
@@ -35,7 +33,7 @@ export function PageHero({
         <div aria-hidden className="absolute inset-0 bg-blueprint opacity-60" />
       )}
       <Container className="relative py-20 sm:py-28">
-        <Eyebrow index={index}>{eyebrow}</Eyebrow>
+        <Eyebrow>{eyebrow}</Eyebrow>
         <h1 className="mt-5 max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl xl:max-w-3xl">
           {title}
         </h1>

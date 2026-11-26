@@ -21,7 +21,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function ContactPage() {
   return (
-    <main id={mainContentId}>
+    <main id={mainContentId} tabIndex={-1}>
       <PageHero
         eyebrow="Contact"
         title="Talk to a team that delivers what they promise"
@@ -53,7 +53,6 @@ export default function ContactPage() {
       <section className="py-16 sm:py-24">
         <Container>
           <SectionHeading
-            index="01"
             eyebrow="Our locations"
             title={workshopCopy.contactTitle}
             lead={workshopCopy.contactLead}
@@ -133,7 +132,6 @@ export default function ContactPage() {
         <Container className="grid items-center gap-10 lg:grid-cols-2">
           <div>
             <SectionHeading
-              index="02"
               eyebrow="National network"
               title="Backed by a network across Australia and beyond"
               lead="Monadelphous operates major offices in Perth and Brisbane with regional facilities across Australia — including BMC's workshops in Morwell — plus overseas operations in China, Mongolia, Papua New Guinea, Vietnam and the Philippines."

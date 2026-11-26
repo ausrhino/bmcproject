@@ -22,7 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function CareersPage() {
   return (
-    <main id={mainContentId}>
+    <main id={mainContentId} tabIndex={-1}>
       <PageHero
         eyebrow="Careers"
         title="Do work that keeps Victoria running"
@@ -53,7 +53,6 @@ export default function CareersPage() {
         <Container className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <SectionHeading
-              index="01"
               eyebrow="Apprenticeships"
               title="Start your trade where trades are respected"
               lead={`BMC reinvests in its workforce through apprenticeships and training — ${apprentices.current} apprentices across the business today, with ${apprentices.intakeWords} new apprentices taken on each year.`}

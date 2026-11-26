@@ -3,6 +3,7 @@ import { Container } from "@/components/container";
 import { ActionLink, LinkArrow, linkVariants } from "@/components/ui/link";
 import { capabilityNavigation } from "@/data/capabilities";
 import { navigation, site } from "@/data/site";
+import { mainContentId } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 const recoveryLinks = [
@@ -44,7 +45,7 @@ const commonDestinations: Array<{
 
 export default function NotFound() {
   return (
-    <main>
+    <main id={mainContentId} tabIndex={-1}>
       <section className="dark relative overflow-hidden bg-background text-foreground">
         <div
           aria-hidden

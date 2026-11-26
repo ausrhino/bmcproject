@@ -11,6 +11,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
+import { CurveMotif } from "@/components/curve-motif";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
@@ -57,7 +58,7 @@ const safetyPillars = [
 
 export default function HowWeWorkPage() {
   return (
-    <main id={mainContentId}>
+    <main id={mainContentId} tabIndex={-1}>
       <PageHero
         eyebrow="How we work"
         title="The Safe Way is the Only Way"
@@ -69,7 +70,6 @@ export default function HowWeWorkPage() {
       <section className="py-16 sm:py-24">
         <Container>
           <SectionHeading
-            index="01"
             eyebrow="Safety as culture"
             title="Applied on site, not just promised on paper"
           />
@@ -99,7 +99,6 @@ export default function HowWeWorkPage() {
         <Container className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
             <SectionHeading
-              index="02"
               eyebrow="Quality & welding"
               title="ISO-assured quality, proven under the hardest conditions"
               lead={`BMC is certified to ${certificationStandardList}, with a robust framework across ${weldingProcedures.display} welding procedures and processes — backed by ${monadelphous.yearsDisplay} years of Monadelphous industry best practice.`}
@@ -151,7 +150,6 @@ export default function HowWeWorkPage() {
       <section className="py-16 sm:py-24">
         <Container>
           <SectionHeading
-            index="03"
             eyebrow="Delivery"
             title="From first conversation to safe handover"
             lead="Where required, BMC works within customer systems and reporting requirements — smoother coordination across project controls, safety, maintenance, quality and delivery."
@@ -159,10 +157,10 @@ export default function HowWeWorkPage() {
           <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
             {howWeWork.map((step) => (
               <div
-                key={step.step}
+                key={step.title}
                 className="group bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent"
               >
-                <p className="text-xs text-link">{step.step}</p>
+                <CurveMotif className="h-6" />
                 <h3 className="mt-3 text-base font-semibold tracking-tight">
                   {step.title}
                 </h3>

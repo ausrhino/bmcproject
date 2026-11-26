@@ -114,6 +114,23 @@ test("muted body copy clears AA on the page and on cards", () => {
   }
 });
 
+test("text set over card imagery is white on a scrim that clears AA", () => {
+  const ratio = contrast(token(light, "overlay-foreground"), token(light, "overlay"));
+  assert.ok(
+    ratio >= 4.5,
+    `caption text on the overlay is ${ratio.toFixed(2)}:1, expected at least 4.5:1`,
+  );
+
+  // The scrim is 88% overlay over whatever the photograph shows; even against
+  // a blown-out white image the caption still clears 4.5:1.
+  const worstCase = over(token(light, "overlay"), "#ffffff", 0.88);
+  const worstRatio = contrast(token(light, "overlay-foreground"), worstCase);
+  assert.ok(
+    worstRatio >= 4.5,
+    `caption text at the top of the scrim is ${worstRatio.toFixed(2)}:1, expected at least 4.5:1`,
+  );
+});
+
 test("dark sections keep near-white body copy above AA, even over a 30% image", () => {
   const background = token(dark, "background");
   const worstCase = over("#ffffff", background, 0.3);

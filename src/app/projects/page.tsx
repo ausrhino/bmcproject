@@ -18,7 +18,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function ProjectsPage() {
   return (
-    <main id={mainContentId}>
+    <main id={mainContentId} tabIndex={-1}>
       <PageHero
         eyebrow="Our experience"
         title="A track record measured in decades, not deliverables"

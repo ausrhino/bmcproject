@@ -9,11 +9,22 @@ import { navigation, site } from "@/data/site";
 
 const estimatingEmail = emailLink(contact.email.estimating);
 
+/**
+ * The copyright year is fixed at build time on purpose.
+ *
+ * This site is a static export: this module is evaluated once while `next
+ * build` renders the pages, so the year is baked into the HTML and only moves
+ * when the site is rebuilt. Computing it inside the component would suggest it
+ * updates on its own, which it cannot. The editorial decision is recorded here
+ * so the next person does not "fix" it back to a client-side clock.
+ */
+const COPYRIGHT_YEAR = new Date().getFullYear();
+
 export function SiteFooter() {
   return (
     <footer className="dark bg-background text-foreground">
-      <Container className="py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <Container className="py-12">
+        <div className="grid gap-10 lg:grid-cols-[1.5fr_1.9fr_1fr_1.1fr]">
           <div className="max-w-sm">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -21,9 +32,9 @@ export function SiteFooter() {
               alt="BMC — A Monadelphous Business"
               width={2582}
               height={1378}
-              className="h-12 w-auto"
+              className="h-14 w-auto"
             />
-            <p className="mt-5 text-sm text-muted-foreground">
+            <p className="mt-4 text-sm text-muted-foreground">
               {site.description}
             </p>
             <ActionLink
@@ -32,7 +43,7 @@ export function SiteFooter() {
               size="icon"
               newTab
               srLabel="BMC on LinkedIn"
-              className="mt-5"
+              className="mt-4"
             >
               <Linkedin aria-hidden className="size-4" />
             </ActionLink>
@@ -42,7 +53,7 @@ export function SiteFooter() {
             <p className="text-xs font-medium text-foreground">
               Capabilities
             </p>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2">
               {capabilityNavigation.map((item) => (
                 <li key={item.href}>
                   <ActionLink href={item.href} variant="quiet">
@@ -57,7 +68,7 @@ export function SiteFooter() {
             <p className="text-xs font-medium text-foreground">
               Company
             </p>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-2">
               {[...navigation.company, ...navigation.primary].map((item) => (
                 <li key={item.href}>
                   <ActionLink href={item.href} variant="quiet">
@@ -65,6 +76,12 @@ export function SiteFooter() {
                   </ActionLink>
                 </li>
               ))}
+              {/* #18 publishes the page; the footer slot is built here. */}
+              <li>
+                <ActionLink href="/governance/" variant="quiet">
+                  Governance
+                </ActionLink>
+              </li>
             </ul>
           </nav>
 
@@ -72,7 +89,7 @@ export function SiteFooter() {
             <p className="text-xs font-medium text-foreground">
               Contact
             </p>
-            <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
+            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li>{contact.address}</li>
               <li>
                 <ActionLink href={phoneLink.href} variant="quiet">
@@ -98,10 +115,10 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <Separator className="my-10" />
+        <Separator className="my-8" />
 
-        <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-col items-start gap-8 shrink-0 md:flex-row md:items-center">
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col items-start gap-6 shrink-0 md:flex-row md:items-center">
             <ActionLink
               href={site.monadelphousUrl}
               variant="plain"
@@ -114,7 +131,7 @@ export function SiteFooter() {
                 alt="Monadelphous"
                 width={1030}
                 height={131}
-                className="h-7 w-auto shrink-0"
+                className="h-6 w-auto shrink-0"
               />
             </ActionLink>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -123,7 +140,7 @@ export function SiteFooter() {
               alt={bsiMarkAlt}
               width={3327}
               height={650}
-              className="h-14 w-auto shrink-0 rounded-sm bg-foreground p-1.5"
+              className="h-9 w-auto shrink-0 rounded-sm bg-foreground p-1"
             />
           </div>
           <div className="text-xs text-muted-foreground">
@@ -133,15 +150,14 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p className="mt-10 max-w-3xl text-xs text-muted-foreground">
+        <p className="mt-6 max-w-3xl text-xs text-muted-foreground">
           BMC acknowledges the Traditional Custodians of the lands on which we
           live and work throughout Gippsland and Australia, and we pay our
           respects to Elders past and present.
         </p>
 
-        <p className="mt-6 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} BMC — A Monadelphous Business. All
-          rights reserved.
+        <p className="mt-3 text-xs text-muted-foreground">
+          © {COPYRIGHT_YEAR} BMC — A Monadelphous Business. All rights reserved.
           <span aria-hidden className="mx-2">
             ·
           </span>

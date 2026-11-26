@@ -49,7 +49,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                     className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
                     loading="lazy"
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-foreground/30 to-transparent" />
+                  <div className="image-caption-scrim pointer-events-none absolute inset-x-0 bottom-0 h-24" />
                   <Badge className="absolute left-3 top-3">
                     {project.market}
                   </Badge>

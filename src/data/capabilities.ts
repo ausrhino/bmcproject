@@ -305,27 +305,12 @@ export const capabilities: Capability[] = [
   },
 ];
 
-export type NumberedCapability = Capability & { index: string };
-
 /** The capabilities that are built, linked and listed, in client order. */
 export function publishedOnly(list: Capability[]): Capability[] {
   return list.filter((c) => c.published);
 }
 
-/**
- * Numbers capabilities 01, 02, … by their position in the given (published)
- * list, so the display index always matches what the site actually shows.
- */
-export function numberCapabilities(list: Capability[]): NumberedCapability[] {
-  return list.map((c, position) => ({
-    ...c,
-    index: String(position + 1).padStart(2, "0"),
-  }));
-}
-
-export const publishedCapabilities: NumberedCapability[] = numberCapabilities(
-  publishedOnly(capabilities),
-);
+export const publishedCapabilities: Capability[] = publishedOnly(capabilities);
 
 /** The public URL for a capability's page. */
 export function capabilityHref(slug: string): string {
@@ -349,7 +334,7 @@ export const capabilityNavigation: CapabilityNavigationItem[] =
  * The next three published capabilities after `slug` in list order, wrapping
  * around at the end and never including `slug` itself.
  */
-export function relatedCapabilities(slug: string): NumberedCapability[] {
+export function relatedCapabilities(slug: string): Capability[] {
   if (!publishedCapabilities.some((c) => c.slug === slug)) return [];
 
   const currentIndex = publishedCapabilities.findIndex((c) => c.slug === slug);
@@ -361,6 +346,6 @@ export function relatedCapabilities(slug: string): NumberedCapability[] {
   );
 }
 
-export function getCapability(slug: string): NumberedCapability | undefined {
+export function getCapability(slug: string): Capability | undefined {
   return publishedCapabilities.find((c) => c.slug === slug);
 }

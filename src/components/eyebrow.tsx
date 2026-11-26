@@ -1,12 +1,14 @@
+import { CurveMotif } from "@/components/curve-motif";
 import { cn } from "@/lib/utils";
 
-/** Mono spec-sheet label, e.g. "02 / WHAT WE DO". */
+/**
+ * The section label. It leads with the logo's green curve, which replaced the
+ * old `02 / SECTION` numbering.
+ */
 export function Eyebrow({
-  index,
   children,
   className,
 }: {
-  index?: string;
   children: React.ReactNode;
   className?: string;
 }) {
@@ -17,8 +19,7 @@ export function Eyebrow({
         className
       )}
     >
-      <span aria-hidden className="inline-block size-1.5 bg-highlight" />
-      {index ? <span className="text-muted-foreground">{index}</span> : null}
+      <CurveMotif />
       {children}
     </p>
   );

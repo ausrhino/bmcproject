@@ -7,6 +7,7 @@ import { ActionLink, LinkArrow, linkVariants } from "@/components/ui/link";
 import { CapabilityGallery } from "@/components/capability-gallery";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
+import { CurveMotif } from "@/components/curve-motif";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import {
@@ -48,9 +49,8 @@ export default async function CapabilityPage({
   const related = relatedCapabilities(cap.slug);
 
   return (
-    <main id={mainContentId}>
+    <main id={mainContentId} tabIndex={-1}>
       <PageHero
-        index={cap.index}
         eyebrow="Capability"
         title={cap.name}
         lead={cap.tagline}
@@ -137,9 +137,7 @@ export default async function CapabilityPage({
               >
                 <Card className="h-full border-border transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5">
                   <CardContent>
-                    <p className="text-xs font-medium text-link">
-                      {c.index}
-                    </p>
+                    <CurveMotif />
                     <h3 className="mt-3 text-lg font-semibold tracking-tight">
                       {c.name}
                     </h3>

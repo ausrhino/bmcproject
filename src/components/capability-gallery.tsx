@@ -51,12 +51,12 @@ export function CapabilityGallery({
                 className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
                 loading="lazy"
               />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-overlay via-overlay/80 to-transparent" />
+              <div className="image-caption-scrim pointer-events-none absolute inset-x-0 bottom-0 h-28" />
               <div className="pointer-events-none absolute right-3 top-3 flex items-center gap-2 rounded-full border border-overlay-foreground/25 bg-overlay/85 px-3 py-1.5 text-xs font-medium text-overlay-foreground backdrop-blur-sm">
                 <Expand className="size-3.5" />
                 View image
               </div>
-              <figcaption className="absolute inset-x-0 bottom-0 px-4 py-3 text-xs text-overlay-foreground">
+              <figcaption className="absolute inset-x-0 bottom-0 px-4 py-3 text-xs font-medium text-overlay-foreground">
                 {caption}
               </figcaption>
             </figure>

@@ -140,9 +140,6 @@ test("the proof bar defaults to the three approved figures in order", () => {
     proofBar.map((item) => item.label),
     ["Established", "Undercover workshop area", "Welding procedures"],
   );
-  for (const item of proofBar) {
-    assert.equal(typeof item.animate, "boolean", `${item.label} needs an animate flag`);
-  }
 });
 
 test("unsupplied optional figures stay out of the proof bar", () => {
@@ -160,7 +157,6 @@ test("supplying an optional figure appends it without changing the defaults", ()
   assert.equal(withFleet.length, 4);
   assert.equal(withFleet[3].value, "40+");
   assert.equal(withFleet[3].label, "Fleet size");
-  assert.equal(withFleet[3].animate, true);
 });
 
 test("claims the ticket does not mandate stay shaped, not pinned", () => {

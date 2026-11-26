@@ -75,7 +75,7 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <main id={mainContentId}>
+    <main id={mainContentId} tabIndex={-1}>
       <PageHero
         eyebrow="Privacy"
         title="Privacy Policy"

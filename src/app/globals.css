@@ -144,6 +144,13 @@
 }
 
 @layer base {
+  /* In-page anchors have to clear the sticky header: 80 px on desktop, 64 px
+     on mobile, plus a little air. Keeping it here fixes every current and
+     future `#fragment` instead of adding scroll-mt to each target. */
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
@@ -185,6 +192,18 @@
 
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Scrim under captions set over photography. The deep overlay is solid at
+     the text, so near-white caption text keeps its AA contrast even where the
+     photograph behind it is bright. */
+  .image-caption-scrim {
+    background-image: linear-gradient(
+      to top,
+      var(--overlay) 0%,
+      color-mix(in srgb, var(--overlay) 88%, transparent) 55%,
+      transparent 100%
+    );
   }
 
   /* Holding the pointer over a moving strip, or moving focus into it, stops it. */

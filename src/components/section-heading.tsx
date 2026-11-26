@@ -2,14 +2,12 @@ import { cn } from "@/lib/utils";
 import { Eyebrow } from "@/components/eyebrow";
 
 export function SectionHeading({
-  index,
   eyebrow,
   title,
   lead,
   align = "left",
   className,
 }: {
-  index?: string;
   eyebrow: string;
   title: string;
   lead?: string;
@@ -24,10 +22,7 @@ export function SectionHeading({
         className
       )}
     >
-      <Eyebrow
-        index={index}
-        className={cn(align === "center" && "justify-center")}
-      >
+      <Eyebrow className={cn(align === "center" && "justify-center")}>
         {eyebrow}
       </Eyebrow>
       <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">

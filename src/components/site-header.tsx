@@ -235,8 +235,8 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-5 sm:h-20 sm:px-8">
         <ActionLink
           href="/"
           variant="plain"
@@ -248,11 +248,11 @@ export function SiteHeader() {
             alt="BMC — A Monadelphous Business"
             width={2582}
             height={1378}
-            className="h-9 w-auto"
+            className="h-10 w-auto sm:h-12"
           />
         </ActionLink>
 
-        <nav aria-label="Primary" className="hidden lg:flex lg:items-center lg:gap-1">
+        <nav aria-label="Primary" className="hidden lg:flex lg:flex-nowrap lg:items-center lg:gap-1">
           <ActionLink
             href="/"
             variant="nav"

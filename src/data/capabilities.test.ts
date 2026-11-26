@@ -5,7 +5,6 @@ import {
   capabilityHref,
   capabilityNavigation,
   getCapability,
-  numberCapabilities,
   publishedCapabilities,
   publishedOnly,
   relatedCapabilities,
@@ -52,14 +51,13 @@ test("only the four existing capabilities are published, in client order", () =>
   );
 });
 
-test("published capabilities are numbered by their published position", () => {
-  assert.deepEqual(
-    publishedCapabilities.map((c) => c.index),
-    ["01", "02", "03", "04"],
-  );
-
-  for (const [position, capability] of publishedCapabilities.entries()) {
-    assert.equal(capability.index, String(position + 1).padStart(2, "0"));
+test("published capabilities keep the client's order without printed numbers", () => {
+  for (const capability of publishedCapabilities) {
+    assert.equal(
+      Object.hasOwn(capability, "index"),
+      false,
+      `${capability.name} carries no display index; the green curve replaced numbering`,
+    );
   }
 });
 
@@ -157,10 +155,8 @@ test("an unpublished capability has no page and resolves as not found", () => {
   assert.equal(getCapability("fleet-servicing")?.name, "Fleet Servicing");
 });
 
-test("publishing every capability yields eight numbered, distinct routes in client order", () => {
-  const all = numberCapabilities(
-    publishedOnly(capabilities.map((c) => ({ ...c, published: true }))),
-  );
+test("publishing every capability yields eight distinct routes in client order", () => {
+  const all = publishedOnly(capabilities.map((c) => ({ ...c, published: true })));
 
   assert.equal(all.length, 8);
 
@@ -169,9 +165,5 @@ test("publishing every capability yields eight numbered, distinct routes in clie
   assert.deepEqual(
     routes,
     capabilities.map((c) => `/capabilities/${c.slug}/`),
-  );
-  assert.deepEqual(
-    all.map((c) => c.index),
-    ["01", "02", "03", "04", "05", "06", "07", "08"],
   );
 });

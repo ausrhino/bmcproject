@@ -208,8 +208,6 @@ export function workshopSpecs(
 export type ProofBarItem = {
   value: string;
   label: string;
-  /** Animated counting is only meaningful for numeric figures. */
-  animate: boolean;
 };
 
 export type OptionalProofFigures = {
@@ -229,32 +227,29 @@ export function buildProofBar(
   figures: Partial<OptionalProofFigures> = optionalProofFigures,
 ): ProofBarItem[] {
   const defaults: ProofBarItem[] = [
-    { value: established.display, label: established.label, animate: false },
+    { value: established.display, label: established.label },
     {
       value: workshopFacts.undercoverArea,
       label: "Undercover workshop area",
-      animate: true,
     },
     {
       value: weldingProcedures.display,
       label: "Welding procedures",
-      animate: true,
     },
   ];
 
   const supplied: Array<ProofBarItem | null> = [
     figures.fleetSize
-      ? { value: figures.fleetSize, label: "Fleet size", animate: true }
+      ? { value: figures.fleetSize, label: "Fleet size" }
       : null,
     figures.majorOutagesPerYear
       ? {
           value: figures.majorOutagesPerYear,
           label: "Major outages / year",
-          animate: true,
         }
       : null,
     figures.peakWorkforce
-      ? { value: figures.peakWorkforce, label: "Peak workforce", animate: true }
+      ? { value: figures.peakWorkforce, label: "Peak workforce" }
       : null,
   ];
 

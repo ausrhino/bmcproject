@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AnimatedStat } from "@/components/animated-stat";
 import {
   Building2,
   Droplets,
@@ -17,6 +16,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ActionLink, LinkArrow, linkVariants } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
+import { CurveMotif } from "@/components/curve-motif";
 import { Eyebrow } from "@/components/eyebrow";
 import { LogoMarquee } from "@/components/logo-marquee";
 import { SectionHeading } from "@/components/section-heading";
@@ -63,7 +63,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function Home() {
   return (
-    <main id={mainContentId}>
+    <main id={mainContentId} tabIndex={-1}>
       {/* ============ HERO ============ */}
       <section className="dark relative overflow-hidden bg-background text-foreground">
         {[
@@ -142,15 +142,7 @@ export default function Home() {
           <div className="grid grid-cols-1 divide-border sm:grid-cols-3 sm:divide-x">
             {proofBar.map((s) => (
               <div key={s.label} className="px-4 py-8 text-center md:px-6">
-                {s.animate ? (
-                  <AnimatedStat
-                    value={s.value}
-                    label={s.label}
-                    className="mx-auto"
-                  />
-                ) : (
-                  <Stat value={s.value} label={s.label} className="mx-auto" />
-                )}
+                <Stat value={s.value} label={s.label} className="mx-auto" />
               </div>
             ))}
           </div>
@@ -162,7 +154,6 @@ export default function Home() {
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
-              index="01"
               eyebrow="What we do"
               title="A true turnkey partner, from the ground up"
               lead="Integrated civil, structural, mechanical, HV electrical and instrumentation capability, whole-of-life asset support from small repair works to major projects."
@@ -204,9 +195,7 @@ export default function Home() {
                   </div>
                   <CardContent className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <p className="text-xs font-medium text-link">
-                        {cap.index}
-                      </p>
+                      <CurveMotif />
                       <h3 className="mt-2 text-lg font-semibold tracking-tight">
                         {cap.name}
                       </h3>
@@ -287,7 +276,6 @@ export default function Home() {
       <section className="border-y border-border bg-card py-16 sm:py-20">
         <Container>
           <SectionHeading
-            index="02"
             eyebrow="Our markets"
             title="Built for critical sectors"
             align="center"
@@ -319,7 +307,6 @@ export default function Home() {
       <section className="py-20 sm:py-28">
         <Container>
           <SectionHeading
-            index="03"
             eyebrow="How we work"
             title="Outcomes, not just capabilities"
             lead="Customers work with BMC to reduce risk, meet timelines and keep critical assets operating. Here's how work moves from first conversation to safe delivery."
@@ -330,9 +317,7 @@ export default function Home() {
                 key={step.title}
                 className="group bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent"
               >
-                <p className="text-xs font-medium text-link">
-                  {step.step}
-                </p>
+                <CurveMotif className="h-6" />
                 <h3 className="mt-3 text-base font-semibold tracking-tight">
                   {step.title}
                 </h3>
@@ -349,7 +334,6 @@ export default function Home() {
       <section className="pb-20 sm:pb-28">
         <Container className="pb-12">
           <SectionHeading
-            index="04"
             eyebrow="Who we work with"
             title="A trusted delivery partner"
             lead="Much of BMC's growth has come through repeat work, referrals and long-standing customer relationships, trust built through safe delivery and practical problem solving."
@@ -378,7 +362,7 @@ export default function Home() {
         <Container className="relative">
           <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:items-center">
             <div>
-              <Eyebrow index="05">Our difference</Eyebrow>
+              <Eyebrow>Our difference</Eyebrow>
               <h2 className="mt-5 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
                 Local delivery.
                 <br />
