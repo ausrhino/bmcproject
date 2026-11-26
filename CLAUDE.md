@@ -33,8 +33,11 @@ Premium static marketing website for BMC (a Monadelphous business) — a Morwell
 ## Hard rules
 
 - **Semantic tokens only.** Never hardcode colors in components (`bg-background`, `text-foreground`, `bg-primary`, `bg-secondary`, `text-muted-foreground`, `border-border`, `bg-highlight`, …). Raw hex values are allowed ONLY in `src/app/globals.css`.
-- Brand palette (official): Teal `#00788A` (primary), Green `#78A22F` (highlight), Moss `#A9C398` (secondary tints). Dark sections use a `dark`-class wrapper (deep teal surface), not a site-wide dark mode.
-- Fonts: Archivo (`font-display`, headings), Instrument Sans (`font-sans`, body), IBM Plex Mono (`font-mono`, eyebrow labels/stats).
+- **White surfaces, green for action** (ADR 0002). The page and header are white; cards use light grey for separation. Brand palette: Teal `#00788A`, Green `#78A22F`, Moss `#A9C398`, with green carrying interaction. Solid green buttons use dark text and text links a darker green at 4.5:1 or better; lime is decorative only. Never white on lime — about 3.0:1 and fails; dark on lime is about 5.0:1 and passes. Dark sections use a `dark`-class wrapper, not a site-wide dark mode.
+- **One sans-serif family.** Articulat CF if Monadelphous shares a web licence, otherwise Instrument Sans; see ADR 0002. Do not add a second family or a mono face. Copy is sentence case, never uppercase, with tight body leading.
+- **One arrow.** `→` everywhere; links that open a new tab or download a file carry screen-reader text instead of a different arrow.
+- **No numbering.** Panel and section numbers are retired, including the How We Work steps: use the green-curve motif from the logo.
+- **Accessibility target: WCAG 2.2 AA.** Measure contrast and keyboard behaviour against it before shipping an interactive state.
 - Interactive elements use `transition-all duration-300 ease-in-out`.
 
 ## Layout

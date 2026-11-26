@@ -1,0 +1,38 @@
+# Glossary
+
+The vocabulary this site uses in navigation, page copy, metadata, the sitemap and the content export. When a term is defined here, use it exactly; don't drift to a synonym.
+
+## Capabilities
+
+The eight capability names, exactly as the client writes them. `src/data/capabilities.ts` is the single source, and every surface that lists capabilities derives from it.
+
+- **Fabrication** — workshop fabrication, welding and skid assembly.
+- **Civil** — earthworks, concrete, roads and site remediation.
+- **Structural, Mechanical & Piping** — fabrication, welding, piping and mechanical services (short form: SMP). One capability, not two.
+- **Electrical & Instrumentation** — HV/LV installation, maintenance and testing (short form: E&I).
+- **High Voltage Plant Services** — transformer and high voltage plant maintenance (short form: HV Plant).
+- **Testing and Commissioning Services** — testing, commissioning and test result reporting (short form: T&C).
+- **Access Solutions** — rope access for inspection, maintenance and repair.
+- **Fleet Servicing** — heavy equipment and vehicle servicing in Morwell.
+
+The full name is the label in navigation, page titles and metadata. A short form is for tables and tight spaces only. "Capability" means one of these eight; "published capability" means one with a page built today, so navigation and the sitemap never link an unpublished one.
+
+## Names
+
+- **BMC** — the name in copy, navigation, titles and metadata. Use **BMC Holdings (Vic) Pty Ltd** only where a legal name is required: the footer compliance line, Organization structured data, and contracts. "BMC Group" is the old display form; don't introduce it in new copy.
+- **Monadelphous** — the parent in copy, as in "a Monadelphous business" or "backed by Monadelphous". Use **Monadelphous Group Limited** only as the parent's legal name.
+
+## Inboxes
+
+Both addresses are placeholders pending client approval — see `.docs/CONTENT-REVIEW.md`.
+
+- **Estimating inbox** (`bmcestimators@monadel.com.au`) — for enquiries about new work, tender packages and scoped proposals. It is the site-wide contact address today; where each inbox is linked is settled in #17/#20.
+- **Service centre inbox** (`bmcservicecentre@monadel.com.au`) — for service work on existing plant and fleet, including Fleet Servicing. Not yet linked anywhere on the site.
+
+Never swap one for the other, and never send fleet or maintenance traffic to the estimating inbox.
+
+## Other terms
+
+- **How We Work** — the five-step delivery story on `/how-we-work`. Steps are labelled with the green-curve motif, never numbers.
+- **Workshops** — the Morwell fabrication and staging facilities. The **service centre** is the Morwell base for fleet and equipment servicing, not a synonym for the workshops.
+- **Claim set** — the approved statistics and certifications in `src/data/claims.ts`. Anything outside it is unverified until the client signs it off.
