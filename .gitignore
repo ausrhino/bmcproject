@@ -5,6 +5,9 @@ node_modules/
 .next/
 out/
 
+# cloudflare/wrangler
+.wrangler/
+
 # env
 .env
 .env.local

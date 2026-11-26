@@ -9,6 +9,8 @@
     "start": "next start",
     "serve": "npx serve out",
     "push": "node scripts/push.mjs",
+    "deploy": "npm run build && node scripts/deploy.mjs production",
+    "deploy:preview": "npm run build && node scripts/deploy.mjs preview",
     "hooks:install": "git config core.hooksPath .githooks"
   },
   "dependencies": {
@@ -29,6 +31,7 @@
     "@types/react-dom": "^19",
     "tailwindcss": "^4.1.11",
     "tw-animate-css": "^1.3.5",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.168.0"
   }
 }

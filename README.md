@@ -133,7 +133,7 @@ npm run serve
 
 This serves the contents of `out/` locally for a production-style preview.
 
-### Validate and push to both remotes
+### Validate and push
 
 ```bash
 npm run push
@@ -145,7 +145,7 @@ This script runs:
 2. `npm run build`
 3. `git push --no-verify origin <current-branch>`
 
-It stops immediately if the test or build step fails. The local git config is set so `origin` pushes to GitHub first and Gitea second. The `--no-verify` flag avoids re-running the repo `pre-push` hook after the script has already completed the checks.
+It stops immediately if the test or build step fails. `origin` is the Gitea remote and the only remote; there is no GitHub mirror. The `--no-verify` flag avoids re-running the repo `pre-push` hook after the script has already completed the checks.
 
 ### Make `git push` run the same checks
 
@@ -160,12 +160,7 @@ This sets `core.hooksPath` to `.githooks`, which enables the repo-managed `pre-p
 
 If either step fails, the push is blocked.
 
-On this repo's current `dev` setup, a plain `git push` targets `origin`, and `origin` is configured with two push URLs:
-
-1. GitHub
-2. Gitea
-
-That means one validation pass, one build, then one sequential push fan-out to both remotes.
+A plain `git push` targets `origin`, which is Gitea. Pushing never triggers a deploy — see [Deployment](#deployment).
 
 ## Scripts
 
@@ -174,7 +169,9 @@ That means one validation pass, one build, then one sequential push fan-out to b
 - `npm run build` - create the static export
 - `npm run start` - start the Next.js production server
 - `npm run serve` - serve the exported static site from `out/`
-- `npm run push` - validate, build, and push the current branch once to `origin`
+- `npm run push` - validate, build, and push the current branch to `origin`
+- `npm run deploy` - build and publish to production on Cloudflare Pages
+- `npm run deploy:preview` - build and publish a preview for the current branch
 - `npm run hooks:install` - point git at the repo-managed hook directory
 
 ## Build Notes
@@ -213,18 +210,54 @@ There is no automated unit test suite in this repo. Current verification is:
 
 - `npm run test` for the TypeScript no-emit check
 - `npm run build` for the static production build and export
-- visual verification through Playwright screenshots, with guidance in `CLAUDE.md`
+- a browser check of the affected pages, and a preview deploy when a change needs showing to someone
+
+`tests/README.md` says the same thing and no more — there is no Playwright suite in this repo.
 
 ## Deployment
 
-Because the site is statically exported, it can be deployed to any static host that serves the generated `out/` directory.
+The site is a static export published to **Cloudflare Pages**, project `bmc`. Production is served from `bmc-dfc.pages.dev`, and `bmc-dev.sentdata.pro` is attached as the preview domain.
 
-Typical flow:
+Deploys are pushed by CLI from a workstation, not triggered by a Git integration: the repository lives on a self-hosted Gitea instance that Cloudflare cannot read. The Pages project still records a GitHub source from before that move. Pushing to Gitea never deploys anything on its own.
 
-1. `npm run build`
-2. Deploy the generated `out/` directory to your static hosting platform
+### Credentials
 
-When deploying to production, set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_ALLOW_INDEXING=true` so canonical metadata, sitemap entries, robots rules, and structured data resolve correctly.
+Two environment variables are required wherever a deploy runs:
+
+- `CLOUDFLARE_ACCOUNT_ID` - `480eb51ece6047bbcd829dd5b60e8d8d`
+- `CLOUDFLARE_API_TOKEN` - a Cloudflare API token carrying the Pages:Edit permission
+
+`CLOUDFLARE_PAGES_PROJECT` overrides the project name (`bmc`) and `CLOUDFLARE_PAGES_PRODUCTION_BRANCH` overrides `main`.
+
+### Production
+
+```bash
+npm run deploy
+```
+
+Builds, then publishes `out/` as a production deployment on `main`.
+
+### Preview
+
+```bash
+npm run deploy:preview            # current branch
+npm run deploy:preview dev        # explicit branch
+```
+
+wrangler prints the deployment URL when it finishes. Preview hosts are noindexed by `public/_headers`, so a preview is safe to share with a client.
+
+### Indexing
+
+Production indexing is controlled by Cloudflare Pages environment variables, not by the committed `.env`:
+
+- `NEXT_PUBLIC_SITE_URL` - canonical URL used for metadata, sitemap and robots
+- `NEXT_PUBLIC_ALLOW_INDEXING` - must be `true` for the site to be indexable
+
+Both are currently set for a pre-launch state (dev URL, indexing off), so a production deploy stays invisible to search until they are changed at launch.
+
+### Response headers
+
+`public/_headers` is copied into the export and applied by Pages: revalidation for HTML, immutable caching for fingerprinted assets, security headers, and `X-Robots-Tag: noindex` on preview hosts.
 
 ## Reference Material
 

@@ -12,7 +12,17 @@ Premium static marketing website for BMC (a Monadelphous business) — a Morwell
 
 - `npm run dev` — dev server
 - `npm run build` — static export to `out/`
+- `npm run test` — type-check (`tsc --noEmit`); needs a prior build, so run `build` first on a clean clone
 - `npm run serve` — serve the static export locally
+- `npm run deploy:preview` — build and publish a Cloudflare Pages preview for the current branch
+- `npm run deploy` — build and publish production
+
+## Delivery
+
+- Work one ticket at a time from the Gitea board; each ticket lands on `main` as its own commit. No long-lived rebuild branches — the site is noindex until launch, so `main` is free to move.
+- The repo owner reviews each ticket's diff before the next one starts, so keep a ticket small enough to review in one pass.
+- Reference the ticket in the commit subject, e.g. `Fix tel: links (#4)`.
+- Deploys are pushed by CLI, never by a Git integration: the repo lives on self-hosted Gitea, which Cloudflare Pages cannot read. Credentials and the preview workflow are in `README.md`.
 
 ## Hard rules
 
