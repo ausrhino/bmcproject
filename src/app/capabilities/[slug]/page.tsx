@@ -10,12 +10,17 @@ import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
-import { capabilities, getCapability } from "@/data/capabilities";
+import {
+  capabilityHref,
+  getCapability,
+  publishedCapabilities,
+  relatedCapabilities,
+} from "@/data/capabilities";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 
 export function generateStaticParams() {
-  return capabilities.map((c) => ({ slug: c.slug }));
+  return publishedCapabilities.map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({
@@ -28,7 +33,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     title: cap.name,
     description: cap.intro,
-    path: `/capabilities/${cap.slug}/`,
+    path: capabilityHref(cap.slug),
   });
 }
 
@@ -40,7 +45,7 @@ export default async function CapabilityPage({
   const cap = getCapability((await params).slug);
   if (!cap) notFound();
 
-  const related = capabilities.filter((c) => c.slug !== cap.slug);
+  const related = relatedCapabilities(cap.slug);
 
   return (
     <main id={mainContentId}>
@@ -126,7 +131,7 @@ export default async function CapabilityPage({
           <SectionHeading eyebrow="Explore more" title="Related capabilities" />
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {related.map((c) => (
-              <Link key={c.slug} href={`/capabilities/${c.slug}/`} className="group">
+              <Link key={c.slug} href={capabilityHref(c.slug)} className="group">
                 <Card className="h-full border-border transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5">
                   <CardContent>
                     <p className="font-mono text-[0.65rem] uppercase tracking-[0.28em] text-highlight">

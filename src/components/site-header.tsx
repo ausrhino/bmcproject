@@ -14,6 +14,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
+import { capabilityNavigation } from "@/data/capabilities";
 import { navigation } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -150,7 +151,7 @@ export function SiteHeader() {
               >
                 <div className="rounded-md border bg-popover p-2 text-popover-foreground shadow">
                   <ul className="grid gap-1 md:grid-cols-2">
-                      {navigation.capabilities.map((item) => (
+                    {capabilityNavigation.map((item) => (
                       <DropdownListItem
                         key={item.href}
                         {...item}
@@ -251,7 +252,7 @@ export function SiteHeader() {
                 <p className="px-3 pb-1 pt-2 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">
                   Capabilities
                 </p>
-                {navigation.capabilities.map((item) => (
+                {capabilityNavigation.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}

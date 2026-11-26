@@ -25,7 +25,7 @@ import { LogoMarquee } from "@/components/logo-marquee";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
 import { TestimonialCard } from "@/components/testimonial-card";
-import { capabilities } from "@/data/capabilities";
+import { capabilityHref, publishedCapabilities } from "@/data/capabilities";
 import {
   apprentices,
   audits,
@@ -51,12 +51,10 @@ const marketIcons: Record<string, LucideIcon> = {
   Trees,
 };
 
-const bentoSpans = [
-  "md:col-span-2", // SMP — wide with image
-  "md:col-span-1", // Civil
-  "md:col-span-1", // E&I
-  "md:col-span-2", // Fleet — wide with image
-];
+const homeTileSpan = {
+  wide: "md:col-span-2",
+  small: "md:col-span-1",
+} as const;
 
 const proofBar = buildProofBar();
 
@@ -127,7 +125,7 @@ export default function Home() {
               variant="ghost"
               className="transition-all duration-300 ease-in-out"
             >
-              <Link href="/capabilities/structural-mechanical-piping/">
+              <Link href={capabilityHref("structural-mechanical-piping")}>
                 Explore our capabilities
                 <ArrowUpRight />
               </Link>
@@ -198,11 +196,11 @@ export default function Home() {
           </div>
 
           <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {capabilities.map((cap, i) => (
+            {publishedCapabilities.map((cap) => (
               <Link
                 key={cap.slug}
-                href={`/capabilities/${cap.slug}/`}
-                className={`group ${bentoSpans[i]}`}
+                href={capabilityHref(cap.slug)}
+                className={`group ${homeTileSpan[cap.homeTile]}`}
               >
                 <Card className="flex h-[360px] flex-col gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10">
                   <div className="relative h-48 shrink-0 overflow-hidden">

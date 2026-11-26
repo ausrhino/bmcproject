@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { MetadataRoute } from "next";
-import { capabilities } from "@/data/capabilities";
+import { capabilityHref, publishedCapabilities } from "@/data/capabilities";
 import { collectRoutes, expandDynamicRoutes, type RouteExpanders } from "@/lib/routes";
 import { absoluteSiteUrl, allowIndexing } from "@/lib/site-config";
 
@@ -11,7 +11,7 @@ export const dynamic = "force-static";
 // generateStaticParams. A dynamic page missing here fails the build.
 const expanders: RouteExpanders = {
   "/capabilities/[slug]/": () =>
-    capabilities.map((capability) => `/capabilities/${capability.slug}/`),
+    publishedCapabilities.map((capability) => capabilityHref(capability.slug)),
 };
 
 // Every page under src/app reaches the sitemap without a hand-kept list.

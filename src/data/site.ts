@@ -30,28 +30,6 @@ export const site = {
 };
 
 export const navigation = {
-  capabilities: [
-    {
-      title: "Structural, Mechanical & Piping",
-      href: "/capabilities/structural-mechanical-piping/",
-      description: "Fabrication, welding, piping and mechanical services",
-    },
-    {
-      title: "Civil",
-      href: "/capabilities/civil/",
-      description: "Earthworks, concrete, roads and site remediation",
-    },
-    {
-      title: "Electrical & Instrumentation",
-      href: "/capabilities/electrical-instrumentation/",
-      description: "HV/LV installation, maintenance and 24/7 response",
-    },
-    {
-      title: "Fleet Servicing",
-      href: "/capabilities/fleet-servicing/",
-      description: "Heavy equipment and vehicle servicing in Morwell",
-    },
-  ],
   company: [
     { title: "Who We Are", href: "/about/", description: "Our story, principles and values" },
     { title: "Our People", href: "/people/", description: "Leadership and local workforce" },

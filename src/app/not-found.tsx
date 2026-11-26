@@ -2,12 +2,13 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Compass, FolderKanban, HardHat, Phone } from "lucide-react";
 import { Container } from "@/components/container";
 import { Button } from "@/components/ui/button";
+import { capabilityNavigation } from "@/data/capabilities";
 import { navigation, site } from "@/data/site";
 
 const recoveryLinks = [
   {
     title: "Explore capabilities",
-    href: navigation.capabilities[0]?.href ?? "/",
+    href: capabilityNavigation[0]?.href ?? "/",
     copy: "Find mechanical, civil, electrical and workshop delivery services.",
     icon: HardHat,
   },

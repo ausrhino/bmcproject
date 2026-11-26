@@ -3,6 +3,7 @@ import { Linkedin } from "lucide-react";
 import { Container } from "@/components/container";
 import { Separator } from "@/components/ui/separator";
 import { bsiMarkAlt } from "@/data/claims";
+import { capabilityNavigation } from "@/data/capabilities";
 import { contact, emailLink, formatAbn, phoneLink } from "@/data/contact";
 import { navigation, site } from "@/data/site";
 
@@ -44,7 +45,7 @@ export function SiteFooter() {
               Capabilities
             </p>
             <ul className="mt-4 space-y-2.5">
-              {navigation.capabilities.map((item) => (
+              {capabilityNavigation.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={footerLinkClass}>
                     {item.title}
