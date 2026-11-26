@@ -136,43 +136,33 @@ This serves the contents of `out/` locally for a production-style preview.
 ### Validate and push
 
 ```bash
+npm run verify
+```
+
+This is the gate: `npm run test` (generates Next's route/env types with `next typegen`, then runs `tsc --noEmit`) followed by `npm run build`. It works on a clean clone with no `.next/` or `out/` present.
+
+`npm install` installs the repo-managed `pre-push` hook automatically (it sets `core.hooksPath` to `.githooks`; `npm run hooks:install` does the same by hand). With the hook active, every `git push` runs `npm run verify` and is blocked if it fails.
+
+```bash
 npm run push
 ```
 
-This script runs:
-
-1. `npm run test`
-2. `npm run build`
-3. `git push --no-verify origin <current-branch>`
-
-It stops immediately if the test or build step fails. `origin` is the Gitea remote and the only remote; there is no GitHub mirror. The `--no-verify` flag avoids re-running the repo `pre-push` hook after the script has already completed the checks.
-
-### Make `git push` run the same checks
-
-```bash
-npm run hooks:install
-```
-
-This sets `core.hooksPath` to `.githooks`, which enables the repo-managed `pre-push` hook. After that, any plain `git push` will run:
-
-1. `npm run test`
-2. `npm run build`
-
-If either step fails, the push is blocked.
+This pushes the current branch to `origin`. It does not run the checks itself and never passes `--no-verify`: the pre-push hook runs them. If the hook is not installed, the script refuses to push and tells you to run `npm run hooks:install`.
 
 A plain `git push` targets `origin`, which is Gitea. Pushing never triggers a deploy — see [Deployment](#deployment).
 
 ## Scripts
 
 - `npm run dev` - start the Next.js development server
-- `npm run test` - run the TypeScript no-emit check
+- `npm run test` - generate Next types (`next typegen`) and run the TypeScript no-emit check; no prior build needed
+- `npm run verify` - the pre-push gate: `test` then `build`
 - `npm run build` - create the static export
 - `npm run start` - start the Next.js production server
 - `npm run serve` - serve the exported static site from `out/`
-- `npm run push` - validate, build, and push the current branch to `origin`
+- `npm run push` - push the current branch to `origin` through the pre-push hook (refuses if the hook is not installed)
 - `npm run deploy` - build and publish to production on Cloudflare Pages
 - `npm run deploy:preview` - build and publish a preview for the current branch
-- `npm run hooks:install` - point git at the repo-managed hook directory
+- `npm run hooks:install` - point git at the repo-managed hook directory (also run automatically by `npm install`)
 
 ## Build Notes
 
@@ -208,8 +198,7 @@ The repo follows a fixed visual system:
 
 There is no automated unit test suite in this repo. Current verification is:
 
-- `npm run test` for the TypeScript no-emit check
-- `npm run build` for the static production build and export
+- `npm run verify`, which runs `npm run test` (TypeScript no-emit check) and `npm run build` (static production build and export)
 - a browser check of the affected pages, and a preview deploy when a change needs showing to someone
 
 `tests/README.md` says the same thing and no more — there is no Playwright suite in this repo.

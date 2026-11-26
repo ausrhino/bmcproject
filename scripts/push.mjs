@@ -1,8 +1,13 @@
 import { spawnSync } from "node:child_process";
 
-function run(command, args, label) {
-  const result = spawnSync(command, args, {
-    stdio: "inherit",
+// Pushes the current branch to origin. The checks are NOT run here: they run
+// in the repo's pre-push hook (`npm run verify`), so this script refuses to
+// push unless that hook is active. That keeps one gate and no bypass.
+
+function git(args, { capture = false } = {}) {
+  const result = spawnSync("git", args, {
+    encoding: "utf8",
+    stdio: capture ? ["ignore", "pipe", "inherit"] : "inherit",
     shell: false,
   });
 
@@ -10,42 +15,29 @@ function run(command, args, label) {
     throw result.error;
   }
 
-  if (result.status !== 0) {
-    throw new Error(`${label} failed with exit code ${result.status ?? 1}`);
-  }
+  return result;
 }
 
-function getCurrentBranch() {
-  const result = spawnSync("git", ["branch", "--show-current"], {
-    encoding: "utf8",
-    shell: false,
-  });
-
-  if (result.error) {
-    throw result.error;
+try {
+  const hooksPath = (git(["config", "core.hooksPath"], { capture: true }).stdout ?? "").trim();
+  if (hooksPath !== ".githooks") {
+    throw new Error(
+      "The repo pre-push hook is not installed, so the checks would not run.\n" +
+        "Run `npm run hooks:install` (or `npm install`) and try again.",
+    );
   }
 
-  const branch = (result.stdout ?? "").trim();
+  const branch = (git(["branch", "--show-current"], { capture: true }).stdout ?? "").trim();
   if (!branch) {
     throw new Error("Unable to determine the current branch.");
   }
 
-  return branch;
-}
+  const push = git(["push", "origin", branch]);
+  if (push.status !== 0) {
+    throw new Error(`Push failed with exit code ${push.status ?? 1} (the pre-push checks may have failed).`);
+  }
 
-try {
-  const branch = getCurrentBranch();
-
-  run("npm", ["run", "test"], "test");
-  run("npm", ["run", "build"], "build");
-
-  run(
-    "git",
-    ["push", "--no-verify", "origin", branch],
-    "push to configured remotes",
-  );
-
-  process.stdout.write(`Pushed ${branch} to the configured origin remotes.\n`);
+  process.stdout.write(`Pushed ${branch} to origin.\n`);
 } catch (error) {
   const message = error instanceof Error ? error.message : String(error);
   process.stderr.write(`${message}\n`);

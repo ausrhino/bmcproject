@@ -4,14 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "test": "tsc --noEmit",
+    "test": "next typegen && tsc --noEmit",
+    "verify": "npm run test && npm run build",
     "build": "next build",
     "start": "next start",
     "serve": "npx serve out",
     "push": "node scripts/push.mjs",
     "deploy": "npm run build && node scripts/deploy.mjs production",
     "deploy:preview": "npm run build && node scripts/deploy.mjs preview",
-    "hooks:install": "git config core.hooksPath .githooks"
+    "hooks:install": "git config core.hooksPath .githooks",
+    "prepare": "node -e \"try{require('child_process').execSync('git config core.hooksPath .githooks',{stdio:'ignore'})}catch{}\""
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
