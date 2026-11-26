@@ -11,7 +11,6 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
-import { CurveMotif } from "@/components/curve-motif";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
@@ -160,8 +159,7 @@ export default function HowWeWorkPage() {
                 key={step.title}
                 className="group bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent"
               >
-                <CurveMotif className="h-6" />
-                <h3 className="mt-3 text-base font-semibold tracking-tight">
+                <h3 className="text-base font-semibold tracking-tight">
                   {step.title}
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">

@@ -16,7 +16,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ActionLink, LinkArrow, linkVariants } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
-import { CurveMotif } from "@/components/curve-motif";
 import { Eyebrow } from "@/components/eyebrow";
 import { LogoMarquee } from "@/components/logo-marquee";
 import { SectionHeading } from "@/components/section-heading";
@@ -195,8 +194,7 @@ export default function Home() {
                   </div>
                   <CardContent className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <CurveMotif />
-                      <h3 className="mt-2 text-lg font-semibold tracking-tight">
+                      <h3 className="text-lg font-semibold tracking-tight">
                         {cap.name}
                       </h3>
                       <p className="mt-1.5 text-xs text-muted-foreground">
@@ -317,8 +315,7 @@ export default function Home() {
                 key={step.title}
                 className="group bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent"
               >
-                <CurveMotif className="h-6" />
-                <h3 className="mt-3 text-base font-semibold tracking-tight">
+                <h3 className="text-base font-semibold tracking-tight">
                   {step.title}
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">

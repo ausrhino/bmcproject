@@ -3,7 +3,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ActionLink, LinkArrow } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
-import { CurveMotif } from "@/components/curve-motif";
 import { Eyebrow } from "@/components/eyebrow";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
@@ -48,8 +47,7 @@ export default function AboutPage() {
                 key={p.title}
                 className="group bg-background p-8 transition-all duration-300 ease-in-out hover:bg-accent"
               >
-                <CurveMotif className="h-6" />
-                <h3 className="mt-3 text-xl font-semibold tracking-tight">
+                <h3 className="text-xl font-semibold tracking-tight">
                   {p.title}
                 </h3>
                 <p className="mt-2.5 text-sm text-muted-foreground">
