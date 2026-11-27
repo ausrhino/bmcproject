@@ -14,6 +14,7 @@ import {
   established,
   headcount,
   hydrostaticTesting,
+  hydrostaticTestingShort,
   impactStats,
   monadelphous,
   qualityNarrative,
@@ -144,6 +145,9 @@ test("hydrostatic testing is claimed against the laboratory, not BMC", () => {
   assert.match(hydrostaticTesting, /NATA-accredited laboratories/);
   assert.match(hydrostaticTesting, /ISO\/IEC 17025/);
   assert.doesNotMatch(hydrostaticTesting, /BMC/);
+
+  assert.match(hydrostaticTestingShort, /NATA-accredited laboratories/);
+  assert.doesNotMatch(hydrostaticTestingShort, /BMC/);
 });
 
 test("workshop totals are derived from the three workshop records", () => {

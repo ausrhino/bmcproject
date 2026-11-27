@@ -1,3 +1,4 @@
+import { hydrostaticTestingShort, monadelphous } from "./claims.ts";
 import { contact, mailtoHref } from "./contact.ts";
 import { imageAsset, type ImageAsset } from "./image-assets.ts";
 
@@ -38,19 +39,19 @@ export const capabilities: Capability[] = [
     name: "Fabrication",
     shortName: "Fabrication",
     published: true,
-    navDescription: "Workshop fabrication, welding and skid assembly",
-    // [REVIEW] Placeholder copy for the Fabrication content ticket.
-    tagline: "In-house workshop fabrication, welding and assembly.",
+    navDescription: "Structural, piping, tank and vessel fabrication",
+    tagline: "Workshop fabrication for structural steel, piping, tanks and pressure vessels.",
     intro:
-      "BMC fabricates pipe spools, structural steel and skids in our Morwell workshops, with welding and assembly completed offsite before delivery to site.",
-    outcome:
-      "Customers get workshop-controlled quality, less site time and fewer interfaces between fabrication and installation.",
+      "BMC fabricates structural steel, piping systems, tanks, pressure vessels and complex assemblies at our Morwell workshops, in a range of materials including exotic alloys. Work is welded, assembled and tested under workshop conditions, then delivered to site on a controlled program.",
+    outcome: `Customers get workshop-controlled quality, less site time and items that arrive tested and ready to install, backed by over ${monadelphous.years} years of Monadelphous industry best practice.`,
     services: [
-      "Pipe and structural fabrication",
-      "Workshop welding and assembly",
-      "Skid and module fabrication",
-      "Materials control and traceability",
+      "Structural steel fabrication",
+      "Piping systems and pipe spooling",
+      "Tanks and pressure vessels",
+      "Complex assemblies and skid fabrication",
+      "Welding in exotic alloys and specialist materials",
       "Surface preparation and protective coatings",
+      hydrostaticTestingShort,
     ],
     heroImage: imageAsset(
       "/assets/images/services/fabrication/bmc-group-fabrication-egp-valve-skids.webp",

@@ -133,6 +133,13 @@ export const qualityNarrative: readonly string[] = [
 export const hydrostaticTesting =
   "Hydrostatic testing through NATA-accredited laboratories operating to ISO/IEC 17025, with results reported independently.";
 
+/**
+ * The same claim at bullet length, for capability service lists. Kept next to
+ * the sentence it is cut from so "NATA-accredited" is still written once.
+ */
+export const hydrostaticTestingShort =
+  "Hydrostatic testing through NATA-accredited laboratories";
+
 export type Workshop = {
   name: string;
   address: string;
