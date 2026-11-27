@@ -34,7 +34,7 @@ export default function CommunityPage() {
       />
 
       {/* Sponsorships */}
-      <section className="py-16 sm:py-24">
+      <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <SectionHeading

@@ -61,7 +61,7 @@ export default function NotFound() {
         />
         <div aria-hidden className="absolute inset-0 bg-blueprint opacity-30" />
 
-        <Container className="relative py-20 sm:py-28">
+        <Container className="relative pb-14 pt-20 sm:pb-16 sm:pt-28">
           <p className="text-xs font-medium text-highlight">
             Error 404
           </p>

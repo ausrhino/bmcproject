@@ -32,7 +32,7 @@ export function PageHero({
       ) : (
         <div aria-hidden className="absolute inset-0 bg-blueprint opacity-60" />
       )}
-      <Container className="relative py-20 sm:py-28">
+      <Container className="relative pb-14 pt-20 sm:pb-16 sm:pt-28">
         <Eyebrow>{eyebrow}</Eyebrow>
         <h1 className="mt-5 max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl xl:max-w-3xl">
           {title}

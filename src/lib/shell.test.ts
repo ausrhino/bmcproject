@@ -138,7 +138,7 @@ test("the count-up animation is gone and figures are static", () => {
   assert.deepEqual(
     offenders(/\banimate\b\s*:/, []),
     [],
-    "the proof bar carries values, not animation flags",
+    "the stat strips carry values, not animation flags",
   );
 });
 

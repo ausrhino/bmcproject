@@ -205,65 +205,18 @@ export function workshopSpecs(
   return specs;
 }
 
-export type ProofBarItem = {
-  value: string;
-  label: string;
-};
-
-export type OptionalProofFigures = {
-  fleetSize: string | null;
-  majorOutagesPerYear: string | null;
-  peakWorkforce: string | null;
-};
-
-/** Requested in #12. Nulls are left out, never shown as placeholders. */
-export const optionalProofFigures: OptionalProofFigures = {
-  fleetSize: null,
-  majorOutagesPerYear: null,
-  peakWorkforce: null,
-};
-
-export function buildProofBar(
-  figures: Partial<OptionalProofFigures> = optionalProofFigures,
-): ProofBarItem[] {
-  const defaults: ProofBarItem[] = [
-    { value: established.display, label: established.label },
-    {
-      value: workshopFacts.undercoverArea,
-      label: "Undercover workshop area",
-    },
-    {
-      value: weldingProcedures.display,
-      label: "Welding procedures",
-    },
-  ];
-
-  const supplied: Array<ProofBarItem | null> = [
-    figures.fleetSize
-      ? { value: figures.fleetSize, label: "Fleet size" }
-      : null,
-    figures.majorOutagesPerYear
-      ? {
-          value: figures.majorOutagesPerYear,
-          label: "Major outages / year",
-        }
-      : null,
-    figures.peakWorkforce
-      ? { value: figures.peakWorkforce, label: "Peak workforce" }
-      : null,
-  ];
-
-  return [
-    ...defaults,
-    ...supplied.filter((item): item is ProofBarItem => item !== null),
-  ];
-}
-
-/** Delivery snapshot: headcount, workshop count and the compact ISO tile. */
+/**
+ * Delivery snapshot: the one stat strip on the landing page. Six figures —
+ * local headcount, workshop count, certification, tenure, undercover area and
+ * welding procedures — in the order they read in the hero.
+ */
 export const snapshotStats = [
   { value: headcount.display, label: `Local ${headcount.label}` },
   { value: String(workshopFacts.count), label: "Morwell workshops" },
   { value: "ISO", label: certificationCodes },
+  { value: established.display, label: established.label },
+  { value: workshopFacts.undercoverArea, label: "Undercover workshop area" },
+  { value: weldingProcedures.display, label: "Welding procedures" },
 ] as const;
 
 /** Impact callout — no on-time percentage. */

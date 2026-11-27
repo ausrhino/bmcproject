@@ -6,7 +6,6 @@ import {
   apprentices,
   audits,
   bsiMarkAlt,
-  buildProofBar,
   certificationCodes,
   certificationList,
   certificationStandardList,
@@ -15,7 +14,6 @@ import {
   headcount,
   impactStats,
   monadelphous,
-  optionalProofFigures,
   snapshotStats,
   weldingProcedures,
   workshopCopy,
@@ -28,11 +26,7 @@ import {
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
 
 test("no on-time delivery percentage is published", () => {
-  const published = [
-    ...snapshotStats,
-    ...impactStats,
-    ...buildProofBar(),
-  ];
+  const published = [...snapshotStats, ...impactStats];
 
   for (const item of published) {
     assert.doesNotMatch(item.value, /99%/, `unexpected 99% in ${item.value}`);
@@ -130,33 +124,23 @@ test("workshop copy never conflates acreage with the undercover area", () => {
   }
 });
 
-test("the proof bar defaults to the three approved figures in order", () => {
-  const proofBar = buildProofBar();
+test("the delivery snapshot carries the six approved figures in order", () => {
   assert.deepEqual(
-    proofBar.map((item) => item.value),
-    ["2003", "6,900 m²", "2,100+"],
+    snapshotStats.map((item) => item.value),
+    ["180+", "3", "ISO", "2003", "6,900 m²", "2,100+"],
   );
   assert.deepEqual(
-    proofBar.map((item) => item.label),
-    ["Established", "Undercover workshop area", "Welding procedures"],
+    snapshotStats.map((item) => item.label),
+    [
+      "Local people",
+      "Morwell workshops",
+      certificationCodes,
+      "Established",
+      "Undercover workshop area",
+      "Welding procedures",
+    ],
   );
-});
-
-test("unsupplied optional figures stay out of the proof bar", () => {
-  assert.equal(optionalProofFigures.fleetSize, null);
-  assert.equal(optionalProofFigures.majorOutagesPerYear, null);
-  assert.equal(optionalProofFigures.peakWorkforce, null);
-  assert.equal(buildProofBar().length, 3);
-});
-
-test("supplying an optional figure appends it without changing the defaults", () => {
-  const defaults = buildProofBar();
-  const withFleet = buildProofBar({ fleetSize: "40+" });
-
-  assert.deepEqual(withFleet.slice(0, defaults.length), defaults);
-  assert.equal(withFleet.length, 4);
-  assert.equal(withFleet[3].value, "40+");
-  assert.equal(withFleet[3].label, "Fleet size");
+  assert.equal(certificationCodes, "9001 · 14001 · 45001");
 });
 
 test("claims the ticket does not mandate stay shaped, not pinned", () => {

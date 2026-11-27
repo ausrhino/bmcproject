@@ -66,7 +66,7 @@ export default function HowWeWorkPage() {
       />
 
       {/* Safety pillars */}
-      <section className="py-16 sm:py-24">
+      <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">
         <Container>
           <SectionHeading
             eyebrow="Safety as culture"

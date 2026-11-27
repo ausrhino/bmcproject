@@ -82,7 +82,7 @@ export default function PrivacyPage() {
         lead="How BMC collects, uses and protects personal information in accordance with the Privacy Act 1988 (Cth) and the Australian Privacy Principles."
       />
 
-      <section className="py-16 sm:py-24">
+      <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">
         <Container>
           <div>
             {sections.map((section) => (

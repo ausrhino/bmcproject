@@ -26,7 +26,7 @@ export default function ProjectsPage() {
         image="/assets/images/projects/bmc-group-project-loy-yang-a-electrical-services.webp"
       />
 
-      <section className="py-16 sm:py-24">
+      <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">
         <Container>
           <SectionHeading
             eyebrow="Selected projects"

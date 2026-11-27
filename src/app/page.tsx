@@ -25,7 +25,6 @@ import { capabilityHref, publishedCapabilities } from "@/data/capabilities";
 import {
   apprentices,
   audits,
-  buildProofBar,
   impactStats,
   monadelphous,
   snapshotStats,
@@ -52,8 +51,6 @@ const homeTileSpan = {
   wide: "md:col-span-2",
   small: "md:col-span-1",
 } as const;
-
-const proofBar = buildProofBar();
 
 export const metadata: Metadata = buildPageMetadata({
   description: site.description,
@@ -89,7 +86,7 @@ export default function Home() {
           className="absolute inset-0 bg-linear-to-b from-background from-0% via-background/95 via-65% to-transparent lg:bg-linear-to-r lg:from-background lg:from-0% lg:via-background/90 lg:via-70% lg:to-transparent"
         />
 
-        <Container className="relative pb-16 pt-24 sm:pb-24 sm:pt-32">
+        <Container className="relative pb-14 pt-24 sm:pb-16 sm:pt-32">
           <Eyebrow>BMC, A Monadelphous Business</Eyebrow>
           <h1 className="mt-6 max-w-2xl text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-6xl xl:max-w-3xl">
             Seamless project delivery for major industry and key utilities.
@@ -116,7 +113,7 @@ export default function Home() {
           </div>
 
           {/* Delivery snapshot — minimalist spec-sheet frame */}
-          <div className="relative mt-16 max-w-3xl border border-border bg-card/95 backdrop-blur-sm">
+          <div className="relative mt-16 max-w-3xl border border-border bg-card">
             <span aria-hidden className="absolute -left-px -top-px size-2 border-l-2 border-t-2 border-highlight" />
             <span aria-hidden className="absolute -right-px -top-px size-2 border-r-2 border-t-2 border-highlight" />
             <span aria-hidden className="absolute -bottom-px -left-px size-2 border-b-2 border-l-2 border-highlight" />
@@ -124,9 +121,9 @@ export default function Home() {
             <p className="border-b border-border px-6 py-3 text-xs font-medium text-muted-foreground">
               Delivery snapshot
             </p>
-            <div className="grid grid-cols-1 divide-border sm:grid-cols-3 sm:divide-x">
+            <div className="grid grid-cols-1 gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
               {snapshotStats.map((s) => (
-                <div key={s.label} className="px-6 py-5">
+                <div key={s.label} className="bg-card px-6 py-5">
                   <Stat value={s.value} label={s.label} />
                 </div>
               ))}
@@ -135,21 +132,11 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ============ PROOF BAR ============ */}
-      <section className="border-b border-border bg-card">
-        <Container>
-          <div className="grid grid-cols-1 divide-border sm:grid-cols-3 sm:divide-x">
-            {proofBar.map((s) => (
-              <div key={s.label} className="px-4 py-8 text-center md:px-6">
-                <Stat value={s.value} label={s.label} className="mx-auto" />
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
       {/* ============ BENTO GRID — WHAT WE DO ============ */}
-      <section className="py-20 sm:py-28" id="what-we-do">
+      <section
+        className="pb-20 pt-14 sm:pb-28 sm:pt-16"
+        id="what-we-do"
+      >
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
