@@ -8,13 +8,19 @@ import {
 } from "react-icons/fa6";
 import { imageAsset } from "@/data/image-assets";
 import { workshopCopy } from "@/data/claims";
+import { resolveCapabilityStatementUrl } from "@/lib/downloads";
 
 /**
  * Central site content. Items marked [REVIEW] are placeholders or claims
  * pending client approval — see .docs/CONTENT-REVIEW.md before publishing.
  */
 
-const capabilityStatementUrl = "/downloads/BMC-Capability-Statement-2026.pdf";
+// Served from the R2 downloads host: the file is larger than the Pages
+// per-file limit. `NEXT_PUBLIC_DOWNLOADS_BASE_URL` overrides the host, and the
+// literal access here is what lets Next inline it into the static export.
+const capabilityStatementUrl = resolveCapabilityStatementUrl(
+  process.env.NEXT_PUBLIC_DOWNLOADS_BASE_URL,
+);
 
 export const site = {
   /** Short brand name, e.g. title suffixes and body copy. */

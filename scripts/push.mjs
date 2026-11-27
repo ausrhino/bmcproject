@@ -32,10 +32,10 @@ try {
     throw new Error("Unable to determine the current branch.");
   }
 
-  // main only moves by promotion from staging (npm run promote).
+  // main only moves by promotion from dev (npm run promote).
   if (branch === "main" && process.env.BMC_PROMOTE !== "1") {
     throw new Error(
-      "Refusing to push main directly. Land work on staging through a PR, then run `npm run promote`.",
+      "Refusing to push main directly. Land work on dev through a PR, then run `npm run promote`.",
     );
   }
 

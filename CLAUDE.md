@@ -15,20 +15,22 @@ Premium static marketing website for BMC (a Monadelphous business) — a Morwell
 - `npm run test` — type-check (`next typegen && tsc --noEmit`), then the `node:test` unit suites (`src/**/*.test.ts`); works on a clean clone, no prior build needed
 - `npm run verify` — the pre-push gate: `test` then `build`. `npm install` installs the pre-push hook that runs it
 - `npm run push` — push the current branch to `origin` through that hook (refuses if the hook is not installed, and refuses `main`)
-- `npm run promote` — fast-forward `main` to `origin/staging` and push it
+- `npm run promote` — fast-forward `main` to `origin/dev` and push it
 - `npm run serve` — serve the static export locally
+- `npm run deploy:dev` — build and publish the `dev` branch to `bmc-dev.sentdata.pro`
+- `npm run deploy:main` — build and publish the `main` branch to `bmc-main.sentdata.pro` (noindex until launch)
 - `npm run deploy:preview` — build and publish a Cloudflare Pages preview for the current branch
-- `npm run deploy` — build and publish production (from `main` only)
+- `npm run deploy` — release build and production publish (indexable, from `main` only)
 
 ## Delivery
 
 - Work the milestones in order: `1 - Structural` before `2 - Design system` before `3 - Client content`. `0 - Enablement` runs alongside because it unblocks others.
-- Branches (ADR 0001): `main` is production, `staging` is integration and the client preview, and each ticket gets a short-lived `feature/<n>-slug` or `fix/<n>-slug` cut from `staging`.
-- Work one ticket at a time from the Gitea board. Open a Gitea PR into `staging`; it is squash-merged, so each ticket lands as one commit. Never commit or push to `main` directly.
+- Branches (ADR 0001): `main` is production, `dev` is integration and the client preview, and each ticket gets a short-lived `feature/<n>-slug` or `fix/<n>-slug` cut from `dev`.
+- Work one ticket at a time from the Gitea board. Open a Gitea PR into `dev`; it is squash-merged, so each ticket lands as one commit. Never commit or push to `main` directly.
 - The repo owner reviews each ticket's PR before the next one starts, so keep a ticket small enough to review in one pass.
 - Reference the ticket in the commit subject and PR title, e.g. `Fix tel: links (#4)`.
-- Release: `npm run promote` fast-forwards `main` to `origin/staging`, then `npm run deploy` (which refuses anything but a clean `main` level with origin).
-- Deploys are pushed by CLI, never by a Git integration: the repo lives on self-hosted Gitea, which Cloudflare Pages cannot read. Credentials and the preview workflow are in `README.md`.
+- Release: `npm run promote` fast-forwards `main` to `origin/dev`; a push to `main` deploys it. `npm run deploy` is the indexable launch build.
+- Deploys run through Gitea Actions (`.gitea/workflows/deploy.yml`) because Cloudflare cannot read the self-hosted Gitea remote. Credentials and the workflow are in `README.md`.
 
 ## Hard rules
 

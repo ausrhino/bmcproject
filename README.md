@@ -49,10 +49,10 @@ The current build includes:
 - `src/components/ui/` - reusable design-system primitives
 - `src/data/` - site content, capabilities, people, projects, and shared copy
 - `src/lib/` - metadata, URL, and utility helpers
-- `public/assets/` - images, logos, icons, and downloadable files
+- `public/assets/` - images, logos, icons, and brand assets
 - `public/icons/` - installable app icons for the web manifest
 - `public/_headers` - static-host response header rules
-- `public/downloads/` - public documents such as the capability statement
+- `public/_redirects` - keeps the pre-R2 capability statement URL working
 - `tests/` - notes on the verification the repo runs; the suites themselves live beside the code in `src/`
 - `docs/` - local project documentation index
 
@@ -95,6 +95,7 @@ Configuration is read from `.env` and the shell **when the site is built**, on t
 
 - `NEXT_PUBLIC_SITE_URL` - canonical public site URL used for metadata, sitemap, robots, and structured data. With it set, a build is indexable by default.
 - `NEXT_PUBLIC_ALLOW_INDEXING` - optional. Set to `false` to make a build deliberately non-indexable; any value other than `true` or `false` fails the build.
+- `NEXT_PUBLIC_DOWNLOADS_BASE_URL` - optional. Base URL for public documents served from the R2 downloads bucket. Defaults to `https://downloads.sentdata.pro`, so a build works without it.
 
 If `NEXT_PUBLIC_SITE_URL` is not set, absolute metadata URLs and indexing are suppressed. See [Indexing](#indexing) for the release rules.
 
@@ -155,21 +156,22 @@ This pushes the current branch to `origin`. It does not run the checks itself an
 
 | Branch | Role | Deploy |
 | --- | --- | --- |
-| `main` | Production. Moves only by fast-forward from `staging` | `npm run deploy` |
-| `staging` | Integration and client review | `npm run deploy:preview` → `staging.bmc-dfc.pages.dev` |
-| `feature/<n>-slug`, `fix/<n>-slug` | One ticket each, cut from `staging` | optional `npm run deploy:preview` |
+| `main` | Production. Moves only by fast-forward from `dev` | `npm run deploy:main` (noindex until launch) |
+| `dev` | Integration and client review | `npm run deploy:dev` → `bmc-dev.sentdata.pro` |
+| `feature/<n>-slug`, `fix/<n>-slug` | One ticket each, cut from `dev` | optional `npm run deploy:preview` |
 
-1. `git checkout -b feature/12-hero-copy origin/staging`, do the work, then `npm run push`.
-2. Open a Gitea PR into `staging`, titled with the ticket (`Hero copy (#12)`). After review it is **squash-merged**, so the ticket lands as one commit.
-3. Publish `staging` as the client preview: `git checkout staging && git pull && npm run deploy:preview`.
+1. `git checkout -b feature/12-hero-copy origin/dev`, do the work, then `npm run push`.
+2. Open a Gitea PR into `dev`, titled with the ticket (`Hero copy (#12)`). After review it is **squash-merged**, so the ticket lands as one commit.
+3. A push to `dev` runs the deploy workflow, which publishes `bmc-dev.sentdata.pro`.
 4. Once the client signs off, release:
 
 ```bash
-npm run promote   # fast-forward main to origin/staging and push it
-npm run deploy    # production build from main
+npm run promote   # fast-forward main to origin/dev and push it
 ```
 
-`promote` is fast-forward only, so `main` is always a commit that `staging` already had. Hotfixes take the same path through `staging`. The reasoning is in [ADR 0001](docs/adr/0001-branch-model.md).
+A push to `main` runs the same workflow against the production project. `main` is published at `bmc-main.sentdata.pro` and stays noindexed until the launch domain is live; `npm run deploy` is the manual release build for that switchover.
+
+`promote` is fast-forward only, so `main` is always a commit that `dev` already had. Hotfixes take the same path through `dev`. The reasoning is in [ADR 0001](docs/adr/0001-branch-model.md).
 
 A plain `git push` targets `origin`, which is Gitea. Pushing never triggers a deploy — see [Deployment](#deployment).
 
@@ -182,8 +184,10 @@ A plain `git push` targets `origin`, which is Gitea. Pushing never triggers a de
 - `npm run start` - start the Next.js production server
 - `npm run serve` - serve the exported static site from `out/`
 - `npm run push` - push the current branch to `origin` through the pre-push hook (refuses if the hook is not installed, and refuses `main`)
-- `npm run promote` - fast-forward `main` to `origin/staging` and push it
-- `npm run deploy` - build and publish to production on Cloudflare Pages
+- `npm run promote` - fast-forward `main` to `origin/dev` and push it
+- `npm run deploy` - release build and production publish (indexable; refuses a noindex build)
+- `npm run deploy:main` - build and publish the `main` branch to `bmc` at `bmc-main.sentdata.pro` (noindex until launch)
+- `npm run deploy:dev` - build and publish the `dev` branch to `bmc-dev` at `bmc-dev.sentdata.pro`
 - `npm run deploy:preview` - build and publish a preview for the current branch
 - `npm run social-image` - regenerate the 1200x630 social share card from `public/assets/`
 - `npm run hooks:install` - point git at the repo-managed hook directory (also run automatically by `npm install`)
@@ -229,9 +233,18 @@ Pure logic modules have `node:test` suites next to them (`src/**/*.test.ts`), ru
 
 ## Deployment
 
-The site is a static export published to **Cloudflare Pages**, project `bmc`. Production is served from `bmc-dfc.pages.dev`, and `bmc-dev.sentdata.pro` is attached as the preview domain, serving the `staging` branch alias (`staging.bmc-dfc.pages.dev`).
+The site is a static export published to **Cloudflare Pages**. There are two projects:
 
-Deploys are pushed by CLI from a workstation, not triggered by a Git integration: the repository lives on a self-hosted Gitea instance that Cloudflare cannot read. The Pages project still records a GitHub source from before that move. Pushing to Gitea never deploys anything on its own.
+| Project | Branch | Custom domain | Notes |
+| --- | --- | --- | --- |
+| `bmc` | `main` | `bmc-main.sentdata.pro` | Production. Noindex until the launch domain is live. |
+| `bmc-dev` | `dev` | `bmc-dev.sentdata.pro` | Client preview. Noindex. |
+
+`bmc-dfc.pages.dev` remains the project's own host. The record of a GitHub source on `bmc` is dormant: Cloudflare cannot read the self-hosted Gitea remote, so it never triggers a build. Deploys are pushed by wrangler, from a workstation or from Gitea Actions.
+
+### Gitea Actions
+
+`.gitea/workflows/deploy.yml` is the Git integration. A push to `dev` or `main` installs, tests, builds and deploys through `scripts/deploy.mjs`; feature branches do not deploy unless the workflow is run by hand. The runner must be registered on the Gitea host, and the `CLOUDFLARE_API_TOKEN` repository secret must carry Pages:Edit.
 
 ### Credentials
 
@@ -240,28 +253,34 @@ Two environment variables are required wherever a deploy runs:
 - `CLOUDFLARE_ACCOUNT_ID` - `480eb51ece6047bbcd829dd5b60e8d8d`
 - `CLOUDFLARE_API_TOKEN` - a Cloudflare API token carrying the Pages:Edit permission
 
-`CLOUDFLARE_PAGES_PROJECT` overrides the project name (`bmc`) and `CLOUDFLARE_PAGES_PRODUCTION_BRANCH` overrides `main`.
+`CLOUDFLARE_PAGES_PROJECT` overrides the main project name (`bmc`), `CLOUDFLARE_PAGES_DEV_PROJECT` overrides the preview project (`bmc-dev`), and `CLOUDFLARE_PAGES_PRODUCTION_BRANCH` overrides `main`.
 
-### Production
+### Branches
 
 ```bash
-npm run deploy
+npm run deploy:dev     # dev build, noindex, bmc-dev.sentdata.pro
+npm run deploy:main    # main build, noindex, bmc-main.sentdata.pro
+npm run deploy         # release build (indexable) for the launch switchover
 ```
 
-Runs a release build (`BMC_RELEASE=true`, see [Indexing](#indexing)), then publishes `out/` as a production deployment on `main`. Before it builds, it refuses to run unless you are on `main` with a clean working tree that is level with `origin/main`.
+`deploy:main` and `deploy:dev` set their own canonical URL and force `NEXT_PUBLIC_ALLOW_INDEXING=false`, so the two environments cannot be indexed by accident. `npm run deploy` keeps the release guard: it refuses a noindex build and refuses anything but a clean `main` level with `origin/main`.
 
 ### Preview
 
 ```bash
 npm run deploy:preview            # current branch
-npm run deploy:preview staging    # explicit branch
+npm run deploy:preview fix/12-hero # explicit branch
 ```
 
 wrangler prints the deployment URL when it finishes. Preview hosts are noindexed by `public/_headers`, so a preview is safe to share with a client.
 
+### Documents
+
+Public documents are served from R2, not from the Pages export: the combined capability statement is 26.4 MiB, over Pages' 25 MiB per-file limit. The bucket is `bmc-downloads` and its custom domain is `downloads.sentdata.pro`; the site builds the link from `NEXT_PUBLIC_DOWNLOADS_BASE_URL`. `public/_redirects` 301s the old `/downloads/BMC-Capability-Statement-2026.pdf` path to the R2 object so existing links keep working.
+
 ### Indexing
 
-Indexing is decided at **local build time**. `npm run deploy` builds on the workstation and uploads `out/` with wrangler, so the env of that build (shell plus `.env`) is baked into the export. Environment variables set on the Cloudflare Pages project have no effect on this site.
+Indexing is decided at **build time**. The build runs on the workstation or in Gitea Actions and uploads `out/` with wrangler, so the env of that build is baked into the export. Environment variables set on the Cloudflare Pages project have no effect on this site.
 
 | Variable | Effect |
 | --- | --- |
@@ -271,7 +290,7 @@ Indexing is decided at **local build time**. `npm run deploy` builds on the work
 
 A release must therefore have `NEXT_PUBLIC_SITE_URL` set to the launch domain, and must not set `NEXT_PUBLIC_ALLOW_INDEXING=false`.
 
-`npm run deploy:preview` builds with `NEXT_PUBLIC_ALLOW_INDEXING=false`, and `public/_headers` adds `X-Robots-Tag: noindex` on preview hosts as well, so previews are never indexed.
+`deploy:main`, `deploy:dev` and `deploy:preview` all build with `NEXT_PUBLIC_ALLOW_INDEXING=false`, and `public/_headers` adds `X-Robots-Tag: noindex` on preview hosts as well, so neither environment is indexed before launch.
 
 The sitemap is derived: every static `page.tsx` under `src/app/` is listed (route groups and `_private` folders are handled). Dynamic pages are expanded through the map in `src/app/sitemap.ts` (`/capabilities/[slug]/` from `src/data/capabilities`); a dynamic page with no entry there fails the build rather than going missing. A new static page reaches the sitemap without editing a list.
 
@@ -283,4 +302,4 @@ The sitemap is derived: every static `page.tsx` under `src/app/` is listed (rout
 
 - `CLAUDE.md` - repo conventions and content rules
 - `.docs/` - source documentation and review notes
-- `public/downloads/BMC-Capability-Statement-2026.pdf` - downloadable capability statement
+- `https://downloads.sentdata.pro/BMC-Combined-Capability-Statement-2026.pdf` - downloadable capability statement, served from R2

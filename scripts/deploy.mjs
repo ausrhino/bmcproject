@@ -4,36 +4,70 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /**
- * Build the static export for a mode, then publish `out/` to the Cloudflare
- * Pages project.
+ * Build the static export for a mode, then publish `out/` to the matching
+ * Cloudflare Pages project.
  *
- *   node scripts/deploy.mjs production        -> release build, production deployment (main only:
- *                                                clean tree, level with origin/main)
- *   node scripts/deploy.mjs preview [branch]  -> noindex build, preview deployment for a branch
+ *   node scripts/deploy.mjs production        -> release build (indexable), production deployment
+ *                                                (main only: clean tree, level with origin/main)
+ *   node scripts/deploy.mjs main              -> main-branch deployment, noindex until launch
+ *   node scripts/deploy.mjs dev               -> dev-branch deployment (client preview), noindex
+ *   node scripts/deploy.mjs preview [branch]  -> noindex preview deployment for any branch
  *
- * The repo lives on self-hosted Gitea, which Cloudflare Pages cannot read, so
- * deploys are pushed by CLI rather than triggered by a Git integration.
+ * The repo lives on self-hosted Gitea, which Cloudflare cannot read, so the
+ * Gitea Actions workflow in .gitea/workflows/deploy.yml runs these modes on a
+ * push. They are equally runnable by hand.
  */
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const requireFromRoot = createRequire(join(repoRoot, "package.json"));
 
-const PROJECT = process.env.CLOUDFLARE_PAGES_PROJECT ?? "bmc";
+const MAIN_PROJECT = process.env.CLOUDFLARE_PAGES_PROJECT ?? "bmc";
+const DEV_PROJECT = process.env.CLOUDFLARE_PAGES_DEV_PROJECT ?? "bmc-dev";
 const PRODUCTION_BRANCH = process.env.CLOUDFLARE_PAGES_PRODUCTION_BRANCH ?? "main";
+const DEV_BRANCH = "dev";
+const MAIN_SITE_URL = process.env.BMC_MAIN_SITE_URL ?? "https://bmc-main.sentdata.pro";
+const DEV_SITE_URL = process.env.BMC_DEV_SITE_URL ?? "https://bmc-dev.sentdata.pro";
 
 // Indexing is baked into the static export at build time, so the build runs
 // here with the mode's env. Cloudflare Pages env vars never reach it.
 //   production: BMC_RELEASE=true, which fails the build if NEXT_PUBLIC_SITE_URL
 //               is missing or NEXT_PUBLIC_ALLOW_INDEXING=false.
-//   preview:    NEXT_PUBLIC_ALLOW_INDEXING=false, so previews are noindex
-//               (public/_headers adds X-Robots-Tag on *.pages.dev as well).
+//   main:       the launch domain is not live yet, so the production deployment
+//               stays noindexed. BMC_RELEASE is left unset because a release
+//               build refuses noindex on purpose.
+//   dev:        noindex client preview.
+//   preview:    noindex preview; public/_headers adds X-Robots-Tag as well.
 const MODES = {
   production: {
+    project: MAIN_PROJECT,
     buildEnv: { BMC_RELEASE: "true" },
     branch: () => PRODUCTION_BRANCH,
-    done: () => `Production deploy complete for project "${PROJECT}".`,
+    done: () => `Production deploy complete for project "${MAIN_PROJECT}".`,
+  },
+  main: {
+    project: MAIN_PROJECT,
+    buildEnv: {
+      BMC_RELEASE: "",
+      NEXT_PUBLIC_SITE_URL: MAIN_SITE_URL,
+      NEXT_PUBLIC_ALLOW_INDEXING: "false",
+    },
+    branch: () => PRODUCTION_BRANCH,
+    done: () =>
+      `Main deploy complete for project "${MAIN_PROJECT}". It is noindex until the launch domain is live; see README "Indexing".`,
+  },
+  dev: {
+    project: DEV_PROJECT,
+    buildEnv: {
+      BMC_RELEASE: "",
+      NEXT_PUBLIC_SITE_URL: DEV_SITE_URL,
+      NEXT_PUBLIC_ALLOW_INDEXING: "false",
+    },
+    branch: () => DEV_BRANCH,
+    done: () =>
+      `Dev deploy complete for project "${DEV_PROJECT}". The client preview is noindexed by public/_headers.`,
   },
   preview: {
+    project: MAIN_PROJECT,
     buildEnv: { BMC_RELEASE: "", NEXT_PUBLIC_ALLOW_INDEXING: "false" },
     branch: () => process.argv[3] ?? git(["branch", "--show-current"]),
     done: (branch) =>
@@ -43,7 +77,7 @@ const MODES = {
 
 const mode = process.argv[2] ?? "preview";
 const config = Object.hasOwn(MODES, mode) ? MODES[mode] : null;
-if (!config) fail(`Unknown mode "${mode}". Use "production" or "preview".`);
+if (!config) fail(`Unknown mode "${mode}". Use "production", "main", "dev" or "preview".`);
 
 function fail(message) {
   process.stderr.write(`\n${message}\n\n`);
@@ -79,15 +113,15 @@ function git(args) {
   return (result.stdout ?? "").trim();
 }
 
-// Production only ships what staging promoted to main: the production branch,
-// a clean tree, and level with origin. Checked before credentials or a build.
+// A release only ships what dev promoted to main: the production branch, a
+// clean tree, and level with origin. Checked before credentials or a build.
 if (mode === "production") {
   const current = git(["branch", "--show-current"]);
   if (current !== PRODUCTION_BRANCH) {
     fail(
       `Production deploys only from "${PRODUCTION_BRANCH}" (you are on "${current || "a detached HEAD"}").
 ` +
-        "Promote staging first: npm run promote",
+        "Promote dev first: npm run promote",
     );
   }
   if (git(["status", "--porcelain"])) fail("The working tree has uncommitted changes. Commit or stash them before a production deploy.");
@@ -114,12 +148,12 @@ process.stdout.write(`\nBuilding the static export for ${mode}.\n\n`);
 runBin("next", ["build"], "next build", { ...process.env, ...config.buildEnv });
 
 process.stdout.write(
-  `\nDeploying out/ to Cloudflare Pages project "${PROJECT}" as ${mode} (branch: ${branch}).\n\n`,
+  `\nDeploying out/ to Cloudflare Pages project "${config.project}" as ${mode} (branch: ${branch}).\n\n`,
 );
 
 runBin(
   "wrangler",
-  ["pages", "deploy", "out", "--project-name", PROJECT, "--branch", branch, "--commit-dirty=true"],
+  ["pages", "deploy", "out", "--project-name", config.project, "--branch", branch, "--commit-dirty=true"],
   "wrangler pages deploy",
 );
 
