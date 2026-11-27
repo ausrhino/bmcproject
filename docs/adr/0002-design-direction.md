@@ -1,6 +1,6 @@
 # 0002 — White surfaces, green as the interactive cue, one typeface
 
-Status: accepted (2026-11-27, #13)
+Status: accepted (2026-11-27, #13); colour decision superseded by ADR 0003 (2026-11-27, #52)
 
 ## Context
 
@@ -12,8 +12,8 @@ Measured: white text on lime `#78A22F` is about 3.0:1, which fails AA for normal
 
 ## Decision
 
-- The page surface and the header are white. Cards sit on light grey to separate them; the page itself is never tinted.
-- Green `#78A22F` is the interactive cue. Solid green buttons use dark text. Text links use a darker, contrast-safe green at 4.5:1 or better against white. Lime stays decorative: large marks, icons and fills.
+- The page surface and the header are white. Cards sit on light grey to separate them; the page itself is never tinted. *(Superseded by ADR 0003: the page returns to a faint teal-grey with white cards.)*
+- Green `#78A22F` is the interactive cue. Solid green buttons use dark text. Text links use a darker, contrast-safe green at 4.5:1 or better against white. Lime stays decorative: large marks, icons and fills. *(Superseded by ADR 0003: teal carries interaction, and green is no longer a UI colour.)*
 - Copy is sentence case rather than uppercase, and body text uses tighter leading than the current default.
 - One sans-serif family across the site: Articulat CF if Monadelphous can share a web licence, otherwise Instrument Sans. Archivo and IBM Plex Mono are removed; their roles fold into the one family.
 - One arrow style, `→`, everywhere. A link that opens a new tab or downloads a file carries visually hidden screen-reader text saying so, instead of a different arrow.
@@ -25,6 +25,8 @@ Measured: white text on lime `#78A22F` is about 3.0:1, which fails AA for normal
 **2026-11-27, #48 and #50: the curve ornament is withdrawn.** The motif was built and shipped in #16, then removed: at the 19x16 px the site gave it, the logo's green blades rasterised to an unrecognisable blob, which read on the home page as a smudge above each card heading. Rendering it larger only helped marginally.
 
 So the numbering is retired but nothing replaces it. Cards open straight on their heading, and section labels stand on their own. The curve is not used as an ornament anywhere; it belongs to the logo mark only.
+
+**2026-11-27, #52: the colour decision is reversed.** The client asked for the original teal back. Teal is the interactive colour again, the page and dark sections return to their earlier teal treatment, and green leaves the interface. See ADR 0003. Everything else in this ADR, including the one typeface, the single arrow and the retired numbering, remains in force.
 
 ## Rejected
 

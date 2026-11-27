@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 /**
  * The one link treatment.
  *
- * Text links use the contrast-safe green; navigation links take the green cue
+ * Text links use the contrast-safe teal; navigation links take the teal cue
  * on hover and on the current page; quiet links stay muted until hover; plain
  * links are for logos. Every variant carries the same focus ring and the one
  * documented transition, so keyboard focus is visible on white and on `.dark`

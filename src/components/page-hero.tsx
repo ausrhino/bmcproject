@@ -1,7 +1,7 @@
 import { Container } from "@/components/container";
 import { Eyebrow } from "@/components/eyebrow";
 
-/** Dark-wrapper hero for interior pages, with photography under a deep-green wash. */
+/** Dark-wrapper hero for interior pages, with photography under a deep-teal wash. */
 export function PageHero({
   eyebrow,
   title,

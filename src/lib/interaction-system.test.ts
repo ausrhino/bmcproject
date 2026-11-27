@@ -106,7 +106,7 @@ test("the button fill and text-link treatment live only in their primitives", ()
       buttonPrimitive,
     ]),
     [],
-    "solid green button styling is defined once",
+    "solid teal button styling is defined once",
   );
   assert.deepEqual(
     offenders(/(?<!group-)hover:underline|underline-offset-4/, [
@@ -130,7 +130,7 @@ test("new-tab links carry screen-reader text instead of a second arrow", () => {
   );
 });
 
-test("navigation links carry the green interactive cue", () => {
+test("navigation links carry the teal interactive cue", () => {
   const linkSource = readFileSync(join(srcRoot, linkPrimitive), "utf8");
   assert.match(linkSource, /hover:text-link/);
   assert.match(linkSource, /aria-\[current=page\]:text-link/);

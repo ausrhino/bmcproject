@@ -7,11 +7,13 @@
 
 /*
   BMC palette (Brand Guideline p.12 — colours remain current):
-  - BMC Green  PMS 377 C   #78A22F  → primary fill / decorative lime
-  - Moss Green PMS 7494 C  #A9C398  → soft tints and dark-section lime
-  BMC Teal is no longer an interface colour: ADR 0002 gives action to green.
+  - BMC Teal   PMS 3155 C  #00788A  → interactive fill and links
+  - BMC Green  PMS 377 C   #78A22F  → logo mark only, never an interface colour
+  - Moss Green PMS 7494 C  #A9C398  → photography and the mark, not a surface
+  ADR 0003 returns teal to the interface; ADR 0002's green-on-action rule is
+  superseded. The light greys are tinted teal so no green survives in the UI.
   These hex values live ONLY in this file. Components use semantic tokens.
-  --link is the contrast-safe green for text; --primary stays the brand fill.
+  --link is the contrast-safe teal for text; --primary stays the brand fill.
 */
 
 :root {
@@ -19,89 +21,89 @@
 
   --radius: 0.3rem;
 
-  --background: #ffffff;
-  --foreground: #172015;
+  --background: #f7f9f8;
+  --foreground: #122b30;
 
-  --card: #f4f6f1;
-  --card-foreground: #172015;
+  --card: #ffffff;
+  --card-foreground: #122b30;
   --popover: #ffffff;
-  --popover-foreground: #172015;
+  --popover-foreground: #122b30;
 
-  --primary: #78a22f;
-  --primary-foreground: #142008;
+  --primary: #00788a;
+  --primary-foreground: #ffffff;
 
-  --secondary: #e9efdf;
-  --secondary-foreground: #23300f;
+  --secondary: #e3edee;
+  --secondary-foreground: #17363c;
 
-  --muted: #eef1ea;
-  --muted-foreground: #4d5648;
+  --muted: #eef2f3;
+  --muted-foreground: #4f6469;
 
-  --accent: #f0f4e9;
-  --accent-foreground: #2c3a12;
+  --accent: #e7f0f1;
+  --accent-foreground: #075d6b;
 
-  --link: #476310;
+  --link: #075d6b;
 
-  --highlight: #78a22f;
-  --highlight-foreground: #142008;
+  --highlight: #00788a;
+  --highlight-foreground: #ffffff;
 
-  --destructive: #a63122;
+  --destructive: #b3362a;
   --destructive-foreground: #ffffff;
 
-  --border: #dbe1d5;
-  --input: #c9d1c1;
-  --ring: #476310;
+  --border: #dce6e8;
+  --input: #cfdcdd;
+  --ring: #00788a;
 
-  --overlay: #0c150a;
-  --overlay-foreground: #f5f8f1;
+  --overlay: #06242b;
+  --overlay-foreground: #eaf3f3;
 
-  --chart-1: #476310;
-  --chart-2: #78a22f;
-  --chart-3: #a9c398;
-  --chart-4: #4d5648;
-  --chart-5: #172015;
+  --chart-1: #075d6b;
+  --chart-2: #00788a;
+  --chart-3: #57b6c6;
+  --chart-4: #53696e;
+  --chart-5: #122b30;
 }
 
-/* Deep-green dark surface — used for hero, impact callout and footer wrappers */
+/* Deep-teal dark surface — used for hero, impact callout and footer wrappers */
 .dark {
   color-scheme: dark;
 
-  --background: #0f1a0d;
-  --foreground: #f2f6ec;
+  --background: #06242b;
+  --foreground: #eaf3f3;
 
-  --card: #182615;
-  --card-foreground: #f2f6ec;
-  --popover: #182615;
-  --popover-foreground: #f2f6ec;
+  --card: #0a3540;
+  --card-foreground: #eaf3f3;
+  --popover: #0a3540;
+  --popover-foreground: #eaf3f3;
 
-  --primary: #78a22f;
-  --primary-foreground: #142008;
+  --primary: #f2f7f7;
+  --primary-foreground: #06333d;
 
-  --secondary: #22331c;
-  --secondary-foreground: #e6efd9;
+  --secondary: #0f4450;
+  --secondary-foreground: #d7e6e1;
 
-  --muted: #1b2a18;
-  --muted-foreground: #e2ead9;
+  --muted: #0c3a45;
+  --muted-foreground: #d8e7ea;
 
-  --accent: #263a1e;
-  --accent-foreground: #f2f6ec;
+  --accent: #114a56;
+  --accent-foreground: #eaf3f3;
 
-  --link: #c3df98;
+  --link: #57b6c6;
 
-  --highlight: #a9c398;
-  --highlight-foreground: #0f1a0d;
+  --highlight: #57b6c6;
+  --highlight-foreground: #06242b;
 
-  --destructive: #f08a7a;
-  --destructive-foreground: #2a0e08;
+  --destructive: #e2685c;
+  --destructive-foreground: #06242b;
 
-  --border: #2c3d26;
-  --input: #33452c;
-  --ring: #c3df98;
+  --border: #16505c;
+  --input: #16505c;
+  --ring: #57b6c6;
 
-  --chart-1: #c3df98;
-  --chart-2: #78a22f;
-  --chart-3: #a9c398;
-  --chart-4: #e2ead9;
-  --chart-5: #f2f6ec;
+  --chart-1: #57b6c6;
+  --chart-2: #00788a;
+  --chart-3: #8fc6d0;
+  --chart-4: #93b4ba;
+  --chart-5: #eaf3f3;
 }
 
 @theme inline {

@@ -71,29 +71,29 @@ function token(set: Map<string, string>, name: string): string {
   return value;
 }
 
-test("the page surface is white and cards sit on a light grey", () => {
-  assert.equal(token(light, "background"), "#ffffff");
-  assert.notEqual(token(light, "card"), token(light, "background"));
+test("the page is a faint teal-grey and cards sit on white", () => {
+  assert.equal(token(light, "background"), "#f7f9f8");
+  assert.equal(token(light, "card"), "#ffffff");
   assert.ok(
     luminance(token(light, "card")) > 0.85,
     "the card surface is light, not a second page tint",
   );
 });
 
-test("brand green is the interactive fill and takes dark text", () => {
-  assert.equal(token(light, "primary"), "#78a22f");
-  assert.equal(token(light, "highlight"), "#78a22f");
+test("brand teal is the interactive fill and takes a white label", () => {
+  assert.equal(token(light, "primary"), "#00788a");
+  assert.equal(token(light, "highlight"), "#00788a");
   assert.ok(
     contrast(token(light, "primary-foreground"), token(light, "primary")) >= 4.5,
-    "solid green carries at least 4.5:1 for its dark label",
+    "solid teal carries at least 4.5:1 for its white label",
   );
   assert.ok(
     contrast(token(light, "highlight-foreground"), token(light, "highlight")) >= 4.5,
-    "dark text on the decorative lime fill passes",
+    "the white label on the decorative teal fill passes",
   );
 });
 
-test("the contrast-safe green clears AA on every light surface", () => {
+test("the contrast-safe teal clears AA on every light surface", () => {
   const link = token(light, "link");
   for (const surface of ["background", "card", "muted", "secondary", "accent"]) {
     const ratio = contrast(link, token(light, surface));
