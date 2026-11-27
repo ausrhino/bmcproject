@@ -19,7 +19,7 @@ The full name is the label in navigation, page titles and metadata. A short form
 
 ## Names
 
-- **BMC** — the name in copy, navigation, titles and metadata. Use **BMC Holdings (Vic) Pty Ltd** only where a legal name is required: the footer compliance line, Organization structured data, and contracts. "BMC Group" is the old display form; don't introduce it in new copy.
+- **BMC** — the name in copy, navigation, titles and metadata. Use **BMC Holdings (Vic) Pty Ltd** only where a legal name is required: the footer compliance line, Organization structured data, the governance statement's first mention, and contracts. "BMC Group" is the old display form; don't introduce it in new copy.
 - **Monadelphous** — the parent in copy, as in "a Monadelphous business" or "backed by Monadelphous". Use **Monadelphous Group Limited** only as the parent's legal name.
 
 ## Inboxes

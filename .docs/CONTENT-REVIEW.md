@@ -55,8 +55,9 @@ confirming only once:
 - Email (two inboxes): estimating `bmcestimators@monadel.com.au` (used site-wide
   today) and service centre `bmcservicecentre@monadel.com.au` (linked from the
   Fleet Servicing call to action in #17; #20 decides the rest). Confirm both.
-- Legal entity: `BMC Holdings (Vic) Pty Ltd`, shown once in the footer and in
-  the Organization JSON-LD. Confirm.
+- Legal entity: `BMC Holdings (Vic) Pty Ltd`, shown in the footer, the
+  Organization JSON-LD and the governance statement's first mention. ✅
+  Confirmed (#18).
 - ABN: `43 115 599 178` (the `ABN` label is added on render). Confirm.
 - Electrical licence: `REC No. 21220`. Confirm.
 - Careers URL: supplied by the client and wired in #22. All application calls

@@ -42,7 +42,7 @@ Premium static marketing website for BMC (a Monadelphous business) — a Morwell
 
 ## Layout
 
-- `src/app/` — routes (12 static pages: landing, capability pages (8 defined, published ones built), about, people, how-we-work, projects, community, careers, contact)
+- `src/app/` — routes (landing, capabilities landing plus the 8 capability pages, about, people, how-we-work, projects, community, careers, contact, privacy, governance)
 - `src/components/` — shared components; `src/components/ui/` — shadcn primitives
 - `src/data/` — page content data (capabilities, projects, people, testimonials)
 - `public/assets/` — brand logos, customer logos, photography (WebP preferred)

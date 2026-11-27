@@ -66,6 +66,7 @@ The application currently includes these routes:
 - `/careers/` - careers information
 - `/community/` - community and sponsorships
 - `/contact/` - contact details and enquiry path
+- `/governance/` - corporate governance and integrity hotline reporting
 - `/how-we-work/` - delivery approach and safety process
 - `/people/` - leadership and team profile
 - `/projects/` - selected project work

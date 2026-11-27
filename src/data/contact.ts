@@ -17,7 +17,7 @@ export const contact = {
   address: "6 Minchington Road, Morwell VIC 3840",
   linkedin: "https://www.linkedin.com/company/bmcgroupmorwell/",
   /** Registered legal entity, for compliance lines and structured data. */
-  legalEntity: "BMC Holdings (Vic) Pty Ltd", // [REVIEW] placeholder
+  legalEntity: "BMC Holdings (Vic) Pty Ltd",
   abn: "43 115 599 178", // [REVIEW] placeholder
   electricalLicence: "REC No. 21220", // [REVIEW] placeholder
   /**
