@@ -151,26 +151,6 @@ export default function HowWeWorkPage() {
         </Container>
       </section>
 
-      {/* Continuous improvement */}
-      <section className="dark bg-background bg-blueprint py-16 text-foreground sm:py-20">
-        <Container className="flex flex-col items-start gap-8 md:flex-row md:items-center">
-          <div className="flex size-14 shrink-0 items-center justify-center rounded-md border border-border bg-card">
-            <RefreshCcw className="size-6 text-highlight" />
-          </div>
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              A learning culture, applied
-            </h2>
-            <p className="mt-3 text-muted-foreground">
-              Lessons learned from every project feed back into our business
-              processes, tools, safety outcomes and project delivery. Together
-              they form an integrated system of principles, operating practices
-              and innovative approaches that engage all employees.
-            </p>
-          </div>
-        </Container>
-      </section>
-
       {/* Delivery process */}
       <section className="py-16 sm:py-24">
         <Container>
@@ -192,6 +172,26 @@ export default function HowWeWorkPage() {
                 </p>
               </div>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Continuous improvement */}
+      <section className="dark bg-background bg-blueprint py-16 text-foreground sm:py-20">
+        <Container className="flex flex-col items-start gap-8 md:flex-row md:items-center">
+          <div className="flex size-14 shrink-0 items-center justify-center rounded-md border border-border bg-card">
+            <RefreshCcw className="size-6 text-highlight" />
+          </div>
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              A learning culture, applied
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Lessons learned from every project feed back into our business
+              processes, tools, safety outcomes and project delivery. Together
+              they form an integrated system of principles, operating practices
+              and innovative approaches that engage all employees.
+            </p>
           </div>
         </Container>
       </section>
