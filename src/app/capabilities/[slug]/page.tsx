@@ -32,7 +32,8 @@ export async function generateMetadata({
   if (!cap) return {};
   return buildPageMetadata({
     title: cap.name,
-    description: cap.intro,
+    // Lead paragraphs are separated by a blank line; the opening one is the summary.
+    description: cap.intro.split(/\n{2,}/)[0],
     path: capabilityHref(cap.slug),
   });
 }

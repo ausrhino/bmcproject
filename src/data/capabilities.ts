@@ -182,18 +182,24 @@ export const capabilities: Capability[] = [
     shortName: "HV Plant",
     published: true,
     navDescription: "Transformer and high voltage plant maintenance",
-    // [REVIEW] Placeholder copy for the High Voltage Plant Services content ticket.
+    // [REVIEW] Client-supplied intro. The service list is inferred from that copy
+    // and still needs sign-off, along with the tagline and outcome below.
     tagline: "High voltage plant maintenance, from transformers to switchyard equipment.",
     intro:
-      "BMC maintains and refurbishes high voltage plant for generators, networks and large industrial sites, including transformers, bushings and associated electrical equipment.",
+      "BMC delivers specialised High Voltage Plant Services across the power generation, transmission and distribution sectors. Supporting clients through network expansions, asset upgrades and life extension programs, our experienced teams provide transformer and switchgear installation, refurbishment, testing and maintenance services that enhance the reliability of critical electrical infrastructure.\n\n" +
+      "BMC delivers comprehensive transformer workshop & site services, including refurbishment, repair, testing and end-of-life asset processing for power generation, transmission and distribution networks.",
     outcome:
       "Customers get plant returned to service with inspection, testing and refurbishment handled by one electrical team.",
     services: [
-      "Transformer inspection, maintenance and refurbishment",
+      "Transformer installation, refurbishment and repair",
+      "Transformer and switchgear testing",
+      "Workshop transformer rebuilds and repairs",
+      "On-site transformer and switchyard works",
+      "End-of-life transformer processing",
       "Bushing replacement and insulator testing",
       "High voltage plant condition assessment",
-      "Workshop and on-site transformer works",
       "Pole mount and distribution transformer works",
+      "Life extension and asset upgrade programs",
     ],
     heroImage: imageAsset(
       "/assets/images/services/high-voltage-plant-services/bmc-group-hv-plant-transformer-workshop-operations.webp",
@@ -202,8 +208,13 @@ export const capabilities: Capability[] = [
     ),
     gallery: [
       imageAsset("/assets/images/services/high-voltage-plant-services/bmc-group-hv-plant-transformer-inspection.webp", 2521, 3780, "Transformer inspection"),
-      imageAsset("/assets/images/services/high-voltage-plant-services/bmc-group-hv-plant-insulator-bushing-testing.webp", 3024, 4032, "Insulator and bushing testing"),
       imageAsset("/assets/images/services/high-voltage-plant-services/bmc-group-hv-plant-pole-mount-transformers.webp", 3780, 2521, "Pole mount transformers"),
+      imageAsset("/assets/images/services/high-voltage-plant-services/bmc-group-hv-plant-transformer-workshop-operations.webp", 3780, 2521, "Transformer workshop operations"),
+      imageAsset("/assets/images/services/high-voltage-plant-services/bmc-group-hv-plant-transformer-workshop.webp", 3780, 2521, "Workshop transformer refurbishment"),
+      imageAsset("/assets/images/services/high-voltage-plant-services/bmc-group-hv-plant-electrical-technician.webp", 700, 400, "Insulator inspection by an electrical technician"),
+      imageAsset("/assets/images/services/high-voltage-plant-services/bmc-group-hv-plant-energyaustralia-bushing-replacement.webp", 322, 430, "Bushing replacement at an EnergyAustralia terminal"),
+      imageAsset("/assets/images/services/high-voltage-plant-services/bmc-group-hv-plant-transformer-internal-inspection.webp", 3024, 4032, "Internal transformer inspection"),
+      imageAsset("/assets/images/services/high-voltage-plant-services/bmc-group-hv-plant-insulator-bushing-testing.webp", 3024, 4032, "Insulator and bushing testing"),
     ],
     markets: ["Power", "Renewable Energy", "Infrastructure", "Oil & Gas"],
   },

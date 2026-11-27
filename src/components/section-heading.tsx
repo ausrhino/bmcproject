@@ -28,9 +28,11 @@ export function SectionHeading({
         {title}
       </h2>
       {lead ? (
-        <p className="mt-4 text-base text-muted-foreground sm:text-lg">
-          {lead}
-        </p>
+        <div className="mt-4 space-y-3 text-base text-muted-foreground sm:text-lg">
+          {lead.split(/\n{2,}/).map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
       ) : null}
     </div>
   );
