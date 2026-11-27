@@ -47,11 +47,6 @@ const marketIcons: Record<string, LucideIcon> = {
   Trees,
 };
 
-const homeTileSpan = {
-  wide: "md:col-span-2",
-  small: "md:col-span-1",
-} as const;
-
 export const metadata: Metadata = buildPageMetadata({
   description: site.description,
   path: "/",
@@ -86,7 +81,7 @@ export default function Home() {
           className="absolute inset-0 bg-linear-to-b from-background from-0% via-background/95 via-65% to-transparent lg:bg-linear-to-r lg:from-background lg:from-0% lg:via-background/90 lg:via-70% lg:to-transparent"
         />
 
-        <Container className="relative pb-14 pt-24 sm:pb-16 sm:pt-32">
+        <Container className="relative pb-14 pt-10 sm:pb-16">
           <Eyebrow>BMC, A Monadelphous Business</Eyebrow>
           <h1 className="mt-6 max-w-2xl text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-6xl xl:max-w-3xl">
             Seamless project delivery for major industry and key utilities.
@@ -118,13 +113,13 @@ export default function Home() {
             <span aria-hidden className="absolute -right-px -top-px size-2 border-r-2 border-t-2 border-highlight" />
             <span aria-hidden className="absolute -bottom-px -left-px size-2 border-b-2 border-l-2 border-highlight" />
             <span aria-hidden className="absolute -bottom-px -right-px size-2 border-b-2 border-r-2 border-highlight" />
-            <p className="border-b border-border px-6 py-3 text-xs font-medium text-muted-foreground">
+            <p className="border-b border-border px-6 py-2 text-xs font-medium text-muted-foreground">
               Delivery snapshot
             </p>
             <div className="grid grid-cols-1 gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
               {snapshotStats.map((s) => (
-                <div key={s.label} className="bg-card px-6 py-5">
-                  <Stat value={s.value} label={s.label} />
+                <div key={s.label} className="bg-card px-6 py-2.5">
+                  <Stat value={s.value} label={s.label} size="sm" />
                 </div>
               ))}
             </div>
@@ -155,15 +150,14 @@ export default function Home() {
             </ActionLink>
           </div>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2">
             {publishedCapabilities.map((cap) => (
               <ActionLink
                 key={cap.slug}
                 href={capabilityHref(cap.slug)}
                 variant="card"
-                className={homeTileSpan[cap.homeTile]}
               >
-                <Card className="flex h-[360px] flex-col gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10">
+                <Card className="flex h-full min-h-[360px] flex-col gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10">
                   <div className="relative h-48 shrink-0 overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -203,8 +197,8 @@ export default function Home() {
             ))}
 
             {/* Safety culture card */}
-            <ActionLink href="/how-we-work/" variant="card" className="md:col-span-1">
-              <Card className="flex h-[360px] flex-col justify-between border-border bg-secondary text-secondary-foreground transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
+            <ActionLink href="/how-we-work/" variant="card">
+              <Card className="flex h-full min-h-[360px] flex-col justify-between border-border bg-secondary text-secondary-foreground transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
                 <CardContent className="flex flex-1 flex-col justify-between p-5">
                   <div>
                     <ShieldCheck className="size-7 text-link" />
@@ -231,8 +225,8 @@ export default function Home() {
             </ActionLink>
 
             {/* Workshop capacity card */}
-            <ActionLink href="/contact/" variant="card" className="md:col-span-2">
-              <Card className="dark h-full gap-0 overflow-hidden border-border bg-background py-0 text-foreground transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/20">
+            <ActionLink href="/contact/" variant="card">
+              <Card className="dark h-full min-h-[360px] gap-0 overflow-hidden border-border bg-background py-0 text-foreground transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/20">
                 <CardContent className="relative flex h-full flex-col justify-between p-6">
                   <div aria-hidden className="absolute inset-0 bg-blueprint opacity-40" />
                   <div className="relative flex items-start justify-between gap-4">
@@ -370,15 +364,15 @@ export default function Home() {
                     className="h-8 w-auto"
                   />
                 </ActionLink>
-                <ActionLink href="/about/" variant="secondary" arrow>
+                <ActionLink href="/about/" variant="primary" arrow>
                   Our story
                 </ActionLink>
               </div>
             </div>
-            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3">
+            <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border">
               {impactStats.map((s) => (
-                <div key={s.label} className="bg-card p-7">
-                  <Stat value={s.value} label={s.label} size="lg" />
+                <div key={s.label} className="bg-card px-6 py-5 sm:px-7">
+                  <Stat value={s.value} label={s.label} size="lg" layout="row" />
                 </div>
               ))}
             </div>

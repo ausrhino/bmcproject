@@ -8,8 +8,6 @@ export type Capability = {
   published: boolean;
   /** Short description for navigation, footer and menus. */
   navDescription: string;
-  /** Size of the capability's tile in the home grid. */
-  homeTile: "wide" | "small";
   tagline: string;
   intro: string;
   outcome: string;
@@ -35,7 +33,6 @@ export const capabilities: Capability[] = [
     shortName: "Fabrication",
     published: false,
     navDescription: "Workshop fabrication, welding and skid assembly",
-    homeTile: "wide",
     // [REVIEW] Placeholder copy for the Fabrication content ticket.
     tagline: "In-house workshop fabrication, welding and assembly.",
     intro:
@@ -67,7 +64,6 @@ export const capabilities: Capability[] = [
     shortName: "Civil",
     published: true,
     navDescription: "Earthworks, concrete, roads and site remediation",
-    homeTile: "wide",
     tagline: "In-house civil capability from bulk earthworks to precision concrete.",
     intro:
       "BMC offers a broad range of in-house civil capability, executed by local crews who understand Victorian sites and conditions. From bulk earthworks to in-situ concrete and non-destructive digging, we deliver civil scopes that keep larger programs moving.",
@@ -102,7 +98,6 @@ export const capabilities: Capability[] = [
     shortName: "SMP",
     published: true,
     navDescription: "Fabrication, welding, piping and mechanical services",
-    homeTile: "wide",
     tagline: "Fabrication and mechanical delivery, from $10k works to major packages.",
     intro:
       "BMC is a leader in safely delivering comprehensive mechanical, fabrication, piping and welding services for major industries and key utilities. From smaller fabrication requirements through to larger scoped packages, work is prepared across our Morwell workshops and delivered to site with controlled precision.",
@@ -137,7 +132,6 @@ export const capabilities: Capability[] = [
     shortName: "E&I",
     published: true,
     navDescription: "HV/LV installation, maintenance and testing",
-    homeTile: "wide",
     tagline: "Registered electrical contractor for HV and LV assets, with 24/7 response.",
     intro:
       "As a registered electrical contractor, BMC offers installation and maintenance for customers with high and low voltage assets, plus 24/7 electrical maintenance for large industrial sites with technically complex assets. Our teams hold site authorisations across the Latrobe Valley's major generators.",
@@ -180,7 +174,6 @@ export const capabilities: Capability[] = [
     shortName: "HV Plant",
     published: false,
     navDescription: "Transformer and high voltage plant maintenance",
-    homeTile: "wide",
     // [REVIEW] Placeholder copy for the High Voltage Plant Services content ticket.
     tagline: "High voltage plant maintenance, from transformers to switchyard equipment.",
     intro:
@@ -212,7 +205,6 @@ export const capabilities: Capability[] = [
     shortName: "T&C",
     published: false,
     navDescription: "Testing, commissioning and test result reporting",
-    homeTile: "wide",
     // [REVIEW] Placeholder copy for the Testing and Commissioning Services content ticket.
     tagline: "Testing and commissioning support for new and upgraded electrical assets.",
     intro:
@@ -244,7 +236,6 @@ export const capabilities: Capability[] = [
     shortName: "Access",
     published: false,
     navDescription: "Rope access for inspection, maintenance and repair",
-    homeTile: "small",
     // [REVIEW] Placeholder copy for the Access Solutions content ticket.
     tagline: "Rope access for inspection, maintenance and repair at height.",
     intro:
@@ -274,7 +265,6 @@ export const capabilities: Capability[] = [
     shortName: "Fleet",
     published: true,
     navDescription: "Heavy equipment and vehicle servicing in Morwell",
-    homeTile: "small",
     tagline: "Two decades servicing heavy fleet, now available to your equipment.",
     intro:
       "With two decades' experience servicing our internal equipment fleet — including an extensive range of heavy equipment and light vehicles — BMC is well equipped with a team of experienced mechanics ready to service your fleet from our Morwell service centre or on site.",

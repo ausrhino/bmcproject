@@ -131,13 +131,6 @@ test("an unpublished slug has no related capabilities", () => {
   assert.deepEqual(relatedCapabilities("not-a-capability"), []);
 });
 
-test("the small home tiles are exactly Fleet Servicing and Access Solutions", () => {
-  assert.deepEqual(
-    capabilities.filter((c) => c.homeTile === "small").map((c) => c.slug),
-    ["access-solutions", "fleet-servicing"],
-  );
-});
-
 test("an unpublished capability has no page and resolves as not found", () => {
   const unpublished = capabilities.filter((c) => !c.published);
   assert.ok(unpublished.length > 0);

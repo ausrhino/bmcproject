@@ -263,7 +263,15 @@ test("mono labels and routine uppercase tracking are gone", () => {
 test("body copy gets its line height from one central rule", () => {
   const bodyRule = stylesheet.match(/\n\s*body\s*\{([\s\S]*?)\n\s*\}/);
   assert.ok(bodyRule, "globals.css styles the body");
-  assert.match(bodyRule[1], /line-height:\s*1\.5;/);
+  assert.match(bodyRule[1], /line-height:\s*1\.45;/);
+  // The sized body copy shares the same tightened leading; headings keep theirs.
+  for (const size of ["sm", "base", "lg"]) {
+    assert.match(
+      stylesheet,
+      new RegExp(`--text-${size}--line-height:\\s*1\\.(?:4|45);`),
+      `text-${size} shares the tightened body leading`,
+    );
+  }
   assert.deepEqual(sourceOffenders(/leading-relaxed/), []);
 });
 

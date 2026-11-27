@@ -143,6 +143,13 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Body copy runs a touch tighter than Tailwind's default (1.5 / 1.43 / 1.56)
+     so paragraphs read as one block rather than a stack of lines. Headings set
+     their own leading. Keep this in step with the body rule below. */
+  --text-sm--line-height: 1.4;
+  --text-base--line-height: 1.45;
+  --text-lg--line-height: 1.45;
 }
 
 @layer base {
@@ -158,7 +165,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    line-height: 1.5;
+    line-height: 1.45;
     font-feature-settings: "ss01" on;
   }
   ::selection {
