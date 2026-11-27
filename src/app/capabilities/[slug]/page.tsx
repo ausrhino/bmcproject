@@ -77,9 +77,9 @@ export default async function CapabilityPage({
               lead={cap.intro}
             />
             <div className="mt-8 border-l-2 border-highlight bg-secondary/50 p-6">
-              <p className="text-xs font-medium text-muted-foreground">
+              <h3 className="text-base font-semibold tracking-tight text-foreground">
                 The outcome
-              </p>
+              </h3>
               <p className="mt-2.5 text-foreground">
                 {cap.outcome}
               </p>
@@ -88,7 +88,7 @@ export default async function CapabilityPage({
 
           <Card className="h-fit border-border">
             <CardContent>
-              <h3 className="text-xs font-medium text-muted-foreground">
+              <h3 className="text-base font-semibold tracking-tight text-foreground">
                 Services include
               </h3>
               <ul className="mt-5 space-y-3">

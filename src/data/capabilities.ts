@@ -227,18 +227,32 @@ export const capabilities: Capability[] = [
     shortName: "T&C",
     published: true,
     navDescription: "Testing, commissioning and test result reporting",
-    // [REVIEW] Placeholder copy for the Testing and Commissioning Services content ticket.
+    // [REVIEW] Client-supplied intro, kept verbatim for the tender writer —
+    // including "BMC's Testing Group". "state-of-the-art voltage asset
+    // protection" is flagged as possible missing words. The service list is
+    // inferred from the capability statement's test menu (p.12) and still needs
+    // sign-off, along with the tagline and outcome.
     tagline: "Testing and commissioning support for new and upgraded electrical assets.",
     intro:
-      "BMC provides testing and commissioning services for electrical plant, protection systems and substation equipment, with results documented and reviewed against project requirements.",
+      "BMC's Testing Group provides comprehensive testing and diagnostic services for both primary plant and secondary systems, with a focus on predictive and preventative maintenance to optimise productivity and reliability of high voltage assets. Having invested in state-of-the-art voltage asset protection during maintenance, retrofit, and refurbishment, BMC also provides commissioning and technical support for HV assets, including protection and control equipment.",
     outcome:
       "Customers get assets verified before energisation, with test results and defects captured in one handover record.",
     services: [
+      "Predictive and preventative maintenance testing programs",
+      "Power transformer testing: SFRA, DIRANA, DLA and winding resistance",
+      "High voltage cable testing: AC and DC high potential and fault locating",
+      "Rotating machine testing: ELCID, partial discharge and RSO",
+      "High voltage switchboard apparatus testing",
+      "Certification of HV operating equipment",
+      "Protection relay programming, scheme testing and maintenance",
       "Primary and secondary injection testing",
-      "Transformer and switchgear testing",
-      "Protection relay testing and commissioning",
-      "Substation commissioning support",
-      "Test results review and reporting",
+      "Current and voltage transformer testing",
+      "Circuit breaker commissioning and testing",
+      "SCADA interface and metering equipment testing",
+      "Battery discharge, energy measurement and instrumentation checks",
+      "Earth resistance testing and fault finding",
+      "Condition monitoring and test result reporting",
+      "Commissioning and technical support for protection and control equipment",
     ],
     heroImage: imageAsset(
       "/assets/images/services/testing-commissioning/bmc-group-tc-test-results-review.webp",
@@ -247,6 +261,7 @@ export const capabilities: Capability[] = [
     ),
     gallery: [
       imageAsset("/assets/images/services/testing-commissioning/bmc-group-tc-basslink-transformer-testing.webp", 2682, 3576, "Basslink transformer testing"),
+      imageAsset("/assets/images/services/testing-commissioning/bmc-group-tc-technician-service-van.webp", 8181, 5457, "Testing technician on site"),
       imageAsset("/assets/images/services/testing-commissioning/bmc-group-tc-substation-panel-operation.webp", 2048, 1365, "Substation panel operation"),
       imageAsset("/assets/images/services/testing-commissioning/bmc-group-tc-arc-flash-upgrade.webp", 3024, 4032, "Arc flash upgrade works"),
     ],
@@ -257,18 +272,25 @@ export const capabilities: Capability[] = [
     name: "Access Solutions",
     shortName: "Access",
     published: true,
-    navDescription: "Rope access for inspection, maintenance and repair",
-    // [REVIEW] Placeholder copy for the Access Solutions content ticket.
-    tagline: "Rope access for inspection, maintenance and repair at height.",
+    navDescription: "Scaffolding and rope access for shutdown and turnaround work",
+    // [REVIEW] Client-supplied copy, kept verbatim for the tender writer. The
+    // service list is inferred from the capability statement's access section
+    // (p.13) and still needs sign-off, along with the tagline and outcome.
+    tagline: "Scaffolding and specialist rope access for maintenance, shutdown and turnaround work.",
     intro:
-      "BMC provides rope access teams for work at height on industrial plant, structures and vessels, supporting inspection, maintenance and repair scopes.",
+      "BMC delivers safe, flexible and cost-effective access solutions for maintenance, construction, shutdown and turnaround activities. Our capabilities include comprehensive scaffolding services and specialist rope access solutions, enabling efficient access to complex and challenging work areas while minimising disruption to operations.\n\n" +
+      "Supported by experienced, multidisciplined personnel and a strong safety culture, we provide reliable access solutions tailored to the needs of clients across the Energy and Infrastructure sectors.",
     outcome:
-      "Customers get access without heavy scaffolding, with work planned and delivered by trained rope access technicians.",
+      "Customers get the right access method for each job, whether scaffold or rope, with disruption to operations kept to a minimum.",
     services: [
-      "Rope access inspection and maintenance",
-      "Work at height on plant and structures",
-      "Vessel and tank internal inspection",
-      "Access support for testing and repair works",
+      "Scaffolding management, supervision and labour",
+      "Scaffold planning, erection and dismantling",
+      "Scaffold inventory, including prefabricated structures and tube and fittings",
+      "Rope access inspection, maintenance and repair",
+      "Rope access fabric maintenance and mechanical works",
+      "Access planning and method selection",
+      "Shutdown and turnaround access support",
+      "Work at height on complex and restricted plant and structures",
     ],
     heroImage: imageAsset(
       "/assets/images/services/access-solutions/bmc-group-access-rope-access-team.webp",
@@ -276,8 +298,9 @@ export const capabilities: Capability[] = [
       2339,
     ),
     gallery: [
-      imageAsset("/assets/images/services/access-solutions/bmc-group-access-rope-access-plant.webp", 3024, 4032, "Rope access on industrial plant"),
-      imageAsset("/assets/images/services/access-solutions/bmc-group-access-rope-access-vessel-inspection.webp", 1080, 1080, "Vessel inspection by rope access"),
+      imageAsset("/assets/images/services/access-solutions/bmc-group-access-rope-access-plant.webp", 3024, 4032, "Rope access maintenance on industrial plant"),
+      imageAsset("/assets/images/services/access-solutions/bmc-group-access-rope-access-vessel-inspection.webp", 1080, 1080, "Internal vessel inspection by rope access"),
+      imageAsset("/assets/images/services/access-solutions/bmc-group-access-rope-access-team.webp", 3508, 2339, "Rope access crew working inside a tank"),
     ],
     markets: ["Oil & Gas", "Power", "Water", "Infrastructure"],
   },
