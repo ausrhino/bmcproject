@@ -181,8 +181,7 @@ A plain `git push` targets `origin`, which is Gitea. Pushing never triggers a de
 - `npm run test` - generate Next types (`next typegen`), run the TypeScript no-emit check, then the `node:test` suites; no prior build needed
 - `npm run verify` - the pre-push gate: `test` then `build`
 - `npm run build` - create the static export
-- `npm run start` - start the Next.js production server
-- `npm run serve` - serve the exported static site from `out/`
+- `npm run serve` - serve the built static export from `out/`; run `npm run build` first
 - `npm run push` - push the current branch to `origin` through the pre-push hook (refuses if the hook is not installed, and refuses `main`)
 - `npm run promote` - fast-forward `main` to `origin/dev` and push it
 - `npm run deploy` - release build and production publish (indexable; refuses a noindex build)
