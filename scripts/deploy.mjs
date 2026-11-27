@@ -131,6 +131,14 @@ if (mode === "production") {
   }
 }
 
+// Secrets pasted into a CI settings form often arrive with a trailing newline
+// or stray whitespace. A token carrying one produces an unparseable
+// Authorization header, which Cloudflare reports as an authentication failure
+// far away from the real cause, so normalise them before wrangler sees them.
+for (const key of ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"]) {
+  if (process.env[key]) process.env[key] = process.env[key].trim();
+}
+
 const missing = ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"].filter((key) => !process.env[key]);
 if (missing.length) {
   fail(
