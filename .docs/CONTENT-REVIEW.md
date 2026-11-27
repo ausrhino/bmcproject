@@ -58,8 +58,9 @@ confirming only once:
   the Organization JSON-LD. Confirm.
 - ABN: `43 115 599 178` (the `ABN` label is added on render). Confirm.
 - Electrical licence: `REC No. 21220`. Confirm.
-- Careers URL: pending. The client still needs to supply it (`careersUrl` is
-  empty; it gets wired in #22).
+- Careers URL: supplied by the client and wired in #22. All application calls
+  to action on /careers/ point at Monadelphous Careers
+  (`careersUrl` in `src/data/contact.ts`).
 - Site URL in `.env.example` (assumed bmcgroup.com.au)
 
 ## Acknowledgement of Country

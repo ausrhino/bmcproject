@@ -20,7 +20,11 @@ export const contact = {
   legalEntity: "BMC Holdings (Vic) Pty Ltd", // [REVIEW] placeholder
   abn: "43 115 599 178", // [REVIEW] placeholder
   electricalLicence: "REC No. 21220", // [REVIEW] placeholder
-  careersUrl: "", // [REVIEW] pending — client to supply the careers portal URL
+  /**
+   * BMC recruitment is managed through Monadelphous Careers; every application
+   * call to action on /careers/ points here.
+   */
+  careersUrl: "https://careers.monadelphous.com.au/careers/",
 };
 
 /** `tel:` href for an E.164 number. */
