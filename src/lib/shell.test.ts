@@ -78,7 +78,7 @@ test("numbering is retired and the curve ornament has gone with it", () => {
   );
 });
 
-test("the header is solid white and the logo scales 40 to 48 pixels", () => {
+test("the header is solid white and the logo scales 48 to 64 pixels", () => {
   const header = read("components/site-header.tsx");
   assert.doesNotMatch(header, /backdrop-blur/, "the header is opaque, not translucent");
   assert.doesNotMatch(header, /bg-background\/\d+/, "the header surface is the background token");
@@ -86,8 +86,8 @@ test("the header is solid white and the logo scales 40 to 48 pixels", () => {
 
   const logo = header.match(/<img[\s\S]*?\/>/g)?.find((tag) => tag.includes("bmc-group-logo"));
   assert.ok(logo, "the header renders the BMC logo");
-  assert.match(logo, /\bh-10\b/, "the logo is 40 px on mobile");
-  assert.match(logo, /\bsm:h-12\b/, "the logo is 48 px from the small breakpoint up");
+  assert.match(logo, /\bh-12\b/, "the logo is 48 px on mobile");
+  assert.match(logo, /\bsm:h-16\b/, "the logo is 64 px from the small breakpoint up");
 
   assert.match(
     read("components/site-header.tsx"),
@@ -96,8 +96,8 @@ test("the header is solid white and the logo scales 40 to 48 pixels", () => {
   );
   assert.match(
     stylesheet,
-    /scroll-padding-top:\s*[^;]+;/,
-    "in-page anchors clear the sticky header",
+    /scroll-padding-top:\s*6\.5rem;/,
+    "in-page anchors clear the taller sticky header",
   );
 });
 

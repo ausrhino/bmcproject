@@ -217,7 +217,7 @@ function DesktopMenu({
             panelWidthClass
           )}
         >
-          <div className="max-h-[calc(100vh-5rem)] overflow-y-auto rounded-md border bg-popover p-2 text-popover-foreground shadow">
+          <div className="max-h-[calc(100vh-7rem)] overflow-y-auto rounded-md border bg-popover p-2 text-popover-foreground shadow">
             <ul className="grid gap-1 md:grid-cols-2">{children}</ul>
           </div>
         </div>
@@ -236,7 +236,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-5 sm:h-20 sm:px-8">
+      <div className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between gap-6 px-5 sm:h-24 sm:px-8">
         <ActionLink
           href="/"
           variant="plain"
@@ -248,7 +248,7 @@ export function SiteHeader() {
             alt="BMC — A Monadelphous Business"
             width={2582}
             height={1378}
-            className="h-10 w-auto sm:h-12"
+            className="h-12 w-auto sm:h-16"
           />
         </ActionLink>
 

@@ -153,11 +153,11 @@
 }
 
 @layer base {
-  /* In-page anchors have to clear the sticky header: 80 px on desktop, 64 px
+  /* In-page anchors have to clear the sticky header: 96 px on desktop, 80 px
      on mobile, plus a little air. Keeping it here fixes every current and
      future `#fragment` instead of adding scroll-mt to each target. */
   html {
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 6.5rem;
   }
 
   * {
