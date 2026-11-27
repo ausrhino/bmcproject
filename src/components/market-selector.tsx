@@ -74,7 +74,7 @@ export function MarketSelector({
   return (
     <section
       id="markets"
-      className="dark relative overflow-hidden border-y border-border bg-background pb-14 pt-20 text-foreground sm:pb-20 sm:pt-28"
+      className="dark relative overflow-hidden border-y border-border bg-background pb-20 pt-14 text-foreground sm:pt-20"
     >
       <div aria-hidden className="absolute inset-0 opacity-30">
         {/* The key remounts the photograph so a new sector fades in from the
@@ -140,10 +140,13 @@ export function MarketSelector({
           })}
         </div>
 
+        {/* At desktop the panel reserves the height of its tallest state — Power,
+            whose sector line and three project links run to about 130 px — so
+            pressing a pill swaps the words without resizing the band. */}
         <div
           id={panelId}
           aria-live="polite"
-          className="mx-auto mt-8 max-w-3xl text-center"
+          className="mx-auto mt-8 max-w-3xl text-center lg:min-h-[8.5rem]"
         >
           {sector ? (
             <>
