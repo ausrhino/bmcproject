@@ -11,15 +11,18 @@ import {
   certificationList,
   certificationStandardList,
   certifications,
+  civil,
   established,
   headcount,
   hydrostaticTesting,
   hydrostaticTestingShort,
+  hvPlant,
   impactStats,
   monadelphous,
   qualityNarrative,
   safetyNarrative,
   snapshotStats,
+  testing,
   weldingProcedures,
   workshopCopy,
   workshopFacts,
@@ -231,6 +234,45 @@ test("claims the ticket does not mandate stay shaped, not pinned", () => {
   assert.equal(weldingProcedures.display, "2,100+");
 });
 
+test("the civil continuous pour is a rating with its display derived", () => {
+  assert.deepEqual(civil.largestPour, {
+    value: 740,
+    unit: "m³",
+    display: "740 m³",
+  });
+});
+
+test("the electrical capability figures publish the mandated display values", () => {
+  // Mandated by ticket 117 from the 2026 statement: the workshop range and
+  // on-site limit (p.12), the HV test compound (p.5) and the stator winding
+  // test voltage (p.12).
+  assert.deepEqual(hvPlant.workshopTransformerKva, {
+    value: 5,
+    unit: "kVA",
+    display: "5 kVA",
+  });
+  assert.deepEqual(hvPlant.workshopTransformerMva, {
+    value: 80,
+    unit: "MVA",
+    display: "80 MVA",
+  });
+  assert.deepEqual(hvPlant.onSiteTransformerMva, {
+    value: 600,
+    unit: "MVA",
+    display: "600 MVA",
+  });
+  assert.deepEqual(hvPlant.testCompoundKv, {
+    value: 100,
+    unit: "kV",
+    display: "100 kV",
+  });
+  assert.deepEqual(testing.statorWindingTestKv, {
+    value: 25,
+    unit: "kV AC",
+    display: "25 kV AC",
+  });
+});
+
 const sourceRoot = "src";
 const claimSetPath = "src/data/claims.ts";
 const forbiddenClaimLiterals = [
@@ -258,6 +300,13 @@ const forbiddenClaimLiterals = [
   "50 years",
   "thirteen",
   "sixteen",
+  "5 kVA",
+  "80 MVA",
+  "600 MVA",
+  "100 kV",
+  "25 kV",
+  "740 m",
+  "4021/OT",
 ];
 
 const toRepoPath = (path: string) => path.replaceAll("\\", "/");

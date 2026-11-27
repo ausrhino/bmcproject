@@ -23,6 +23,26 @@ export function generateStaticParams() {
   return publishedCapabilities.map((c) => ({ slug: c.slug }));
 }
 
+/** One checked service line per item, shared by the flat and grouped lists. */
+function ServiceLines({
+  services,
+  className,
+}: {
+  services: string[];
+  className?: string;
+}) {
+  return (
+    <ul className={cn("space-y-3", className)}>
+      {services.map((service) => (
+        <li key={service} className="flex items-start gap-3 text-sm">
+          <Check className="mt-0.5 size-4 shrink-0 text-link" />
+          {service}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -91,14 +111,26 @@ export default async function CapabilityPage({
               <h3 className="text-base font-semibold tracking-tight text-foreground">
                 Services include
               </h3>
-              <ul className="mt-5 space-y-3">
-                {cap.services.map((s) => (
-                  <li key={s} className="flex items-start gap-3 text-sm">
-                    <Check className="mt-0.5 size-4 shrink-0 text-link" />
-                    {s}
-                  </li>
-                ))}
-              </ul>
+              {cap.serviceGroups?.length ? (
+                <div className="mt-5 space-y-6">
+                  {cap.serviceGroups.map((group) => (
+                    <div key={group.title}>
+                      <h4 className="text-sm font-semibold tracking-tight text-foreground">
+                        {group.title}
+                      </h4>
+                      <ServiceLines
+                        services={group.services}
+                        className="mt-3"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <ServiceLines
+                  services={cap.services ?? []}
+                  className="mt-5"
+                />
+              )}
               {cap.cta ? (
                 <ActionLink
                   href={cap.cta.href}

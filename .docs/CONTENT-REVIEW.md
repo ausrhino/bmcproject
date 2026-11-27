@@ -17,6 +17,11 @@ code, the file is noted — most content is centralised in `src/data/`.
 | 7 | **Workshop facts: three workshops, 13-acre site, 6,900 m² undercover, 14,000 m² hardstand** | Landing workshop card, /contact, "How we work" step 03 | Supplied site records | ✅ Stored once in `src/data/claims.ts`; acreage and floor area kept separate |
 | 13 | **The four new capability pages are switched on** | Fabrication, High Voltage Plant Services, Testing and Commissioning Services and Access Solutions now have pages, and appear in navigation, footer, home grid and sitemap (#27) | All capability copy is now client-supplied (Fabrication, Civil, SMP, E&I, HV Plant, T&C and Access); tags, service lists and markets are drawn from that copy | ⚠️ Client sign-off still needed on service lists, outcomes and market badges. Keep "NATA-accredited" (Fabrication), "BMC's Testing Group" (Testing and Commissioning) and "registered electrical contractor" (E&I) verbatim for the tender writer |
 | 14 | **Capabilities landing intro and the SMP/E&I taglines** | `/capabilities/`, plus the SMP and E&I tags on the home grid and capability pages (#17) | Drafted for approval (Q-23) | ⚠️ Client to approve or correct; marked `[REVIEW]` in `src/data/capabilities.ts` |
+| 15 | **Re-aligned capability service lists** | Fabrication, Civil, Structural Mechanical & Piping, Access Solutions and Plant & Equipment Servicing pages (`src/data/capabilities.ts`). Intros, taglines, outcomes, nav descriptions and markets are unchanged | Capability statement pp.6–10 and p.13, transcribed in `.docs/content/BMC-Capability-Statement-2026.md` | ⚠️ Client to sign off the service lists; they now follow the statement's wording, with the group-only offshore and marine work left out |
+| 16 | **Protective coatings split by venue** | Fabrication carries workshop surface preparation and coating application; SMP carries site corrosion repair and protective coatings, so neither repeats the other (#116) | Statement pp.7 and 14; the coatings section still has no page of its own | ⚠️ Client to confirm the venue split, which stands in for the coatings page while #119 decides it. Coatings content beyond these two lines is not published |
+| 17 | **In-service welding named on SMP** | SMP service list: hot tapping, Type B repair sleeves, PetroSleeve and golden welds | Statement p.7 (PetroSleeves) and the supplied mechanical copy | ⚠️ Client to confirm the combined line can be published |
+| 18 | **Fabric maintenance carried on SMP** | SMP service list: passive fire protection, insulation and cladding | Statement p.6, where fabric maintenance is listed as a maintenance capability | ⚠️ Client to sign off the line, which has no page of its own |
+| 19 | **Civil continuous pour and the IRATA membership** | Civil reads `740 m³` from `civil.largestPour`; Access reads the membership number `4021/OT` from `ropeAccess` (`src/data/claims.ts`) | Statement p.10 and p.13 | ⚠️ Client to confirm the pour volume is current and that the IRATA certificate belongs to the Monadelphous Group, not BMC — both claims marked `[REVIEW]` |
 
 ## Market panel lines (#19)
 
@@ -54,7 +59,8 @@ confirming only once:
   dials as `tel:+61351356211`. Confirm the number.
 - Email (two inboxes): estimating `bmcestimators@monadel.com.au` (used site-wide
   today) and service centre `bmcservicecentre@monadel.com.au` (linked from the
-  Fleet Servicing call to action in #17; #20 decides the rest). Confirm both.
+  Plant & Equipment Servicing call to action in #17; #20 decides the rest).
+  Confirm both.
 - Legal entity: `BMC Holdings (Vic) Pty Ltd`, shown in the footer, the
   Organization JSON-LD and the governance statement's first mention. ✅
   Confirmed (#18).
@@ -103,3 +109,24 @@ confirm context is acceptable.
   putting project/capability copy in HTML (see /projects, capability pages).
 - Improving Google hits: each page has unique titles/descriptions; consider
   adding sitemap.xml + Google Business Profile at launch.
+
+## Capability alignment with the 2026 statement (#115–#118)
+
+The electrical capabilities now carry the service sets the client publishes in
+its April 2026 capability statement, transcribed at
+`.docs/content/BMC-Capability-Statement-2026.md`. Figures introduced by this
+work sit in `src/data/claims.ts` marked `[REVIEW]`; the rows below record what
+still needs the client's word.
+
+| # | Claim | Where used | Source | Status |
+|---|-------|-----------|--------|--------|
+| 20 | **Electrical service sets re-aligned with the statement** | High Voltage Plant Services, Testing and Commissioning Services and Electrical & Instrumentation service lists (#117) | Capability statement pp.11–12 | ⚠️ Client to sign off the service wording |
+| 21 | **Transformer range, test facility and stator winding test voltage** — workshop 5 kVA pole mount to 80 MVA, on-site work to 600 MVA, 100 kV test compound, stator winding tested up to 25 kV AC | High Voltage Plant Services and Testing and Commissioning service lists, read from `src/data/claims.ts` | Capability statement p.12 for the ranges and the stator winding voltage, p.5 for the test compound | ⚠️ Client to confirm the figures and that the 100 kV facility is current |
+| 22 | **Grouped testing menu** — power transformers, high voltage cables, rotating machines, switchboard and apparatus, secondary systems and protection | `/capabilities/testing-commissioning/`, grouped by asset class | Capability statement p.12 | ⚠️ Client to sign off the grouping and the full test list |
+| 23 | **E&I contractor approvals** — registered electrical contractor, approved High Voltage Distribution Networks contractor, VicRoads Assets contractor | Electrical & Instrumentation, as the closing line of the page's service list; the REC No. 21220 renders in the footer compliance line | Capability statement p.11 | ⚠️ Client to confirm each approval is current and correctly named |
+| 24 | **The capability statement is the single source for this copy** | `.docs/content/BMC-Capability-Statement-2026.md`, cited as "statement p.12" | Capability statement, April 2026 | ✅ In the repository; keep it in step with any later statement |
+| 25 | **Fleet Servicing renamed Plant & Equipment Servicing** — a deliberate departure from the client's web brief, which called the page Fleet Servicing, following the statement's "Plant & Equipment Mechanical Servicing" heading | Capability name, navigation, call to action and `/capabilities/plant-equipment-servicing/`; the old `/capabilities/fleet-servicing/` URL 301s in both slash forms | Capability statement p.8 | ⚠️ Client to confirm the name; links and bookmarks to the old address keep working |
+
+The client-supplied intros are published byte-for-byte, so the transformer
+ranges, the test facility and the E&I contractor approvals sit in the service
+lists rather than in the opening paragraphs. Confirm that reads as intended.

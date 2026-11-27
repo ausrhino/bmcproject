@@ -48,7 +48,7 @@ const trades = [
   },
   {
     title: "Electrical & instrumentation",
-    copy: "Industrial electrical, HV and LV work, testing and commissioning, with 24/7 response.",
+    copy: "Industrial electrical, HV and LV work, testing and commissioning.",
     href: capabilityHref("electrical-instrumentation"),
     linkLabel: "View electrical work",
   },

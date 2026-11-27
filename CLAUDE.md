@@ -55,6 +55,8 @@ Premium static marketing website for BMC (a Monadelphous business) — a Morwell
 
 Before publishing, check `.docs/CONTENT-REVIEW.md` — several stats ($10k fabrication threshold, apprentice counts) and all contact details (phone/email/ABN/licence) are placeholders pending client approval. The 2013 brand guideline is valid for **colours only** — do not reuse its messaging or old logo rules.
 
+The client's 2026 capability statement is transcribed verbatim at `.docs/content/BMC-Capability-Statement-2026.md`, with a page marker on each section and a scope note separating BMC's Morwell capability from Monadelphous Group capability. Check capability wording against it and cite it as "statement p.12".
+
 ## Agent skills
 
 ### Issue tracker

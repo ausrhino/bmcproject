@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { capabilities } from "../data/capabilities.ts";
 import { contact } from "../data/contact.ts";
 
@@ -17,6 +17,39 @@ test("the glossary names the eight capabilities exactly as the data model does",
   const names = [...section.matchAll(/^- \*\*(.+?)\*\*/gm)].map((match) => match[1]);
 
   assert.deepEqual(names, capabilities.map((capability) => capability.name));
+});
+
+test("the capability statement reference exists and names every capability", () => {
+  const path = ".docs/content/BMC-Capability-Statement-2026.md";
+
+  assert.ok(
+    existsSync(new URL(`../../${path}`, import.meta.url)),
+    "the 2026 capability statement is transcribed into the repository",
+  );
+
+  const statement = read(path);
+
+  for (const capability of capabilities) {
+    assert.ok(statement.includes(capability.name), `statement reference names ${capability.name}`);
+  }
+
+  const pages = [...statement.matchAll(/^#{2,6} Statement p\.(\d+)/gm)].map((match) =>
+    Number(match[1]),
+  );
+  assert.deepEqual(
+    [...new Set(pages)].sort((a, b) => a - b),
+    Array.from({ length: 25 }, (_, index) => index + 1),
+    "the transcription marks every one of the statement's 25 pages",
+  );
+
+  // The map table names the capabilities on its own, so assert a sentence that
+  // only the statement body carries: deleting the body must fail this test.
+  assert.ok(
+    statement.includes(
+      "BMC has completed large concrete foundations of up to 740m3 placed in one continuous pour.",
+    ),
+    "the statement body carries its verbatim wording, not just the map table",
+  );
 });
 
 test("the glossary separates the estimating and service centre inboxes", () => {

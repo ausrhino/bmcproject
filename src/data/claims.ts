@@ -140,6 +140,37 @@ export const hydrostaticTesting =
 export const hydrostaticTestingShort =
   "Hydrostatic testing through NATA-accredited laboratories";
 
+/**
+ * A rating as it is published: the number and its unit, with the display string
+ * derived, so the figure on a page cannot drift from the value approved here.
+ */
+const rating = (value: number, unit: string) =>
+  ({ value, unit, display: `${value} ${unit}` }) as const;
+
+/**
+ * [REVIEW] Civil's largest continuous concrete pour. The capability statement
+ * (p.10) records "large concrete foundations of up to 740m3 placed in one
+ * continuous pour"; confirm the volume is still current and the client is
+ * happy to publish a capacity figure. See .docs/CONTENT-REVIEW.md.
+ */
+export const civil = {
+  largestPour: rating(740, "m³"),
+} as const;
+
+/**
+ * [REVIEW] Rope access certification. The IRATA certificate is held by
+ * Monadelphous at group level, not by BMC, so the copy says so. The capability
+ * statement (p.13) certifies the parent group through the Industrial Rope
+ * Access Trade Association (IRATA), and the membership number is stored below.
+ * Confirm the membership is current before publishing, and see
+ * .docs/CONTENT-REVIEW.md.
+ */
+export const ropeAccess = {
+  certification: "IRATA",
+  holder: "Monadelphous",
+  membershipNumber: "4021/OT",
+} as const;
+
 export type Workshop = {
   name: string;
   address: string;
@@ -277,3 +308,30 @@ export const impactStats = [
   { value: String(apprentices.current), label: "apprentices building local skills" },
   { value: monadelphous.peopleDisplay, label: "people across Monadelphous" },
 ] as const;
+
+/**
+ * High Voltage Plant Services ratings.
+ * [REVIEW] from the client's 2026 capability statement — confirm before launch.
+ *
+ * The workshop range and the on-site limit are statement p.12 ("overhaul,
+ * repair, and refurbish transformers from 5KVA pole mount distribution
+ * transformers, up to 80MVA power transformers. Repairs and maintenance of
+ * power transformers up to 600MVA are carried out on site"). The test compound
+ * is statement p.5, in the HV & electrical workshop list.
+ */
+export const hvPlant = {
+  workshopTransformerKva: rating(5, "kVA"),
+  workshopTransformerMva: rating(80, "MVA"),
+  onSiteTransformerMva: rating(600, "MVA"),
+  testCompoundKv: rating(100, "kV"),
+} as const;
+
+/**
+ * Testing and Commissioning ratings.
+ * [REVIEW] from the client's 2026 capability statement, p.12: stator winding
+ * dielectric loss angle and offline partial discharge are each tested "up to
+ * 25kV AC power frequency".
+ */
+export const testing = {
+  statorWindingTestKv: rating(25, "kV AC"),
+} as const;

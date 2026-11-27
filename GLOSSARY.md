@@ -4,7 +4,7 @@ The vocabulary this site uses in navigation, page copy, metadata, the sitemap an
 
 ## Capabilities
 
-The eight capability names, exactly as the client writes them. `src/data/capabilities.ts` is the single source, and every surface that lists capabilities derives from it.
+The eight capability names the site publishes. Seven are the client's own wording; Plant & Equipment Servicing deliberately departs from the client's web brief, which called the page Fleet Servicing (`CONTENT-REVIEW.md` row 25 in `.docs/`). `src/data/capabilities.ts` is the single source, and every surface that lists capabilities derives from it.
 
 - **Fabrication** — workshop fabrication, welding and skid assembly.
 - **Civil** — earthworks, concrete, roads and site remediation.
@@ -13,9 +13,11 @@ The eight capability names, exactly as the client writes them. `src/data/capabil
 - **High Voltage Plant Services** — transformer and high voltage plant maintenance (short form: HV Plant).
 - **Testing and Commissioning Services** — testing, commissioning and test result reporting (short form: T&C).
 - **Access Solutions** — rope access for inspection, maintenance and repair.
-- **Fleet Servicing** — heavy equipment and vehicle servicing in Morwell.
+- **Plant & Equipment Servicing** — heavy equipment and vehicle servicing in Morwell.
 
 The full name is the label in navigation, page titles and metadata. A short form is for tables and tight spaces only. "Capability" means one of these eight; "published capability" means one with a page built today, so navigation and the sitemap never link an unpublished one.
+
+The client's own wording for these capabilities is transcribed from the 2026 capability statement at `.docs/content/BMC-Capability-Statement-2026.md`, with a page marker on each section and a scope note separating BMC's Morwell work from Monadelphous Group capability. Cite it as "statement p.12" when checking copy.
 
 ## Names
 
@@ -27,7 +29,7 @@ The full name is the label in navigation, page titles and metadata. A short form
 Both addresses are placeholders pending client approval — see `.docs/CONTENT-REVIEW.md`.
 
 - **Estimating inbox** (`bmcestimators@monadel.com.au`) — for enquiries about new work, tender packages and scoped proposals. It is the site-wide contact address today; where each inbox is linked is settled in #17/#20.
-- **Service centre inbox** (`bmcservicecentre@monadel.com.au`) — for service work on existing plant and fleet, including Fleet Servicing. Not yet linked anywhere on the site.
+- **Service centre inbox** (`bmcservicecentre@monadel.com.au`) — for service work on existing plant and fleet, including Plant & Equipment Servicing. Linked from the Plant & Equipment Servicing call to action and the contact page servicing callout; #20 decides the rest.
 
 Never swap one for the other, and never send fleet or maintenance traffic to the estimating inbox.
 

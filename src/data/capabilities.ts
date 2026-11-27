@@ -1,6 +1,19 @@
-import { hydrostaticTestingShort, monadelphous } from "./claims.ts";
+import {
+  civil,
+  hydrostaticTestingShort,
+  hvPlant,
+  monadelphous,
+  ropeAccess,
+  testing,
+} from "./claims.ts";
 import { contact, mailtoHref } from "./contact.ts";
 import { imageAsset, type ImageAsset } from "./image-assets.ts";
+
+export type ServiceGroup = {
+  /** Heading for a group of service lines, e.g. "Power transformers". */
+  title: string;
+  services: string[];
+};
 
 export type Capability = {
   slug: string;
@@ -13,7 +26,17 @@ export type Capability = {
   tagline: string;
   intro: string;
   outcome: string;
-  services: string[];
+  /**
+   * The flat service list, used where the statement publishes no menu. Exactly
+   * one of `services` and `serviceGroups` is set.
+   */
+  services?: string[];
+  /**
+   * An ordered set of named groups, used where the statement publishes a menu
+   * by asset class. Where it is present and non-empty the capability page
+   * renders one heading per group instead of the flat list.
+   */
+  serviceGroups?: ServiceGroup[];
   heroImage: ImageAsset;
   /**
    * Home tile photograph, when the hero crops badly in the band's compact tile.
@@ -31,7 +54,8 @@ export type Capability = {
  * grid — derives from this list. Publishing a capability is one edit here.
  *
  * Items marked [REVIEW] are placeholder content pending the capability content
- * tickets — see .docs/CONTENT-REVIEW.md before publishing.
+ * tickets — see .docs/CONTENT-REVIEW.md before publishing. The service lists
+ * aligned with the 2026 capability statement are pending client sign-off.
  */
 export const capabilities: Capability[] = [
   {
@@ -44,14 +68,22 @@ export const capabilities: Capability[] = [
     intro:
       "BMC fabricates structural steel, piping systems, tanks, pressure vessels and complex assemblies at our Morwell workshops, in a range of materials including exotic alloys. Work is welded, assembled and tested under workshop conditions, then delivered to site on a controlled program.",
     outcome: `Customers get workshop-controlled quality, less site time and items that arrive tested and ready to install, backed by over ${monadelphous.years} years of Monadelphous industry best practice.`,
+    // [REVIEW] Service list aligned with the 2026 statement — client sign-off
+    // pending; see .docs/CONTENT-REVIEW.md rows 15–16.
     services: [
-      "Structural steel fabrication",
+      "Structural steel fabrication, including conveyors, chutes, pipe racks and walkways",
       "Piping systems and pipe spooling",
-      "Tanks and pressure vessels",
-      "Complex assemblies and skid fabrication",
+      "Tanks, pressure vessels and repairs",
+      "Boiler panels, tube bundles and headers",
+      "Gas plant and facility piping skids, fabricated, assembled and pre-commissioned",
+      "Pig launchers, pig traps and liquid collectors",
+      "Desalination plant pipe spooling",
+      "Poly welding: extrusion, electrofusion and butt welding",
       "Welding in exotic alloys and specialist materials",
-      "Surface preparation and protective coatings",
+      "Non-destructive testing and heat treatment",
       hydrostaticTestingShort,
+      "Workshop surface preparation and coating application",
+      "A stainless only work area, quarantined against carbon steel contamination",
     ],
     heroImage: imageAsset(
       "/assets/images/services/fabrication/bmc-group-fabrication-egp-valve-skids.webp",
@@ -79,13 +111,17 @@ export const capabilities: Capability[] = [
       "BMC offers a broad range of in-house civil capabilities, delivered by local crews who understand Victorian sites and conditions. From bulk earthworks, non-destructive digging and in-situ concrete works through to precast concrete fabrication and installation, we deliver integrated civil scopes that keep programs moving.",
     outcome:
       "Customers get fewer contractor interfaces, responsive local crews, and civil works sequenced around live operating environments.",
+    // [REVIEW] Service list aligned with the 2026 statement — client sign-off
+    // pending; see .docs/CONTENT-REVIEW.md rows 15 and 19.
     services: [
-      "Bulk and detailed earthworks",
+      "Bulk and detailed earthworks on Trimble GPS guidance",
       "Paving, roads and hardstand",
+      "Drainage, swales, detention ponds and dam wall lifts",
+      `Concrete construction, remediation and precast, including continuous pours of up to ${civil.largestPour.display}`,
       "Pipeline and conduit installation",
-      "In-situ and pre-cast concrete solutions",
       "Site remediation and rehabilitation",
       "Hydro excavation and non-destructive digging",
+      "Civil works inside live switchyards, terminal stations and gas plants, with VESI-trained crews",
     ],
     heroImage: imageAsset(
       "/assets/images/services/civil/bmc-group-civil-concrete-pour-at-dusk.webp",
@@ -116,11 +152,15 @@ export const capabilities: Capability[] = [
     outcome:
       "Customers get coordinated site delivery across structural, mechanical and piping scopes, with less downtime and one accountable team.",
     services: [
-      "Mechanical servicing and overhauls",
-      "Corrosion inspection, testing and repairs",
-      "Pipe and structural fabrication, remediation and installation",
-      "Surface preparation and protective coatings",
-      "Specialist welding: hot tapping, PetroSleeve installation, golden welds and exotic materials",
+      "Structural steel erection",
+      "Mechanical equipment installation and overhauls",
+      "Piping installation, remediation and repair",
+      "Corrosion inspection, testing and repair",
+      "Site corrosion repair and protective coatings",
+      "In-service welding: hot tapping, Type B repair sleeves, PetroSleeve and golden welds",
+      "Shutdowns and outages",
+      "Plant modifications and sustaining capital works",
+      "Fabric maintenance: passive fire protection, insulation and cladding",
     ],
     heroImage: imageAsset(
       "/assets/images/services/structural-mechanical-piping/bmc-group-smp-welding-sparks-close-up.webp",
@@ -155,7 +195,7 @@ export const capabilities: Capability[] = [
       "Outage and shutdown works",
       "HV and LV electrical inspections",
       "HV cable trenching, installation, termination, repairs and testing",
-      "Cable joining of LV & HV cables",
+      "Cable joining of LV and HV cables, including rubber flexibles, XLPE and armoured, with XLPE to PILC HV transitions",
       "Fire and gas protection systems",
       "HVAC systems",
       "Lighting installation, upgrades and site routines",
@@ -164,6 +204,7 @@ export const capabilities: Capability[] = [
       "Emergency response to electrical failures of infrastructure, plant and equipment",
       "Motor installation and maintenance: MCCs, VSDs, DC and AC systems",
       "PLCs, DCS, ICMS and HMI platforms",
+      "Registered electrical contractor, approved High Voltage Distribution Networks contractor and VicRoads Assets contractor",
     ],
     heroImage: imageAsset(
       "/assets/images/services/electrical-instrumentation/bmc-group-ei-substation-line-work.webp",
@@ -186,8 +227,10 @@ export const capabilities: Capability[] = [
     shortName: "HV Plant",
     published: true,
     navDescription: "Transformer and high voltage plant maintenance",
-    // [REVIEW] Client-supplied intro. The service list is inferred from that copy
-    // and still needs sign-off, along with the tagline and outcome below.
+    // [REVIEW] Client-supplied intro, kept verbatim. The service list follows
+    // the 2026 capability statement's high voltage plant section (p.11) and
+    // adds the transformer ranges from p.12 and the test compound from p.5.
+    // The transformer ranges are read from the claim set.
     tagline: "High voltage plant maintenance, from transformers to switchyard equipment.",
     intro:
       "BMC delivers specialised High Voltage Plant Services across the power generation, transmission and distribution sectors. Supporting clients through network expansions, asset upgrades and life extension programs, our experienced teams provide transformer and switchgear installation, refurbishment, testing and maintenance services that enhance the reliability of critical electrical infrastructure.\n\n" +
@@ -196,13 +239,23 @@ export const capabilities: Capability[] = [
       "Customers get plant returned to service with inspection, testing and refurbishment handled by one electrical team.",
     services: [
       "Transformer installation, refurbishment and repair",
-      "Transformer and switchgear testing",
+      `Transformers from ${hvPlant.workshopTransformerKva.display} pole mount distribution units to ${hvPlant.workshopTransformerMva.display} power transformers`,
+      `On-site power transformer repairs and maintenance up to ${hvPlant.onSiteTransformerMva.display}`,
+      "Transformer oil regeneration",
+      "On-load tap changer repairs and overhaul",
       "Workshop transformer rebuilds and repairs",
       "On-site transformer and switchyard works",
+      "SF6 gas insulated switchgear and switchyard maintenance, storage and handling",
+      "HV switchgear, transformer and protection equipment installation",
+      "HV maintenance and installation of field equipment",
+      "Progressive HV and MV switchgear retrofit, avoiding asset replacement and operator retraining",
+      "HV terminations and splicing for fault repair and new installations",
+      "Routine maintenance of transmission and distribution assets",
+      "Repair and overhaul of major serviceable components",
       "End-of-life transformer processing",
       "Bushing replacement and insulator testing",
       "High voltage plant condition assessment",
-      "Pole mount and distribution transformer works",
+      `HV test compound and ${hvPlant.testCompoundKv.display} test facilities at Morwell`,
       "Life extension and asset upgrade programs",
     ],
     heroImage: imageAsset(
@@ -230,30 +283,82 @@ export const capabilities: Capability[] = [
     navDescription: "Testing, commissioning and test result reporting",
     // [REVIEW] Client-supplied intro, kept verbatim for the tender writer —
     // including "BMC's Testing Group". "state-of-the-art voltage asset
-    // protection" is flagged as possible missing words. The service list is
-    // inferred from the capability statement's test menu (p.12) and still needs
-    // sign-off, along with the tagline and outcome.
+    // protection" is flagged as possible missing words. The menu below is the
+    // capability statement's own testing section (p.12), grouped by asset class
+    // so the groups render as headings on the page.
     tagline: "Testing and commissioning support for new and upgraded electrical assets.",
     intro:
       "BMC's Testing Group provides comprehensive testing and diagnostic services for both primary plant and secondary systems, with a focus on predictive and preventative maintenance to optimise productivity and reliability of high voltage assets. Having invested in state-of-the-art voltage asset protection during maintenance, retrofit, and refurbishment, BMC also provides commissioning and technical support for HV assets, including protection and control equipment.",
     outcome:
       "Customers get assets verified before energisation, with test results and defects captured in one handover record.",
-    services: [
-      "Predictive and preventative maintenance testing programs",
-      "Power transformer testing: SFRA, DIRANA, DLA and winding resistance",
-      "High voltage cable testing: AC and DC high potential and fault locating",
-      "Rotating machine testing: ELCID, partial discharge and RSO",
-      "High voltage switchboard apparatus testing",
-      "Certification of HV operating equipment",
-      "Protection relay programming, scheme testing and maintenance",
-      "Primary and secondary injection testing",
-      "Current and voltage transformer testing",
-      "Circuit breaker commissioning and testing",
-      "SCADA interface and metering equipment testing",
-      "Battery discharge, energy measurement and instrumentation checks",
-      "Earth resistance testing and fault finding",
-      "Condition monitoring and test result reporting",
-      "Commissioning and technical support for protection and control equipment",
+    // The grouped menu replaces the flat list; exactly one of `services` and
+    // `serviceGroups` is set, so the page renders these groups as headings.
+    serviceGroups: [
+      {
+        title: "Power transformers",
+        services: [
+          "Sweep frequency response analysis (SFRA)",
+          "Dielectric response analysis (DIRANA)",
+          "Winding dielectric loss angle (DLA)",
+          "HV bushing dielectric loss angle (DLA)",
+          "Winding insulation resistance and polarisation index",
+          "Winding resistance through taps, HV",
+          "Low voltage impedance",
+          "Low voltage no-load loss",
+          "Separate source and single phase excitation through taps",
+          "Surge arrestor insulation resistance and DLA",
+          "Winding and oil temperature indicator calibration",
+          "Auxiliary controls and visual inspection",
+          "Condition monitoring report",
+        ],
+      },
+      {
+        title: "High voltage cables",
+        services: [
+          "Insulation resistance",
+          "AC high potential, power frequency and VLF",
+          "DC high potential",
+          "Fault locating",
+        ],
+      },
+      {
+        title: "Rotating machines",
+        services: [
+          "Stator core: ELCID and ring flux with thermography",
+          "Stator winding: insulation resistance and polarisation index",
+          `Stator winding: dielectric loss angle up to ${testing.statorWindingTestKv.display}`,
+          `Stator winding: offline partial discharge up to ${testing.statorWindingTestKv.display}`,
+          "Stator winding: DC resistance, and AC and DC high potential",
+          "Rotor winding: recurrent surge oscillograph (RSO), offline at standstill or speed",
+          "Rotor winding: insulation resistance, resistance, impedance and AC high potential",
+          "Rotor winding: pole balance",
+        ],
+      },
+      {
+        title: "Switchboard and apparatus",
+        services: [
+          "High voltage testing of switchboard apparatus",
+          "Certification of HV operating equipment",
+          "Ductor testing",
+          "Circuit breaker commissioning and testing",
+        ],
+      },
+      {
+        title: "Secondary systems and protection",
+        services: [
+          "Protection relay programming and scheme testing",
+          "Protection relay maintenance",
+          "Primary and secondary injection",
+          "Current and voltage transformer testing",
+          "Insulation resistance testing",
+          "SCADA interface testing",
+          "Metering equipment commissioning and testing",
+          "On-load measurement of current and voltage",
+          "Earth resistance testing and fault finding",
+          "Battery discharge and energy measurement",
+          "Instrumentation functionality and calibration",
+        ],
+      },
     ],
     heroImage: imageAsset(
       "/assets/images/services/testing-commissioning/bmc-group-tc-test-results-review.webp",
@@ -292,6 +397,7 @@ export const capabilities: Capability[] = [
       "Access planning and method selection",
       "Shutdown and turnaround access support",
       "Work at height on complex and restricted plant and structures",
+      `IRATA certified rope access, under ${ropeAccess.holder}'s membership ${ropeAccess.membershipNumber}`,
     ],
     heroImage: imageAsset(
       "/assets/images/services/access-solutions/bmc-group-access-rope-access-team.webp",
@@ -306,9 +412,9 @@ export const capabilities: Capability[] = [
     markets: ["Oil & Gas", "Power", "Water", "Infrastructure"],
   },
   {
-    slug: "fleet-servicing",
-    name: "Fleet Servicing",
-    shortName: "Fleet",
+    slug: "plant-equipment-servicing",
+    name: "Plant & Equipment Servicing",
+    shortName: "plant and equipment",
     published: true,
     navDescription: "Heavy equipment and vehicle servicing in Morwell",
     tagline: "Two decades servicing heavy fleet, now available to your equipment.",
@@ -316,13 +422,21 @@ export const capabilities: Capability[] = [
       "With two decades' experience servicing our internal equipment fleet, including an extensive range of heavy equipment and light vehicles, BMC is well equipped with a team of experienced mechanics ready to service your fleet from our Morwell service centre or on site.",
     outcome:
       "Customers get their fleet back in service faster, with diagnostics, breakdown response and structural repairs handled by one local team.",
+    // [REVIEW] Service list aligned with the 2026 statement — client sign-off
+    // pending; see .docs/CONTENT-REVIEW.md row 15.
     services: [
       "Fleet vehicle management",
+      "Scheduled logbook servicing",
       "Onsite servicing, diagnostics and breakdown repair",
-      "Prime mover, truck and trailer servicing and repair",
+      "Prime mover, truck and trailer servicing and repair, including Asian, European and USA trucks",
+      "Trailer repairs by qualified welders",
       "Earthmoving equipment servicing and repair",
+      "Site pick-up and delivery of heavy earthmoving equipment",
       "Suspension repairs and maintenance",
       "Engine rebuilds and replacement",
+      "Hydraulics",
+      "Auto electrical services",
+      "Modifications and fabrication",
       "Structural repairs and hard facing",
       "Air-conditioning re-gassing services",
     ],
@@ -341,16 +455,34 @@ export const capabilities: Capability[] = [
     gallery: [
       imageAsset("/assets/images/equipment/bmc-group-equipment-heavy-vehicle-servicing.webp", 8099, 5402, "Heavy vehicle servicing"),
       imageAsset("/assets/images/equipment/bmc-group-equipment-prime-mover-workshop.webp", 1017, 1407, "Prime mover workshop"),
-      imageAsset("/assets/images/equipment/bmc-group-equipment-fleet-servicing-workshop.webp", 2345, 1212, "Fleet servicing workshop"),
+      imageAsset("/assets/images/equipment/bmc-group-equipment-fleet-servicing-workshop.webp", 2345, 1212, "Plant and equipment servicing workshop"),
     ],
     markets: ["Infrastructure", "Power", "Oil & Gas"],
     cta: {
-      label: "Enquire about fleet servicing",
+      label: "Enquire about plant and equipment servicing",
       href: mailtoHref(contact.email.serviceCentre, {
-        subject: "Fleet servicing enquiry",
+        subject: "Plant and equipment servicing enquiry",
       }),
     },
   },
+];
+
+export type RetiredCapability = {
+  /** A slug that was published once and still has incoming links. */
+  slug: string;
+  /** The current slug that carries the same capability. */
+  replacedBy: string;
+};
+
+/**
+ * Slugs this site has published and then moved. A slug is stable once
+ * published: renaming a capability adds a permanent redirect rather than
+ * orphaning bookmarks, emailed links and search results. `public/_redirects`
+ * carries both slash forms, and `src/lib/redirects.test.ts` fails if any entry
+ * here is left without one.
+ */
+export const retiredCapabilities: readonly RetiredCapability[] = [
+  { slug: "fleet-servicing", replacedBy: "plant-equipment-servicing" },
 ];
 
 /** The capabilities that are built, linked and listed, in client order. */

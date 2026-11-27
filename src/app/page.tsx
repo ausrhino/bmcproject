@@ -52,11 +52,12 @@ const marketSectors: MarketSector[] = markets.map((market) => ({
 }));
 
 /**
- * Fleet Servicing and Access Solutions support the core trades rather than
- * standing beside them, so they take a compact tile in the band under the grid
- * instead of a photograph card each. Order still follows the client's list.
+ * Plant & Equipment Servicing and Access Solutions support the core trades
+ * rather than standing beside them, so they take a compact tile in the band
+ * under the grid instead of a photograph card each. Order still follows the
+ * client's list.
  */
-const supportingCapabilitySlugs = ["access-solutions", "fleet-servicing"];
+const supportingCapabilitySlugs = ["access-solutions", "plant-equipment-servicing"];
 
 const coreCapabilities = publishedCapabilities.filter(
   (capability) => !supportingCapabilitySlugs.includes(capability.slug),
@@ -154,7 +155,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
               title="A true turnkey partner, from the ground up"
-              lead="Fabrication, civil, structural, mechanical, electrical, high voltage plant and testing and commissioning, with rope access and fleet servicing behind the core trades."
+              lead="Fabrication, civil, structural, mechanical, electrical, high voltage plant and testing and commissioning, with rope access and plant and equipment servicing behind the core trades."
             />
             <ActionLink
               href={site.capabilityStatement}

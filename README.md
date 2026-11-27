@@ -8,7 +8,7 @@ The site is built as a fully static Next.js App Router application with content 
 
 This project currently delivers BMC's:
 
-- core capabilities across structural/mechanical/piping, civil, electrical/instrumentation, and fleet servicing
+- core capabilities across structural/mechanical/piping, civil, electrical/instrumentation, and plant and equipment servicing
 - company story, operating model, people, and community involvement
 - projects, careers, and contact information
 - downloadable capability statement

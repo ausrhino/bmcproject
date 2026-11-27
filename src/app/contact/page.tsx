@@ -95,25 +95,28 @@ export default function ContactPage() {
             ))}
           </div>
 
-          {/* Fleet servicing callout */}
+          {/* Plant and equipment servicing callout */}
           <Card className="mt-10 border-border bg-secondary text-secondary-foreground">
             <CardContent className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-4">
                 <Wrench className="mt-1 size-6 shrink-0" />
                 <div>
                   <p className="text-lg font-semibold tracking-tight">
-                    Fleet servicing enquiries
+                    Plant and equipment servicing enquiries
                   </p>
                   <p className="mt-1 text-sm opacity-80">
                     Booking heavy equipment or vehicle servicing at our Morwell
-                    service centre? Mention &ldquo;fleet servicing&rdquo; in your
-                    enquiry and our mechanics will get back to you directly.
+                    service centre? Mention &ldquo;plant and equipment
+                    servicing&rdquo; in your enquiry and our mechanics will get
+                    back to you directly.
                   </p>
                 </div>
               </div>
               <ActionLink
                 href={
-                  emailLink(contact.email.estimating, { subject: "Fleet servicing enquiry" }).href
+                  emailLink(contact.email.serviceCentre, {
+                    subject: "Plant and equipment servicing enquiry",
+                  }).href
                 }
                 variant="primary"
                 className="shrink-0"

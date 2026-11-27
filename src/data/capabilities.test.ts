@@ -10,7 +10,12 @@ import {
   publishedOnly,
   relatedCapabilities,
 } from "./capabilities.ts";
+import { hvPlant } from "./claims.ts";
 import { contact } from "./contact.ts";
+import { civil, ropeAccess } from "./claims.ts";
+
+const servicesOf = (slug: string) =>
+  capabilities.find((c) => c.slug === slug)?.services ?? [];
 
 test("all eight capabilities are listed in the client's order and spelling", () => {
   assert.deepEqual(
@@ -23,7 +28,7 @@ test("all eight capabilities are listed in the client's order and spelling", () 
       "High Voltage Plant Services",
       "Testing and Commissioning Services",
       "Access Solutions",
-      "Fleet Servicing",
+      "Plant & Equipment Servicing",
     ],
   );
   assert.deepEqual(
@@ -36,7 +41,7 @@ test("all eight capabilities are listed in the client's order and spelling", () 
       "high-voltage-plant-services",
       "testing-commissioning",
       "access-solutions",
-      "fleet-servicing",
+      "plant-equipment-servicing",
     ],
   );
 });
@@ -52,7 +57,7 @@ test("all eight capabilities are published, in client order", () => {
       "high-voltage-plant-services",
       "testing-commissioning",
       "access-solutions",
-      "fleet-servicing",
+      "plant-equipment-servicing",
     ],
   );
 });
@@ -107,7 +112,7 @@ test("the SMP page no longer claims fabrication or a $10k entry point", () => {
   assert.doesNotMatch(smp.navDescription, /fabricat/i);
   assert.doesNotMatch(smp.outcome, /fabricat/i);
   assert.ok(
-    smp.services.every((service) => !/rope access|scaffold/i.test(service)),
+    (smp.services ?? []).every((service) => !/rope access|scaffold/i.test(service)),
     "access solutions moved to their own capability",
   );
 });
@@ -122,22 +127,165 @@ test("the E&I page makes no 24/7 promise and keeps the emergency response line",
     assert.doesNotMatch(text, /24\/7/);
   }
   assert.ok(
-    ei.services.some((service) => /emergency response/i.test(service)),
+    (ei.services ?? []).some((service) => /emergency response/i.test(service)),
     "emergency response stays; it makes no 24/7 promise",
   );
   assert.ok(
-    ei.services.every((service) => !/transformer refurbishment/i.test(service)),
+    (ei.services ?? []).every((service) => !/transformer refurbishment/i.test(service)),
     "transformer refurbishment belongs to High Voltage Plant Services",
   );
 });
 
-test("the Fleet call to action emails the service centre with a subject", () => {
-  const fleet = capabilities.find((c) => c.slug === "fleet-servicing");
-  assert.ok(fleet?.cta);
+test("the plant and equipment call to action emails the service centre with a subject", () => {
+  const plant = capabilities.find((c) => c.slug === "plant-equipment-servicing");
+  assert.ok(plant?.cta);
+  assert.equal(plant.cta.label, "Enquire about plant and equipment servicing");
   assert.equal(
-    fleet.cta.href,
-    `mailto:${contact.email.serviceCentre}?subject=Fleet%20servicing%20enquiry`,
+    plant.cta.href,
+    `mailto:${contact.email.serviceCentre}?subject=Plant%20and%20equipment%20servicing%20enquiry`,
   );
+  assert.equal(
+    `Need ${plant.shortName} support on your site?`,
+    "Need plant and equipment support on your site?",
+  );
+});
+
+test("Fabrication lists the workshop service set from the statement", () => {
+  const services = servicesOf("fabrication").join("\n");
+
+  for (const expected of [
+    /structural steel fabrication, including conveyors, chutes, pipe racks and walkways/i,
+    /boiler panels, tube bundles and headers/i,
+    /gas plant and facility piping skids, fabricated, assembled and pre-commissioned/i,
+    /pig launchers, pig traps and liquid collectors/i,
+    /desalination plant pipe spooling/i,
+    /poly welding: extrusion, electrofusion and butt welding/i,
+    /non-destructive testing and heat treatment/i,
+    /workshop surface preparation and coating application/i,
+    /stainless only work area, quarantined against carbon steel contamination/i,
+  ]) {
+    assert.match(services, expected);
+  }
+
+  assert.doesNotMatch(
+    services,
+    /offshore|marine/i,
+    "offshore and marine work is group capability with no Victorian evidence",
+  );
+});
+
+test("Structural, Mechanical & Piping lists the site service set from the statement", () => {
+  const services = servicesOf("structural-mechanical-piping").join("\n");
+
+  for (const expected of [
+    /structural steel erection/i,
+    /mechanical equipment installation and overhauls/i,
+    /in-service welding: hot tapping, Type B repair sleeves, PetroSleeve and golden welds/i,
+    /shutdowns and outages/i,
+    /plant modifications and sustaining capital works/i,
+    /fabric maintenance: passive fire protection, insulation and cladding/i,
+  ]) {
+    assert.match(services, expected);
+  }
+});
+
+test("no service line is listed on both Fabrication and Structural, Mechanical & Piping", () => {
+  const fabrication = servicesOf("fabrication");
+  const smp = servicesOf("structural-mechanical-piping");
+
+  assert.ok(fabrication.length > 0 && smp.length > 0, "both pages carry a service list");
+
+  const duplicated = fabrication.filter((line) => smp.includes(line));
+  assert.deepEqual(
+    duplicated,
+    [],
+    `the two pages split by venue, so no line may repeat:\n${duplicated.join("\n")}`,
+  );
+});
+
+test("Civil lists GPS guided earthworks and works inside live switchyards", () => {
+  const services = servicesOf("civil");
+  const text = services.join("\n");
+
+  for (const expected of [
+    /bulk and detailed earthworks on Trimble GPS guidance/i,
+    /drainage, swales, detention ponds and dam wall lifts/i,
+    /site remediation and rehabilitation/i,
+    /hydro excavation and non-destructive digging/i,
+    /VESI-trained crews/i,
+    /live switchyards, terminal stations and gas plants/i,
+  ]) {
+    assert.match(text, expected);
+  }
+
+  assert.ok(
+    services.includes(
+      `Concrete construction, remediation and precast, including continuous pours of up to ${civil.largestPour.display}`,
+    ),
+    "the continuous pour reads its volume from the claim set",
+  );
+});
+
+test("Access Solutions names the IRATA certification and its membership number", () => {
+  const services = servicesOf("access-solutions");
+
+  assert.equal(services.length, 9, "the eight supplied lines plus the certification line");
+
+  const text = services.join("\n");
+  assert.match(text, /IRATA certified rope access/i);
+  assert.match(
+    text,
+    new RegExp(`under ${ropeAccess.holder}'s membership`),
+    "the certificate is held by the parent at group level, not by BMC",
+  );
+  assert.ok(
+    text.includes(ropeAccess.membershipNumber),
+    "the membership number reads from the claim set",
+  );
+  assert.doesNotMatch(text, /marine/i, "marine access is group capability with no Victorian evidence");
+});
+
+test("the plant and equipment capability lists servicing, repairs and the truck regions", () => {
+  const services = servicesOf("plant-equipment-servicing").join("\n");
+
+  for (const expected of [
+    /scheduled logbook servicing/i,
+    /hydraulics/i,
+    /auto electrical services/i,
+    /trailer repairs by qualified welders/i,
+    /site pick-up and delivery of heavy earthmoving equipment/i,
+    /Asian, European and USA trucks/i,
+  ]) {
+    assert.match(services, expected);
+  }
+});
+
+test("the re-aligned mechanical, civil and access pages carry no retired claim", () => {
+  const slugs = [
+    "fabrication",
+    "civil",
+    "structural-mechanical-piping",
+    "access-solutions",
+    "plant-equipment-servicing",
+  ];
+
+  for (const slug of slugs) {
+    const capability = capabilities.find((c) => c.slug === slug);
+    assert.ok(capability, `${slug} exists`);
+
+    const copy = [
+      capability.navDescription,
+      capability.tagline,
+      capability.intro,
+      capability.outcome,
+      ...(capability.services ?? []),
+    ].join("\n");
+
+    assert.doesNotMatch(copy, /24\/7/, `${slug} makes no 24/7 promise`);
+    assert.doesNotMatch(copy, /\$10,?000|\$10k/i, `${slug} carries no fabrication entry point`);
+    assert.doesNotMatch(copy, /\b140\+?\b/, `${slug} claims no 140 headcount`);
+    assert.doesNotMatch(copy, /\b15 apprentices?\b/i, `${slug} claims no 15 apprentices`);
+  }
 });
 
 test("capability navigation lists the published capabilities alphabetically", () => {
@@ -147,8 +295,8 @@ test("capability navigation lists the published capabilities alphabetically", ()
     "Civil",
     "Electrical & Instrumentation",
     "Fabrication",
-    "Fleet Servicing",
     "High Voltage Plant Services",
+    "Plant & Equipment Servicing",
     "Structural, Mechanical & Piping",
     "Testing and Commissioning Services",
   ]);
@@ -183,7 +331,7 @@ test("each published capability shows the next three published capabilities, wra
     "electrical-instrumentation",
     "high-voltage-plant-services",
   ]);
-  assert.deepEqual(slugs("fleet-servicing"), [
+  assert.deepEqual(slugs("plant-equipment-servicing"), [
     "fabrication",
     "civil",
     "structural-mechanical-piping",
@@ -233,5 +381,172 @@ test("publishing every capability yields eight distinct routes in client order",
   assert.deepEqual(
     routes,
     capabilities.map((c) => `/capabilities/${c.slug}/`),
+  );
+});
+
+function capabilityFor(slug: string) {
+  const capability = capabilities.find((c) => c.slug === slug);
+  assert.ok(capability, `${slug} is a capability`);
+  return capability;
+}
+
+test("High Voltage Plant Services lists the statement's own service set", () => {
+  const services = capabilityFor("high-voltage-plant-services").services ?? [];
+  assert.equal(new Set(services).size, services.length, "no service line repeats");
+
+  const cases: Array<[string, RegExp]> = [
+    ["field equipment maintenance and installation", /^HV maintenance and installation of field equipment$/],
+    ["SF6 switchgear", /^SF6 gas insulated switchgear and switchyard maintenance, storage and handling$/],
+    ["transformer oil regeneration", /^Transformer oil regeneration$/],
+    ["on-load tap changer work", /^On-load tap changer repairs and overhaul$/],
+    ["HV terminations and splicing", /^HV terminations and splicing for fault repair and new installations$/],
+    ["transmission and distribution maintenance", /^Routine maintenance of transmission and distribution assets$/],
+    ["major serviceable components", /^Repair and overhaul of major serviceable components$/],
+  ];
+
+  for (const [name, pattern] of cases) {
+    assert.ok(
+      services.some((service) => pattern.test(service)),
+      `HV Plant lists ${name}`,
+    );
+  }
+
+  const retrofit = services.find((service) => /^Progressive HV and MV switchgear retrofit/.test(service));
+  assert.ok(retrofit, "HV Plant lists the progressive switchgear retrofit");
+  assert.match(retrofit, /asset replacement/, "the retrofit line names asset replacement");
+  assert.match(retrofit, /operator retraining/, "the retrofit line names operator retraining");
+});
+
+test("High Voltage Plant Services publishes the ranges from the claim set", () => {
+  const services = capabilityFor("high-voltage-plant-services").services ?? [];
+  const publishes = (text: string) => services.some((service) => service.includes(text));
+
+  assert.ok(
+    services.some(
+      (service) =>
+        service.includes(`${hvPlant.workshopTransformerKva.display} pole mount`) &&
+        service.includes(`${hvPlant.workshopTransformerMva.display} power transformers`),
+    ),
+    `the workshop range reads ${hvPlant.workshopTransformerKva.display} to ${hvPlant.workshopTransformerMva.display}`,
+  );
+  assert.ok(
+    publishes(`up to ${hvPlant.onSiteTransformerMva.display}`),
+    `on-site repairs read up to ${hvPlant.onSiteTransformerMva.display}`,
+  );
+  assert.ok(
+    publishes(`${hvPlant.testCompoundKv.display} test facilities at Morwell`),
+    `the test compound reads ${hvPlant.testCompoundKv.display}`,
+  );
+});
+
+const testingMenuGroupTitles = [
+  "Power transformers",
+  "High voltage cables",
+  "Rotating machines",
+  "Switchboard and apparatus",
+  "Secondary systems and protection",
+];
+
+test("Testing and Commissioning publishes the menu by asset class", () => {
+  const td = capabilityFor("testing-commissioning");
+
+  assert.deepEqual(
+    td.serviceGroups?.map((group) => group.title),
+    testingMenuGroupTitles,
+    "the groups follow the statement's order",
+  );
+
+  for (const group of td.serviceGroups ?? []) {
+    assert.ok(group.services.length > 0, `${group.title} lists at least one test`);
+    assert.equal(
+      new Set(group.services).size,
+      group.services.length,
+      `${group.title} has no repeated test`,
+    );
+  }
+});
+
+test("the testing menu carries the statement's headline tests in the right group", () => {
+  const td = capabilityFor("testing-commissioning");
+  const groups = td.serviceGroups ?? [];
+  const menu = groups.flatMap((group) => group.services);
+  const inGroup = (title: string, pattern: RegExp) =>
+    (groups.find((group) => group.title === title)?.services ?? []).some((line) =>
+      pattern.test(line),
+    );
+
+  const cases: Array<[string, RegExp]> = [
+    ["HV bushing DLA", /^HV bushing dielectric loss angle \(DLA\)$/],
+    ["winding insulation resistance and polarisation index", /^Winding insulation resistance and polarisation index$/],
+    ["low voltage impedance", /^Low voltage impedance$/],
+    ["low voltage no-load loss", /^Low voltage no-load loss$/],
+    ["single phase excitation", /^Separate source and single phase excitation through taps$/],
+    ["surge arrestor IR and DLA", /^Surge arrestor insulation resistance and DLA$/],
+    ["ductor testing", /^Ductor testing$/],
+    ["rotor pole balance", /^Rotor winding: pole balance$/],
+    ["ring flux with thermography", /^Stator core: ELCID and ring flux with thermography$/],
+    ["on-load current and voltage measurement", /^On-load measurement of current and voltage$/],
+    ["metering commissioning", /^Metering equipment commissioning and testing$/],
+  ];
+
+  for (const [name, pattern] of cases) {
+    assert.ok(menu.some((line) => pattern.test(line)), `the menu carries ${name}`);
+  }
+
+  assert.ok(inGroup("Power transformers", /^HV bushing dielectric loss angle/), "bushing DLA sits with the transformers");
+  assert.ok(inGroup("Switchboard and apparatus", /^Ductor testing$/), "ductor testing sits with the switchboard tests");
+  assert.ok(inGroup("Rotating machines", /^Rotor winding: pole balance$/), "pole balance sits with the machines");
+  assert.ok(
+    inGroup("Secondary systems and protection", /^Metering equipment commissioning and testing$/),
+    "metering commissioning sits with the secondary tests",
+  );
+});
+
+test("a capability publishes either a grouped menu or a flat list, never both", () => {
+  const grouped = publishedCapabilities.filter(
+    (capability) => capability.serviceGroups && capability.serviceGroups.length > 0,
+  );
+
+  assert.deepEqual(grouped.map((capability) => capability.slug), ["testing-commissioning"]);
+
+  for (const capability of capabilities) {
+    const hasGroups = Boolean(capability.serviceGroups?.length);
+    const hasFlatList = capability.services !== undefined;
+
+    assert.notEqual(
+      hasGroups,
+      hasFlatList,
+      `${capability.slug} carries exactly one of serviceGroups or services`,
+    );
+
+    if (hasGroups) continue;
+    assert.ok(
+      capability.services && capability.services.length > 0,
+      `${capability.slug} carries flat service lines`,
+    );
+  }
+});
+
+test("Electrical & Instrumentation publishes the PILC transition line and its approvals", () => {
+  const ei = capabilityFor("electrical-instrumentation");
+
+  assert.ok(
+    (ei.services ?? []).includes(
+      "Cable joining of LV and HV cables, including rubber flexibles, XLPE and armoured, with XLPE to PILC HV transitions",
+    ),
+    "the cable joining line carries the XLPE to PILC transition",
+  );
+  assert.equal(
+    (ei.services ?? []).at(-1),
+    "Registered electrical contractor, approved High Voltage Distribution Networks contractor and VicRoads Assets contractor",
+    "the contractor approvals close the service list",
+  );
+
+  for (const text of [ei.tagline, ei.intro, ei.navDescription, ei.outcome, ...(ei.services ?? [])]) {
+    assert.doesNotMatch(text, /24\/7/, "no 24/7 claim anywhere on E&I");
+  }
+  assert.ok(
+    (ei.services ?? []).every((service) => !/transformer refurbishment/i.test(service)),
+    "transformer refurbishment stays with High Voltage Plant Services",
   );
 });
