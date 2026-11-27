@@ -36,7 +36,7 @@ Premium static marketing website for BMC (a Monadelphous business) — a Morwell
 - **White surfaces, green for action** (ADR 0002). The page and header are white; cards use light grey for separation. Brand palette: Teal `#00788A`, Green `#78A22F`, Moss `#A9C398`, with green carrying interaction. Solid green buttons use dark text; text and links use `text-link`, the darker green at 4.5:1 or better. Lime is decorative only. Never white on lime — about 3.0:1 and fails; dark on lime is about 5.0:1 and passes. Dark sections use a `dark`-class wrapper, not a site-wide dark mode.
 - **One sans-serif family.** Articulat CF if Monadelphous shares a web licence, otherwise Instrument Sans; see ADR 0002. Do not add a second family or a mono face. Copy is sentence case, never uppercase, with tight body leading.
 - **One arrow.** `→` everywhere; links that open a new tab or download a file carry screen-reader text instead of a different arrow.
-- **No numbering.** Panel and section numbers are retired, including the How We Work steps: use the green-curve motif from the logo.
+- **No numbering, no ornament.** Panel and section numbers are retired, including the How We Work steps, and nothing replaces them: cards open on their heading and section labels stand alone. The logo's green curve is not used as an ornament; it belongs to the mark only (ADR 0002, amended in #50).
 - **Accessibility target: WCAG 2.2 AA.** Measure contrast and keyboard behaviour against it before shipping an interactive state.
 - Interactive elements use `transition-all duration-300 ease-in-out`.
 

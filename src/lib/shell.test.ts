@@ -41,20 +41,16 @@ function offenders(pattern: RegExp, allowed: string[] = []): string[] {
     .map(({ text }) => text);
 }
 
-test("the green curve is the one section ornament, and it is decorative", () => {
-  const motif = read("components/curve-motif.tsx");
-  assert.match(motif, /aria-hidden/, "the ornament is hidden from assistive technology");
-  assert.match(motif, /focusable="false"/, "the inline SVG never joins the tab order");
-  assert.match(motif, /currentColor/, "the ornament takes its colour from a semantic token");
-  assert.match(
-    motif,
-    /viewBox="0 0 212\.16 180\.82"/,
-    "the ornament is the logo's green curve, extracted at its own proportions",
+test("numbering is retired and the curve ornament has gone with it", () => {
+  assert.doesNotMatch(
+    read("components/eyebrow.tsx"),
+    /CurveMotif|curve-motif/,
+    "the section label no longer leads with an ornament",
   );
-  assert.equal(
-    [...motif.matchAll(/<path/g)].length,
-    1,
-    "the ornament is one filled path, not a rebuilt approximation",
+  assert.deepEqual(
+    offenders(/\bCurveMotif\b|curve-motif/),
+    [],
+    "nothing references the retired curve ornament",
   );
 
   for (const file of [

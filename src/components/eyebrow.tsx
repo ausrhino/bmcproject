@@ -1,9 +1,9 @@
-import { CurveMotif } from "@/components/curve-motif";
 import { cn } from "@/lib/utils";
 
 /**
- * The section label. It leads with the logo's green curve, which replaced the
- * old `02 / SECTION` numbering.
+ * The section label. It used to lead with the logo's green curve, standing in
+ * for the old `02 / SECTION` numbering; the curve was retired because it did
+ * not read at label size (#50), and the label stands on its own.
  */
 export function Eyebrow({
   children,
@@ -19,7 +19,6 @@ export function Eyebrow({
         className
       )}
     >
-      <CurveMotif />
       {children}
     </p>
   );
