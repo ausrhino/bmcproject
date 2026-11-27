@@ -53,7 +53,6 @@ export default function ContactPage() {
       <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">
         <Container>
           <SectionHeading
-            eyebrow="Our locations"
             title={workshopCopy.contactTitle}
             lead={workshopCopy.contactLead}
           />
@@ -132,7 +131,6 @@ export default function ContactPage() {
         <Container className="grid items-center gap-10 lg:grid-cols-2">
           <div>
             <SectionHeading
-              eyebrow="National network"
               title="Backed by a network across Australia and beyond"
               lead="Monadelphous operates major offices in Perth and Brisbane with regional facilities across Australia — including BMC's workshops in Morwell — plus overseas operations in China, Mongolia, Papua New Guinea, Vietnam and the Philippines."
             />

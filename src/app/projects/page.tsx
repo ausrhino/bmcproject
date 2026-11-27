@@ -29,7 +29,6 @@ export default function ProjectsPage() {
       <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">
         <Container>
           <SectionHeading
-            eyebrow="Selected projects"
             title="Recent and ongoing works"
             lead="Long-term agreements and repeat engagements are the strongest proof of trust — many of these relationships span a decade or more."
           />

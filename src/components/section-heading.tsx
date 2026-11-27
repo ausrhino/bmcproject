@@ -1,14 +1,16 @@
 import { cn } from "@/lib/utils";
-import { Eyebrow } from "@/components/eyebrow";
 
+/**
+ * Section headings open their section directly: the small label that used to
+ * sit above them was retired by client request, so the heading takes its line
+ * rather than leaving a gap.
+ */
 export function SectionHeading({
-  eyebrow,
   title,
   lead,
   align = "left",
   className,
 }: {
-  eyebrow?: string;
   title: string;
   lead?: string;
   align?: "left" | "center";
@@ -22,19 +24,7 @@ export function SectionHeading({
         className
       )}
     >
-      {eyebrow ? (
-        <Eyebrow className={cn(align === "center" && "justify-center")}>
-          {eyebrow}
-        </Eyebrow>
-      ) : null}
-      {/* Without a label the extra top margin stands in for its line, so a
-          section that drops the label keeps the same spacing. */}
-      <h2
-        className={cn(
-          "text-3xl font-semibold tracking-tight text-balance sm:text-4xl",
-          eyebrow ? "mt-4" : "mt-[2.125rem]"
-        )}
-      >
+      <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
         {title}
       </h2>
       {lead ? (

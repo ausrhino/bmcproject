@@ -68,10 +68,7 @@ export default function HowWeWorkPage() {
       {/* Safety pillars */}
       <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">
         <Container>
-          <SectionHeading
-            eyebrow="Safety as culture"
-            title="Applied on site, not just promised on paper"
-          />
+          <SectionHeading title="Applied on site, not just promised on paper" />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {safetyPillars.map((p) => (
               <Card
@@ -98,7 +95,6 @@ export default function HowWeWorkPage() {
         <Container className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
             <SectionHeading
-              eyebrow="Quality & welding"
               title="ISO-assured quality, proven under the hardest conditions"
               lead={`BMC is certified to ${certificationStandardList}, with a robust framework across ${weldingProcedures.display} welding procedures and processes — backed by ${monadelphous.yearsDisplay} years of Monadelphous industry best practice.`}
             />
@@ -149,7 +145,6 @@ export default function HowWeWorkPage() {
       <section className="py-16 sm:py-24">
         <Container>
           <SectionHeading
-            eyebrow="Delivery"
             title="From first conversation to safe handover"
             lead="Where required, BMC works within customer systems and reporting requirements — smoother coordination across project controls, safety, maintenance, quality and delivery."
           />

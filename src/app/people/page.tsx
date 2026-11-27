@@ -57,7 +57,6 @@ export default function PeoplePage() {
       <section className="py-16 sm:py-24">
         <Container>
           <SectionHeading
-            eyebrow="Key people"
             title="Leadership on the ground"
             lead="Accountable leaders with decades of experience across power, resources, oil and gas, and infrastructure."
           />
@@ -96,7 +95,6 @@ export default function PeoplePage() {
       <section className="dark bg-background bg-blueprint py-16 text-foreground sm:py-24">
         <Container className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <SectionHeading
-            eyebrow="Workforce investment"
             title="We invest in our workforce for the long term"
             lead="Strong staff retention, experienced tradespeople and a growing apprentice program mean customers deal with people who understand the work — and who stay."
           />

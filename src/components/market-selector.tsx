@@ -95,9 +95,7 @@ export function MarketSelector({
       <div aria-hidden className="absolute inset-0 bg-background/25" />
 
       <Container className="relative">
-        {/* No label by client request: the heading takes the label's line
-            instead of leaving a gap above it. */}
-        <SectionHeading className="[&>h2]:mt-0" title={title} align="center" />
+        <SectionHeading title={title} align="center" />
 
         <div
           role="group"

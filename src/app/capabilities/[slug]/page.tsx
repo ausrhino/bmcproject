@@ -73,7 +73,6 @@ export default async function CapabilityPage({
         <Container className="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <SectionHeading
-              eyebrow="Overview"
               title="What we deliver"
               lead={cap.intro}
             />
@@ -118,7 +117,7 @@ export default async function CapabilityPage({
       {/* Gallery */}
       <section className="border-y border-border bg-card py-16 sm:py-20">
         <Container>
-          <SectionHeading eyebrow="On the job" title="Recent works in the field" />
+          <SectionHeading title="Recent works in the field" />
           <CapabilityGallery images={cap.gallery} title={cap.name} />
         </Container>
       </section>
@@ -126,7 +125,7 @@ export default async function CapabilityPage({
       {/* Related capabilities */}
       <section className="py-16 sm:py-20">
         <Container>
-          <SectionHeading eyebrow="Explore more" title="Related capabilities" />
+          <SectionHeading title="Related capabilities" />
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {related.map((c) => (
               <ActionLink
