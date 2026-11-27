@@ -150,7 +150,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p className="mt-6 max-w-3xl text-xs text-muted-foreground">
+        <p className="mt-6 text-xs text-muted-foreground">
           BMC acknowledges the Traditional Custodians of the lands on which we
           live and work throughout Gippsland and Australia, and we pay our
           respects to Elders past and present.
