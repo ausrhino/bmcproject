@@ -1,12 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { projectAnchor, projects } from "./projects.ts";
-import { markets, marketsSummary } from "./markets.ts";
+import { markets, marketsBackdrop, marketsSummary } from "./markets.ts";
+
+/** Resolve a site-relative asset path against `public/`. */
+const publicFile = (src: string) =>
+  fileURLToPath(new URL(`../../public${src}`, import.meta.url));
 
 /**
- * Guards the markets strip's data: the seven sectors come from the client's
- * brief, each needs one line the panel can show, and every project the strip
- * links to must resolve to an anchor the projects page actually renders.
+ * Guards the markets band's data: the seven sectors come from the client's
+ * brief, each needs one line the panel can show and one background photograph,
+ * and every project the band links to must resolve to an anchor the projects
+ * page actually renders.
  */
 test("the seven markets are named once each, in the client's order", () => {
   assert.deepEqual(
@@ -44,6 +51,40 @@ test("the summary is the client's supplied wording, unbroken", () => {
   assert.match(
     marketsSummary,
     /specialist workshop capabilities, we support the delivery of critical infrastructure\.$/,
+  );
+});
+
+test("every market carries its own backdrop photograph that exists", () => {
+  const sources = markets.map((market) => market.image.src);
+  assert.equal(
+    new Set(sources).size,
+    sources.length,
+    "no two sectors share a backdrop",
+  );
+
+  for (const market of markets) {
+    assert.match(
+      market.image.src,
+      /^\/assets\/images\/.+\.webp$/,
+      `${market.name} points at a site webp asset`,
+    );
+    assert.ok(
+      existsSync(publicFile(market.image.src)),
+      `${market.name}'s photograph exists in public/`,
+    );
+    assert.ok(
+      market.image.width > 0 && market.image.height > 0,
+      `${market.name}'s photograph has dimensions`,
+    );
+  }
+
+  assert.ok(
+    existsSync(publicFile(marketsBackdrop.src)),
+    "the default backdrop exists in public/",
+  );
+  assert.ok(
+    marketsBackdrop.width > 0 && marketsBackdrop.height > 0,
+    "the default backdrop has dimensions",
   );
 });
 

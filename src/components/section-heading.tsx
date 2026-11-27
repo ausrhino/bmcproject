@@ -8,7 +8,7 @@ export function SectionHeading({
   align = "left",
   className,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   lead?: string;
   align?: "left" | "center";
@@ -22,10 +22,19 @@ export function SectionHeading({
         className
       )}
     >
-      <Eyebrow className={cn(align === "center" && "justify-center")}>
-        {eyebrow}
-      </Eyebrow>
-      <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+      {eyebrow ? (
+        <Eyebrow className={cn(align === "center" && "justify-center")}>
+          {eyebrow}
+        </Eyebrow>
+      ) : null}
+      {/* Without a label the extra top margin stands in for its line, so a
+          section that drops the label keeps the same spacing. */}
+      <h2
+        className={cn(
+          "text-3xl font-semibold tracking-tight text-balance sm:text-4xl",
+          eyebrow ? "mt-4" : "mt-[2.125rem]"
+        )}
+      >
         {title}
       </h2>
       {lead ? (

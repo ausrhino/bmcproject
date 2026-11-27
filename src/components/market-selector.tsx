@@ -12,6 +12,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { ActionLink } from "@/components/ui/link";
+import { Container } from "@/components/container";
+import { SectionHeading } from "@/components/section-heading";
+import type { ImageAsset } from "@/data/image-assets";
 import type { Market } from "@/data/markets";
 import { cn } from "@/lib/utils";
 
@@ -35,102 +38,147 @@ export type MarketSector = {
   name: string;
   icon: Market["icon"];
   line: string;
+  image: ImageAsset;
   proof: MarketProof[];
 };
 
 /**
- * The markets strip. The seven pills are pressed buttons rather than links:
- * nothing here navigates, they narrow the sentence underneath to one sector.
- * The section opens with no sector chosen, which is why the accessible pattern
- * is a labelled group of toggle buttons with a polite live region, not tabs —
- * the tabs pattern has no unselected state.
+ * The markets band. The seven pills are pressed buttons rather than links:
+ * nothing here navigates, they narrow the sentence underneath to one sector
+ * and swap the photograph behind the whole band. The section opens with no
+ * sector chosen, which is why the accessible pattern is a labelled group of
+ * toggle buttons with a polite live region, not tabs — the tabs pattern has no
+ * unselected state.
+ *
+ * The photograph sits at 30% over the deep-teal `.dark` surface, the same
+ * treatment as the impact callout, so every sector image reads as a teal tint.
+ * Only the current image is mounted, and it enters on the one documented
+ * transition; reduced motion skips the fade.
  */
 export function MarketSelector({
+  eyebrow,
+  title,
   sectors,
   summary,
+  backdrop,
 }: {
+  eyebrow: string;
+  title: string;
   sectors: MarketSector[];
   summary: string;
+  backdrop: ImageAsset;
 }) {
   const [active, setActive] = useState<string | null>(null);
   const panelId = useId();
   const sector = sectors.find((candidate) => candidate.name === active) ?? null;
+  const image = sector?.image ?? backdrop;
 
   return (
-    <>
-      <div
-        role="group"
-        aria-label="Choose a market"
-        onKeyDown={(event) => {
-          // Escape belongs to the row; handles pressed from the panel's links
-          // must not unmount the link under the cursor.
-          if (event.key === "Escape" && active) setActive(null);
-        }}
-        className="mt-10 flex flex-wrap justify-center gap-3"
-      >
-        {sectors.map((market) => {
-          const Icon = icons[market.icon];
-          const isActive = market.name === active;
-
-          return (
-            <button
-              key={market.name}
-              type="button"
-              aria-pressed={isActive}
-              aria-controls={panelId}
-              onClick={() => setActive(isActive ? null : market.name)}
-              className={cn(
-                "flex items-center gap-2.5 rounded-md border px-4 py-2.5 text-sm font-medium outline-none transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card",
-                isActive
-                  ? "border-link bg-secondary text-link shadow-md shadow-primary/5"
-                  : "border-border bg-background text-foreground hover:border-link hover:text-link hover:shadow-md hover:shadow-primary/5",
-              )}
-            >
-              <Icon aria-hidden className="size-4 text-link" />
-              {market.name}
-            </button>
-          );
-        })}
+    <section
+      id="markets"
+      className="dark relative overflow-hidden border-y border-border bg-background py-20 text-foreground sm:py-28"
+    >
+      <div aria-hidden className="absolute inset-0 opacity-30">
+        {/* The key remounts the photograph so a new sector fades in from the
+            teal base instead of popping in at full strength. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          key={image.src}
+          src={image.src}
+          alt=""
+          width={image.width}
+          height={image.height}
+          decoding="async"
+          className="size-full object-cover object-center animate-in fade-in-0 duration-700 ease-in-out motion-reduce:animate-none"
+        />
       </div>
+      {/* A light teal wash pulls every sector photograph toward the brand tint,
+          so bright skies and hi-vis orange still belong to the same band. */}
+      <div aria-hidden className="absolute inset-0 bg-background/25" />
 
-      <div
-        id={panelId}
-        aria-live="polite"
-        className="mx-auto mt-8 max-w-3xl text-center"
-      >
-        {sector ? (
-          <>
-            <h3 className="text-base font-semibold tracking-tight">
-              {sector.name}
-            </h3>
-            <p className="mx-auto mt-2 max-w-2xl text-sm text-muted-foreground">
-              {sector.line}
-            </p>
-            {sector.proof.length > 0 ? (
-              <p className="mx-auto mt-4 flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
-                <span className="text-xs font-medium text-foreground">
-                  Recent work
-                </span>
-                {sector.proof.map((item, index) => (
-                  <Fragment key={item.href}>
-                    {index > 0 ? (
-                      <span aria-hidden className="text-border">
-                        ·
-                      </span>
-                    ) : null}
-                    <ActionLink href={item.href}>
-                      {item.title}
-                      <span className="sr-only"> — {item.client}</span>
-                    </ActionLink>
-                  </Fragment>
-                ))}
+      <Container className="relative">
+        <SectionHeading eyebrow={eyebrow} title={title} align="center" />
+
+        <div
+          role="group"
+          aria-label="Choose a market"
+          onKeyDown={(event) => {
+            // Escape belongs to the row; handles pressed from the panel's links
+            // must not unmount the link under the cursor.
+            if (event.key === "Escape" && active) setActive(null);
+          }}
+          className="mt-10 flex flex-wrap justify-center gap-3"
+        >
+          {sectors.map((market) => {
+            const Icon = icons[market.icon];
+            const isActive = market.name === active;
+
+            return (
+              <button
+                key={market.name}
+                type="button"
+                aria-pressed={isActive}
+                aria-controls={panelId}
+                onClick={() => setActive(isActive ? null : market.name)}
+                className={cn(
+                  "flex items-center gap-2.5 rounded-md border px-4 py-2.5 text-sm font-medium outline-none transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                  isActive
+                    ? "border-primary bg-primary text-primary-foreground shadow-md shadow-overlay/30"
+                    : "border-foreground/25 bg-background/60 text-foreground backdrop-blur-sm hover:border-link hover:bg-background/70 hover:text-link hover:shadow-md hover:shadow-overlay/30",
+                )}
+              >
+                <Icon
+                  aria-hidden
+                  className={cn(
+                    "size-4",
+                    isActive ? "text-primary-foreground" : "text-link",
+                  )}
+                />
+                {market.name}
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          id={panelId}
+          aria-live="polite"
+          className="mx-auto mt-8 max-w-3xl text-center"
+        >
+          {sector ? (
+            <>
+              <h3 className="text-base font-semibold tracking-tight">
+                {sector.name}
+              </h3>
+              <p className="mx-auto mt-2 max-w-2xl text-sm text-muted-foreground">
+                {sector.line}
               </p>
-            ) : null}
-          </>
-        ) : (
-          <p className="text-sm text-muted-foreground">{summary}</p>
-        )}
-      </div>
-    </>
+              {sector.proof.length > 0 ? (
+                <p className="mx-auto mt-4 flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+                  <span className="text-xs font-medium text-foreground">
+                    Recent work
+                  </span>
+                  {sector.proof.map((item, index) => (
+                    <Fragment key={item.href}>
+                      {index > 0 ? (
+                        <span aria-hidden className="text-foreground/40">
+                          ·
+                        </span>
+                      ) : null}
+                      <ActionLink href={item.href}>
+                        {item.title}
+                        <span className="sr-only"> — {item.client}</span>
+                      </ActionLink>
+                    </Fragment>
+                  ))}
+                </p>
+              ) : null}
+            </>
+          ) : (
+            <p className="text-sm text-muted-foreground">{summary}</p>
+          )}
+        </div>
+      </Container>
+    </section>
   );
 }

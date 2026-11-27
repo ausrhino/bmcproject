@@ -26,7 +26,7 @@ import {
   yearsDelivering,
 } from "@/data/claims";
 import { projectAnchor, projects } from "@/data/projects";
-import { markets, marketsSummary } from "@/data/markets";
+import { markets, marketsBackdrop, marketsSummary } from "@/data/markets";
 import { howWeWork, site, testimonials } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
@@ -37,6 +37,7 @@ const marketSectors: MarketSector[] = markets.map((market) => ({
   name: market.name,
   icon: market.icon,
   line: market.line,
+  image: market.image,
   proof: projects
     .filter((project) => project.market === market.name)
     .slice(0, 3)
@@ -88,10 +89,9 @@ export default function Home() {
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">
             BMC delivers specialist civil, structural, mechanical and HV
-            electrical expertise from Morwell, Victoria, combining local
-            knowledge, responsive delivery and {yearsDelivering.display} years&rsquo;
-            experience with the backing of a leading national engineering
-            company.
+            electrical services from Morwell, Victoria. We combine local
+            knowledge and {yearsDelivering.display} years&rsquo; experience with the
+            strength of a leading national engineering company.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <ActionLink href="/contact/" variant="primary" size="lg" arrow>
@@ -252,16 +252,13 @@ export default function Home() {
       </section>
 
       {/* ============ MARKETS ============ */}
-      <section className="border-y border-border bg-card py-16 sm:py-20">
-        <Container>
-          <SectionHeading
-            eyebrow="Our markets"
-            title="Built for critical sectors"
-            align="center"
-          />
-          <MarketSelector sectors={marketSectors} summary={marketsSummary} />
-        </Container>
-      </section>
+      <MarketSelector
+        eyebrow="Our markets"
+        title="Built for critical sectors"
+        sectors={marketSectors}
+        summary={marketsSummary}
+        backdrop={marketsBackdrop}
+      />
 
       {/* ============ HOW WE WORK ============ */}
       <section className="py-20 sm:py-28">
@@ -284,25 +281,6 @@ export default function Home() {
                   {step.copy}
                 </p>
               </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* ============ SOCIAL PROOF ============ */}
-      <section className="pb-20 sm:pb-28">
-        <Container className="pb-12">
-          <SectionHeading
-            eyebrow="Who we work with"
-            title="A trusted delivery partner"
-            lead="Much of BMC's growth has come through repeat work, referrals and long-standing customer relationships, trust built through safe delivery and practical problem solving."
-          />
-        </Container>
-        <LogoMarquee />
-        <Container className="mt-12">
-          <div className="grid gap-4 md:grid-cols-3">
-            {testimonials.map((t) => (
-              <TestimonialCard key={t.attribution} {...t} />
             ))}
           </div>
         </Container>
@@ -361,6 +339,26 @@ export default function Home() {
         </Container>
       </section>
 
+      {/* ============ SOCIAL PROOF ============ */}
+      <section className="pb-20 sm:pb-28">
+        <Container className="pb-12">
+          <SectionHeading
+            title="A trusted delivery partner"
+            lead="Much of BMC's growth has come through repeat work, referrals and long-standing customer relationships, trust built through safe delivery and practical problem solving."
+          />
+        </Container>
+        <LogoMarquee />
+        <Container className="mt-12">
+          <div className="grid gap-4 md:grid-cols-3">
+            {testimonials.map((t) => (
+              <TestimonialCard key={t.attribution} {...t} />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <CtaBanner />
+
       {/* ============ COMMUNITY TEASER ============ */}
       <section className="border-b border-border py-16 sm:py-20">
         <Container>
@@ -409,8 +407,6 @@ export default function Home() {
           </ActionLink>
         </Container>
       </section>
-
-      <CtaBanner />
     </main>
   );
 }
