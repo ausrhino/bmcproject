@@ -17,7 +17,6 @@ import { MarketSelector, type MarketSector } from "@/components/market-selector"
 import { capabilityHref, publishedCapabilities } from "@/data/capabilities";
 import {
   apprentices,
-  audits,
   impactStats,
   monadelphous,
   snapshotStats,
@@ -134,8 +133,10 @@ export default function Home() {
       >
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
+            {/* No label by client request: the heading takes the label's line
+                instead of leaving a gap above it. */}
             <SectionHeading
-              eyebrow="What we do"
+              className="[&>h2]:mt-0"
               title="A true turnkey partner, from the ground up"
               lead="Integrated civil, structural, mechanical, HV electrical and instrumentation capability, whole-of-life asset support from small repair works to major projects."
             />
@@ -175,10 +176,10 @@ export default function Home() {
                   </div>
                   <CardContent className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <h3 className="text-lg font-semibold tracking-tight">
+                      <h3 className="text-xl font-semibold tracking-tight">
                         {cap.name}
                       </h3>
-                      <p className="mt-1.5 text-xs text-muted-foreground">
+                      <p className="mt-2.5 text-sm text-muted-foreground">
                         {cap.tagline}
                       </p>
                     </div>
@@ -198,17 +199,18 @@ export default function Home() {
 
             {/* Safety culture card */}
             <ActionLink href="/how-we-work/" variant="card">
-              <Card className="flex h-full min-h-[360px] flex-col justify-between border-border bg-secondary text-secondary-foreground transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
-                <CardContent className="flex flex-1 flex-col justify-between p-5">
+              <Card className="flex h-full min-h-[360px] flex-col justify-between gap-0 border-border bg-secondary py-0 text-secondary-foreground transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
+                <CardContent className="flex flex-1 flex-col justify-between p-6">
                   <div>
-                    <ShieldCheck className="size-7 text-link" />
-                    <h3 className="mt-4 text-lg font-semibold tracking-tight">
+                    <ShieldCheck className="size-9 text-link" />
+                    <h3 className="mt-4 text-xl font-semibold tracking-tight">
                       The Safe Way is the Only Way
                     </h3>
-                    <p className="mt-2 text-xs opacity-80">
-                      Nine golden safety rules, independent audits{" "}
-                      {audits.perYearWords}, and a culture where people must be
-                      kept safe.
+                    <p className="mt-2.5 text-sm opacity-80">
+                      Our unwavering focus on safe work practices protects our
+                      people, our partners, our customers and the communities we
+                      work in. It&apos;s what lets us stand behind every job we
+                      deliver.
                     </p>
                   </div>
                   <span
@@ -231,7 +233,7 @@ export default function Home() {
                   <div aria-hidden className="absolute inset-0 bg-blueprint opacity-40" />
                   <div className="relative flex items-start justify-between gap-4">
                     <div>
-                      <Warehouse className="size-7 text-highlight" />
+                      <Warehouse className="size-9 text-highlight" />
                       <h3 className="mt-4 text-xl font-semibold tracking-tight">
                         {workshopCopy.heading}
                       </h3>
@@ -253,7 +255,6 @@ export default function Home() {
 
       {/* ============ MARKETS ============ */}
       <MarketSelector
-        eyebrow="Our markets"
         title="Built for critical sectors"
         sectors={marketSectors}
         summary={marketsSummary}
@@ -261,10 +262,12 @@ export default function Home() {
       />
 
       {/* ============ HOW WE WORK ============ */}
-      <section className="py-20 sm:py-28">
+      <section className="pb-14 pt-10 sm:pb-20 sm:pt-14">
         <Container>
+          {/* No label by client request: the heading takes the label's line
+              instead of leaving a gap above it. */}
           <SectionHeading
-            eyebrow="How we work"
+            className="[&>h2]:mt-0"
             title="Outcomes, not just capabilities"
             lead="Customers work with BMC to reduce risk, meet timelines and keep critical assets operating. Here's how work moves from first conversation to safe delivery."
           />
@@ -272,7 +275,7 @@ export default function Home() {
             {howWeWork.map((step) => (
               <div
                 key={step.title}
-                className="group bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent"
+                className="group bg-card p-6 transition-all duration-300 ease-in-out hover:bg-accent"
               >
                 <h3 className="text-base font-semibold tracking-tight">
                   {step.title}
@@ -287,7 +290,7 @@ export default function Home() {
       </section>
 
       {/* ============ IMPACT CALLOUT ============ */}
-      <section className="dark relative overflow-hidden bg-background py-20 text-foreground sm:py-28">
+      <section className="dark relative overflow-hidden bg-background pb-20 pt-14 text-foreground sm:pb-28 sm:pt-20">
         <div
           aria-hidden
           className="absolute inset-0 bg-cover bg-center opacity-30"
@@ -299,8 +302,8 @@ export default function Home() {
         <Container className="relative">
           <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:items-center">
             <div>
-              <Eyebrow>Our difference</Eyebrow>
-              <h2 className="mt-5 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+              {/* No label by client request: the heading starts the column. */}
+              <h2 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
                 Local delivery.
                 <br />
                 National backing.
@@ -340,7 +343,7 @@ export default function Home() {
       </section>
 
       {/* ============ SOCIAL PROOF ============ */}
-      <section className="pb-20 sm:pb-28">
+      <section className="pb-16 sm:pb-20">
         <Container className="pb-12">
           <SectionHeading
             title="A trusted delivery partner"

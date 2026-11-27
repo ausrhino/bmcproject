@@ -72,8 +72,8 @@ confirm context is acceptable.
   client supply a web-optimised (<5MB) version before launch.
 - People headshots not yet supplied — /people uses initials avatars; swap in
   photos when professional shots are done (`src/app/people/page.tsx`).
-- Customer logos displayed in the marquee: confirm permission for all 19
-  (AGL, Alinta, Amplitude, APA, AusNet, EnergyAustralia, Esso, GB Energy,
+- Customer logos displayed in the marquee: confirm permission for all 18
+  (AGL, Alinta, Amplitude, APA, AusNet, EnergyAustralia, Esso,
   GranSolar, Jemena, Lochard, Origin, Potentia, Powercor, Snowy Hydro,
   Watersure, WPA, Zenviron, Zinfra).
 - 2013 brand guideline was used for **colours only** (per instruction);

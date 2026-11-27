@@ -116,7 +116,6 @@ export const customerLogos = [
     image: imageAsset("/assets/brand/customer-logos/customer-logo-energy-australia.jpg", 3916, 2480),
   },
   { name: "Esso", image: imageAsset("/assets/brand/customer-logos/customer-logo-esso.png", 316, 160) },
-  { name: "GB Energy", image: imageAsset("/assets/brand/customer-logos/customer-logo-gb-energy.jpg", 200, 200) },
   { name: "GranSolar", image: imageAsset("/assets/brand/customer-logos/customer-logo-gransolar.png", 250, 74) },
   { name: "Jemena", image: imageAsset("/assets/brand/customer-logos/customer-logo-jemena.png", 2362, 1592) },
   {
@@ -150,7 +149,7 @@ export const howWeWork = [
     copy: `Where possible, work is fabricated and staged across ${workshopCopy.capacity}, reducing site risk and interfaces.`,
   },
   {
-    title: "Deliver with your systems",
+    title: "Integrate with your systems",
     copy: "Our teams can integrate with your project, maintenance, safety and reporting systems, we work inside your environment, not around it.",
   },
   {

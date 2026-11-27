@@ -56,13 +56,11 @@ export type MarketSector = {
  * transition; reduced motion skips the fade.
  */
 export function MarketSelector({
-  eyebrow,
   title,
   sectors,
   summary,
   backdrop,
 }: {
-  eyebrow: string;
   title: string;
   sectors: MarketSector[];
   summary: string;
@@ -76,7 +74,7 @@ export function MarketSelector({
   return (
     <section
       id="markets"
-      className="dark relative overflow-hidden border-y border-border bg-background py-20 text-foreground sm:py-28"
+      className="dark relative overflow-hidden border-y border-border bg-background pb-14 pt-20 text-foreground sm:pb-20 sm:pt-28"
     >
       <div aria-hidden className="absolute inset-0 opacity-30">
         {/* The key remounts the photograph so a new sector fades in from the
@@ -97,7 +95,9 @@ export function MarketSelector({
       <div aria-hidden className="absolute inset-0 bg-background/25" />
 
       <Container className="relative">
-        <SectionHeading eyebrow={eyebrow} title={title} align="center" />
+        {/* No label by client request: the heading takes the label's line
+            instead of leaving a gap above it. */}
+        <SectionHeading className="[&>h2]:mt-0" title={title} align="center" />
 
         <div
           role="group"

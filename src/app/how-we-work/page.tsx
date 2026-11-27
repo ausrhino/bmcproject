@@ -61,7 +61,7 @@ export default function HowWeWorkPage() {
       <PageHero
         eyebrow="How we work"
         title="The Safe Way is the Only Way"
-        lead="No business objective comes before health and safety. Safety at BMC is driven through culture, systems and site practice — a simple expectation across the business: people must be kept safe."
+        lead="No business objective comes before health and safety. Our unwavering focus on safe work practices protects our people, our partners, our customers and the communities we work in, because people must be kept safe."
         image="/assets/images/general/bmc-group-team-site-walkthrough.webp"
       />
 
@@ -157,7 +157,7 @@ export default function HowWeWorkPage() {
             {howWeWork.map((step) => (
               <div
                 key={step.title}
-                className="group bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent"
+                className="group bg-card p-6 transition-all duration-300 ease-in-out hover:bg-accent"
               >
                 <h3 className="text-base font-semibold tracking-tight">
                   {step.title}
