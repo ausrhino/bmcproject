@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   Award,
   ClipboardCheck,
+  Gauge,
   GraduationCap,
   Network,
   RefreshCcw,
@@ -16,12 +17,11 @@ import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
 import {
   audits,
-  certificationCodes,
   certificationList,
-  certificationStandardList,
-  monadelphous,
+  hydrostaticTesting,
+  qualityNarrative,
+  qualityTiles,
   safetyNarrative,
-  weldingProcedures,
 } from "@/data/claims";
 import { howWeWork } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -56,6 +56,25 @@ const safetyPillars = [
   },
 ];
 
+const qualityBullets = [
+  {
+    icon: Award,
+    copy: "Candidate welders tested under conditions replicating the actual restrictions of the work front, supervised by AS/NZS 1796 Certificate 10 qualified supervisors.",
+  },
+  {
+    icon: Network,
+    copy: "Supported by the Monadelphous Central Welding Group — technical welding support for productivity, compliance and cost.",
+  },
+  {
+    icon: ClipboardCheck,
+    copy: "Radiographic and mechanical testing performed by NATA-endorsed third parties for impartial, repeatable results.",
+  },
+  {
+    icon: Gauge,
+    copy: hydrostaticTesting,
+  },
+];
+
 export default function HowWeWorkPage() {
   return (
     <main id={mainContentId} tabIndex={-1}>
@@ -65,11 +84,11 @@ export default function HowWeWorkPage() {
         image="/assets/images/general/bmc-group-team-site-walkthrough.webp"
       />
 
-      {/* Safety pillars */}
-      <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">
+      {/* HSE, quality and welding */}
+      <section className="border-y border-border bg-card py-16 sm:py-24">
         <Container>
-          <SectionHeading title="Applied on site, not just promised on paper" />
-          <div className="mt-6 grid gap-6 text-base text-muted-foreground sm:text-lg lg:grid-cols-2 lg:gap-16">
+          <SectionHeading title="ISO-assured HSE, quality and welding" />
+          <div className="mt-6 space-y-4 text-base text-muted-foreground sm:text-lg">
             {safetyNarrative.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -92,33 +111,19 @@ export default function HowWeWorkPage() {
               </Card>
             ))}
           </div>
-        </Container>
-      </section>
 
-      {/* Quality */}
-      <section className="border-y border-border bg-card py-16 sm:py-24">
-        <Container className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-          <div>
-            <SectionHeading
-              title="ISO-assured quality, proven under the hardest conditions"
-              lead={`BMC is certified to ${certificationStandardList}, with a robust framework across ${weldingProcedures.display} welding procedures and processes — backed by ${monadelphous.yearsDisplay} years of Monadelphous industry best practice.`}
-            />
-            <ul className="mt-8 space-y-4">
-              {[
-                {
-                  icon: Award,
-                  copy: "Candidate welders tested under conditions replicating the actual restrictions of the work front, supervised by AS/NZS 1796 Certificate 10 qualified supervisors.",
-                },
-                {
-                  icon: Network,
-                  copy: "Supported by the Monadelphous Central Welding Group — technical welding support for productivity, compliance and cost.",
-                },
-                {
-                  icon: ClipboardCheck,
-                  copy: "Radiographic and mechanical testing performed by NATA-endorsed third parties for impartial, repeatable results.",
-                },
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-4">
+          <h3 className="mt-16 text-2xl font-semibold tracking-tight sm:text-3xl">
+            Quality and welding
+          </h3>
+          <div className="mt-6 space-y-4 text-base text-muted-foreground sm:text-lg">
+            {qualityNarrative.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <div className="mt-10 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+            <ul className="space-y-4">
+              {qualityBullets.map((item) => (
+                <li key={item.copy} className="flex items-start gap-4">
                   <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-secondary">
                     <item.icon className="size-5 text-secondary-foreground" />
                   </div>
@@ -128,19 +133,12 @@ export default function HowWeWorkPage() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border">
-            <div className="bg-background p-7">
-              <Stat value="ISO" label={certificationCodes} size="lg" />
-            </div>
-            <div className="bg-background p-7">
-              <Stat value={weldingProcedures.display} label="Welding procedures" size="lg" />
-            </div>
-            <div className="bg-background p-7">
-              <Stat value={audits.display} label="Independent audits / year" size="lg" />
-            </div>
-            <div className="bg-background p-7">
-              <Stat value="24/7" label="Electrical response" size="lg" />
+            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border">
+              {qualityTiles.map((tile) => (
+                <div key={tile.value} className="bg-background p-7">
+                  <Stat value={tile.value} label={tile.label} size="lg" />
+                </div>
+              ))}
             </div>
           </div>
         </Container>

@@ -39,6 +39,8 @@ without supporting evidence are flagged in the list below.
 | 8 | **ISO 9001:2015, ISO 14001, ISO 45001** | /how-we-work, footer and /contact BSI stamp, ISO tile | ✅ All three are named together wherever certification is claimed, from the claim set |
 | 9 | **ISO 14003 vs ISO 14001** | Resolved — ISO 14001 is the standard in the claim set | ✅ The BSI stamp and certificate scope use 14001 |
 | 10 | **BSI mark usage** | Footer, /contact | Confirm BMC (vs Monadelphous) is licensed to display this mark |
+| 11 | **ISO/IEC 17025 hydrostatic testing** | /how-we-work quality bullets | ⚠️ Client to name the laboratory and confirm its 17025 scope. The standard accredits the laboratory, not BMC, and the copy is written that way — do not reword it into a BMC accreditation |
+| 12 | **24/7 response** | /capabilities/electrical-instrumentation | ✅ Removed from the How We Work tiles; only the electrical capability is evidenced. If the client confirms civil and mechanical 24/7 coverage, it can be reworded and restored |
 
 ## Placeholders that MUST be replaced
 

@@ -89,6 +89,16 @@ export const certificationCodes = certificationCodeList
 export const bsiMarkAlt = `BSI Mark of Trust — ${certificationList}, AS/NZS 4801`;
 
 /**
+ * The quality section's stat tiles: the three certifications in claim-set
+ * order, then the welding library. Labels reuse each standard's approved
+ * scope, so the tiles never introduce wording of their own.
+ */
+export const qualityTiles: ReadonlyArray<{ value: string; label: string }> = [
+  ...certifications.map(({ code, scope }) => ({ value: code, label: scope })),
+  { value: weldingProcedures.display, label: "Welding procedures" },
+];
+
+/**
  * The client's approved HSE narrative for the How We Work page, kept here
  * rather than on the page because it names the certifications: one place still
  * decides what BMC is certified to. The standard labels are the client's own
@@ -100,6 +110,26 @@ export const safetyNarrative: readonly string[] = [
   "At BMC, no business objective takes precedence over the health and safety of our people. Our commitment to protecting our workforce, the environment and the communities in which we operate is underpinned by accredited management systems certified to ISO 45001 Occupational Health & Safety Management and ISO 14001 Environmental Management standards.",
   "These systems are embedded throughout our operations and supported by a culture of accountability, risk management and continuous improvement, enabling us to consistently deliver safe, environmentally responsible outcomes while maintaining the highest standards of operational performance.",
 ];
+
+/**
+ * The client's quality copy, supplied for the How We Work page and adapted
+ * only so the standard and the figures are read from the claim set. It opens
+ * on ISO 9001 alone because the HSE narrative above names 45001 and 14001;
+ * naming them twice on one page reads as padding.
+ */
+export const qualityNarrative: readonly string[] = [
+  `BMC maintains a Quality Management System certified to ${certifications[0].standard}. This certification underpins our commitment to quality, consistency and continuous improvement, ensuring robust governance, disciplined work practices, and the reliable delivery of high-quality outcomes for our clients.`,
+  `Supporting this framework is an extensive library of more than ${weldingProcedures.count.toLocaleString("en-AU")} qualified welding procedures and processes, backed by over ${monadelphous.years} years of Monadelphous industry best practice.`,
+];
+
+/**
+ * Hydrostatic testing is carried out by third-party laboratories, so the
+ * claim sits against the laboratory's accreditation, never BMC's own.
+ * [REVIEW] confirm the laboratory and its ISO/IEC 17025 scope before launch
+ * — see .docs/CONTENT-REVIEW.md.
+ */
+export const hydrostaticTesting =
+  "Hydrostatic testing through NATA-accredited laboratories operating to ISO/IEC 17025, with results reported independently.";
 
 export type Workshop = {
   name: string;

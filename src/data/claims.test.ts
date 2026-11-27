@@ -12,8 +12,11 @@ import {
   certifications,
   established,
   headcount,
+  hydrostaticTesting,
   impactStats,
   monadelphous,
+  qualityNarrative,
+  qualityTiles,
   safetyNarrative,
   snapshotStats,
   weldingProcedures,
@@ -100,6 +103,47 @@ test("the HSE narrative opens the safety section on the claim set's certificatio
       `${code} is not in the claim set`,
     );
   }
+});
+
+test("the quality narrative reads its standard and figures from the claim set", () => {
+  assert.equal(qualityNarrative.length, 2, "the client supplied two paragraphs");
+
+  const narrative = qualityNarrative.join(" ");
+  assert.ok(
+    narrative.includes(certifications[0].standard),
+    `the quality standard should be ${certifications[0].standard}`,
+  );
+  assert.ok(narrative.includes(`more than ${weldingProcedures.count.toLocaleString("en-AU")}`));
+  assert.ok(narrative.includes(`over ${monadelphous.years} years`));
+  assert.doesNotMatch(
+    narrative,
+    /ISO 14001|ISO 45001/,
+    "the HSE standards are named by the narrative above it",
+  );
+});
+
+test("the quality tiles are the three certifications plus the welding library", () => {
+  assert.deepEqual(
+    qualityTiles.map((tile) => tile.value),
+    [...certifications.map((certification) => certification.code), weldingProcedures.display],
+  );
+  assert.equal(qualityTiles.length, 4);
+
+  for (const certification of certifications) {
+    const tile = qualityTiles.find((entry) => entry.value === certification.code);
+    assert.ok(tile, `${certification.code} needs a tile`);
+    assert.equal(
+      tile.label,
+      certification.scope,
+      `${certification.code} tile must reuse the approved scope`,
+    );
+  }
+});
+
+test("hydrostatic testing is claimed against the laboratory, not BMC", () => {
+  assert.match(hydrostaticTesting, /NATA-accredited laboratories/);
+  assert.match(hydrostaticTesting, /ISO\/IEC 17025/);
+  assert.doesNotMatch(hydrostaticTesting, /BMC/);
 });
 
 test("workshop totals are derived from the three workshop records", () => {
