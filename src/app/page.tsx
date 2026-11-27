@@ -368,7 +368,7 @@ export default function Home() {
       </section>
 
       {/* ============ SOCIAL PROOF ============ */}
-      <section className="pb-16 sm:pb-20">
+      <section className="pt-6 pb-16 sm:pt-10 sm:pb-20">
         <Container className="pb-12">
           <SectionHeading
             title="A trusted delivery partner"
