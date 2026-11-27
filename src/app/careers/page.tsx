@@ -70,7 +70,7 @@ export default function CareersPage() {
       />
 
       {/* Why BMC */}
-      <section className="bg-card">
+      <section className="border-b border-border bg-card">
         <Container>
           <div className="grid grid-cols-2 divide-border md:grid-cols-4 md:divide-x">
             {[
@@ -87,32 +87,29 @@ export default function CareersPage() {
         </Container>
       </section>
 
-      {/* Application route */}
-      <section className="border-y border-border bg-secondary text-secondary-foreground">
-        <Container className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm">
-            All BMC roles are advertised through Monadelphous Careers.
-          </p>
-          <ActionLink
-            href={contact.careersUrl}
-            variant="primary"
-            arrow
-            newTab
-            className="shrink-0"
-          >
-            View current vacancies
-          </ActionLink>
-        </Container>
-      </section>
-
       {/* Trades */}
       <section className="py-16 sm:py-24">
         <Container>
-          <SectionHeading
-            title="Trades we hire"
-            lead="Our crews cover the full build, from earthworks to energisation. If you are trade-qualified, newly qualified or still deciding, there is a place here."
-          />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading
+              title="Trades we hire"
+              lead={
+                "Our crews cover the full build, from earthworks to energisation. If you are trade-qualified, newly qualified or still deciding, there is a place here.\n\n" +
+                "All BMC roles are advertised through Monadelphous Careers."
+              }
+            />
+            <ActionLink
+              href={contact.careersUrl}
+              variant="primary"
+              size="lg"
+              arrow
+              newTab
+              className="shrink-0"
+            >
+              View current vacancies
+            </ActionLink>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {trades.map((trade) => (
               <ActionLink key={trade.title} href={trade.href} variant="card">
                 <Card className="flex h-full flex-col gap-0 border-border p-6 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10">
