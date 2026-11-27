@@ -27,7 +27,6 @@ export default function CommunityPage() {
   return (
     <main id={mainContentId} tabIndex={-1}>
       <PageHero
-        eyebrow="Community"
         title="Part of the community, not just located in it"
         lead="Through local employment, apprenticeships, sporting club sponsorships and support for youth and community organisations, BMC continues to invest in the region where its people live and work."
         image="/assets/images/general/bmc-group-team-walking-on-site.webp"

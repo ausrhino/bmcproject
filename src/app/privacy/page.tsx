@@ -77,7 +77,6 @@ export default function PrivacyPage() {
   return (
     <main id={mainContentId} tabIndex={-1}>
       <PageHero
-        eyebrow="Privacy"
         title="Privacy Policy"
         lead="How BMC collects, uses and protects personal information in accordance with the Privacy Act 1988 (Cth) and the Australian Privacy Principles."
       />

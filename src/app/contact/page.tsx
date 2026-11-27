@@ -23,7 +23,6 @@ export default function ContactPage() {
   return (
     <main id={mainContentId} tabIndex={-1}>
       <PageHero
-        eyebrow="Contact"
         title="Talk to a team that delivers what they promise"
         lead="Whether it's an urgent breakdown, a shutdown scope or a multi-year program, start the conversation and we'll bring the right people."
       >

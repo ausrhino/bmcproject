@@ -27,7 +27,6 @@ export default function AboutPage() {
   return (
     <main id={mainContentId} tabIndex={-1}>
       <PageHero
-        eyebrow="Who we are"
         title={`More than ${yearsDelivering.count} years of positive project outcomes`}
         lead={`BMC is a maintenance and construction services contractor that has successfully delivered across Victoria for more than ${yearsDelivering.count} years — with the personnel, knowledge, experience, facilities and equipment to execute projects from the ground up.`}
         image="/assets/images/general/bmc-group-team-group-photo.webp"

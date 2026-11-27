@@ -29,7 +29,6 @@ export default function PeoplePage() {
   return (
     <main id={mainContentId} tabIndex={-1}>
       <PageHero
-        eyebrow="Our people"
         title="Experienced people who know the work, the sites and the expectations"
         lead="We recognise our people are the key to our ongoing success. As we grow, we remain committed to the friendly, hands-on culture that delivers great results for our customers."
         image="/assets/images/general/bmc-group-team-members-on-site.webp"

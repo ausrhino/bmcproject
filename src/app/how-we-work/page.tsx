@@ -59,7 +59,6 @@ export default function HowWeWorkPage() {
   return (
     <main id={mainContentId} tabIndex={-1}>
       <PageHero
-        eyebrow="How we work"
         title="The Safe Way is the Only Way"
         lead="No business objective comes before health and safety. Our unwavering focus on safe work practices protects our people, our partners, our customers and the communities we work in, because people must be kept safe."
         image="/assets/images/general/bmc-group-team-site-walkthrough.webp"

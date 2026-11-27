@@ -23,7 +23,6 @@ export default function CareersPage() {
   return (
     <main id={mainContentId} tabIndex={-1}>
       <PageHero
-        eyebrow="Careers"
         title="Do work that keeps Victoria running"
         lead="Join a friendly, hands-on team delivering real projects across power, water, oil and gas and renewables — with the stability of a Tier 1 national backing and a culture people stay for."
         image="/assets/images/general/bmc-group-team-on-industrial-site.webp"

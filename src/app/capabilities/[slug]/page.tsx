@@ -50,7 +50,6 @@ export default async function CapabilityPage({
   return (
     <main id={mainContentId} tabIndex={-1}>
       <PageHero
-        eyebrow="Capability"
         title={cap.name}
         lead={cap.tagline}
         image={cap.heroImage.src}
