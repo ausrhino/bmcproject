@@ -1,4 +1,4 @@
-import { imageAsset, type ImageAsset } from "@/data/image-assets";
+import { imageAsset, type ImageAsset } from "./image-assets.ts";
 
 export type Project = {
   client: string;
@@ -133,3 +133,17 @@ export const projects: Project[] = [
     image: imageAsset("/assets/images/projects/bmc-group-project-roma-power-station.webp", 4000, 2667),
   },
 ];
+
+/**
+ * A stable in-page anchor for a project card, so the markets strip can point
+ * at the work it names instead of the whole project wall. Derived from the
+ * title rather than stored, which keeps `projects` free of URL detail; the
+ * data test holds titles unique so the anchors cannot collide.
+ */
+export function projectAnchor(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}

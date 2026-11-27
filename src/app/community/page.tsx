@@ -46,7 +46,7 @@ export default function CommunityPage() {
               {communitySponsorship.map((club) => (
                 <li
                   key={club}
-                  className="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3 text-sm font-medium transition-all duration-300 ease-in-out hover:border-link"
+                  className="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3 text-sm font-medium"
                 >
                   <Trophy className="size-4 shrink-0 text-link" />
                   {club}
@@ -64,7 +64,7 @@ export default function CommunityPage() {
               {communityRelationships.map((org) => (
                 <li
                   key={org}
-                  className="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3 text-sm font-medium transition-all duration-300 ease-in-out hover:border-link"
+                  className="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3 text-sm font-medium"
                 >
                   <Users className="size-4 shrink-0 text-link" />
                   {org}

@@ -153,3 +153,48 @@ test("the interactive primitives use the documented transition", () => {
     );
   }
 });
+
+test("the teal hover cue only sits on something the visitor can activate", () => {
+  // The markets strip shipped a row of divs carrying link styling, so the
+  // controls looked clickable and did nothing. Anything wearing the link's
+  // hover cue now has to be a control or the card a control wraps.
+  const cue = "hover:border-link";
+  const allowed = new Set(["ActionLink", "Card", "a", "button"]);
+  const offenders: string[] = [];
+
+  for (const file of sourceFiles(srcRoot).filter((path) => !/\.test\.ts$/.test(path))) {
+    const text = readFileSync(file, "utf8");
+    const name = relative(srcRoot, file).replace(/\\/g, "/");
+
+    for (
+      let index = text.indexOf(cue);
+      index !== -1;
+      index = text.indexOf(cue, index + cue.length)
+    ) {
+      const opening = text.lastIndexOf("<", index);
+      const tag = (opening === -1 ? "" : text.slice(opening)).match(
+        /^<([A-Za-z][\w.]*)/,
+      )?.[1];
+
+      if (!tag || !allowed.has(tag)) {
+        offenders.push(`${name}: <${tag ?? "unknown"}> carries ${cue}`);
+      }
+    }
+  }
+
+  assert.deepEqual(
+    offenders,
+    [],
+    "a plain container with the link's hover cue reads as a button that does nothing",
+  );
+});
+
+test("buttons bring the hand cursor up, since Tailwind v4 leaves them on the arrow", () => {
+  const stylesheet = readFileSync(join(srcRoot, "app/globals.css"), "utf8");
+
+  assert.match(
+    stylesheet,
+    /button:not\(:disabled\)\s*\{\s*cursor:\s*pointer;/,
+    "the base layer gives every enabled button the pointer cursor",
+  );
+});

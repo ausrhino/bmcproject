@@ -163,6 +163,14 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* Tailwind v4 leaves buttons on the default arrow cursor. Every button in
+     this system is an action, so the hand comes up for all of them, and the
+     market pills read as pressable rather than decorative. A disabled button
+     keeps the arrow, because nothing will happen. Utilities such as
+     cursor-zoom-in on the gallery triggers still win over this rule. */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
   body {
     @apply bg-background text-foreground;
     line-height: 1.45;

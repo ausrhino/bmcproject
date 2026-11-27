@@ -12,7 +12,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import type { Project } from "@/data/projects";
+import { projectAnchor, type Project } from "@/data/projects";
 
 export function ProjectGallery({ projects }: { projects: Project[] }) {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
@@ -29,7 +29,10 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
               open={activeProject?.title === project.title}
               onOpenChange={(open) => setActiveProject(open ? project : null)}
             >
-              <Card className="group gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10">
+              <Card
+                id={projectAnchor(project.title)}
+                className="group gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10"
+              >
                 <div className="relative h-44 overflow-hidden">
                   <DialogTrigger asChild>
                     <button

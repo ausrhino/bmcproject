@@ -12,9 +12,25 @@ code, the file is noted — most content is centralised in `src/data/`.
 | 2 | **16 apprentices / 3–4 per year** | Landing community teaser, /people, /careers, /community | Meeting notes | ⚠️ Confirm current numbers |
 | 3 | **Excellent staff retention** wording | /people, /careers | Meeting notes | ⚠️ Confirm comfortable publishing |
 | 4 | **Fabrication from ~$10,000** | NOT currently published (kept out per Improvments.md caution); SMP page says "from $10k works" in tagline | PromptAssistance.md §8 | ⚠️ Approve or reword SMP tagline (`src/data/capabilities.ts`) |
-| 5 | **Data centre positioning** | Landing markets strip closing paragraph | PromptAssistance.md §10 (deliberately soft wording) | ⚠️ Review tone |
+| 5 | **Data centre positioning** | Landing markets paragraph now carries the client-supplied replacement wording, which drops the data centre, fitout and transformer positioning | #19 review; PromptAssistance.md §10 | ⚠️ Confirm dropping it is intended |
 | 6 | **180+ people** | Landing snapshot and impact stats, /about, /careers, /people | Decision register — client adjusted headcount | ✅ Approved; always labelled "people" |
 | 7 | **Workshop facts: three workshops, 13-acre site, 6,900 m² undercover, 14,000 m² hardstand** | Landing workshop card, /contact, "How we work" step 03 | Supplied site records | ✅ Stored once in `src/data/claims.ts`; acreage and floor area kept separate |
+
+## Market panel lines (#19)
+
+The landing markets strip names seven sectors; choosing one shows a single
+sentence in `src/data/markets.ts`. Each needs sign-off before launch. The two
+without supporting evidence are flagged in the list below.
+
+| Market | Line | Evidence in the repo | Status |
+|---|---|---|---|
+| Renewable Energy | Civil, substation HV and overhead transmission scopes on solar and battery storage projects. | Wooreen BESS, Fulham Solar Farm | ⚠️ Confirm |
+| Power | Maintenance, shutdowns and capital works across coal and gas generation, with HV testing and transformer refurbishment. | AGL, Alinta, Snowy Hydro (Valley Power), EnergyAustralia, Origin | ⚠️ Confirm |
+| Water | Fabrication, construction and ongoing mechanical and electrical maintenance at water and desalination plants. | Watersure desalination plant | ⚠️ Confirm "water plants" beyond the desalination plant |
+| Petrochemical | Fabrication, mechanical and electrical scopes for processing and petrochemical facilities. | **None** — no project or capability in the repo | ⚠️ Confirm BMC serves this market at all |
+| Oil & Gas | Pipeline welding and in-service repairs, gas plant maintenance, shutdowns and expansion works. | Jemena EGP, Lochard Iona, APA | ⚠️ Confirm |
+| Infrastructure | Pipeline relocation and diversion, civil earthworks and underground utility works. | APA T16 relocation, civil capability | ⚠️ Confirm |
+| Pulp & Paper | Mechanical maintenance, shutdowns and workshop fabrication support for paper and packaging plants. | Only the mechanical capability and the Visy testimonial | ⚠️ Confirm |
 
 ## Accreditation checks
 

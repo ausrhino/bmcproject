@@ -40,16 +40,6 @@ export const navigation = {
   ],
 };
 
-export const markets = [
-  { name: "Renewable Energy", icon: "Wind" },
-  { name: "Power", icon: "Zap" },
-  { name: "Water", icon: "Droplets" },
-  { name: "Petrochemical", icon: "FlaskConical" },
-  { name: "Oil & Gas", icon: "Flame" },
-  { name: "Infrastructure", icon: "Building2" },
-  { name: "Pulp & Paper", icon: "Trees" },
-] as const;
-
 export const values = [
   {
     name: "Safety & Wellbeing",

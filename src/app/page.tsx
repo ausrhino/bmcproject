@@ -1,16 +1,8 @@
 import type { Metadata } from "next";
 import {
-  Building2,
-  Droplets,
-  FlaskConical,
-  Flame,
   HeartHandshake,
   ShieldCheck,
-  Trees,
   Warehouse,
-  Wind,
-  Zap,
-  type LucideIcon,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { ActionLink, LinkArrow, linkVariants } from "@/components/ui/link";
@@ -21,6 +13,7 @@ import { LogoMarquee } from "@/components/logo-marquee";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
 import { TestimonialCard } from "@/components/testimonial-card";
+import { MarketSelector, type MarketSector } from "@/components/market-selector";
 import { capabilityHref, publishedCapabilities } from "@/data/capabilities";
 import {
   apprentices,
@@ -32,20 +25,27 @@ import {
   workshopFacts,
   yearsDelivering,
 } from "@/data/claims";
-import { howWeWork, markets, site, testimonials } from "@/data/site";
+import { projectAnchor, projects } from "@/data/projects";
+import { markets, marketsSummary } from "@/data/markets";
+import { howWeWork, site, testimonials } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-const marketIcons: Record<string, LucideIcon> = {
-  Wind,
-  Zap,
-  Droplets,
-  FlaskConical,
-  Flame,
-  Building2,
-  Trees,
-};
+/** The seven markets with the sector line and up to three projects that prove it. */
+const marketSectors: MarketSector[] = markets.map((market) => ({
+  name: market.name,
+  icon: market.icon,
+  line: market.line,
+  proof: projects
+    .filter((project) => project.market === market.name)
+    .slice(0, 3)
+    .map((project) => ({
+      client: project.client,
+      title: project.title,
+      href: `/projects/#${projectAnchor(project.title)}`,
+    })),
+}));
 
 export const metadata: Metadata = buildPageMetadata({
   description: site.description,
@@ -259,26 +259,7 @@ export default function Home() {
             title="Built for critical sectors"
             align="center"
           />
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            {markets.map((m) => {
-              const Icon = marketIcons[m.icon];
-              return (
-                <div
-                  key={m.name}
-                  className="flex items-center gap-2.5 rounded-md border border-border bg-background px-4 py-2.5 transition-all duration-300 ease-in-out hover:border-link hover:shadow-md hover:shadow-primary/5"
-                >
-                  <Icon className="size-4 text-link" />
-                  <span className="text-sm font-medium">{m.name}</span>
-                </div>
-              );
-            })}
-          </div>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted-foreground">
-            With electrical, mechanical, civil and fabrication capability, BMC is
-            positioned for the energy transition, wind farms, batteries,
-            transformers, industrial fitouts and emerging critical
-            infrastructure, including future data centre development.
-          </p>
+          <MarketSelector sectors={marketSectors} summary={marketsSummary} />
         </Container>
       </section>
 
