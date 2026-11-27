@@ -20,6 +20,7 @@ import {
   certificationList,
   certificationStandardList,
   monadelphous,
+  safetyNarrative,
   weldingProcedures,
 } from "@/data/claims";
 import { howWeWork } from "@/data/site";
@@ -68,6 +69,11 @@ export default function HowWeWorkPage() {
       <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">
         <Container>
           <SectionHeading title="Applied on site, not just promised on paper" />
+          <div className="mt-6 grid gap-6 text-base text-muted-foreground sm:text-lg lg:grid-cols-2 lg:gap-16">
+            {safetyNarrative.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {safetyPillars.map((p) => (
               <Card

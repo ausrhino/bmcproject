@@ -88,6 +88,19 @@ export const certificationCodes = certificationCodeList
 /** The footer/contact BSI mark physically shows AS/NZS 4801 as well. */
 export const bsiMarkAlt = `BSI Mark of Trust — ${certificationList}, AS/NZS 4801`;
 
+/**
+ * The client's approved HSE narrative for the How We Work page, kept here
+ * rather than on the page because it names the certifications: one place still
+ * decides what BMC is certified to. The standard labels are the client's own
+ * wording, so they read slightly differently from the `scope` strings above
+ * ("Occupational Health & Safety Management" against "Work health and safety
+ * management"); both are approved, and the certification codes still match.
+ */
+export const safetyNarrative: readonly string[] = [
+  "At BMC, no business objective takes precedence over the health and safety of our people. Our commitment to protecting our workforce, the environment and the communities in which we operate is underpinned by accredited management systems certified to ISO 45001 Occupational Health & Safety Management and ISO 14001 Environmental Management standards.",
+  "These systems are embedded throughout our operations and supported by a culture of accountability, risk management and continuous improvement, enabling us to consistently deliver safe, environmentally responsible outcomes while maintaining the highest standards of operational performance.",
+];
+
 export type Workshop = {
   name: string;
   address: string;

@@ -14,6 +14,7 @@ import {
   headcount,
   impactStats,
   monadelphous,
+  safetyNarrative,
   snapshotStats,
   weldingProcedures,
   workshopCopy,
@@ -78,6 +79,27 @@ test("the BSI mark alt text names all three ISO standards and AS/NZS 4801", () =
   assert.match(bsiMarkAlt, /ISO 14001/);
   assert.match(bsiMarkAlt, /ISO 45001/);
   assert.match(bsiMarkAlt, /AS\/NZS 4801/);
+});
+
+test("the HSE narrative opens the safety section on the claim set's certifications", () => {
+  assert.equal(safetyNarrative.length, 2, "the client supplied two paragraphs");
+  for (const paragraph of safetyNarrative) {
+    assert.ok(paragraph.trim().length > 0);
+  }
+
+  const narrative = safetyNarrative.join(" ");
+  const codes = narrative.match(/ISO \d{4,5}/g) ?? [];
+  assert.deepEqual(
+    [...new Set(codes)].sort(),
+    ["ISO 14001", "ISO 45001"],
+    "the narrative names the safety and environment standards and nothing else",
+  );
+  for (const code of codes) {
+    assert.ok(
+      certifications.some((certification) => certification.code === code),
+      `${code} is not in the claim set`,
+    );
+  }
 });
 
 test("workshop totals are derived from the three workshop records", () => {
@@ -177,6 +199,8 @@ const forbiddenClaimLiterals = [
   "16 apprentices",
   "3–4",
   "ISO 9001",
+  "ISO 14001",
+  "ISO 45001",
   "50+",
   "20+ years",
   "three to four",
