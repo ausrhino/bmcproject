@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useId, useState } from "react";
+import { Fragment, useEffect, useId, useState } from "react";
 import {
   Building2,
   Droplets,
@@ -42,6 +42,9 @@ export type MarketSector = {
   proof: MarketProof[];
 };
 
+/** How long the outgoing photograph sits under the incoming one while it fades in. */
+const FADE_MS = 300;
+
 /**
  * The markets band. The seven pills are pressed buttons rather than links:
  * nothing here navigates, they narrow the sentence underneath to one sector
@@ -50,10 +53,16 @@ export type MarketSector = {
  * toggle buttons with a polite live region, not tabs — the tabs pattern has no
  * unselected state.
  *
+ * Hovering a pill previews its photograph without changing the words below;
+ * pressing it pins the sector, revealing its line and recent work and keeping
+ * its photograph once the pointer leaves the row. With nothing pinned, leaving
+ * the row returns the band to its opening backdrop. The preview is decorative,
+ * so keyboard visitors get the same photograph when they press the pill.
+ *
  * The photograph sits at 30% over the deep-teal `.dark` surface, the same
  * treatment as the impact callout, so every sector image reads as a teal tint.
- * Only the current image is mounted, and it enters on the one documented
- * transition; reduced motion skips the fade.
+ * The outgoing photograph stays mounted beneath the incoming one so a preview
+ * cross-fades instead of dipping to the teal base; reduced motion skips the fade.
  */
 export function MarketSelector({
   title,
@@ -67,9 +76,28 @@ export function MarketSelector({
   backdrop: ImageAsset;
 }) {
   const [active, setActive] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
   const panelId = useId();
   const sector = sectors.find((candidate) => candidate.name === active) ?? null;
-  const image = sector?.image ?? backdrop;
+  const preview =
+    sectors.find((candidate) => candidate.name === hovered) ?? null;
+  const image = preview?.image ?? sector?.image ?? backdrop;
+
+  // The photograph currently on top, and the one fading out beneath it. The
+  // comparison runs during render so the outgoing layer is present in the same
+  // commit as the incoming one — reading it after paint would flash the base.
+  const [shown, setShown] = useState(image);
+  const [outgoing, setOutgoing] = useState<ImageAsset | null>(null);
+  if (shown.src !== image.src) {
+    setOutgoing(shown);
+    setShown(image);
+  }
+
+  useEffect(() => {
+    if (!outgoing) return;
+    const timer = setTimeout(() => setOutgoing(null), FADE_MS);
+    return () => clearTimeout(timer);
+  }, [outgoing]);
 
   return (
     <section
@@ -77,8 +105,23 @@ export function MarketSelector({
       className="dark relative overflow-hidden border-y border-border bg-background pb-20 pt-14 text-foreground sm:pt-20"
     >
       <div aria-hidden className="absolute inset-0 opacity-30">
-        {/* The key remounts the photograph so a new sector fades in from the
-            teal base instead of popping in at full strength. */}
+        {/* The outgoing photograph stays put while the incoming one fades over
+            it, so sweeping along the pills cross-fades rather than flashing the
+            teal base between sectors. */}
+        {outgoing ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={outgoing.src}
+            src={outgoing.src}
+            alt=""
+            width={outgoing.width}
+            height={outgoing.height}
+            decoding="async"
+            className="absolute inset-0 size-full object-cover object-center"
+          />
+        ) : null}
+        {/* The key remounts the photograph so a new preview always restarts the
+            fade, even when it replaces one that is still arriving. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           key={image.src}
@@ -87,7 +130,7 @@ export function MarketSelector({
           width={image.width}
           height={image.height}
           decoding="async"
-          className="size-full object-cover object-center animate-in fade-in-0 duration-700 ease-in-out motion-reduce:animate-none"
+          className="absolute inset-0 size-full object-cover object-center animate-in fade-in-0 duration-300 ease-in-out motion-reduce:animate-none"
         />
       </div>
       {/* A light teal wash pulls every sector photograph toward the brand tint,
@@ -100,6 +143,7 @@ export function MarketSelector({
         <div
           role="group"
           aria-label="Choose a market"
+          onPointerLeave={() => setHovered(null)}
           onKeyDown={(event) => {
             // Escape belongs to the row; handles pressed from the panel's links
             // must not unmount the link under the cursor.
@@ -117,6 +161,11 @@ export function MarketSelector({
                 type="button"
                 aria-pressed={isActive}
                 aria-controls={panelId}
+                onPointerEnter={(event) => {
+                  // Touch fires pointerenter just before the press, so limit the
+                  // preview to pointers that can actually hover.
+                  if (event.pointerType === "mouse") setHovered(market.name);
+                }}
                 onClick={() => setActive(isActive ? null : market.name)}
                 className={cn(
                   "flex items-center gap-2.5 rounded-md border px-4 py-2.5 text-sm font-medium outline-none transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
