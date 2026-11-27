@@ -28,7 +28,6 @@ import { cn } from "@/lib/utils";
 type NavItem = {
   title: string;
   href: string;
-  description?: string;
 };
 
 type DesktopMenuKey = "capabilities" | "company";
@@ -36,26 +35,17 @@ type DesktopMenuKey = "capabilities" | "company";
 /** Grace period so a pointer crossing the panel's top padding keeps it open. */
 const MENU_CLOSE_DELAY_MS = 120;
 
-function DropdownListItem({
-  title,
-  href,
-  description,
-}: NavItem) {
+function DropdownListItem({ title, href }: NavItem) {
   return (
     <li>
       <ActionLink
         href={href}
         variant="card"
-        className="select-none rounded-md p-3 leading-none hover:bg-accent"
+        className="select-none rounded-md p-3 hover:bg-accent"
       >
-        <p className="text-sm font-semibold leading-none group-hover:text-link">
+        <p className="text-sm font-semibold leading-tight group-hover:text-link">
           {title}
         </p>
-        {description ? (
-          <p className="mt-1.5 line-clamp-2 text-xs leading-snug text-muted-foreground">
-            {description}
-          </p>
-        ) : null}
       </ActionLink>
     </li>
   );
