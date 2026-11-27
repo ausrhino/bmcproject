@@ -91,7 +91,7 @@ export const capabilities: Capability[] = [
       1969,
     ),
     gallery: [
-      imageAsset("/assets/images/services/civil/bmc-group-civil-excavator-site-works-victoria.webp", 1848, 4000, "Excavator site works in Victoria"),
+      imageAsset("/assets/images/services/civil/bmc-group-civil-excavator-site-works-victoria.webp", 1848, 4000, "Webster Street APA civil works"),
       imageAsset("/assets/images/services/civil/bmc-group-civil-road-crew-in-action.webp", 5184, 3888, "Road crew in action"),
       imageAsset("/assets/images/services/civil/bmc-group-civil-pipeline-installation-victoria.webp", 1848, 4000, "Pipeline installation"),
       imageAsset("/assets/images/services/civil/bmc-group-civil-tank-bund-construction.webp", 3264, 2448, "Tank bund construction"),
