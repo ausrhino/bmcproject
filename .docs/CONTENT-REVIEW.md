@@ -11,11 +11,12 @@ code, the file is noted — most content is centralised in `src/data/`.
 | 1 | **99% on-time delivery** | Removed from the landing snapshot, proof bar and impact stats | Client withdrew it as unverifiable | ✅ Removed |
 | 2 | **16 apprentices / 3–4 per year** | Landing community teaser, /people, /careers, /community | Meeting notes | ⚠️ Confirm current numbers |
 | 3 | **Excellent staff retention** wording | /people, /careers | Meeting notes | ⚠️ Confirm comfortable publishing |
-| 4 | **Fabrication from ~$10,000** | NOT currently published (kept out per Improvments.md caution); SMP page says "from $10k works" in tagline | PromptAssistance.md §8 | ⚠️ Approve or reword SMP tagline (`src/data/capabilities.ts`) |
+| 4 | **Fabrication from ~$10,000** | NOT currently published; the SMP tagline claim is removed (#17), so no $10k threshold appears on the site | PromptAssistance.md §8 | ✅ Removed; the replacement SMP tagline still needs approval (row 14) |
 | 5 | **Data centre positioning** | Landing markets paragraph now carries the client-supplied replacement wording, which drops the data centre, fitout and transformer positioning | #19 review; PromptAssistance.md §10 | ⚠️ Confirm dropping it is intended |
 | 6 | **180+ people** | Landing snapshot and impact stats, /about, /careers, /people | Decision register — client adjusted headcount | ✅ Approved; always labelled "people" |
 | 7 | **Workshop facts: three workshops, 13-acre site, 6,900 m² undercover, 14,000 m² hardstand** | Landing workshop card, /contact, "How we work" step 03 | Supplied site records | ✅ Stored once in `src/data/claims.ts`; acreage and floor area kept separate |
 | 13 | **The four new capability pages are switched on** | Fabrication, High Voltage Plant Services, Testing and Commissioning Services and Access Solutions now have pages, and appear in navigation, footer, home grid and sitemap (#27) | Copy drafted from the capability statement; `[REVIEW]` markers in `src/data/capabilities.ts` | ⚠️ Taglines, service lists, outcomes and markets still need client sign-off. Keep "NATA-accredited" (Fabrication) and "BMC's Testing Group" (Testing and Commissioning) verbatim for the tender writer |
+| 14 | **Capabilities landing intro and the SMP/E&I taglines** | `/capabilities/`, plus the SMP and E&I tags on the home grid and capability pages (#17) | Drafted for approval (Q-23) | ⚠️ Client to approve or correct; marked `[REVIEW]` in `src/data/capabilities.ts` |
 
 ## Market panel lines (#19)
 
@@ -41,7 +42,7 @@ without supporting evidence are flagged in the list below.
 | 9 | **ISO 14003 vs ISO 14001** | Resolved — ISO 14001 is the standard in the claim set | ✅ The BSI stamp and certificate scope use 14001 |
 | 10 | **BSI mark usage** | Footer, /contact | Confirm BMC (vs Monadelphous) is licensed to display this mark |
 | 11 | **ISO/IEC 17025 hydrostatic testing** | /how-we-work quality bullets | ⚠️ Client to name the laboratory and confirm its 17025 scope. The standard accredits the laboratory, not BMC, and the copy is written that way — do not reword it into a BMC accreditation |
-| 12 | **24/7 response** | /capabilities/electrical-instrumentation | ✅ Removed from the How We Work tiles; only the electrical capability is evidenced. If the client confirms civil and mechanical 24/7 coverage, it can be reworded and restored |
+| 12 | **24/7 response** | Removed from the How We Work tiles and the E&I tagline (#17); the emergency-response service line stays | ✅ Not published anywhere. If the client confirms civil, mechanical and electrical 24/7 coverage, it can be reworded and restored |
 
 ## Placeholders that MUST be replaced
 
@@ -52,8 +53,8 @@ confirming only once:
 - Phone: stored as E.164 `+61351356211`. It displays as `(03) 5135 6211` and
   dials as `tel:+61351356211`. Confirm the number.
 - Email (two inboxes): estimating `bmcestimators@monadel.com.au` (used site-wide
-  today) and service centre `bmcservicecentre@monadel.com.au` (not yet linked;
-  where it is used is decided in #17/#20). Confirm both.
+  today) and service centre `bmcservicecentre@monadel.com.au` (linked from the
+  Fleet Servicing call to action in #17; #20 decides the rest). Confirm both.
 - Legal entity: `BMC Holdings (Vic) Pty Ltd`, shown once in the footer and in
   the Organization JSON-LD. Confirm.
 - ABN: `43 115 599 178` (the `ABN` label is added on render). Confirm.

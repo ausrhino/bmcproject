@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   capabilities,
+  capabilitiesHref,
   capabilityHref,
   capabilityNavigation,
   getCapability,
@@ -9,6 +10,7 @@ import {
   publishedOnly,
   relatedCapabilities,
 } from "./capabilities.ts";
+import { contact } from "./contact.ts";
 
 test("all eight capabilities are listed in the client's order and spelling", () => {
   assert.deepEqual(
@@ -66,10 +68,75 @@ test("published capabilities keep the client's order without printed numbers", (
 });
 
 test("capabilityHref builds the capability page path", () => {
+  assert.equal(capabilitiesHref, "/capabilities/");
   assert.equal(capabilityHref("civil"), "/capabilities/civil/");
   assert.equal(
     capabilityHref("structural-mechanical-piping"),
     "/capabilities/structural-mechanical-piping/",
+  );
+});
+
+test("the four current pages carry the review's What we deliver copy", () => {
+  const intro = (slug: string) =>
+    capabilities.find((c) => c.slug === slug)?.intro ?? "";
+
+  assert.match(
+    intro("civil"),
+    /in-house civil capabilities, delivered by local crews/,
+  );
+  assert.match(
+    intro("structural-mechanical-piping"),
+    /safe delivery of Structural, Mechanical and Piping \(SMP\) services/,
+  );
+  assert.match(
+    intro("electrical-instrumentation"),
+    /Electrical and Instrumentation \(E&I\) services across the power/,
+  );
+  assert.doesNotMatch(intro("civil"), /in-house civil capability, executed/);
+  assert.doesNotMatch(intro("structural-mechanical-piping"), /fabrication/i);
+  assert.doesNotMatch(intro("electrical-instrumentation"), /24\/7/);
+});
+
+test("the SMP page no longer claims fabrication or a $10k entry point", () => {
+  const smp = capabilities.find(
+    (c) => c.slug === "structural-mechanical-piping",
+  );
+  assert.ok(smp);
+
+  assert.doesNotMatch(smp.tagline, /fabricat|\$10k/i);
+  assert.doesNotMatch(smp.navDescription, /fabricat/i);
+  assert.doesNotMatch(smp.outcome, /fabricat/i);
+  assert.ok(
+    smp.services.every((service) => !/rope access|scaffold/i.test(service)),
+    "access solutions moved to their own capability",
+  );
+});
+
+test("the E&I page makes no 24/7 promise and keeps the emergency response line", () => {
+  const ei = capabilities.find(
+    (c) => c.slug === "electrical-instrumentation",
+  );
+  assert.ok(ei);
+
+  for (const text of [ei.tagline, ei.intro, ei.navDescription, ei.outcome]) {
+    assert.doesNotMatch(text, /24\/7/);
+  }
+  assert.ok(
+    ei.services.some((service) => /emergency response/i.test(service)),
+    "emergency response stays; it makes no 24/7 promise",
+  );
+  assert.ok(
+    ei.services.every((service) => !/transformer refurbishment/i.test(service)),
+    "transformer refurbishment belongs to High Voltage Plant Services",
+  );
+});
+
+test("the Fleet call to action emails the service centre with a subject", () => {
+  const fleet = capabilities.find((c) => c.slug === "fleet-servicing");
+  assert.ok(fleet?.cta);
+  assert.equal(
+    fleet.cta.href,
+    `mailto:${contact.email.serviceCentre}?subject=Fleet%20servicing%20enquiry`,
   );
 });
 

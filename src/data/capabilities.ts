@@ -1,3 +1,4 @@
+import { contact, mailtoHref } from "./contact.ts";
 import { imageAsset, type ImageAsset } from "./image-assets.ts";
 
 export type Capability = {
@@ -74,7 +75,7 @@ export const capabilities: Capability[] = [
     navDescription: "Earthworks, concrete, roads and site remediation",
     tagline: "In-house civil capability from bulk earthworks to precision concrete.",
     intro:
-      "BMC offers a broad range of in-house civil capability, executed by local crews who understand Victorian sites and conditions. From bulk earthworks to in-situ concrete and non-destructive digging, we deliver civil scopes that keep larger programs moving.",
+      "BMC offers a broad range of in-house civil capabilities, delivered by local crews who understand Victorian sites and conditions. From bulk earthworks, non-destructive digging and in-situ concrete works through to precast concrete fabrication and installation, we deliver integrated civil scopes that keep programs moving.",
     outcome:
       "Customers get fewer contractor interfaces, responsive local crews, and civil works sequenced around live operating environments.",
     services: [
@@ -105,18 +106,19 @@ export const capabilities: Capability[] = [
     name: "Structural, Mechanical & Piping",
     shortName: "SMP",
     published: true,
-    navDescription: "Fabrication, welding, piping and mechanical services",
-    tagline: "Fabrication and mechanical delivery, from $10k works to major packages.",
+    navDescription: "Structural, mechanical and piping installation and maintenance",
+    // [REVIEW] Tagline and outcome drafted for the SMP split (#17, REC-06);
+    // awaiting client approval. The intro is the review's supplied wording.
+    tagline: "Structural steel, mechanical equipment and piping for new builds and brownfield works.",
     intro:
-      "BMC is a leader in safely delivering comprehensive mechanical, fabrication, piping and welding services for major industries and key utilities. From smaller fabrication requirements through to larger scoped packages, work is prepared across our Morwell workshops and delivered to site with controlled precision.",
+      "BMC is a leader in the safe delivery of Structural, Mechanical and Piping (SMP) services across the power, oil & gas, utility, water and renewable energy sectors. Our capabilities span greenfield construction, brownfield maintenance and sustaining capital projects, including structural steel erection, mechanical equipment installation, piping installation and plant modifications, delivered by experienced site teams with certainty, precision and an unwavering commitment to safety.",
     outcome:
-      "Customers get less downtime, better use of offsite fabrication and staging, and a single accountable team from workshop to commissioning.",
+      "Customers get coordinated site delivery across structural, mechanical and piping scopes, with less downtime and one accountable team.",
     services: [
       "Mechanical servicing and overhauls",
       "Corrosion inspection, testing and repairs",
       "Pipe and structural fabrication, remediation and installation",
       "Surface preparation and protective coatings",
-      "Access solutions including rope access and scaffold services",
       "Specialist welding: hot tapping, PetroSleeve installation, golden welds and exotic materials",
     ],
     heroImage: imageAsset(
@@ -140,9 +142,11 @@ export const capabilities: Capability[] = [
     shortName: "E&I",
     published: true,
     navDescription: "HV/LV installation, maintenance and testing",
-    tagline: "Registered electrical contractor for HV and LV assets, with 24/7 response.",
+    // [REVIEW] Tagline redrafted without the 24/7 response claim (#17); the
+    // emergency-response service line below stays.
+    tagline: "Registered electrical contractor for HV and LV installation, maintenance and testing.",
     intro:
-      "As a registered electrical contractor, BMC offers installation and maintenance for customers with high and low voltage assets, plus 24/7 electrical maintenance for large industrial sites with technically complex assets. Our teams hold site authorisations across the Latrobe Valley's major generators.",
+      "BMC delivers Electrical and Instrumentation (E&I) services across the power, oil & gas, water, utility and renewable energy sectors. Our capabilities span greenfield construction, brownfield maintenance and sustaining capital projects, LV installations, cable systems, instrumentation, testing, commissioning and plant modifications, delivered by experienced teams committed to safety, quality and project certainty.",
     outcome:
       "Customers get faster response to failures, safer outage and shutdown execution, and one accountable partner across HV, LV and instrumentation.",
     services: [
@@ -159,7 +163,6 @@ export const capabilities: Capability[] = [
       "Emergency response to electrical failures of infrastructure, plant and equipment",
       "Motor installation and maintenance: MCCs, VSDs, DC and AC systems",
       "PLCs, DCS, ICMS and HMI platforms",
-      "Transformer refurbishment",
     ],
     heroImage: imageAsset(
       "/assets/images/services/electrical-instrumentation/bmc-group-ei-substation-line-work.webp",
@@ -317,7 +320,12 @@ export const capabilities: Capability[] = [
       imageAsset("/assets/images/equipment/bmc-group-equipment-fleet-servicing-workshop.webp", 2345, 1212, "Fleet servicing workshop"),
     ],
     markets: ["Infrastructure", "Power", "Oil & Gas"],
-    cta: { label: "Enquire about fleet servicing", href: "/contact/" },
+    cta: {
+      label: "Enquire about fleet servicing",
+      href: mailtoHref(contact.email.serviceCentre, {
+        subject: "Fleet servicing enquiry",
+      }),
+    },
   },
 ];
 
@@ -327,6 +335,20 @@ export function publishedOnly(list: Capability[]): Capability[] {
 }
 
 export const publishedCapabilities: Capability[] = publishedOnly(capabilities);
+
+/**
+ * [REVIEW] The capabilities landing page's intro and meta description, drafted
+ * for client approval (#17, Q-23). See .docs/CONTENT-REVIEW.md.
+ */
+export const capabilitiesPage = {
+  intro:
+    "BMC brings together the trades, workshops and local crews that keep Victorian industry and utilities running. Explore the capabilities below to see what each team delivers, the markets it serves and recent works in the field.",
+  metaDescription:
+    "BMC brings together the trades, workshops and local crews that keep Victorian industry and utilities running. Explore all eight capabilities.",
+};
+
+/** The capabilities landing page. */
+export const capabilitiesHref = "/capabilities/";
 
 /** The public URL for a capability's page. */
 export function capabilityHref(slug: string): string {
