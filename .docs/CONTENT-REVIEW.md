@@ -15,6 +15,7 @@ code, the file is noted — most content is centralised in `src/data/`.
 | 5 | **Data centre positioning** | Landing markets paragraph now carries the client-supplied replacement wording, which drops the data centre, fitout and transformer positioning | #19 review; PromptAssistance.md §10 | ⚠️ Confirm dropping it is intended |
 | 6 | **180+ people** | Landing snapshot and impact stats, /about, /careers, /people | Decision register — client adjusted headcount | ✅ Approved; always labelled "people" |
 | 7 | **Workshop facts: three workshops, 13-acre site, 6,900 m² undercover, 14,000 m² hardstand** | Landing workshop card, /contact, "How we work" step 03 | Supplied site records | ✅ Stored once in `src/data/claims.ts`; acreage and floor area kept separate |
+| 13 | **The four new capability pages are switched on** | Fabrication, High Voltage Plant Services, Testing and Commissioning Services and Access Solutions now have pages, and appear in navigation, footer, home grid and sitemap (#27) | Copy drafted from the capability statement; `[REVIEW]` markers in `src/data/capabilities.ts` | ⚠️ Taglines, service lists, outcomes and markets still need client sign-off. Keep "NATA-accredited" (Fabrication) and "BMC's Testing Group" (Testing and Commissioning) verbatim for the tender writer |
 
 ## Market panel lines (#19)
 

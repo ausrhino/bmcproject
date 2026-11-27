@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import {
   apprentices,
+  assuranceTiles,
   audits,
   bsiMarkAlt,
   certificationCodes,
@@ -16,7 +17,6 @@ import {
   impactStats,
   monadelphous,
   qualityNarrative,
-  qualityTiles,
   safetyNarrative,
   snapshotStats,
   weldingProcedures,
@@ -122,15 +122,15 @@ test("the quality narrative reads its standard and figures from the claim set", 
   );
 });
 
-test("the quality tiles are the three certifications plus the welding library", () => {
+test("the assurance tiles are the three certifications plus the welding library", () => {
   assert.deepEqual(
-    qualityTiles.map((tile) => tile.value),
+    assuranceTiles.map((tile) => tile.value),
     [...certifications.map((certification) => certification.code), weldingProcedures.display],
   );
-  assert.equal(qualityTiles.length, 4);
+  assert.equal(assuranceTiles.length, 4);
 
   for (const certification of certifications) {
-    const tile = qualityTiles.find((entry) => entry.value === certification.code);
+    const tile = assuranceTiles.find((entry) => entry.value === certification.code);
     assert.ok(tile, `${certification.code} needs a tile`);
     assert.equal(
       tile.label,

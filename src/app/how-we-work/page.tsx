@@ -16,11 +16,11 @@ import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
 import {
+  assuranceTiles,
   audits,
   certificationList,
   hydrostaticTesting,
   qualityNarrative,
-  qualityTiles,
   safetyNarrative,
 } from "@/data/claims";
 import { howWeWork } from "@/data/site";
@@ -84,10 +84,10 @@ export default function HowWeWorkPage() {
         image="/assets/images/general/bmc-group-team-site-walkthrough.webp"
       />
 
-      {/* HSE, quality and welding */}
-      <section className="border-y border-border bg-card py-16 sm:py-24">
+      {/* Health, safety and environment */}
+      <section className="border-t border-border bg-card py-16 sm:py-24">
         <Container>
-          <SectionHeading title="ISO-assured HSE, quality and welding" />
+          <SectionHeading title="Health, safety and environment" />
           <div className="mt-6 space-y-4 text-base text-muted-foreground sm:text-lg">
             {safetyNarrative.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -111,35 +111,62 @@ export default function HowWeWorkPage() {
               </Card>
             ))}
           </div>
+        </Container>
+      </section>
 
-          <h3 className="mt-16 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Quality and welding
-          </h3>
+      {/* Assurance figures — the divider between HSE and quality */}
+      <div className="dark bg-background bg-blueprint py-12 text-foreground sm:py-16">
+        <Container>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {assuranceTiles.map((tile) => (
+              <div key={tile.value}>
+                <Stat value={tile.value} label={tile.label} size="lg" />
+              </div>
+            ))}
+          </div>
+        </Container>
+      </div>
+
+      {/* Quality and welding */}
+      <section className="bg-card py-16 sm:py-24">
+        <Container>
+          <SectionHeading title="Quality and welding" />
           <div className="mt-6 space-y-4 text-base text-muted-foreground sm:text-lg">
             {qualityNarrative.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <div className="mt-10 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-start">
-            <ul className="space-y-4">
-              {qualityBullets.map((item) => (
-                <li key={item.copy} className="flex items-start gap-4">
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-secondary">
-                    <item.icon className="size-5 text-secondary-foreground" />
-                  </div>
-                  <p className="text-sm text-muted-foreground">
-                    {item.copy}
-                  </p>
-                </li>
-              ))}
-            </ul>
-            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border">
-              {qualityTiles.map((tile) => (
-                <div key={tile.value} className="bg-background p-7">
-                  <Stat value={tile.value} label={tile.label} size="lg" />
+          <ul className="mt-10 grid gap-x-12 gap-y-6 sm:grid-cols-2">
+            {qualityBullets.map((item) => (
+              <li key={item.copy} className="flex items-start gap-4">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-secondary">
+                  <item.icon className="size-5 text-secondary-foreground" />
                 </div>
-              ))}
-            </div>
+                <p className="text-sm text-muted-foreground">
+                  {item.copy}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* Continuous improvement */}
+      <section className="dark bg-background bg-blueprint py-16 text-foreground sm:py-20">
+        <Container className="flex flex-col items-start gap-8 md:flex-row md:items-center">
+          <div className="flex size-14 shrink-0 items-center justify-center rounded-md border border-border bg-card">
+            <RefreshCcw className="size-6 text-highlight" />
+          </div>
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              A learning culture, applied
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Lessons learned from every project feed back into our business
+              processes, tools, safety outcomes and project delivery — an
+              integrated system of principles, operating practices and
+              innovative approaches that engage all employees.
+            </p>
           </div>
         </Container>
       </section>
@@ -165,26 +192,6 @@ export default function HowWeWorkPage() {
                 </p>
               </div>
             ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Continuous improvement */}
-      <section className="dark bg-background bg-blueprint py-16 text-foreground sm:py-20">
-        <Container className="flex flex-col items-start gap-8 md:flex-row md:items-center">
-          <div className="flex size-14 shrink-0 items-center justify-center rounded-md border border-border bg-card">
-            <RefreshCcw className="size-6 text-highlight" />
-          </div>
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              A learning culture, applied
-            </h2>
-            <p className="mt-3 text-muted-foreground">
-              Lessons learned from every project feed back into our business
-              processes, tools, safety outcomes and project delivery — an
-              integrated system of principles, operating practices and
-              innovative approaches that engage all employees.
-            </p>
           </div>
         </Container>
       </section>

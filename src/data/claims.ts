@@ -89,11 +89,13 @@ export const certificationCodes = certificationCodeList
 export const bsiMarkAlt = `BSI Mark of Trust — ${certificationList}, AS/NZS 4801`;
 
 /**
- * The quality section's stat tiles: the three certifications in claim-set
- * order, then the welding library. Labels reuse each standard's approved
- * scope, so the tiles never introduce wording of their own.
+ * The assurance figures: the three certifications in claim-set order, then the
+ * welding library. They sit in the dark band between the health and safety and
+ * quality sections on How We Work, so they read as the systems that assure both
+ * halves rather than as a footnote to quality. Labels reuse each standard's
+ * approved scope, so the figures never introduce wording of their own.
  */
-export const qualityTiles: ReadonlyArray<{ value: string; label: string }> = [
+export const assuranceTiles: ReadonlyArray<{ value: string; label: string }> = [
   ...certifications.map(({ code, scope }) => ({ value: code, label: scope })),
   { value: weldingProcedures.display, label: "Welding procedures" },
 ];

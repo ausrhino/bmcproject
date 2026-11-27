@@ -31,7 +31,7 @@ export const capabilities: Capability[] = [
     slug: "fabrication",
     name: "Fabrication",
     shortName: "Fabrication",
-    published: false,
+    published: true,
     navDescription: "Workshop fabrication, welding and skid assembly",
     // [REVIEW] Placeholder copy for the Fabrication content ticket.
     tagline: "In-house workshop fabrication, welding and assembly.",
@@ -172,7 +172,7 @@ export const capabilities: Capability[] = [
     slug: "high-voltage-plant-services",
     name: "High Voltage Plant Services",
     shortName: "HV Plant",
-    published: false,
+    published: true,
     navDescription: "Transformer and high voltage plant maintenance",
     // [REVIEW] Placeholder copy for the High Voltage Plant Services content ticket.
     tagline: "High voltage plant maintenance, from transformers to switchyard equipment.",
@@ -203,7 +203,7 @@ export const capabilities: Capability[] = [
     slug: "testing-commissioning",
     name: "Testing and Commissioning Services",
     shortName: "T&C",
-    published: false,
+    published: true,
     navDescription: "Testing, commissioning and test result reporting",
     // [REVIEW] Placeholder copy for the Testing and Commissioning Services content ticket.
     tagline: "Testing and commissioning support for new and upgraded electrical assets.",
@@ -234,7 +234,7 @@ export const capabilities: Capability[] = [
     slug: "access-solutions",
     name: "Access Solutions",
     shortName: "Access",
-    published: false,
+    published: true,
     navDescription: "Rope access for inspection, maintenance and repair",
     // [REVIEW] Placeholder copy for the Access Solutions content ticket.
     tagline: "Rope access for inspection, maintenance and repair at height.",

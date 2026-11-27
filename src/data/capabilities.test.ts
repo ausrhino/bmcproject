@@ -39,13 +39,17 @@ test("all eight capabilities are listed in the client's order and spelling", () 
   );
 });
 
-test("only the four existing capabilities are published, in client order", () => {
+test("all eight capabilities are published, in client order", () => {
   assert.deepEqual(
     publishedCapabilities.map((c) => c.slug),
     [
+      "fabrication",
       "civil",
       "structural-mechanical-piping",
       "electrical-instrumentation",
+      "high-voltage-plant-services",
+      "testing-commissioning",
+      "access-solutions",
       "fleet-servicing",
     ],
   );
@@ -73,18 +77,26 @@ test("capability navigation mirrors the published capabilities with page hrefs",
   assert.deepEqual(
     capabilityNavigation.map((item) => item.title),
     [
+      "Fabrication",
       "Civil",
       "Structural, Mechanical & Piping",
       "Electrical & Instrumentation",
+      "High Voltage Plant Services",
+      "Testing and Commissioning Services",
+      "Access Solutions",
       "Fleet Servicing",
     ],
   );
   assert.deepEqual(
     capabilityNavigation.map((item) => item.href),
     [
+      "/capabilities/fabrication/",
       "/capabilities/civil/",
       "/capabilities/structural-mechanical-piping/",
       "/capabilities/electrical-instrumentation/",
+      "/capabilities/high-voltage-plant-services/",
+      "/capabilities/testing-commissioning/",
+      "/capabilities/access-solutions/",
       "/capabilities/fleet-servicing/",
     ],
   );
@@ -106,12 +118,12 @@ test("each published capability shows the next three published capabilities, wra
   assert.deepEqual(slugs("civil"), [
     "structural-mechanical-piping",
     "electrical-instrumentation",
-    "fleet-servicing",
+    "high-voltage-plant-services",
   ]);
   assert.deepEqual(slugs("fleet-servicing"), [
+    "fabrication",
     "civil",
     "structural-mechanical-piping",
-    "electrical-instrumentation",
   ]);
 
   for (const capability of publishedCapabilities) {
@@ -126,26 +138,26 @@ test("each published capability shows the next three published capabilities, wra
   }
 });
 
-test("an unpublished slug has no related capabilities", () => {
-  assert.deepEqual(relatedCapabilities("fabrication"), []);
-  assert.deepEqual(relatedCapabilities("not-a-capability"), []);
+test("an unpublished capability is filtered out of every published surface", () => {
+  const draft = {
+    ...capabilities[0],
+    slug: "unreleased-service",
+    published: false,
+  };
+  const live = publishedOnly([...capabilities, draft]);
+
+  assert.equal(live.length, 8);
+  assert.ok(live.every((capability) => capability.published));
+  assert.equal(
+    live.some((capability) => capability.slug === draft.slug),
+    false,
+    "a draft capability is never built, linked or listed",
+  );
 });
 
-test("an unpublished capability has no page and resolves as not found", () => {
-  const unpublished = capabilities.filter((c) => !c.published);
-  assert.ok(unpublished.length > 0);
-
-  for (const capability of unpublished) {
-    assert.equal(getCapability(capability.slug), undefined);
-    assert.ok(
-      !capabilityNavigation.some((item) =>
-        item.href.includes(`/${capability.slug}/`),
-      ),
-      `${capability.slug} is not linked`,
-    );
-  }
-
-  assert.equal(getCapability("fleet-servicing")?.name, "Fleet Servicing");
+test("an unknown slug has no page and no related capabilities", () => {
+  assert.equal(getCapability("not-a-capability"), undefined);
+  assert.deepEqual(relatedCapabilities("not-a-capability"), []);
 });
 
 test("publishing every capability yields eight distinct routes in client order", () => {

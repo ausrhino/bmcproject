@@ -47,6 +47,21 @@ const marketSectors: MarketSector[] = markets.map((market) => ({
     })),
 }));
 
+/**
+ * Fleet Servicing and Access Solutions support the core trades rather than
+ * standing beside them, so they take a compact tile in the band under the grid
+ * instead of a photograph card each. Order still follows the client's list.
+ */
+const supportingCapabilitySlugs = ["access-solutions", "fleet-servicing"];
+
+const coreCapabilities = publishedCapabilities.filter(
+  (capability) => !supportingCapabilitySlugs.includes(capability.slug),
+);
+
+const supportingCapabilities = publishedCapabilities.filter((capability) =>
+  supportingCapabilitySlugs.includes(capability.slug),
+);
+
 export const metadata: Metadata = buildPageMetadata({
   description: site.description,
   path: "/",
@@ -135,7 +150,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
               title="A true turnkey partner, from the ground up"
-              lead="Integrated civil, structural, mechanical, HV electrical and instrumentation capability, whole-of-life asset support from small repair works to major projects."
+              lead="Fabrication, civil, structural, mechanical, electrical, high voltage plant and testing and commissioning, with rope access and fleet servicing behind the core trades."
             />
             <ActionLink
               href={site.capabilityStatement}
@@ -148,8 +163,8 @@ export default function Home() {
             </ActionLink>
           </div>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2">
-            {publishedCapabilities.map((cap) => (
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {coreCapabilities.map((cap) => (
               <ActionLink
                 key={cap.slug}
                 href={capabilityHref(cap.slug)}
@@ -193,59 +208,98 @@ export default function Home() {
                 </Card>
               </ActionLink>
             ))}
+          </div>
 
-            {/* Safety culture card */}
-            <ActionLink href="/how-we-work/" variant="card">
-              <Card className="flex h-full min-h-[360px] flex-col justify-between gap-0 border-border bg-secondary py-0 text-secondary-foreground transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
-                <CardContent className="flex flex-1 flex-col justify-between p-6">
+          {/* Supporting services — compact tiles so the six core trades carry the photography */}
+          <div className="dark mt-4 overflow-hidden rounded-xl border border-border bg-background text-foreground">
+            <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
+              {supportingCapabilities.map((cap) => (
+                <ActionLink
+                  key={cap.slug}
+                  href={capabilityHref(cap.slug)}
+                  variant="card"
+                >
+                  <div className="flex h-full flex-col justify-between gap-6 bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent">
+                    <div>
+                      <h3 className="text-lg font-semibold tracking-tight">
+                        {cap.name}
+                      </h3>
+                      <p className="mt-2 text-sm text-muted-foreground">
+                        {cap.tagline}
+                      </p>
+                    </div>
+                    <span
+                      className={cn(
+                        linkVariants({ variant: "text" }),
+                        "group-hover:underline",
+                      )}
+                    >
+                      View capability
+                      <LinkArrow />
+                    </span>
+                  </div>
+                </ActionLink>
+              ))}
+
+              {/* Safety culture tile */}
+              <ActionLink href="/how-we-work/" variant="card">
+                <div className="flex h-full flex-col justify-between gap-6 bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent">
                   <div>
-                    <ShieldCheck className="size-9 text-link" />
-                    <h3 className="mt-4 text-xl font-semibold tracking-tight">
+                    <ShieldCheck className="size-7 text-highlight" />
+                    <h3 className="mt-4 text-lg font-semibold tracking-tight">
                       The Safe Way is the Only Way
                     </h3>
-                    <p className="mt-2.5 text-sm opacity-80">
+                    <p className="mt-2 text-sm text-muted-foreground">
                       Our unwavering focus on safe work practices protects our
                       people, our partners, our customers and the communities we
-                      work in. It&apos;s what lets us stand behind every job we
-                      deliver.
+                      work in.
                     </p>
                   </div>
                   <span
                     className={cn(
                       linkVariants({ variant: "text" }),
-                      "mt-3 group-hover:underline",
+                      "group-hover:underline",
                     )}
                   >
                     How we work
                     <LinkArrow />
                   </span>
-                </CardContent>
-              </Card>
-            </ActionLink>
+                </div>
+              </ActionLink>
 
-            {/* Workshop capacity card */}
-            <ActionLink href="/contact/" variant="card">
-              <Card className="dark h-full min-h-[360px] gap-0 overflow-hidden border-border bg-background py-0 text-foreground transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/20">
-                <CardContent className="relative flex h-full flex-col justify-between p-6">
-                  <div aria-hidden className="absolute inset-0 bg-blueprint opacity-40" />
-                  <div className="relative flex items-start justify-between gap-4">
-                    <div>
-                      <Warehouse className="size-9 text-highlight" />
-                      <h3 className="mt-4 text-xl font-semibold tracking-tight">
-                        {workshopCopy.heading}
-                      </h3>
-                      <p className="mt-2.5 max-w-md text-sm text-muted-foreground">
-                        {workshopCopy.cardBody}
-                      </p>
+              {/* Workshop capacity tile */}
+              <ActionLink href="/contact/" variant="card">
+                <div className="flex h-full flex-col justify-between gap-6 bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent">
+                  <div>
+                    <Warehouse className="size-7 text-highlight" />
+                    <h3 className="mt-4 text-lg font-semibold tracking-tight">
+                      {workshopCopy.heading}
+                    </h3>
+                    <div className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+                      <Stat
+                        value={workshopFacts.undercoverArea}
+                        label="Workshop floor"
+                        size="sm"
+                      />
+                      <Stat
+                        value={workshopFacts.hardstandArea}
+                        label="Hardstand & laydown"
+                        size="sm"
+                      />
                     </div>
                   </div>
-                  <div className="relative mt-6 flex flex-wrap gap-x-8 gap-y-3">
-                    <Stat value={workshopFacts.undercoverArea} label="Workshop floor" />
-                    <Stat value={workshopFacts.hardstandArea} label="Hardstand & laydown" />
-                  </div>
-                </CardContent>
-              </Card>
-            </ActionLink>
+                  <span
+                    className={cn(
+                      linkVariants({ variant: "text" }),
+                      "group-hover:underline",
+                    )}
+                  >
+                    Contact the team
+                    <LinkArrow />
+                  </span>
+                </div>
+              </ActionLink>
+            </div>
           </div>
         </Container>
       </section>
