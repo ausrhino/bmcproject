@@ -13,6 +13,11 @@ export type Capability = {
   outcome: string;
   services: string[];
   heroImage: ImageAsset;
+  /**
+   * Home tile photograph, when the hero crops badly in the band's compact tile.
+   * Falls back to `heroImage`, which is what the six core cards show.
+   */
+  homeImage?: ImageAsset;
   gallery: ImageAsset[];
   markets: string[];
   cta?: { label: string; href: string };
@@ -284,6 +289,13 @@ export const capabilities: Capability[] = [
       "/assets/images/equipment/bmc-group-plant-and-equipment-fleet.webp",
       4032,
       1908,
+    ),
+    // The hero is 2.1:1, which crops to a sliver in the compact home tile; the
+    // workshop shot reads better at that shape.
+    homeImage: imageAsset(
+      "/assets/images/equipment/bmc-group-equipment-fleet-servicing-workshop.webp",
+      2345,
+      1212,
     ),
     gallery: [
       imageAsset("/assets/images/equipment/bmc-group-equipment-heavy-vehicle-servicing.webp", 8099, 5402, "Heavy vehicle servicing"),

@@ -213,33 +213,48 @@ export default function Home() {
           {/* Supporting services — compact tiles so the six core trades carry the photography */}
           <div className="dark mt-4 overflow-hidden rounded-xl border border-border bg-background text-foreground">
             <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
-              {supportingCapabilities.map((cap) => (
-                <ActionLink
-                  key={cap.slug}
-                  href={capabilityHref(cap.slug)}
-                  variant="card"
-                >
-                  <div className="flex h-full flex-col justify-between gap-6 bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent">
-                    <div>
-                      <h3 className="text-lg font-semibold tracking-tight">
-                        {cap.name}
-                      </h3>
-                      <p className="mt-2 text-sm text-muted-foreground">
-                        {cap.tagline}
-                      </p>
+              {supportingCapabilities.map((cap) => {
+                const tileImage = cap.homeImage ?? cap.heroImage;
+
+                return (
+                  <ActionLink
+                    key={cap.slug}
+                    href={capabilityHref(cap.slug)}
+                    variant="card"
+                  >
+                    <div className="flex h-full flex-col gap-4 bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent">
+                      <div>
+                        <h3 className="text-lg font-semibold tracking-tight">
+                          {cap.name}
+                        </h3>
+                        <p className="mt-2 text-sm text-muted-foreground">
+                          {cap.tagline}
+                        </p>
+                      </div>
+                      <div className="relative min-h-32 flex-1 overflow-hidden rounded-xl sm:min-h-24">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={tileImage.src}
+                          alt=""
+                          width={tileImage.width}
+                          height={tileImage.height}
+                          className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
+                          loading="lazy"
+                        />
+                      </div>
+                      <span
+                        className={cn(
+                          linkVariants({ variant: "text" }),
+                          "group-hover:underline",
+                        )}
+                      >
+                        View capability
+                        <LinkArrow />
+                      </span>
                     </div>
-                    <span
-                      className={cn(
-                        linkVariants({ variant: "text" }),
-                        "group-hover:underline",
-                      )}
-                    >
-                      View capability
-                      <LinkArrow />
-                    </span>
-                  </div>
-                </ActionLink>
-              ))}
+                  </ActionLink>
+                );
+              })}
 
               {/* Safety culture tile */}
               <ActionLink href="/how-we-work/" variant="card">
