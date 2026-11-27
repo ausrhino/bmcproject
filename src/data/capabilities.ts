@@ -60,9 +60,9 @@ export const capabilities: Capability[] = [
       imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-egp-pipe-welding.webp", 1272, 1272, "EGP Reversal & Expansion Project, pipe welding"),
       imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-skid-fabrication-assembly.webp", 3024, 4032, "Skid fabrication and assembly"),
       imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-workshop-materials-control.webp", 700, 400, "Workshop materials control"),
-      imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-workshop-welding-01.webp", 700, 400, "Workshop welding — pipe grinding"),
-      imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-workshop-welding-02.webp", 2400, 1621, "Workshop welding — arc welding close-up"),
-      imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-workshop-welding.webp", 700, 400, "Workshop welding — pipe spool fabrication"),
+      imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-workshop-welding-01.webp", 700, 400, "Workshop welding, pipe grinding"),
+      imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-workshop-welding-02.webp", 2400, 1621, "Workshop welding, arc welding close-up"),
+      imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-workshop-welding.webp", 700, 400, "Workshop welding, pipe spool fabrication"),
     ],
     markets: ["Oil & Gas", "Power", "Water", "Infrastructure"],
   },
@@ -117,7 +117,7 @@ export const capabilities: Capability[] = [
       "Pipe and structural fabrication, remediation and installation",
       "Surface preparation and protective coatings",
       "Access solutions including rope access and scaffold services",
-      "Specialist welding — hot tapping, PetroSleeve installation, golden welds and exotic materials",
+      "Specialist welding: hot tapping, PetroSleeve installation, golden welds and exotic materials",
     ],
     heroImage: imageAsset(
       "/assets/images/services/structural-mechanical-piping/bmc-group-smp-welding-sparks-close-up.webp",
@@ -157,7 +157,7 @@ export const capabilities: Capability[] = [
       "Instrumentation installation and maintenance",
       "Hazardous area wiring installations, inspections and repair",
       "Emergency response to electrical failures of infrastructure, plant and equipment",
-      "Motor installation and maintenance — MCCs, VSDs, DC and AC systems",
+      "Motor installation and maintenance: MCCs, VSDs, DC and AC systems",
       "PLCs, DCS, ICMS and HMI platforms",
       "Transformer refurbishment",
     ],
@@ -286,7 +286,7 @@ export const capabilities: Capability[] = [
     navDescription: "Heavy equipment and vehicle servicing in Morwell",
     tagline: "Two decades servicing heavy fleet, now available to your equipment.",
     intro:
-      "With two decades' experience servicing our internal equipment fleet — including an extensive range of heavy equipment and light vehicles — BMC is well equipped with a team of experienced mechanics ready to service your fleet from our Morwell service centre or on site.",
+      "With two decades' experience servicing our internal equipment fleet, including an extensive range of heavy equipment and light vehicles, BMC is well equipped with a team of experienced mechanics ready to service your fleet from our Morwell service centre or on site.",
     outcome:
       "Customers get their fleet back in service faster, with diagnostics, breakdown response and structural repairs handled by one local team.",
     services: [

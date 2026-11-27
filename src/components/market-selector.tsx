@@ -168,7 +168,7 @@ export function MarketSelector({
                       ) : null}
                       <ActionLink href={item.href}>
                         {item.title}
-                        <span className="sr-only"> — {item.client}</span>
+                        <span className="sr-only">, {item.client}</span>
                       </ActionLink>
                     </Fragment>
                   ))}

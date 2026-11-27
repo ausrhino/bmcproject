@@ -15,7 +15,7 @@ import { mainContentId } from "@/lib/site-config";
 export const metadata: Metadata = buildPageMetadata({
   title: "Careers",
   description:
-    "Build a career with BMC in the Latrobe Valley — hands-on culture, real projects, strong retention and a growing apprentice program.",
+    "Build a career with BMC in the Latrobe Valley: hands-on culture, real projects, strong retention and a growing apprentice program.",
   path: "/careers/",
 });
 
@@ -24,7 +24,7 @@ export default function CareersPage() {
     <main id={mainContentId} tabIndex={-1}>
       <PageHero
         title="Do work that keeps Victoria running"
-        lead="Join a friendly, hands-on team delivering real projects across power, water, oil and gas and renewables — with the stability of a Tier 1 national backing and a culture people stay for."
+        lead="Join a friendly, hands-on team delivering real projects across power, water, oil and gas and renewables, with the stability of a Tier 1 national backing and a culture people stay for."
         image="/assets/images/general/bmc-group-team-on-industrial-site.webp"
       />
 
@@ -52,11 +52,11 @@ export default function CareersPage() {
           <div>
             <SectionHeading
               title="Start your trade where trades are respected"
-              lead={`BMC reinvests in its workforce through apprenticeships and training — ${apprentices.current} apprentices across the business today, with ${apprentices.intakeWords} new apprentices taken on each year.`}
+              lead={`BMC reinvests in its workforce through apprenticeships and training: ${apprentices.current} apprentices across the business today, with ${apprentices.intakeWords} new apprentices taken on each year.`}
             />
             <p className="mt-6 text-sm text-muted-foreground">
               You&rsquo;ll learn across {workshopCopy.count} and live sites,
-              alongside tradespeople with decades of experience — in a business
+              alongside tradespeople with decades of experience, in a business
               with excellent staff retention and a genuine learning culture.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -88,11 +88,11 @@ export default function CareersPage() {
                   What we look for
                 </h3>
               </div>
-              <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
-                <li>— People who are highly competent, or hungry to become so</li>
-                <li>— A genuine commitment to safety, every day, every task</li>
-                <li>— Team players who live the values below</li>
-                <li>— Pride in quality outcomes and local reputation</li>
+              <ul className="mt-6 list-disc space-y-3 pl-5 text-sm text-muted-foreground marker:text-link">
+                <li>People who are highly competent, or hungry to become so</li>
+                <li>A genuine commitment to safety, every day, every task</li>
+                <li>Team players who live the values below</li>
+                <li>Pride in quality outcomes and local reputation</li>
               </ul>
               <div className="mt-7 grid grid-cols-5 gap-2">
                 {values.map((v) => (

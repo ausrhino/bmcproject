@@ -14,7 +14,7 @@ import { mainContentId } from "@/lib/site-config";
 export const metadata: Metadata = buildPageMetadata({
   title: "Our People",
   description:
-    "At BMC, our people are the key to our ongoing success — experienced leadership, excellent staff retention and a growing local apprentice program.",
+    "At BMC, our people are the key to our ongoing success, with experienced leadership, excellent staff retention and a growing local apprentice program.",
   path: "/people/",
 });
 
@@ -95,13 +95,13 @@ export default function PeoplePage() {
         <Container className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <SectionHeading
             title="We invest in our workforce for the long term"
-            lead="Strong staff retention, experienced tradespeople and a growing apprentice program mean customers deal with people who understand the work — and who stay."
+            lead="Strong staff retention, experienced tradespeople and a growing apprentice program mean customers deal with people who understand the work and who stay."
           />
           <div className="flex flex-col gap-4">
             <p className="text-muted-foreground">
               We are committed to attracting, developing and retaining people
               who are highly competent, live the Monadelphous values, and
-              actively contribute to the long-term success of the business —
+              actively contribute to the long-term success of the business,
               building local skills and capability across the Latrobe Valley.
             </p>
             <div className="flex flex-wrap gap-3">

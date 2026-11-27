@@ -245,7 +245,7 @@ export function SiteHeader() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/assets/brand/logos/bmc-group-logo-primary.png"
-            alt="BMC — A Monadelphous Business"
+            alt="BMC, a Monadelphous business"
             width={2582}
             height={1378}
             className="h-12 w-auto sm:h-16"

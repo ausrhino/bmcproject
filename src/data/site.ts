@@ -20,7 +20,7 @@ export const site = {
   /** Short brand name, e.g. title suffixes and body copy. */
   name: "BMC",
   /** Full brand line, for default titles and image alt text. */
-  fullName: "BMC - A Monadelphous Business",
+  fullName: "BMC, a Monadelphous business",
   description:
     "BMC helps major industry and utility customers deliver critical works safely, reliably and with confidence. Based in Morwell and backed by Monadelphous.",
   /**

@@ -21,7 +21,7 @@ const instrumentSans = Instrument_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "BMC — Maintenance & Construction Services | A Monadelphous Business",
+    default: "BMC Maintenance & Construction Services | A Monadelphous business",
     template: "%s | BMC",
   },
   description: site.description,

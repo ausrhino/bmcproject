@@ -131,7 +131,7 @@ export default function ContactPage() {
           <div>
             <SectionHeading
               title="Backed by a network across Australia and beyond"
-              lead="Monadelphous operates major offices in Perth and Brisbane with regional facilities across Australia — including BMC's workshops in Morwell — plus overseas operations in China, Mongolia, Papua New Guinea, Vietnam and the Philippines."
+              lead="Monadelphous operates major offices in Perth and Brisbane with regional facilities across Australia (including BMC's workshops in Morwell), plus overseas operations in China, Mongolia, Papua New Guinea, Vietnam and the Philippines."
             />
             <ActionLink
               href={site.monadelphousUrl}

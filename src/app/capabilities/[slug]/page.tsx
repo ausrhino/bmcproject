@@ -160,7 +160,7 @@ export default async function CapabilityPage({
 
       <CtaBanner
         title={`Need ${cap.shortName} support on your site?`}
-        copy="Tell us about the scope, the site and the timeline — we'll bring the local knowledge and the right crew."
+        copy="Tell us about the scope, the site and the timeline, and we'll bring the local knowledge and the right crew."
       />
     </main>
   );

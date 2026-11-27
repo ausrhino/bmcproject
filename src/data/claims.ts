@@ -42,14 +42,14 @@ export const weldingProcedures = {
 
 export const apprentices = {
   current: 16, // [REVIEW] confirm current numbers
-  intakePerYear: "3–4", // [REVIEW]
+  intakePerYear: "3-4", // [REVIEW]
   intakeWords: "three to four", // [REVIEW]
 } as const;
 
 export const audits = {
-  perYear: "3–4",
+  perYear: "3-4",
   perYearWords: "three to four times per year",
-  display: "3–4×",
+  display: "3-4×",
 } as const;
 
 export type Certification = {
@@ -86,7 +86,7 @@ export const certificationCodes = certificationCodeList
   .join(" · ");
 
 /** The footer/contact BSI mark physically shows AS/NZS 4801 as well. */
-export const bsiMarkAlt = `BSI Mark of Trust — ${certificationList}, AS/NZS 4801`;
+export const bsiMarkAlt = `BSI Mark of Trust: ${certificationList}, AS/NZS 4801`;
 
 /**
  * The assurance figures: the three certifications in claim-set order, then the
@@ -229,10 +229,10 @@ export const workshopCopy = {
   count: `${workshopFacts.countWordLower} Morwell workshops`,
   capacity: `${workshopFacts.countWordLower} Morwell workshops on a ${workshopFacts.acres}-acre site, with ${workshopFacts.undercoverArea} of undercover workshop area and ${workshopFacts.hardstandArea} of hardstand and laydown`,
   heading: `${workshopFacts.countWord} Morwell workshops on a ${workshopFacts.acres}-acre site`,
-  cardBody: `${workshopFacts.undercoverArea} of undercover workshop area and ${workshopFacts.hardstandArea} of hardstand and laydown — prepare, fabricate and stage offsite, then deliver to site on a controlled program.`,
+  cardBody: `${workshopFacts.undercoverArea} of undercover workshop area and ${workshopFacts.hardstandArea} of hardstand and laydown, so we can prepare, fabricate and stage offsite, then deliver to site on a controlled program.`,
   contactTitle: `${workshopFacts.countWord} major workshops. ${workshopFacts.acresWord} acres. One postcode.`,
   contactLead: `${workshopFacts.hardstandArea} of hardstand and laydown lets BMC prepare and transport items to site as required, on a controlled and managed delivery program.`,
-  contactMeta: `Talk to BMC about your project — ${workshopFacts.countWordLower} major workshops on a ${workshopFacts.acres}-acre site in Morwell, Victoria, with crews ready for sites across the state and beyond.`,
+  contactMeta: `Talk to BMC about your project: ${workshopFacts.countWordLower} major workshops on a ${workshopFacts.acres}-acre site in Morwell, Victoria, with crews ready for sites across the state and beyond.`,
 } as const;
 
 export function workshopSpecs(

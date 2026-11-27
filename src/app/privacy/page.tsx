@@ -28,20 +28,20 @@ const sections = [
     title: "2. Information we collect",
     paragraphs: [
       "This website is informational only. It does not include user accounts, logins, forms or other input fields, and you can browse it without actively providing us any personal information.",
-      "If you choose to contact us directly — by phone, email or through a third-party platform such as LinkedIn — we will collect the information you provide, such as your name, contact details and the content of your enquiry. We use this information solely to respond to and manage your enquiry.",
+      "If you choose to contact us directly, by phone, email or through a third-party platform such as LinkedIn, we will collect the information you provide, such as your name, contact details and the content of your enquiry. We use this information solely to respond to and manage your enquiry.",
     ],
   },
   {
     title: "3. Website data and cookies",
     paragraphs: [
-      "Like most websites, our hosting infrastructure may automatically record limited technical information when you visit — such as your IP address, browser type, the pages you view and the date and time of your visit. This information is used in aggregate to maintain, secure and improve the website, and is not used to personally identify you.",
+      "Like most websites, our hosting infrastructure may automatically record limited technical information when you visit, such as your IP address, browser type, the pages you view and the date and time of your visit. This information is used in aggregate to maintain, secure and improve the website, and is not used to personally identify you.",
       "This website does not use advertising or tracking cookies. Any cookies that may be set are limited to those strictly necessary for the website to function.",
     ],
   },
   {
     title: "4. How we use and disclose personal information",
     paragraphs: [
-      "We only use personal information for the purpose for which it was provided — for example, responding to an enquiry about our services or a career opportunity.",
+      "We only use personal information for the purpose for which it was provided, for example when responding to an enquiry about our services or a career opportunity.",
       "We do not sell, rent or trade personal information. We may share information within Monadelphous where relevant to your enquiry, or disclose it where required or authorised by law.",
     ],
   },

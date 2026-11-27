@@ -19,7 +19,7 @@ import { mainContentId } from "@/lib/site-config";
 export const metadata: Metadata = buildPageMetadata({
   title: "Community",
   description:
-    "BMC is proud to be part of the Morwell and broader Gippsland community — local employment, apprenticeships, sporting club sponsorships and youth support.",
+    "BMC is proud to be part of the Morwell and broader Gippsland community: local employment, apprenticeships, sporting club sponsorships and youth support.",
   path: "/community/",
 });
 
@@ -73,7 +73,7 @@ export default function CommunityPage() {
                 <HeartHandshake className="mt-0.5 size-6 shrink-0" />
                 <p className="text-sm">
                   We deliver our initiatives through partnerships, in-kind
-                  support, volunteering, grassroots sponsorships and donations —
+                  support, volunteering, grassroots sponsorships and donations,
                   as outlined in the{" "}
                   <ActionLink
                     href="https://www.monadelphous.com.au/media/5698944/bms-pol-099-community-and-engagement-policy.pdf"
@@ -109,12 +109,12 @@ export default function CommunityPage() {
               {
                 icon: Users,
                 title: "Diversity & inclusion",
-                copy: "Equal opportunity for all people. Our workforce embraces diverse cultures, backgrounds and skillsets — supported by Indigenous Engagement, Gender Diversity and Apprenticeship programs.",
+                copy: "Equal opportunity for all people. Our workforce embraces diverse cultures, backgrounds and skillsets, supported by Indigenous Engagement, Gender Diversity and Apprenticeship programs.",
               },
               {
                 icon: HeartHandshake,
                 title: "Local investment",
-                copy: `${apprentices.current} apprentices across the business and ${apprentices.intakePerYear} taken on each year — building future skills for the Latrobe Valley and Morwell area.`,
+                copy: `${apprentices.current} apprentices across the business and ${apprentices.intakePerYear} taken on each year, building future skills for the Latrobe Valley and Morwell area.`,
               },
             ].map((item) => (
               <Card

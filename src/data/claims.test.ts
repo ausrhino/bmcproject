@@ -241,7 +241,7 @@ const forbiddenClaimLiterals = [
   "9,000",
   "9000",
   "16 apprentices",
-  "3–4",
+  "3-4",
   "ISO 9001",
   "ISO 14001",
   "ISO 45001",

@@ -29,7 +29,7 @@ export function SiteFooter() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/brand/logos/bmc-group-logo-white.png"
-              alt="BMC — A Monadelphous Business"
+              alt="BMC, a Monadelphous business"
               width={2582}
               height={1378}
               className="h-14 w-auto"
@@ -155,7 +155,7 @@ export function SiteFooter() {
         </p>
 
         <p className="mt-3 text-xs text-muted-foreground">
-          © {COPYRIGHT_YEAR} BMC — A Monadelphous Business. All rights reserved.
+          © {COPYRIGHT_YEAR} BMC, a Monadelphous business. All rights reserved.
           <span aria-hidden className="mx-2">
             ·
           </span>

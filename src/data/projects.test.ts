@@ -115,7 +115,7 @@ test("the anchor helper folds punctuation rather than dropping words", () => {
     "egp-reversal-and-expansion",
   );
   assert.equal(
-    projectAnchor("220kV Bushing Replacement — Six Unit Transformers"),
-    "220kv-bushing-replacement-six-unit-transformers",
+    projectAnchor("220kV Bushing Replacement for Six Unit Transformers"),
+    "220kv-bushing-replacement-for-six-unit-transformers",
   );
 });

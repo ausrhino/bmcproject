@@ -12,7 +12,7 @@ import { mainContentId } from "@/lib/site-config";
 export const metadata: Metadata = buildPageMetadata({
   title: "Our Experience",
   description:
-    "Technically complex projects delivered to the highest safety and quality standards — power, water, oil and gas, renewables and infrastructure across Victoria and beyond.",
+    "Technically complex projects delivered to the highest safety and quality standards: power, water, oil and gas, renewables and infrastructure across Victoria and beyond.",
   path: "/projects/",
 });
 
@@ -29,7 +29,7 @@ export default function ProjectsPage() {
         <Container>
           <SectionHeading
             title="Recent and ongoing works"
-            lead="Long-term agreements and repeat engagements are the strongest proof of trust — many of these relationships span a decade or more."
+            lead="Long-term agreements and repeat engagements are the strongest proof of trust, and many of these relationships span a decade or more."
           />
           <ProjectGallery projects={projects} />
         </Container>

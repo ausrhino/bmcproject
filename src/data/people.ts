@@ -38,6 +38,6 @@ export const people: Person[] = [
   {
     name: "Jason Giblett",
     role: "Finance & Administration",
-    bio: "With over 25 years of experience across financial management, project accounting and commercial reporting, Jason drives financial performance and compliance for BMC — aligning financial performance with operational outcomes and working collaboratively with operational leaders.",
+    bio: "With over 25 years of experience across financial management, project accounting and commercial reporting, Jason drives financial performance and compliance for BMC, aligning financial performance with operational outcomes and working collaboratively with operational leaders.",
   },
 ];

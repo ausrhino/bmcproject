@@ -21,7 +21,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
     <>
       <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => {
-          const label = `${project.client} — ${project.title}`;
+          const label = `${project.client}: ${project.title}`;
 
           return (
             <Dialog

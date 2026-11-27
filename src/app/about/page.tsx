@@ -28,7 +28,7 @@ export default function AboutPage() {
     <main id={mainContentId} tabIndex={-1}>
       <PageHero
         title={`More than ${yearsDelivering.count} years of positive project outcomes`}
-        lead={`BMC is a maintenance and construction services contractor that has successfully delivered across Victoria for more than ${yearsDelivering.count} years — with the personnel, knowledge, experience, facilities and equipment to execute projects from the ground up.`}
+        lead={`BMC is a maintenance and construction services contractor that has successfully delivered across Victoria for more than ${yearsDelivering.count} years, with the personnel, knowledge, experience, facilities and equipment to execute projects from the ground up.`}
         image="/assets/images/general/bmc-group-team-group-photo.webp"
       />
 
@@ -94,7 +94,7 @@ export default function AboutPage() {
               For over {monadelphous.years} years, Monadelphous has been trusted to
               deliver engineering construction, maintenance and industrial
               services to leading companies in the resources, energy and
-              infrastructure sectors across Australia and overseas — with
+              infrastructure sectors across Australia and overseas, with
               engineers, tradespeople and problem-solvers who construct and
               maintain critical assets across all stages of the asset lifecycle.
             </p>

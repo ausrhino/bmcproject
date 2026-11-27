@@ -29,7 +29,7 @@ import { mainContentId } from "@/lib/site-config";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "How We Work",
-  description: `Safety driven through culture and process, ${certificationList} certification, systems integration and continuous improvement — how BMC delivers reliably.`,
+  description: `Safety driven through culture and process, ${certificationList} certification, systems integration and continuous improvement. That is how BMC delivers reliably.`,
   path: "/how-we-work/",
 });
 
@@ -63,7 +63,7 @@ const qualityBullets = [
   },
   {
     icon: Network,
-    copy: "Supported by the Monadelphous Central Welding Group — technical welding support for productivity, compliance and cost.",
+    copy: "Supported by the Monadelphous Central Welding Group: technical welding support for productivity, compliance and cost.",
   },
   {
     icon: ClipboardCheck,
@@ -163,9 +163,9 @@ export default function HowWeWorkPage() {
             </h2>
             <p className="mt-3 text-muted-foreground">
               Lessons learned from every project feed back into our business
-              processes, tools, safety outcomes and project delivery — an
-              integrated system of principles, operating practices and
-              innovative approaches that engage all employees.
+              processes, tools, safety outcomes and project delivery. Together
+              they form an integrated system of principles, operating practices
+              and innovative approaches that engage all employees.
             </p>
           </div>
         </Container>
@@ -176,7 +176,7 @@ export default function HowWeWorkPage() {
         <Container>
           <SectionHeading
             title="From first conversation to safe handover"
-            lead="Where required, BMC works within customer systems and reporting requirements — smoother coordination across project controls, safety, maintenance, quality and delivery."
+            lead="Where required, BMC works within customer systems and reporting requirements, for smoother coordination across project controls, safety, maintenance, quality and delivery."
           />
           <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
             {howWeWork.map((step) => (
