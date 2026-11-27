@@ -1,4 +1,5 @@
 import { ActionLink } from "@/components/ui/link";
+import { Container } from "@/components/container";
 import { Eyebrow } from "@/components/eyebrow";
 import { site } from "@/data/site";
 
@@ -12,13 +13,11 @@ export function CtaBanner({
   return (
     <section className="dark bg-background bg-blueprint py-12 text-foreground sm:py-14">
       {/*
-        The band runs edge to edge rather than inside the shared `Container`:
-        the CTA is the last thing before the footer, so the heading anchors the
-        left edge and the buttons the right. The 110rem cap only engages on
-        ultrawide screens, where an unbounded `justify-between` would strand the
-        buttons far from the copy it answers.
+        The band's background runs full-bleed, but the content stays in the
+        shared `Container`: the footer sits directly below in the same grid, and
+        a CTA that outdented against it read as too wide (#58).
       */}
-      <div className="mx-auto flex w-full max-w-[110rem] flex-col items-start gap-6 px-5 sm:px-8 md:flex-row md:items-center md:justify-between xl:px-12">
+      <Container className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
         <div className="max-w-xl">
           <Eyebrow>Start a conversation</Eyebrow>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
@@ -41,7 +40,7 @@ export function CtaBanner({
             Capability statement
           </ActionLink>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
