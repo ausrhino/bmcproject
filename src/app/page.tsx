@@ -133,10 +133,7 @@ export default function Home() {
       >
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
-            {/* No label by client request: the heading takes the label's line
-                instead of leaving a gap above it. */}
             <SectionHeading
-              className="[&>h2]:mt-0"
               title="A true turnkey partner, from the ground up"
               lead="Integrated civil, structural, mechanical, HV electrical and instrumentation capability, whole-of-life asset support from small repair works to major projects."
             />
@@ -264,10 +261,7 @@ export default function Home() {
       {/* ============ HOW WE WORK ============ */}
       <section className="pb-14 pt-10 sm:pb-20 sm:pt-14">
         <Container>
-          {/* No label by client request: the heading takes the label's line
-              instead of leaving a gap above it. */}
           <SectionHeading
-            className="[&>h2]:mt-0"
             title="Outcomes, not just capabilities"
             lead="Customers work with BMC to reduce risk, meet timelines and keep critical assets operating. Here's how work moves from first conversation to safe delivery."
           />
@@ -302,7 +296,6 @@ export default function Home() {
         <Container className="relative">
           <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:items-center">
             <div>
-              {/* No label by client request: the heading starts the column. */}
               <h2 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
                 Local delivery.
                 <br />

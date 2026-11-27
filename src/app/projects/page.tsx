@@ -20,7 +20,6 @@ export default function ProjectsPage() {
   return (
     <main id={mainContentId} tabIndex={-1}>
       <PageHero
-        eyebrow="Our experience"
         title="A track record measured in decades, not deliverables"
         lead={`Having delivered exceptional results for more than ${yearsDelivering.count} years, BMC has earned a reputation for delivering technically complex projects to the highest safety and quality standards.`}
         image="/assets/images/projects/bmc-group-project-loy-yang-a-electrical-services.webp"
@@ -29,7 +28,6 @@ export default function ProjectsPage() {
       <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">
         <Container>
           <SectionHeading
-            eyebrow="Selected projects"
             title="Recent and ongoing works"
             lead="Long-term agreements and repeat engagements are the strongest proof of trust — many of these relationships span a decade or more."
           />

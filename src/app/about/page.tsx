@@ -3,7 +3,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ActionLink, LinkArrow } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
-import { Eyebrow } from "@/components/eyebrow";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
@@ -28,7 +27,6 @@ export default function AboutPage() {
   return (
     <main id={mainContentId} tabIndex={-1}>
       <PageHero
-        eyebrow="Who we are"
         title={`More than ${yearsDelivering.count} years of positive project outcomes`}
         lead={`BMC is a maintenance and construction services contractor that has successfully delivered across Victoria for more than ${yearsDelivering.count} years — with the personnel, knowledge, experience, facilities and equipment to execute projects from the ground up.`}
         image="/assets/images/general/bmc-group-team-group-photo.webp"
@@ -37,10 +35,7 @@ export default function AboutPage() {
       {/* Guiding principles */}
       <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">
         <Container>
-          <SectionHeading
-            eyebrow="Guiding principles"
-            title="What you can hold us to"
-          />
+          <SectionHeading title="What you can hold us to" />
           <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-3">
             {guidingPrinciples.map((p) => (
               <div
@@ -63,7 +58,6 @@ export default function AboutPage() {
       <section className="border-y border-border bg-card py-16 sm:py-20">
         <Container>
           <SectionHeading
-            eyebrow="Our values"
             title="A compass at the core of our culture"
             lead="Our values are the documented standards and principles central to how things are done at BMC."
             align="center"
@@ -93,8 +87,7 @@ export default function AboutPage() {
         <div aria-hidden className="absolute inset-0 bg-blueprint opacity-50" />
         <Container className="relative grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
-            <Eyebrow>National backing</Eyebrow>
-            <h2 className="mt-5 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
               A wholly owned subsidiary of Monadelphous
             </h2>
             <p className="mt-5 max-w-xl text-muted-foreground">

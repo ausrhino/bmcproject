@@ -29,7 +29,6 @@ export default function PeoplePage() {
   return (
     <main id={mainContentId} tabIndex={-1}>
       <PageHero
-        eyebrow="Our people"
         title="Experienced people who know the work, the sites and the expectations"
         lead="We recognise our people are the key to our ongoing success. As we grow, we remain committed to the friendly, hands-on culture that delivers great results for our customers."
         image="/assets/images/general/bmc-group-team-members-on-site.webp"
@@ -57,7 +56,6 @@ export default function PeoplePage() {
       <section className="py-16 sm:py-24">
         <Container>
           <SectionHeading
-            eyebrow="Key people"
             title="Leadership on the ground"
             lead="Accountable leaders with decades of experience across power, resources, oil and gas, and infrastructure."
           />
@@ -96,7 +94,6 @@ export default function PeoplePage() {
       <section className="dark bg-background bg-blueprint py-16 text-foreground sm:py-24">
         <Container className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <SectionHeading
-            eyebrow="Workforce investment"
             title="We invest in our workforce for the long term"
             lead="Strong staff retention, experienced tradespeople and a growing apprentice program mean customers deal with people who understand the work — and who stay."
           />

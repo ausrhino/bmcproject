@@ -27,7 +27,6 @@ export default function CommunityPage() {
   return (
     <main id={mainContentId} tabIndex={-1}>
       <PageHero
-        eyebrow="Community"
         title="Part of the community, not just located in it"
         lead="Through local employment, apprenticeships, sporting club sponsorships and support for youth and community organisations, BMC continues to invest in the region where its people live and work."
         image="/assets/images/general/bmc-group-team-walking-on-site.webp"
@@ -38,7 +37,6 @@ export default function CommunityPage() {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <SectionHeading
-              eyebrow="Sponsorships"
               title="Backing grassroots Gippsland"
               lead="We support the clubs and organisations where our people and their families spend their weekends."
             />
@@ -56,7 +54,6 @@ export default function CommunityPage() {
           </div>
           <div>
             <SectionHeading
-              eyebrow="Partnerships"
               title="Building future local skills"
               lead="Our diversity, inclusion and workforce goals are supported through long-term relationships with local organisations."
             />
@@ -99,7 +96,6 @@ export default function CommunityPage() {
       <section className="border-y border-border bg-card py-16 sm:py-24">
         <Container>
           <SectionHeading
-            eyebrow="Our difference"
             title="Sustainable, inclusive, local"
             align="center"
           />

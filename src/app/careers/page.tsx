@@ -3,7 +3,6 @@ import { GraduationCap, Linkedin, Mail } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { ActionLink } from "@/components/ui/link";
 import { Container } from "@/components/container";
-import { Eyebrow } from "@/components/eyebrow";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
@@ -24,7 +23,6 @@ export default function CareersPage() {
   return (
     <main id={mainContentId} tabIndex={-1}>
       <PageHero
-        eyebrow="Careers"
         title="Do work that keeps Victoria running"
         lead="Join a friendly, hands-on team delivering real projects across power, water, oil and gas and renewables — with the stability of a Tier 1 national backing and a culture people stay for."
         image="/assets/images/general/bmc-group-team-on-industrial-site.webp"
@@ -53,7 +51,6 @@ export default function CareersPage() {
         <Container className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <SectionHeading
-              eyebrow="Apprenticeships"
               title="Start your trade where trades are respected"
               lead={`BMC reinvests in its workforce through apprenticeships and training — ${apprentices.current} apprentices across the business today, with ${apprentices.intakeWords} new apprentices taken on each year.`}
             />
@@ -118,8 +115,7 @@ export default function CareersPage() {
       <section className="dark bg-background bg-blueprint py-20 text-foreground sm:py-24">
         <Container className="flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">
-            <Eyebrow>Work with us</Eyebrow>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
               No open role listed? Talk to us anyway.
             </h2>
             <p className="mt-3 text-muted-foreground">
