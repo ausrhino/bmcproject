@@ -156,7 +156,7 @@ This pushes the current branch to `origin`. It does not run the checks itself an
 
 | Branch | Role | Deploy |
 | --- | --- | --- |
-| `main` | Production. Moves only by fast-forward from `dev` | `npm run deploy:main` (noindex until launch) |
+| `main` | Production. Moves only by fast-forward from `dev` | not deployed at present (`npm run deploy:main` when needed) |
 | `dev` | Integration and client review | `npm run deploy:dev` → `bmc-dev.sentdata.pro` |
 | `feature/<n>-slug`, `fix/<n>-slug` | One ticket each, cut from `dev` | optional `npm run deploy:preview` |
 
@@ -169,7 +169,7 @@ This pushes the current branch to `origin`. It does not run the checks itself an
 npm run promote   # fast-forward main to origin/dev and push it
 ```
 
-A push to `main` runs the same workflow against the production project. `main` is published at `bmc-main.sentdata.pro` and stays noindexed until the launch domain is live; `npm run deploy` is the manual release build for that switchover.
+A push to `dev` runs the deploy workflow. Pushes to `main` do not deploy: the production environment is not live yet, so `npm run deploy:main` is the deliberate step when it is needed. Nothing is published at a `main` domain at present; `npm run deploy` is the manual release build for the launch switchover.
 
 `promote` is fast-forward only, so `main` is always a commit that `dev` already had. Hotfixes take the same path through `dev`. The reasoning is in [ADR 0001](docs/adr/0001-branch-model.md).
 
@@ -186,7 +186,7 @@ A plain `git push` targets `origin`, which is Gitea. Pushing never triggers a de
 - `npm run push` - push the current branch to `origin` through the pre-push hook (refuses if the hook is not installed, and refuses `main`)
 - `npm run promote` - fast-forward `main` to `origin/dev` and push it
 - `npm run deploy` - release build and production publish (indexable; refuses a noindex build)
-- `npm run deploy:main` - build and publish the `main` branch to `bmc` at `bmc-main.sentdata.pro` (noindex until launch)
+- `npm run deploy:main` - build and publish the `main` branch to the `bmc` project (no domain yet; noindex)
 - `npm run deploy:dev` - build and publish the `dev` branch to `bmc-dev` at `bmc-dev.sentdata.pro`
 - `npm run deploy:preview` - build and publish a preview for the current branch
 - `npm run social-image` - regenerate the 1200x630 social share card from `public/assets/`
@@ -233,18 +233,18 @@ Pure logic modules have `node:test` suites next to them (`src/**/*.test.ts`), ru
 
 ## Deployment
 
-The site is a static export published to **Cloudflare Pages**. There are two projects:
+The site is a static export published to **Cloudflare Pages**. There is one live environment at present:
 
 | Project | Branch | Custom domain | Notes |
 | --- | --- | --- | --- |
-| `bmc` | `main` | `bmc-main.sentdata.pro` | Production. Noindex until the launch domain is live. |
-| `bmc-dev` | `dev` | `bmc-dev.sentdata.pro` | Client preview. Noindex. |
+| `bmc-dev` | `dev` | `bmc-dev.sentdata.pro` | The live client preview. Noindex. |
+| `bmc` | `main` | none | Kept for the launch. It has no deployment and no domain, so `bmc-dfc.pages.dev` returns 404. |
 
-`bmc-dfc.pages.dev` remains the project's own host. The record of a GitHub source on `bmc` is dormant: Cloudflare cannot read the self-hosted Gitea remote, so it never triggers a build. Deploys are pushed by wrangler, from a workstation or from Gitea Actions.
+`bmc-dfc.pages.dev` is the `bmc` project's own host. Deploys are pushed by wrangler, from a workstation or from Gitea Actions.
 
 ### Gitea Actions
 
-`.gitea/workflows/deploy.yml` is the Git integration. A push to `dev` or `main` installs, tests, builds and deploys through `scripts/deploy.mjs`; feature branches do not deploy unless the workflow is run by hand. The runner must be registered on the Gitea host, and the `CLOUDFLARE_API_TOKEN` repository secret must carry Pages:Edit.
+`.gitea/workflows/deploy.yml` is the Git integration. A push to `dev` installs, tests, builds and deploys through `scripts/deploy.mjs`. Pushes to `main` do not deploy: the production environment is not live yet, so `npm run deploy:main` is the deliberate step when it is needed. Feature branches do not deploy unless the workflow is run by hand. The runner must be registered on the Gitea host, and the `CLOUDFLARE_API_TOKEN` repository secret must carry Pages:Edit.
 
 ### Credentials
 
@@ -259,11 +259,11 @@ Two environment variables are required wherever a deploy runs:
 
 ```bash
 npm run deploy:dev     # dev build, noindex, bmc-dev.sentdata.pro
-npm run deploy:main    # main build, noindex, bmc-main.sentdata.pro
+npm run deploy:main    # main build, noindex, the bmc project (no domain yet)
 npm run deploy         # release build (indexable) for the launch switchover
 ```
 
-`deploy:main` and `deploy:dev` set their own canonical URL and force `NEXT_PUBLIC_ALLOW_INDEXING=false`, so the two environments cannot be indexed by accident. `npm run deploy` keeps the release guard: it refuses a noindex build and refuses anything but a clean `main` level with `origin/main`.
+`deploy:main` and `deploy:dev` set their own canonical URL and force `NEXT_PUBLIC_ALLOW_INDEXING=false`, so neither can be indexed by accident. `npm run deploy` keeps the release guard: it refuses a noindex build and refuses anything but a clean `main` level with `origin/main`.
 
 ### Preview
 

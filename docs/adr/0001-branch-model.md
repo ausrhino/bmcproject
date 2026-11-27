@@ -10,11 +10,11 @@ The repo is on self-hosted Gitea, and Cloudflare Pages cannot read that remote, 
 
 ## Decision
 
-- `main` is production and changes only by a **fast-forward** to `origin/dev` (`npm run promote`). A push to `main` deploys the production project at `bmc-main.sentdata.pro`; `npm run deploy` is the indexable release build kept for the launch switchover. Until the launch domain is live, `main` is deliberately noindexed.
+- `main` is production and changes only by a **fast-forward** to `origin/dev` (`npm run promote`). Only `dev` deploys at present: `main` has no live environment, and `npm run deploy:main` (noindex) and `npm run deploy` (indexable release) are the deliberate steps for the launch switchover.
 - `dev` is for integration and is published as the client preview at `bmc-dev.sentdata.pro`. It is noindexed too.
 - Each ticket gets a short-lived `feature/<n>-slug` or `fix/<n>-slug` cut from `dev`. It reaches `dev` through a Gitea PR, **squash-merged**, so each ticket is one `(#n)` commit.
 - Hotfixes go through `dev` too, so the fast-forward never breaks.
-- `.gitea/workflows/deploy.yml` runs the tests and the matching deploy on a push to `dev` or `main`. Feature branches deploy only when the workflow is run by hand.
+- `.gitea/workflows/deploy.yml` runs the tests and deploys `dev` on a push to it. `main` does not deploy automatically; feature branches deploy only when the workflow is run by hand.
 
 ## Rejected
 

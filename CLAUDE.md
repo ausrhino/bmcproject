@@ -18,7 +18,7 @@ Premium static marketing website for BMC (a Monadelphous business) — a Morwell
 - `npm run promote` — fast-forward `main` to `origin/dev` and push it
 - `npm run serve` — serve the static export locally
 - `npm run deploy:dev` — build and publish the `dev` branch to `bmc-dev.sentdata.pro`
-- `npm run deploy:main` — build and publish the `main` branch to `bmc-main.sentdata.pro` (noindex until launch)
+- `npm run deploy:main` — build and publish the `main` branch to the `bmc` project (no domain yet; noindex)
 - `npm run deploy:preview` — build and publish a Cloudflare Pages preview for the current branch
 - `npm run deploy` — release build and production publish (indexable, from `main` only)
 
@@ -29,7 +29,7 @@ Premium static marketing website for BMC (a Monadelphous business) — a Morwell
 - Work one ticket at a time from the Gitea board. Open a Gitea PR into `dev`; it is squash-merged, so each ticket lands as one commit. Never commit or push to `main` directly.
 - The repo owner reviews each ticket's PR before the next one starts, so keep a ticket small enough to review in one pass.
 - Reference the ticket in the commit subject and PR title, e.g. `Fix tel: links (#4)`.
-- Release: `npm run promote` fast-forwards `main` to `origin/dev`; a push to `main` deploys it. `npm run deploy` is the indexable launch build.
+- Release: `npm run promote` fast-forwards `main` to `origin/dev`. Only `dev` deploys at present; `main` has no live environment, and `npm run deploy` is the indexable launch build.
 - Deploys run through Gitea Actions (`.gitea/workflows/deploy.yml`) because Cloudflare cannot read the self-hosted Gitea remote. Credentials and the workflow are in `README.md`.
 
 ## Hard rules

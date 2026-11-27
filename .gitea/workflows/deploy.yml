@@ -2,13 +2,13 @@ name: deploy
 
 # Cloudflare Pages cannot read the self-hosted Gitea remote, so this workflow
 # is the Git integration: it builds here and pushes the static export with
-# wrangler. `dev` is the client preview, `main` is production (noindex until
-# the launch domain is live). See scripts/deploy.mjs for the modes.
+# wrangler. Only `dev` deploys at present. `main` is the release line and has
+# no live environment until the launch domain is live; deploy it by hand with
+# `npm run deploy:main` when that environment is needed.
 on:
   push:
     branches:
       - dev
-      - main
   workflow_dispatch:
 
 concurrency:
@@ -38,9 +38,4 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 480eb51ece6047bbcd829dd5b60e8d8d
-        run: |
-          if [ "${{ github.ref_name }}" = "main" ]; then
-            node scripts/deploy.mjs main
-          else
-            node scripts/deploy.mjs dev
-          fi
+        run: node scripts/deploy.mjs dev
