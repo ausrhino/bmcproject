@@ -135,14 +135,26 @@ if (mode === "production") {
 // or stray whitespace. A token carrying one produces an unparseable
 // Authorization header, which Cloudflare reports as an authentication failure
 // far away from the real cause, so normalise them before wrangler sees them.
-for (const key of ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"]) {
+const CREDENTIAL_KEYS = ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"];
+for (const key of CREDENTIAL_KEYS) {
   if (process.env[key]) process.env[key] = process.env[key].trim();
 }
 
-const missing = ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"].filter((key) => !process.env[key]);
-if (missing.length) {
+// A workstation can reuse the `wrangler login` session, which already carries
+// the account wrangler deploys to, so a missing pair there only earns a note.
+// CI has no login to fall back on, and a deploy that fails later inside wrangler
+// is harder to read than one that fails here, so the pair is required there.
+// Setting only one of the two is a mistake on either path.
+const missing = CREDENTIAL_KEYS.filter((key) => !process.env[key]);
+if (missing.length === CREDENTIAL_KEYS.length && !process.env.CI) {
+  process.stderr.write(
+    `\n${CREDENTIAL_KEYS.join(" and ")} are not set, so this deploy uses the wrangler login.\n` +
+      "Run `wrangler login` if that session is missing or lacks Pages:Edit.\n\n",
+  );
+} else if (missing.length) {
   fail(
     `Missing ${missing.join(" and ")}.\n` +
+      "Set both, or neither on a workstation that has run `wrangler login`.\n" +
       "Create a Cloudflare API token with the Pages:Edit permission, then export it alongside your account ID:\n\n" +
       "  CLOUDFLARE_API_TOKEN=<token>\n" +
       "  CLOUDFLARE_ACCOUNT_ID=480eb51ece6047bbcd829dd5b60e8d8d\n",
