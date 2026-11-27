@@ -101,6 +101,25 @@ test("the header is solid white and the logo scales 48 to 64 pixels", () => {
   );
 });
 
+test("the capabilities item in the bar opens the capabilities page", () => {
+  const header = read("components/site-header.tsx");
+  assert.match(
+    header,
+    /import \{[^}]*capabilitiesHref[^}]*\} from "@\/data\/capabilities"/,
+    "the bar reuses the landing page's own URL",
+  );
+  assert.match(
+    header,
+    /menuKey="capabilities"[\s\S]{0,120}href=\{capabilitiesHref\}/,
+    "the capabilities trigger navigates instead of only toggling its panel",
+  );
+  assert.match(
+    header,
+    /href=\{href\}[\s\S]{0,160}aria-expanded=\{isOpen\}/,
+    "a linked trigger still announces the panel it opens",
+  );
+});
+
 test("the footer holds the whole capability list and the company column", () => {
   const footer = read("components/site-footer.tsx");
   assert.match(footer, /capabilityNavigation/, "the footer reads the one capability list");

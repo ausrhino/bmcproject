@@ -14,7 +14,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
-import { capabilityNavigation } from "@/data/capabilities";
+import { capabilitiesHref, capabilityNavigation } from "@/data/capabilities";
 import { companyNavigation, navigation } from "@/data/site";
 import {
   closeMenu,
@@ -69,6 +69,11 @@ function BarLink({ title, href }: NavItem) {
 type DesktopMenuProps = {
   menuKey: DesktopMenuKey;
   label: string;
+  /**
+   * The page the trigger opens. A menu with a page navigates on click; one
+   * without it (a group of pages) keeps the click for opening and closing.
+   */
+  href?: string;
   panelWidthClass: string;
   menuState: MenuState<DesktopMenuKey>;
   setMenuState: React.Dispatch<
@@ -85,12 +90,13 @@ type DesktopMenuProps = {
 function DesktopMenu({
   menuKey,
   label,
+  href,
   panelWidthClass,
   menuState,
   setMenuState,
   children,
 }: DesktopMenuProps) {
-  const triggerRef = React.useRef<HTMLButtonElement | null>(null);
+  const pathname = usePathname();
   const wrapperRef = React.useRef<HTMLDivElement | null>(null);
   const closeTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   // Set when Escape returns focus programmatically, so that focus does not
@@ -99,6 +105,7 @@ function DesktopMenu({
 
   const isOpen = menuState.open === menuKey;
   const panelId = `desktop-menu-${menuKey}`;
+  const triggerId = `${panelId}-trigger`;
 
   const clearCloseTimer = React.useCallback(() => {
     if (closeTimerRef.current) {
@@ -145,10 +152,14 @@ function DesktopMenu({
 
   const handleClick = () => {
     clearCloseTimer();
-    setMenuState((current) => toggleMenu(current, menuKey));
+    // A trigger that carries a page navigates to it, so the panel is closed
+    // rather than toggled; the next hover or focus reopens it.
+    setMenuState((current) =>
+      href ? closeMenu(current, menuKey) : toggleMenu(current, menuKey)
+    );
   };
 
-  const handleFocus = (event: React.FocusEvent<HTMLButtonElement>) => {
+  const handleFocus = (event: React.FocusEvent<HTMLElement>) => {
     const suppressed = suppressFocusOpenRef.current;
     suppressFocusOpenRef.current = false;
     if (
@@ -170,11 +181,9 @@ function DesktopMenu({
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      const trigger = triggerRef.current;
       const wrapper = wrapperRef.current;
       const active = document.activeElement;
-      const focusInside =
-        !!active && (active === trigger || !!wrapper?.contains(active));
+      const focusInside = !!active && !!wrapper?.contains(active);
 
       setMenuState((current) => closeMenu(current, menuKey));
 
@@ -182,7 +191,7 @@ function DesktopMenu({
       // focus elsewhere on the page just closes.
       if (focusInside) {
         suppressFocusOpenRef.current = true;
-        trigger?.focus();
+        document.getElementById(triggerId)?.focus();
       }
     };
 
@@ -203,17 +212,32 @@ function DesktopMenu({
       onPointerLeave={handlePointerLeave}
       onBlur={handleBlur}
     >
-      <button
-        ref={triggerRef}
-        type="button"
-        className={linkVariants({ variant: "nav" })}
-        aria-expanded={isOpen}
-        aria-controls={panelId}
-        onClick={handleClick}
-        onFocus={handleFocus}
-      >
-        {label}
-      </button>
+      {href ? (
+        <ActionLink
+          id={triggerId}
+          href={href}
+          variant="nav"
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          aria-current={pathname === href ? "page" : undefined}
+          onClick={handleClick}
+          onFocus={handleFocus}
+        >
+          {label}
+        </ActionLink>
+      ) : (
+        <button
+          id={triggerId}
+          type="button"
+          className={linkVariants({ variant: "nav" })}
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          onClick={handleClick}
+          onFocus={handleFocus}
+        >
+          {label}
+        </button>
+      )}
       {isOpen ? (
         <div
           id={panelId}
@@ -239,6 +263,13 @@ export function SiteHeader() {
   });
   const pathname = usePathname();
 
+  // A header that survives client-side navigation must not reappear on the new
+  // page with the previous page's menu still expanded.
+  React.useEffect(() => {
+    setMenuState({ open: null, openedBy: null });
+    setOpen(false);
+  }, [pathname]);
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
       <div className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between gap-6 px-5 sm:h-24 sm:px-8">
@@ -263,6 +294,7 @@ export function SiteHeader() {
           <DesktopMenu
             menuKey="capabilities"
             label="Capabilities"
+            href={capabilitiesHref}
             panelWidthClass="w-[480px]"
             menuState={menuState}
             setMenuState={setMenuState}
