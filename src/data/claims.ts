@@ -237,7 +237,7 @@ export const workshopCopy = {
   capacity: `${workshopFacts.countWordLower} Morwell workshops on a ${workshopFacts.acres}-acre site, with ${workshopFacts.undercoverArea} of undercover workshop area and ${workshopFacts.hardstandArea} of hardstand and laydown`,
   heading: `${workshopFacts.countWord} Morwell workshops on a ${workshopFacts.acres}-acre site`,
   cardBody: `${workshopFacts.undercoverArea} of undercover workshop area and ${workshopFacts.hardstandArea} of hardstand and laydown, so we can prepare, fabricate and stage offsite, then deliver to site on a controlled program.`,
-  contactTitle: `${workshopFacts.countWord} major workshops. ${workshopFacts.acresWord} acres. One postcode.`,
+  contactTitle: `${workshopFacts.countWord} major workshops. ${workshopFacts.acresWord} acres.`,
   contactLead: `${workshopFacts.hardstandArea} of hardstand and laydown lets BMC prepare and transport items to site as required, on a controlled and managed delivery program.`,
   contactMeta: `Talk to BMC about your project: ${workshopFacts.countWordLower} major workshops on a ${workshopFacts.acres}-acre site in Morwell, Victoria, with crews ready for sites across the state and beyond.`,
 } as const;
