@@ -136,11 +136,11 @@ export function SiteFooter() {
             </ActionLink>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/assets/brand/partner-logos/bsi-mark-of-trust.png"
+              src="/assets/brand/partner-logos/bsi-mark-of-trust-white.png"
               alt={bsiMarkAlt}
-              width={3327}
-              height={650}
-              className="h-9 w-auto shrink-0 rounded-sm bg-foreground p-1"
+              width={2048}
+              height={400}
+              className="h-8 w-auto shrink-0"
             />
           </div>
           <div className="text-xs text-muted-foreground">

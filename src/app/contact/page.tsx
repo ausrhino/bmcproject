@@ -161,14 +161,14 @@ export default function ContactPage() {
       </section>
 
       {/* Downloads / compliance strip */}
-      <section className="py-12">
+      <section className="dark bg-background text-foreground py-12">
         <Container className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/assets/brand/partner-logos/bsi-mark-of-trust.png"
+            src="/assets/brand/partner-logos/bsi-mark-of-trust-white.png"
             alt={bsiMarkAlt}
-            width={3327}
-            height={650}
+            width={2048}
+            height={400}
             className="h-16 w-auto"
           />
           <ActionLink
