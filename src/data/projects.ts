@@ -36,7 +36,7 @@ export const projects: Project[] = [
     client: "Jemena",
     title: "EGP Reversal & Expansion",
     location: "Longford VIC; Mila & Michaelgo NSW",
-    period: "2025 to 2029",
+    period: "2025 to 2026",
     market: "Oil & Gas",
     description:
       "Awarded the project facilities' SMPE&I construction scope across all three locations: construction, fabrication, installation, inspection and testing, enabling reverse gas flow from NSW and the ACT back to Victoria.",
@@ -76,7 +76,7 @@ export const projects: Project[] = [
     client: "Lochard Energy",
     title: "Iona Gas Plant Maintenance, Projects & Shutdowns",
     location: "Port Campbell, VIC",
-    period: "2016 to 2025",
+    period: "Since 2016",
     market: "Oil & Gas",
     description:
       "15+ years at the Iona Gas Plant supporting fluctuating resource demands and technical requirements of major shutdowns and expansion projects, alongside ongoing maintenance and stay-in-business works.",
@@ -100,11 +100,15 @@ export const projects: Project[] = [
     market: "Renewable Energy",
     description:
       "Civil and earthworks plus electrical and overhead transmission scopes for a landmark four-hour, 350MW utility-scale battery, enough to power ~230,000 homes and strengthen grid stability.",
-    image: imageAsset("/assets/images/services/electrical-instrumentation/bmc-group-ei-wooreen-bess-installation.webp", 2856, 2142),
+    image: imageAsset(
+      "/assets/images/projects/bmc-group-project-wooreen-bess.webp",
+      2856,
+      2142,
+    ),
   },
   {
     client: "GranSolar",
-    title: "Fulham Solar Farm BESS Project",
+    title: "Fulham Solar Farm Project",
     location: "Fulham, VIC",
     period: "2025 to 2026",
     market: "Renewable Energy",
@@ -114,7 +118,7 @@ export const projects: Project[] = [
   },
   {
     client: "APA Group",
-    title: "T16 Relocation, Webster St Crossing Removal",
+    title: "Webster St Rail Level Crossing Removal – T16 Pipeline Relocation",
     location: "Dandenong, VIC",
     period: "2025 to 2026",
     market: "Infrastructure",
@@ -131,6 +135,34 @@ export const projects: Project[] = [
     description:
       "Circuit breaker retrofit, HV generator and rotor testing, HV electrical maintenance and protection relay validation testing across generator, transformer and feeder systems.",
     image: imageAsset("/assets/images/projects/bmc-group-project-roma-power-station.webp", 4000, 2667),
+  },
+  {
+    client: "Western Program Alliance",
+    title: "Sunshine Superhub – JUHI Pipeline Installation",
+    location: "Sunshine, VIC",
+    period: "2024 to 2026",
+    market: "Infrastructure",
+    description:
+      "The Sunshine Super Hub Enabling Works included the relocation of the ExxonMobil JUHI DN350 pipeline in Melbourne, incorporating pipeline fabrication and welding, NDT, HDD installation, hot tapping and tie-ins, civil works, hydrostatic testing, cathodic protection and commissioning. The scope included comprehensive construction engineering, QA documentation and coordination with specialist contractors and project stakeholders.",
+    image: imageAsset(
+      "/assets/images/projects/bmc-group-project-sunshine-superhub-juhi-pipeline.webp",
+      908,
+      637,
+    ),
+  },
+  {
+    client: "Lochard Energy",
+    title: "Heytesbury Underground Gas Storage Project – Iona Gathering Line Tie-in",
+    location: "Port Campbell, VIC",
+    period: "2025 to 2026",
+    market: "Oil & Gas",
+    description:
+      "The HUGS Iona Gathering Line Tie-in Works involved the construction and installation of two new DN300 gas gathering pipeline sections and their integration into existing infrastructure at Iona Gas Storage Facility in south-west Victoria. The scope encompassed excavation, pipeline fabrication and installation, welding, NDE, coating, hydrostatic testing and shutdown-critical tie-ins, all undertaken within a complex brownfield operating environment requiring rigorous management of live assets, SIMOPS, safety, quality and pipeline compliance.",
+    image: imageAsset(
+      "/assets/images/projects/bmc-group-project-heytesbury-iona-gathering-line-tie-in.webp",
+      4032,
+      3024,
+    ),
   },
 ];
 

@@ -169,7 +169,7 @@ export const howWeWork = [
 ];
 
 export const communitySponsorship = [
-  "Traralgon Football Netball Club",
+  "Traralgon Swimming Club",
   "Boolarra Football Netball Club",
   "Pax Hill Junior Football Club",
   "Gippsland Youth Spaces",
