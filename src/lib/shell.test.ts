@@ -101,12 +101,42 @@ test("the header is solid white and the logo scales 48 to 64 pixels", () => {
   );
 });
 
-test("the footer holds the whole capability list and the governance slot", () => {
+test("the footer holds the whole capability list and the company column", () => {
   const footer = read("components/site-footer.tsx");
   assert.match(footer, /capabilityNavigation/, "the footer reads the one capability list");
   assert.match(footer, /grid-cols-2/, "the capability list is laid out to hold eight entries");
-  assert.match(footer, /Governance/, "the governance slot exists");
-  assert.match(footer, /\/governance\//, "the governance slot points at the page #18 publishes");
+  assert.match(
+    footer,
+    /companyNavigation\.map/,
+    "the company column renders the shared list instead of its own links",
+  );
+
+  const site = read("data/site.ts");
+  assert.match(
+    site,
+    /title: "Governance", href: "\/governance\/"/,
+    "governance sits in the shared company list, so the bar, sheet and footer agree",
+  );
+});
+
+test("the company menu reads alphabetically", () => {
+  const site = read("data/site.ts");
+  const block = site.match(
+    /company:\s*\[([\s\S]*?)\]\.sort\(\(a, b\) => a\.title\.localeCompare\(b\.title\)\)/,
+  );
+  assert.ok(
+    block,
+    "data/site.ts sorts the company list by title, so the bar, sheet and footer agree",
+  );
+
+  const titles = [...block[1].matchAll(/title: "([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(titles.slice().sort(), [
+    "Community",
+    "Governance",
+    "How We Work",
+    "Our People",
+    "Who We Are",
+  ]);
 });
 
 test("the acknowledgement names the Gippsland custodians and is stored once", () => {

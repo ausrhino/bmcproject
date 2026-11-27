@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
 import { capabilityNavigation } from "@/data/capabilities";
-import { navigation } from "@/data/site";
+import { companyNavigation, navigation } from "@/data/site";
 import {
   closeMenu,
   openMenu,
@@ -48,6 +48,21 @@ function DropdownListItem({ title, href }: NavItem) {
         </p>
       </ActionLink>
     </li>
+  );
+}
+
+/** A plain link in the desktop bar, outside the two dropdowns. */
+function BarLink({ title, href }: NavItem) {
+  const pathname = usePathname();
+
+  return (
+    <ActionLink
+      href={href}
+      variant="nav"
+      aria-current={pathname === href ? "page" : undefined}
+    >
+      {title}
+    </ActionLink>
   );
 }
 
@@ -243,13 +258,7 @@ export function SiteHeader() {
         </ActionLink>
 
         <nav aria-label="Primary" className="hidden lg:flex lg:flex-nowrap lg:items-center lg:gap-1">
-          <ActionLink
-            href="/"
-            variant="nav"
-            aria-current={pathname === "/" ? "page" : undefined}
-          >
-            Home
-          </ActionLink>
+          <BarLink title="Home" href="/" />
 
           <DesktopMenu
             menuKey="capabilities"
@@ -263,6 +272,10 @@ export function SiteHeader() {
             ))}
           </DesktopMenu>
 
+          {navigation.beforeCompany.map((item) => (
+            <BarLink key={item.href} {...item} />
+          ))}
+
           <DesktopMenu
             menuKey="company"
             label="Company"
@@ -275,15 +288,8 @@ export function SiteHeader() {
             ))}
           </DesktopMenu>
 
-          {navigation.primary.map((item) => (
-            <ActionLink
-              key={item.href}
-              href={item.href}
-              variant="nav"
-              aria-current={pathname === item.href ? "page" : undefined}
-            >
-              {item.title}
-            </ActionLink>
+          {navigation.afterCompany.map((item) => (
+            <BarLink key={item.href} {...item} />
           ))}
         </nav>
 
@@ -352,7 +358,7 @@ export function SiteHeader() {
                 <p className="px-3 pb-1 text-xs font-medium text-muted-foreground">
                   Company
                 </p>
-                {[...navigation.company, ...navigation.primary].map((item) => (
+                {companyNavigation.map((item) => (
                   <ActionLink
                     key={item.href}
                     href={item.href}

@@ -2,7 +2,7 @@ import { FolderKanban, HardHat, Phone } from "lucide-react";
 import { Container } from "@/components/container";
 import { ActionLink, LinkArrow, linkVariants } from "@/components/ui/link";
 import { capabilityNavigation } from "@/data/capabilities";
-import { navigation, site } from "@/data/site";
+import { companyNavigation, site } from "@/data/site";
 import { mainContentId } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -31,17 +31,11 @@ const commonDestinations: Array<{
   title: string;
   href: string;
   description?: string;
-}> = [
-  ...navigation.company.map((item) => ({
-    title: item.title,
-    href: item.href,
-    description: item.description,
-  })),
-  ...navigation.primary.map((item) => ({
-    title: item.title,
-    href: item.href,
-  })),
-];
+}> = companyNavigation.map((item) => ({
+  title: item.title,
+  href: item.href,
+  description: item.description,
+}));
 
 export default function NotFound() {
   return (

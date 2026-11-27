@@ -5,7 +5,7 @@ import { Separator } from "@/components/ui/separator";
 import { bsiMarkAlt } from "@/data/claims";
 import { capabilityNavigation } from "@/data/capabilities";
 import { contact, emailLink, formatAbn, phoneLink } from "@/data/contact";
-import { navigation, site } from "@/data/site";
+import { companyNavigation, site } from "@/data/site";
 
 const estimatingEmail = emailLink(contact.email.estimating);
 
@@ -69,19 +69,13 @@ export function SiteFooter() {
               Company
             </p>
             <ul className="mt-3 space-y-2">
-              {[...navigation.company, ...navigation.primary].map((item) => (
+              {companyNavigation.map((item) => (
                 <li key={item.href}>
                   <ActionLink href={item.href} variant="quiet">
                     {item.title}
                   </ActionLink>
                 </li>
               ))}
-              {/* #18 publishes the page; the footer slot is built here. */}
-              <li>
-                <ActionLink href="/governance/" variant="quiet">
-                  Governance
-                </ActionLink>
-              </li>
             </ul>
           </nav>
 

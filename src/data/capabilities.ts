@@ -384,12 +384,19 @@ export type CapabilityNavigationItem = {
   description: string;
 };
 
+/**
+ * The capability menu list, alphabetical by name so the bar, the mobile sheet
+ * and the footer column read the same way. The capabilities landing page keeps
+ * the editorial order in `publishedCapabilities`.
+ */
 export const capabilityNavigation: CapabilityNavigationItem[] =
-  publishedCapabilities.map((c) => ({
-    title: c.name,
-    href: capabilityHref(c.slug),
-    description: c.navDescription,
-  }));
+  publishedCapabilities
+    .map((c) => ({
+      title: c.name,
+      href: capabilityHref(c.slug),
+      description: c.navDescription,
+    }))
+    .sort((a, b) => a.title.localeCompare(b.title));
 
 /**
  * The next three published capabilities after `slug` in list order, wrapping

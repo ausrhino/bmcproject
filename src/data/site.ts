@@ -38,17 +38,30 @@ export const site = {
 };
 
 export const navigation = {
+  /** Alphabetical by title, like the capability menu. */
   company: [
     { title: "Who We Are", href: "/about/", description: "Our story, principles and values" },
     { title: "Our People", href: "/people/", description: "Leadership and local workforce" },
     { title: "How We Work", href: "/how-we-work/", description: "Safety, quality and delivery systems" },
     { title: "Community", href: "/community/", description: "Investing back into Gippsland" },
-  ],
-  primary: [
-    { title: "Projects", href: "/projects/" },
-    { title: "Careers", href: "/careers/" },
-  ],
+    { title: "Governance", href: "/governance/", description: "Corporate governance and integrity" },
+  ].sort((a, b) => a.title.localeCompare(b.title)),
+  /** Flat bar links that sit to the left of the Company menu. */
+  beforeCompany: [{ title: "Projects", href: "/projects/" }],
+  /** Flat bar links that sit to the right of the Company menu. */
+  afterCompany: [{ title: "Careers", href: "/careers/" }],
 };
+
+/** The Company column in the mobile sheet, footer and 404 list, in reading order. */
+export const companyNavigation: ReadonlyArray<{
+  title: string;
+  href: string;
+  description?: string;
+}> = [
+  ...navigation.company,
+  ...navigation.beforeCompany,
+  ...navigation.afterCompany,
+];
 
 export const values = [
   {

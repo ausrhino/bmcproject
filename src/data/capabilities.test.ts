@@ -140,37 +140,33 @@ test("the Fleet call to action emails the service centre with a subject", () => 
   );
 });
 
-test("capability navigation mirrors the published capabilities with page hrefs", () => {
-  assert.deepEqual(
-    capabilityNavigation.map((item) => item.title),
-    [
-      "Fabrication",
-      "Civil",
-      "Structural, Mechanical & Piping",
-      "Electrical & Instrumentation",
-      "High Voltage Plant Services",
-      "Testing and Commissioning Services",
-      "Access Solutions",
-      "Fleet Servicing",
-    ],
+test("capability navigation lists the published capabilities alphabetically", () => {
+  const titles = capabilityNavigation.map((item) => item.title);
+  assert.deepEqual(titles, [
+    "Access Solutions",
+    "Civil",
+    "Electrical & Instrumentation",
+    "Fabrication",
+    "Fleet Servicing",
+    "High Voltage Plant Services",
+    "Structural, Mechanical & Piping",
+    "Testing and Commissioning Services",
+  ]);
+  assert.equal(
+    capabilityNavigation.length,
+    publishedCapabilities.length,
+    "the menu carries every published capability",
   );
-  assert.deepEqual(
-    capabilityNavigation.map((item) => item.href),
-    [
-      "/capabilities/fabrication/",
-      "/capabilities/civil/",
-      "/capabilities/structural-mechanical-piping/",
-      "/capabilities/electrical-instrumentation/",
-      "/capabilities/high-voltage-plant-services/",
-      "/capabilities/testing-commissioning/",
-      "/capabilities/access-solutions/",
-      "/capabilities/fleet-servicing/",
-    ],
-  );
-  assert.deepEqual(
-    capabilityNavigation.map((item) => item.description),
-    publishedCapabilities.map((c) => c.navDescription),
-  );
+
+  // The menu is alphabetical on purpose; the landing page keeps the editorial
+  // order in `publishedCapabilities`.
+  for (const item of capabilityNavigation) {
+    const capability = publishedCapabilities.find(
+      (c) => capabilityHref(c.slug) === item.href,
+    );
+    assert.ok(capability, `${item.title} points at a published capability`);
+    assert.equal(item.description, capability.navDescription);
+  }
 
   const electrical = capabilityNavigation.find((item) =>
     item.href.includes("electrical-instrumentation"),
