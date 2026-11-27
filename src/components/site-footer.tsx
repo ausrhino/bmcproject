@@ -151,9 +151,7 @@ export function SiteFooter() {
         </div>
 
         <p className="mt-6 text-xs text-muted-foreground">
-          BMC acknowledges the Traditional Custodians of the lands on which we
-          live and work throughout Gippsland and Australia, and we pay our
-          respects to Elders past and present.
+          {site.acknowledgementOfCountry}
         </p>
 
         <p className="mt-3 text-xs text-muted-foreground">

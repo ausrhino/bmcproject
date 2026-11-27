@@ -109,6 +109,32 @@ test("the footer holds the whole capability list and the governance slot", () =>
   assert.match(footer, /\/governance\//, "the governance slot points at the page #18 publishes");
 });
 
+test("the acknowledgement names the Gippsland custodians and is stored once", () => {
+  const footer = read("components/site-footer.tsx");
+  assert.match(
+    footer,
+    /\{site\.acknowledgementOfCountry\}/,
+    "the footer renders the stored copy rather than its own",
+  );
+
+  /**
+   * `data/site.ts` imports `@/` aliases and the values' icons, so `node --test`
+   * cannot load it the way it loads `claims.ts` and `contact.ts`. The copy is
+   * asserted at its source instead, the same way brand-naming.test.ts guards
+   * site-wide wording.
+   */
+  const siteData = read("data/site.ts");
+  assert.match(siteData, /Gunaikurnai and Bunurong peoples/);
+  assert.match(siteData, /Traditional Custodians of the lands and waters/);
+  assert.match(siteData, /Elders past and present/);
+  assert.match(siteData, /all Aboriginal and Torres Strait Islander peoples/);
+  assert.doesNotMatch(
+    siteData,
+    /throughout Gippsland and Australia/,
+    "the unnamed, Australia-wide wording is retired",
+  );
+});
+
 test("the copyright year is frozen at build time on purpose", () => {
   const footer = read("components/site-footer.tsx");
   assert.equal(

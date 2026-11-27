@@ -23,6 +23,16 @@ export const site = {
   fullName: "BMC - A Monadelphous Business",
   description:
     "BMC helps major industry and utility customers deliver critical works safely, reliably and with confidence. Based in Morwell and backed by Monadelphous.",
+  /**
+   * [REVIEW] Client review item 5: name the custodians of the Gippsland region
+   * instead of speaking about them generally. Gunaikurnai is the Registered
+   * Aboriginal Party for most of Gippsland, including the Morwell base;
+   * Bunurong covers the Mornington Peninsula, Western Port and part of
+   * south-west Gippsland. "Across Gippsland" is the widest claim the pair
+   * supports — do not narrow it to the Morwell site. See CONTENT-REVIEW.md.
+   */
+  acknowledgementOfCountry:
+    "BMC acknowledges the Gunaikurnai and Bunurong peoples as the Traditional Custodians of the lands and waters on which we live and work across Gippsland, and pays its respects to their Elders past and present. We extend that respect to all Aboriginal and Torres Strait Islander peoples.",
   monadelphousUrl: "https://www.monadelphous.com.au/",
   capabilityStatement: capabilityStatementUrl,
 };

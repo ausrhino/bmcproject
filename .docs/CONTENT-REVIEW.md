@@ -59,6 +59,17 @@ confirming only once:
   empty; it gets wired in #22).
 - Site URL in `.env.example` (assumed bmcgroup.com.au)
 
+## Acknowledgement of Country
+
+The footer names the **Gunaikurnai** and **Bunurong** peoples, per client review
+item 5. Gunaikurnai (Gunaikurnai Land and Waters Aboriginal Corporation) is the
+Registered Aboriginal Party for most of Gippsland, including the Morwell base;
+Bunurong (Bunurong Land Council) covers the Mornington Peninsula, Western Port
+and part of south-west Gippsland. The copy therefore says "across Gippsland"
+rather than attributing the Morwell site to both. Confirm the wording and that
+scope with the client. The copy lives once in `src/data/site.ts`
+(`acknowledgementOfCountry`) and is guarded in `src/lib/shell.test.ts`.
+
 ## Testimonials
 
 All three quotes (`src/data/site.ts`) came from feedback forms / private
