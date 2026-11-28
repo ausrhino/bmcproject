@@ -13,6 +13,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { brandMark } from "@/data/brand";
 import { projectAnchor, type Project } from "@/data/projects";
 import { IMAGE_SIZES } from "@/lib/images";
 
@@ -55,6 +56,12 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                   <Badge className="absolute left-3 top-3">
                     {project.market}
                   </Badge>
+                  <Photo
+                    asset={brandMark}
+                    alt=""
+                    transform={false}
+                    className="pointer-events-none absolute right-3 top-3 h-10 w-auto drop-shadow-lg"
+                  />
                   <div className="pointer-events-none absolute right-3 bottom-3 flex items-center gap-2 rounded-full border border-overlay-foreground/25 bg-overlay/85 px-3 py-1.5 text-xs font-medium text-overlay-foreground backdrop-blur-sm">
                     <Expand className="size-3.5" />
                     View image
@@ -85,12 +92,20 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
               <DialogContent className="max-h-[92vh] overflow-y-auto p-0">
                 <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_22rem]">
                   <div className="relative flex min-h-[20rem] items-center justify-center bg-muted p-4 sm:p-6">
-                    <Photo
-                      asset={project.image}
-                      alt={project.image.alt ?? ""}
-                      sizes={IMAGE_SIZES.lightbox}
-                      className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain"
-                    />
+                    <div className="relative">
+                      <Photo
+                        asset={project.image}
+                        alt={project.image.alt ?? ""}
+                        sizes={IMAGE_SIZES.lightbox}
+                        className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain"
+                      />
+                      <Photo
+                        asset={brandMark}
+                        alt=""
+                        transform={false}
+                        className="pointer-events-none absolute right-4 top-4 h-10 w-auto drop-shadow-lg"
+                      />
+                    </div>
                   </div>
                   <div className="border-t border-border bg-card/50 p-6 lg:border-t-0 lg:border-l">
                     <DialogHeader>

@@ -7,8 +7,8 @@ import ts from "typescript";
  * Guards the accessibility behaviours that markup and CSS own: the logo
  * marquee has to stop when the visitor asks for less motion or holds it with
  * hover or keyboard focus, the two blocks that read as section headings have to
- * be headings, and the capability card's mark has to stay decorative so it does
- * not join the card link's name. The automated audit covers the rest.
+ * be headings, and the brand marks have to stay decorative so they do not join
+ * a control's name. The automated audit covers the rest.
  */
 const read = (path: string) =>
   readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
@@ -149,9 +149,41 @@ test("the capability card mark is decorative, because the whole card is the link
   );
 });
 
+test("the project photographs carry the mark decoratively, at the 40px floor", () => {
+  const gallery = read("src/components/project-gallery.tsx");
+  const marks = gallery.match(/<Photo\s+asset=\{brandMark\}[\s\S]*?\/>/g) ?? [];
+
+  assert.equal(
+    marks.length,
+    2,
+    "the card photo and the lightbox photo both carry the mark",
+  );
+  for (const mark of marks) {
+    assert.match(
+      mark,
+      /alt=""/,
+      "an alt would join the zoom button's accessible name, and the mark says nothing new",
+    );
+    assert.match(mark, /transform=\{false\}/, "the mark is served as committed");
+    assert.match(mark, /\bh-10\b/, "the mark is 40px tall, ADR 0002's floor");
+  }
+});
+
+test("the projects page lockup is committed, decorative and leaves phones alone", () => {
+  const page = read("src/app/projects/page.tsx");
+  const lockup = page
+    .match(/<Photo[\s\S]*?\/>/g)
+    ?.find((tag) => tag.includes("brandLogos.bmcPrimary"));
+
+  assert.ok(lockup, "the section renders the lockup from the shared brand marks");
+  assert.match(lockup, /alt=""/, "the header and footer already name the business");
+  assert.match(lockup, /transform=\{false\}/, "the logo is served as committed");
+  assert.match(lockup, /\bhidden\b/, "phones get the heading at full width");
+  assert.match(lockup, /\bsm:block\b/, "the lockup returns from the small breakpoint up");
+});
+
 test("project photographs are named by their card heading, not a duplicate alt", () => {
   const gallery = read("src/components/project-gallery.tsx");
-
   assert.doesNotMatch(
     gallery,
     /project\.image\.alt \?\? label/,

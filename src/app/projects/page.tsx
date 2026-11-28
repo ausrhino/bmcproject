@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
+import { Photo } from "@/components/photo";
 import { ProjectGallery } from "@/components/project-gallery";
 import { SectionHeading } from "@/components/section-heading";
+import { brandLogos } from "@/data/brand";
 import { yearsDelivering } from "@/data/claims";
 import { projects } from "@/data/projects";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -27,10 +29,18 @@ export default function ProjectsPage() {
 
       <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">
         <Container>
-          <SectionHeading
-            title="Recent and ongoing works"
-            lead="Long-term agreements and repeat engagements are the strongest proof of trust, and many of these relationships span a decade or more."
-          />
+          <div className="flex items-start justify-between gap-6">
+            <SectionHeading
+              title="Recent and ongoing works"
+              lead="Long-term agreements and repeat engagements are the strongest proof of trust, and many of these relationships span a decade or more."
+            />
+            <Photo
+              asset={brandLogos.bmcPrimary}
+              alt=""
+              transform={false}
+              className="hidden h-28 w-auto shrink-0 sm:block"
+            />
+          </div>
           <ProjectGallery projects={projects} />
         </Container>
       </section>
