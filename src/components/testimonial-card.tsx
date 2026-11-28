@@ -10,7 +10,7 @@ export function TestimonialCard({
   context: string;
 }) {
   return (
-    <Card className="group h-full border-border bg-card transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5">
+    <Card className="group h-full border-border bg-card shadow-lg shadow-overlay/20 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10">
       <CardContent className="flex h-full flex-col justify-between gap-6">
         <p className="text-base text-card-foreground">
           <span
