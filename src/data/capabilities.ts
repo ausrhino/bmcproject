@@ -67,7 +67,7 @@ export const capabilities: Capability[] = [
     tagline: "Workshop fabrication for structural steel, piping, tanks and pressure vessels.",
     intro:
       "BMC fabricates structural steel, piping systems, tanks, pressure vessels and complex assemblies at our Morwell workshops, in a range of materials including exotic alloys. Work is welded, assembled and tested under workshop conditions, then delivered to site on a controlled program.",
-    outcome: `Customers get workshop-controlled quality, less site time and items that arrive tested and ready to install, backed by over ${monadelphous.years} years of Monadelphous industry best practice.`,
+    outcome: `Our customers get workshop-controlled quality, less site time and items that arrive tested and ready to install, backed by over ${monadelphous.years} years of Monadelphous industry best practice.`,
     // [REVIEW] Service list aligned with the 2026 statement — client sign-off
     // pending; see .docs/CONTENT-REVIEW.md rows 15–16.
     services: [
@@ -108,7 +108,7 @@ export const capabilities: Capability[] = [
     intro:
       "BMC offers a broad range of in-house civil capabilities, delivered by local crews who understand Victorian sites and conditions. From bulk earthworks, non-destructive digging and in-situ concrete works through to precast concrete fabrication and installation, we deliver integrated civil scopes that keep programs moving.",
     outcome:
-      "Customers get fewer contractor interfaces, responsive local crews, and civil works sequenced around live operating environments.",
+      "Our customers get fewer contractor interfaces, responsive local crews, and civil works sequenced around live operating environments.",
     // [REVIEW] Service list aligned with the 2026 statement — client sign-off
     // pending; see .docs/CONTENT-REVIEW.md rows 15 and 19.
     services: [
@@ -146,7 +146,7 @@ export const capabilities: Capability[] = [
     intro:
       "BMC is a leader in the safe delivery of Structural, Mechanical and Piping (SMP) services across the power, oil & gas, utility, water and renewable energy sectors. Our capabilities span greenfield construction, brownfield maintenance and sustaining capital projects, including structural steel erection, mechanical equipment installation, piping installation and plant modifications, delivered by experienced site teams with certainty, precision and an unwavering commitment to safety.",
     outcome:
-      "Customers get coordinated site delivery across structural, mechanical and piping scopes, with less downtime and one accountable team.",
+      "Our customers get coordinated site delivery across structural, mechanical and piping scopes, with less downtime and one accountable team.",
     services: [
       "Structural steel erection",
       "Mechanical equipment installation and overhauls",
@@ -183,7 +183,7 @@ export const capabilities: Capability[] = [
     intro:
       "BMC delivers Electrical and Instrumentation (E&I) services across the power, oil & gas, water, utility and renewable energy sectors. Our capabilities span greenfield construction, brownfield maintenance and sustaining capital projects, LV installations, cable systems, instrumentation, testing, commissioning and plant modifications, delivered by experienced teams committed to safety, quality and project certainty.",
     outcome:
-      "Customers get faster response to failures, safer outage and shutdown execution, and one accountable partner across HV, LV and instrumentation.",
+      "Our customers get faster response to failures, safer outage and shutdown execution, and one accountable partner across HV, LV and instrumentation.",
     services: [
       "Industrial electrical installations, maintenance, fault finding and repairs",
       "Outage and shutdown works",
@@ -228,7 +228,7 @@ export const capabilities: Capability[] = [
       "BMC delivers specialised High Voltage Plant Services across the power generation, transmission and distribution sectors. Supporting clients through network expansions, asset upgrades and life extension programs, our experienced teams provide transformer and switchgear installation, refurbishment, testing and maintenance services that enhance the reliability of critical electrical infrastructure.\n\n" +
       "BMC delivers comprehensive transformer workshop & site services, including refurbishment, repair, testing and end-of-life asset processing for power generation, transmission and distribution networks.",
     outcome:
-      "Customers get plant returned to service with inspection, testing and refurbishment handled by one electrical team.",
+      "Our customers get plant returned to service with inspection, testing and refurbishment handled by one electrical team.",
     services: [
       "Transformer installation, refurbishment and repair",
       `Transformers from ${hvPlant.workshopTransformerKva.display} pole mount distribution units to ${hvPlant.workshopTransformerMva.display} power transformers`,
@@ -286,7 +286,7 @@ export const capabilities: Capability[] = [
       `That covers both the plant that carries the power and the systems that control it: power transformers and bushings, high voltage cables, rotating machines, switchboards and circuit breakers, and the protection, metering, SCADA and instrumentation behind them. Testing runs from our Morwell workshop and ${hvPlant.testCompoundKv.display} test compound and onto site through shutdowns, outages and commissioning programs.\n\n` +
       "Work follows the asset through its life: acceptance testing on new and upgraded plant, diagnostic testing before maintenance or life extension, and re-testing after repair, retrofit or refurbishment. Recent work includes Basslink transformer testing, bushing replacement and electrical testing at EnergyAustralia's Jeeralang stations, and generator and rotor testing for Origin.",
     outcome:
-      "Customers get assets verified before energisation, with test results and defects captured in one handover record.",
+      "Our customers get assets verified before energisation, with test results and defects captured in one handover record.",
     // The grouped menu replaces the flat list; exactly one of `services` and
     // `serviceGroups` is set, so the page renders these groups as headings.
     serviceGroups: [
@@ -381,7 +381,7 @@ export const capabilities: Capability[] = [
       "BMC delivers safe, flexible and cost-effective access solutions for maintenance, construction, shutdown and turnaround activities. Our capabilities include comprehensive scaffolding services and specialist rope access solutions, enabling efficient access to complex and challenging work areas while minimising disruption to operations.\n\n" +
       "Supported by experienced, multidisciplined personnel and a strong safety culture, we provide reliable access solutions tailored to the needs of clients across the Energy and Infrastructure sectors.",
     outcome:
-      "Customers get the right access method for each job, whether scaffold or rope, with disruption to operations kept to a minimum.",
+      "Our customers get the right access method for each job, whether scaffold or rope, with disruption to operations kept to a minimum.",
     services: [
       "Scaffolding management, supervision and labour",
       "Scaffold planning, erection and dismantling",
@@ -413,7 +413,7 @@ export const capabilities: Capability[] = [
     intro:
       "With two decades' experience servicing our internal equipment fleet, including an extensive range of heavy equipment and light vehicles, BMC is well equipped with a team of experienced mechanics ready to service your fleet from our Morwell service centre or on site.",
     outcome:
-      "Customers get their fleet back in service faster, with diagnostics, breakdown response and structural repairs handled by one local team.",
+      "Our customers get their fleet back in service faster, with diagnostics, breakdown response and structural repairs handled by one local team.",
     // [REVIEW] Service list aligned with the 2026 statement — client sign-off
     // pending; see .docs/CONTENT-REVIEW.md row 15.
     services: [
