@@ -41,7 +41,7 @@ export function PageHero({
           />
           <div
             aria-hidden
-            className="absolute inset-0 bg-linear-to-b from-background from-0% via-background/95 via-70% to-transparent lg:bg-linear-to-r lg:from-background lg:from-0% lg:via-background/90 lg:via-70% lg:to-transparent"
+            className="absolute inset-0 bg-linear-to-r from-background from-0% via-background/90 via-70% to-transparent"
           />
         </>
       ) : (
