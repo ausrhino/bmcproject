@@ -3,6 +3,7 @@
 import * as React from "react";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
+import { Photo } from "@/components/photo";
 import { Button } from "@/components/ui/button";
 import { ActionLink, linkVariants } from "@/components/ui/link";
 import {
@@ -15,6 +16,7 @@ import {
 } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
 import { capabilitiesHref, capabilityNavigation } from "@/data/capabilities";
+import { brandLogos } from "@/data/brand";
 import { companyNavigation, navigation } from "@/data/site";
 import {
   closeMenu,
@@ -278,12 +280,10 @@ export function SiteHeader() {
           variant="plain"
           className="flex shrink-0 items-center"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/assets/brand/logos/bmc-group-logo-primary.png"
-            alt="BMC, a Monadelphous business"
-            width={2582}
-            height={1378}
+          <Photo
+            asset={brandLogos.bmcPrimary}
+            transform={false}
+            eager
             className="h-12 w-auto sm:h-16"
           />
         </ActionLink>

@@ -275,6 +275,9 @@ test("the electrical capability figures publish the mandated display values", ()
 
 const sourceRoot = "src";
 const claimSetPath = "src/data/claims.ts";
+/** Generated from file metadata: its numbers are pixel sizes and byte counts,
+ * not claims, so a source image that happens to be 2100px wide is not a leak. */
+const generatedPaths = new Set(["src/data/image-manifest.ts"]);
 const forbiddenClaimLiterals = [
   "99%",
   "140+",
@@ -317,7 +320,7 @@ function sourceFiles(directory: string): string[] {
     if (entry.isDirectory()) {
       return sourceFiles(path);
     }
-    if (path === claimSetPath || entry.name.endsWith(".test.ts")) {
+    if (path === claimSetPath || generatedPaths.has(path) || entry.name.endsWith(".test.ts")) {
       return [];
     }
     return entry.name.endsWith(".ts") || entry.name.endsWith(".tsx") ? [path] : [];

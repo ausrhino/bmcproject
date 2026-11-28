@@ -129,39 +129,39 @@ export const testimonials = [
 ];
 
 export const customerLogos = [
-  { name: "AGL", image: imageAsset("/assets/brand/customer-logos/customer-logo-agl.webp", 400, 380) },
+  { name: "AGL", image: imageAsset("/assets/brand/customer-logos/customer-logo-agl.webp", ) },
   {
     name: "Alinta Energy",
-    image: imageAsset("/assets/brand/customer-logos/customer-logo-alinta-energy.png", 400, 300),
+    image: imageAsset("/assets/brand/customer-logos/customer-logo-alinta-energy.png", ),
   },
   {
     name: "Amplitude Energy",
-    image: imageAsset("/assets/brand/customer-logos/customer-logo-amplitude-energy.webp", 2245, 893),
+    image: imageAsset("/assets/brand/customer-logos/customer-logo-amplitude-energy.webp", ),
   },
-  { name: "APA Group", image: imageAsset("/assets/brand/customer-logos/customer-logo-apa.svg", 500, 163) },
-  { name: "AusNet", image: imageAsset("/assets/brand/customer-logos/customer-logo-ausnet.png", 1999, 683) },
+  { name: "APA Group", image: imageAsset("/assets/brand/customer-logos/customer-logo-apa.svg", ) },
+  { name: "AusNet", image: imageAsset("/assets/brand/customer-logos/customer-logo-ausnet.png", ) },
   {
     name: "EnergyAustralia",
-    image: imageAsset("/assets/brand/customer-logos/customer-logo-energy-australia.jpg", 3916, 2480),
+    image: imageAsset("/assets/brand/customer-logos/customer-logo-energy-australia.jpg", ),
   },
-  { name: "Esso", image: imageAsset("/assets/brand/customer-logos/customer-logo-esso.png", 316, 160) },
-  { name: "GranSolar", image: imageAsset("/assets/brand/customer-logos/customer-logo-gransolar.png", 250, 74) },
-  { name: "Jemena", image: imageAsset("/assets/brand/customer-logos/customer-logo-jemena.png", 2362, 1592) },
+  { name: "Esso", image: imageAsset("/assets/brand/customer-logos/customer-logo-esso.png", ) },
+  { name: "GranSolar", image: imageAsset("/assets/brand/customer-logos/customer-logo-gransolar.png", ) },
+  { name: "Jemena", image: imageAsset("/assets/brand/customer-logos/customer-logo-jemena.png", ) },
   {
     name: "Lochard Energy",
-    image: imageAsset("/assets/brand/customer-logos/customer-logo-lochard-energy.svg", 251, 97),
+    image: imageAsset("/assets/brand/customer-logos/customer-logo-lochard-energy.svg", ),
   },
-  { name: "Origin Energy", image: imageAsset("/assets/brand/customer-logos/customer-logo-origin-energy.png", 840, 859) },
+  { name: "Origin Energy", image: imageAsset("/assets/brand/customer-logos/customer-logo-origin-energy.png", ) },
   {
     name: "Potentia Energy",
-    image: imageAsset("/assets/brand/customer-logos/customer-logo-potentia-energy.webp", 1000, 385),
+    image: imageAsset("/assets/brand/customer-logos/customer-logo-potentia-energy.webp", ),
   },
-  { name: "Powercor", image: imageAsset("/assets/brand/customer-logos/customer-logo-powercor.png", 1181, 1181) },
-  { name: "Snowy Hydro", image: imageAsset("/assets/brand/customer-logos/customer-logo-snowy-hydro.png", 3772, 1153) },
-  { name: "Watersure", image: imageAsset("/assets/brand/customer-logos/customer-logo-watersure.webp", 832, 450) },
-  { name: "WPA", image: imageAsset("/assets/brand/customer-logos/customer-logo-wpa.webp", 510, 170) },
-  { name: "Zenviron", image: imageAsset("/assets/brand/customer-logos/customer-logo-zenviron.webp", 1024, 361) },
-  { name: "Zinfra", image: imageAsset("/assets/brand/customer-logos/customer-logo-zinfra.png", 541, 222) },
+  { name: "Powercor", image: imageAsset("/assets/brand/customer-logos/customer-logo-powercor.png", ) },
+  { name: "Snowy Hydro", image: imageAsset("/assets/brand/customer-logos/customer-logo-snowy-hydro.png", ) },
+  { name: "Watersure", image: imageAsset("/assets/brand/customer-logos/customer-logo-watersure.webp", ) },
+  { name: "WPA", image: imageAsset("/assets/brand/customer-logos/customer-logo-wpa.webp", ) },
+  { name: "Zenviron", image: imageAsset("/assets/brand/customer-logos/customer-logo-zenviron.webp", ) },
+  { name: "Zinfra", image: imageAsset("/assets/brand/customer-logos/customer-logo-zinfra.png", ) },
 ];
 
 export const howWeWork = [

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Expand, MapPin } from "lucide-react";
+import { Photo } from "@/components/photo";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -13,6 +14,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { projectAnchor, type Project } from "@/data/projects";
+import { IMAGE_SIZES } from "@/lib/images";
 
 export function ProjectGallery({ projects }: { projects: Project[] }) {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
@@ -43,14 +45,11 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                       <span className="sr-only">{`Open image for ${label}`}</span>
                     </button>
                   </DialogTrigger>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={project.image.src}
+                  <Photo
+                    asset={project.image}
                     alt={project.image.alt ?? label}
-                    width={project.image.width}
-                    height={project.image.height}
+                    sizes={IMAGE_SIZES.tile}
                     className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
-                    loading="lazy"
                   />
                   <div className="image-caption-scrim pointer-events-none absolute inset-x-0 bottom-0 h-24" />
                   <Badge className="absolute left-3 top-3">
@@ -86,12 +85,10 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
               <DialogContent className="max-h-[92vh] overflow-y-auto p-0">
                 <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_22rem]">
                   <div className="relative flex min-h-[20rem] items-center justify-center bg-muted p-4 sm:p-6">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={project.image.src}
+                    <Photo
+                      asset={project.image}
                       alt={project.image.alt ?? label}
-                      width={project.image.width}
-                      height={project.image.height}
+                      sizes={IMAGE_SIZES.lightbox}
                       className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain"
                     />
                   </div>

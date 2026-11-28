@@ -9,7 +9,9 @@ import { CapabilityCard } from "@/components/capability-card";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
 import { Eyebrow } from "@/components/eyebrow";
+import { HeroSlides } from "@/components/hero-slides";
 import { LogoMarquee } from "@/components/logo-marquee";
+import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
 import { TestimonialCard } from "@/components/testimonial-card";
@@ -29,8 +31,11 @@ import {
   yearsDelivering,
 } from "@/data/claims";
 import { projectAnchor, projects } from "@/data/projects";
+import { brandLogos } from "@/data/brand";
+import { imageAsset } from "@/data/image-assets";
 import { markets, marketsBackdrop, marketsSummary } from "@/data/markets";
 import { howWeWork, site, testimonials } from "@/data/site";
+import { IMAGE_SIZES } from "@/lib/images";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -77,25 +82,7 @@ export default function Home() {
     <main id={mainContentId} tabIndex={-1}>
       {/* ============ HERO ============ */}
       <section className="dark relative overflow-hidden bg-background text-foreground">
-        {[
-          "general/bmc-group-team-overlooking-industrial-facility.webp",
-          "general/bmc-group-team-on-industrial-site.webp",
-          "general/bmc-group-team-site-walkthrough.webp",
-          "general/bmc-group-team-walking-on-site.webp",
-          "general/bmc-group-team-members-on-site.webp",
-          "services/fabrication/bmc-group-fabrication-egp-valve-skids.webp",
-          "services/civil/bmc-group-civil-road-crew-in-action.webp",
-        ].map((image, index) => (
-          <div
-            key={image}
-            aria-hidden
-            className="hero-rotating-image absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage: `url(/assets/images/${image})`,
-              animationDelay: `${index * 10}s`,
-            }}
-          />
-        ))}
+        <HeroSlides />
         <div
           aria-hidden
           className="absolute inset-0 bg-linear-to-b from-background from-0% via-background/95 via-65% to-transparent lg:bg-linear-to-r lg:from-background lg:from-0% lg:via-background/90 lg:via-70% lg:to-transparent"
@@ -196,14 +183,11 @@ export default function Home() {
                         </p>
                       </div>
                       <div className="relative min-h-32 flex-1 overflow-hidden rounded-xl sm:min-h-24">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={tileImage.src}
+                        <Photo
+                          asset={tileImage}
                           alt=""
-                          width={tileImage.width}
-                          height={tileImage.height}
+                          sizes={IMAGE_SIZES.card}
                           className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
-                          loading="lazy"
                         />
                       </div>
                       <span
@@ -343,12 +327,9 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-6">
                 <ActionLink href={site.monadelphousUrl} variant="plain" newTab>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/assets/brand/partner-logos/monadelphous-logo-horizontal-white.png"
-                    alt="Monadelphous"
-                    width={1030}
-                    height={131}
+                  <Photo
+                    asset={brandLogos.monadelphous}
+                    transform={false}
                     className="h-8 w-auto"
                   />
                 </ActionLink>
@@ -398,12 +379,13 @@ export default function Home() {
           >
             <div className="grid md:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.2fr)]">
               <div className="relative min-h-64 overflow-hidden md:min-h-80">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/assets/images/general/bmc-group-team-group-photo.webp"
-                  alt="BMC team gathered together"
+                <Photo
+                  asset={imageAsset(
+                    "/assets/images/general/bmc-group-team-group-photo.webp",
+                    "BMC team gathered together",
+                  )}
+                  sizes={IMAGE_SIZES.half}
                   className="absolute inset-0 size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
-                  loading="lazy"
                 />
                 <div
                   aria-hidden

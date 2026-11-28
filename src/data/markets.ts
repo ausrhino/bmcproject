@@ -19,10 +19,8 @@ export const marketsSummary =
  * The crew looking over a working facility reads as BMC across every sector.
  */
 export const marketsBackdrop: ImageAsset = imageAsset(
-  "/assets/images/general/bmc-group-team-overlooking-industrial-facility.webp",
-  1791,
-  1343,
-);
+      "/assets/images/general/bmc-group-team-overlooking-industrial-facility.webp",
+    );
 
 export const markets = [
   {
@@ -32,8 +30,6 @@ export const markets = [
     line: "Civil, substation HV and overhead transmission scopes on solar and battery storage projects.",
     image: imageAsset(
       "/assets/images/services/electrical-instrumentation/bmc-group-ei-wooreen-bess-installation.webp",
-      2856,
-      2142,
     ),
   },
   {
@@ -43,8 +39,6 @@ export const markets = [
     line: "Maintenance, shutdowns and capital works across coal and gas generation, with HV testing and transformer refurbishment.",
     image: imageAsset(
       "/assets/images/projects/bmc-group-project-roma-power-station.webp",
-      4000,
-      2667,
     ),
   },
   {
@@ -54,8 +48,6 @@ export const markets = [
     line: "Fabrication, construction and ongoing mechanical and electrical maintenance at water and desalination plants.",
     image: imageAsset(
       "/assets/images/projects/bmc-group-project-6-vic-desal-plant.webp",
-      1193,
-      734,
     ),
   },
   {
@@ -66,8 +58,6 @@ export const markets = [
     line: "Fabrication, mechanical and electrical scopes for processing and petrochemical facilities.",
     image: imageAsset(
       "/assets/images/services/fabrication/bmc-group-fabrication-egp-pipe-welding.webp",
-      1272,
-      1272,
     ),
   },
   {
@@ -77,8 +67,6 @@ export const markets = [
     line: "Pipeline welding and in-service repairs, gas plant maintenance, shutdowns and expansion works.",
     image: imageAsset(
       "/assets/images/services/structural-mechanical-piping/bmc-group-smp-iona-gas-plant-shutdown.webp",
-      2763,
-      2072,
     ),
   },
   {
@@ -88,8 +76,6 @@ export const markets = [
     line: "Pipeline relocation and diversion, civil earthworks and underground utility works.",
     image: imageAsset(
       "/assets/images/services/structural-mechanical-piping/bmc-group-smp-webster-street-apa-works.webp",
-      6145,
-      4097,
     ),
   },
   {
@@ -100,8 +86,6 @@ export const markets = [
     line: "Mechanical maintenance, shutdowns and workshop fabrication support for paper and packaging plants.",
     image: imageAsset(
       "/assets/images/services/fabrication/bmc-group-fabrication-skid-fabrication-assembly.webp",
-      3024,
-      4032,
     ),
   },
 ] as const;

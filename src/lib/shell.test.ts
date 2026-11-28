@@ -84,8 +84,9 @@ test("the header is solid white and the logo scales 48 to 64 pixels", () => {
   assert.doesNotMatch(header, /bg-background\/\d+/, "the header surface is the background token");
   assert.match(header, /bg-background\b/, "the header opts into the page surface");
 
-  const logo = header.match(/<img[\s\S]*?\/>/g)?.find((tag) => tag.includes("bmc-group-logo"));
-  assert.ok(logo, "the header renders the BMC logo");
+  const logo = header.match(/<Photo[\s\S]*?\/>/g)?.find((tag) => tag.includes("brandLogos.bmcPrimary"));
+  assert.ok(logo, "the header renders the BMC logo from the shared brand marks");
+  assert.match(logo, /transform=\{false\}/, "the logo is served as committed, not transformed");
   assert.match(logo, /\bh-12\b/, "the logo is 48 px on mobile");
   assert.match(logo, /\bsm:h-16\b/, "the logo is 64 px from the small breakpoint up");
 

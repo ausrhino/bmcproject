@@ -4,6 +4,7 @@ import { ActionLink, LinkArrow } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
+import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
 import {
@@ -14,6 +15,7 @@ import {
   yearsDelivering,
 } from "@/data/claims";
 import { guidingPrinciples, site, values } from "@/data/site";
+import { brandLogos } from "@/data/brand";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 
@@ -104,12 +106,9 @@ export default function AboutPage() {
               Australian company.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/assets/brand/partner-logos/monadelphous-logo-horizontal-white.png"
-                alt="Monadelphous"
-                width={1030}
-                height={131}
+              <Photo
+                asset={brandLogos.monadelphous}
+                transform={false}
                 className="h-8 w-auto"
               />
               <ActionLink

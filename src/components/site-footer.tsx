@@ -1,10 +1,13 @@
 import { Linkedin } from "lucide-react";
 import { Container } from "@/components/container";
+import { Photo } from "@/components/photo";
 import { ActionLink } from "@/components/ui/link";
 import { Separator } from "@/components/ui/separator";
 import { bsiMarkAlt } from "@/data/claims";
+import { brandLogos } from "@/data/brand";
 import { capabilityNavigation } from "@/data/capabilities";
 import { contact, emailLink, formatAbn, phoneLink } from "@/data/contact";
+
 import { companyNavigation, site } from "@/data/site";
 
 const estimatingEmail = emailLink(contact.email.estimating);
@@ -26,12 +29,9 @@ export function SiteFooter() {
       <Container className="py-12">
         <div className="grid gap-10 lg:grid-cols-[1.5fr_1.9fr_1fr_1.1fr]">
           <div className="max-w-sm">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/assets/brand/logos/bmc-group-logo-white.png"
-              alt="BMC, a Monadelphous business"
-              width={2582}
-              height={1378}
+            <Photo
+              asset={brandLogos.bmcWhite}
+              transform={false}
               className="h-14 w-auto"
             />
             <p className="mt-4 text-sm text-muted-foreground">
@@ -119,21 +119,16 @@ export function SiteFooter() {
               newTab
               className="shrink-0"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/assets/brand/partner-logos/monadelphous-logo-horizontal-white.png"
-                alt="Monadelphous"
-                width={1030}
-                height={131}
+              <Photo
+                asset={brandLogos.monadelphous}
+                transform={false}
                 className="h-6 w-auto shrink-0"
               />
             </ActionLink>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/assets/brand/partner-logos/bsi-mark-of-trust-white.png"
+            <Photo
+              asset={brandLogos.bsiMark}
+              transform={false}
               alt={bsiMarkAlt}
-              width={2048}
-              height={400}
               className="h-8 w-auto shrink-0"
             />
           </div>

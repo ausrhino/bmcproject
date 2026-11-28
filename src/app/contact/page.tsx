@@ -4,10 +4,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ActionLink } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { PageHero } from "@/components/page-hero";
+import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
 import { bsiMarkAlt, workshopCopy, workshopSpecs, workshops } from "@/data/claims";
 import { contact, emailLink, phoneLink } from "@/data/contact";
+import { brandLogos } from "@/data/brand";
+import { imageAsset } from "@/data/image-assets";
 import { site } from "@/data/site";
+import { IMAGE_SIZES } from "@/lib/images";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 
@@ -62,14 +66,11 @@ export default function ContactPage() {
                 className="group gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10"
               >
                 <div className="relative h-44 overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={w.image.src}
+                  <Photo
+                    asset={w.image}
                     alt=""
-                    width={w.image.width}
-                    height={w.image.height}
+                    sizes={IMAGE_SIZES.card}
                     className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
-                    loading="lazy"
                   />
                 </div>
                 <CardContent className="p-6">
@@ -147,14 +148,13 @@ export default function ContactPage() {
             </ActionLink>
           </div>
           <div className="overflow-hidden rounded-lg border border-border bg-background p-4">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/assets/images/locations/bmc-group-operating-locations-australia.webp"
-              alt="Map of BMC and Monadelphous operating locations across Australia"
-              width={2753}
-              height={1836}
+            <Photo
+              asset={imageAsset(
+                "/assets/images/locations/bmc-group-operating-locations-australia.webp",
+                "Map of BMC and Monadelphous operating locations across Australia",
+              )}
+              sizes={IMAGE_SIZES.half}
               className="w-full object-contain"
-              loading="lazy"
             />
           </div>
         </Container>
@@ -163,12 +163,10 @@ export default function ContactPage() {
       {/* Downloads / compliance strip */}
       <section className="dark bg-background text-foreground py-12">
         <Container className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/assets/brand/partner-logos/bsi-mark-of-trust-white.png"
+          <Photo
+            asset={brandLogos.bsiMark}
+            transform={false}
             alt={bsiMarkAlt}
-            width={2048}
-            height={400}
             className="h-16 w-auto"
           />
           <ActionLink

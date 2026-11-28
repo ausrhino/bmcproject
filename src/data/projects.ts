@@ -20,7 +20,7 @@ export const projects: Project[] = [
     market: "Power",
     description:
       "Mechanical, electrical and instrumentation services including HV and LV under an ongoing agreement, with 10 HV/LV RICs authorised on site, capital projects, shutdowns and rapid mobilisation for unplanned outages.",
-    image: imageAsset("/assets/images/projects/bmc-group-project-loy-yang-a-electrical-services.webp", 3024, 3024),
+    image: imageAsset("/assets/images/projects/bmc-group-project-loy-yang-a-electrical-services.webp", ),
   },
   {
     client: "Alinta Energy",
@@ -30,7 +30,7 @@ export const projects: Project[] = [
     market: "Power",
     description:
       "Experienced LV and HV trades and supervision for ongoing maintenance and outages: HV electrical maintenance and capital works across the power station and mine, HV testing and transformer refurbishments.",
-    image: imageAsset("/assets/images/projects/bmc-group-project-2-loy-yang-b-tech-labour-hire.webp", 752, 430),
+    image: imageAsset("/assets/images/projects/bmc-group-project-2-loy-yang-b-tech-labour-hire.webp", ),
   },
   {
     client: "Jemena",
@@ -40,7 +40,7 @@ export const projects: Project[] = [
     market: "Oil & Gas",
     description:
       "Awarded the project facilities' SMPE&I construction scope across all three locations: construction, fabrication, installation, inspection and testing, enabling reverse gas flow from NSW and the ACT back to Victoria.",
-    image: imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-egp-pipe-welding.webp", 1272, 1272),
+    image: imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-egp-pipe-welding.webp", ),
   },
   {
     client: "Snowy Hydro",
@@ -50,7 +50,7 @@ export const projects: Project[] = [
     market: "Power",
     description:
       "Fabrication, installation and HV electrical scope for the gas yard, plus lighting upgrades, EEHA audit, tank inspections and HV maintenance and testing.",
-    image: imageAsset("/assets/images/projects/bmc-group-project-valley-power-mechanical-electrical.webp", 1229, 923),
+    image: imageAsset("/assets/images/projects/bmc-group-project-valley-power-mechanical-electrical.webp", ),
   },
   {
     client: "EnergyAustralia",
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     market: "Power",
     description:
       "Comprehensive bushing replacement program across Jeeralang A and B Power Stations: cable bolt modification, bushing replacement, electrical testing and oil sampling, executed with precision to maintain transformer integrity.",
-    image: imageAsset("/assets/images/services/high-voltage-plant-services/bmc-group-hv-plant-energyaustralia-bushing-replacement.webp", 322, 430),
+    image: imageAsset("/assets/images/services/high-voltage-plant-services/bmc-group-hv-plant-energyaustralia-bushing-replacement.webp", ),
   },
   {
     client: "Watersure",
@@ -70,7 +70,7 @@ export const projects: Project[] = [
     market: "Water",
     description:
       "Over ten years on site, from initial workshop fabrication through construction and commissioning to ongoing mechanical, fabrication, structural and electrical maintenance at the 150GL/year plant.",
-    image: imageAsset("/assets/images/projects/bmc-group-project-6-vic-desal-plant.webp", 1193, 734),
+    image: imageAsset("/assets/images/projects/bmc-group-project-6-vic-desal-plant.webp", ),
   },
   {
     client: "Lochard Energy",
@@ -80,7 +80,7 @@ export const projects: Project[] = [
     market: "Oil & Gas",
     description:
       "15+ years at the Iona Gas Plant supporting fluctuating resource demands and technical requirements of major shutdowns and expansion projects, alongside ongoing maintenance and stay-in-business works.",
-    image: imageAsset("/assets/images/services/structural-mechanical-piping/bmc-group-smp-iona-gas-plant-shutdown.webp", 2763, 2072),
+    image: imageAsset("/assets/images/services/structural-mechanical-piping/bmc-group-smp-iona-gas-plant-shutdown.webp", ),
   },
   {
     client: "APA Group",
@@ -90,7 +90,7 @@ export const projects: Project[] = [
     market: "Oil & Gas",
     description:
       "Preferred supplier for in-service welding and repair sleeve installations: hot tapping, golden welds, Type B repair sleeves and Tremco PetroSleeve installation, with yearly APA qualifications maintained.",
-    image: imageAsset("/assets/images/projects/bmc-group-project-8-in-service-weld-panel.webp", 600, 471),
+    image: imageAsset("/assets/images/projects/bmc-group-project-8-in-service-weld-panel.webp", ),
   },
   {
     client: "Zenviron",
@@ -102,8 +102,6 @@ export const projects: Project[] = [
       "Civil and earthworks plus electrical and overhead transmission scopes for a landmark four-hour, 350MW utility-scale battery, enough to power ~230,000 homes and strengthen grid stability.",
     image: imageAsset(
       "/assets/images/projects/bmc-group-project-wooreen-bess.webp",
-      2856,
-      2142,
     ),
   },
   {
@@ -114,7 +112,7 @@ export const projects: Project[] = [
     market: "Renewable Energy",
     description:
       "Civil and earthworks for the BESS foundation and screw piles, plus substation HV installation, for an 80MW solar farm DC-coupled with up to 128MWh of battery storage.",
-    image: imageAsset("/assets/images/projects/bmc-group-project-fulham-solar-farm.webp", 862, 485),
+    image: imageAsset("/assets/images/projects/bmc-group-project-fulham-solar-farm.webp", ),
   },
   {
     client: "APA Group",
@@ -124,7 +122,7 @@ export const projects: Project[] = [
     market: "Infrastructure",
     description:
       "Relocation and diversion of APA's DN750 gas transmission pipeline: 300m of below-ground pipeline including stringing, welding, NDT, hydrotesting, hot tap fittings, in-service welding, tie-ins and removal of ~70m of abandoned pipeline.",
-    image: imageAsset("/assets/images/services/structural-mechanical-piping/bmc-group-smp-webster-street-apa-works.webp", 6145, 4097),
+    image: imageAsset("/assets/images/services/structural-mechanical-piping/bmc-group-smp-webster-street-apa-works.webp", ),
   },
   {
     client: "Origin Energy",
@@ -134,7 +132,7 @@ export const projects: Project[] = [
     market: "Power",
     description:
       "Circuit breaker retrofit, HV generator and rotor testing, HV electrical maintenance and protection relay validation testing across generator, transformer and feeder systems.",
-    image: imageAsset("/assets/images/projects/bmc-group-project-roma-power-station.webp", 4000, 2667),
+    image: imageAsset("/assets/images/projects/bmc-group-project-roma-power-station.webp", ),
   },
   {
     client: "Western Program Alliance",
@@ -146,8 +144,6 @@ export const projects: Project[] = [
       "The Sunshine Super Hub Enabling Works included the relocation of the ExxonMobil JUHI DN350 pipeline in Melbourne, incorporating pipeline fabrication and welding, NDT, HDD installation, hot tapping and tie-ins, civil works, hydrostatic testing, cathodic protection and commissioning. The scope included comprehensive construction engineering, QA documentation and coordination with specialist contractors and project stakeholders.",
     image: imageAsset(
       "/assets/images/projects/bmc-group-project-sunshine-superhub-juhi-pipeline.webp",
-      908,
-      637,
     ),
   },
   {
@@ -160,8 +156,6 @@ export const projects: Project[] = [
       "The HUGS Iona Gathering Line Tie-in Works involved the construction and installation of two new DN300 gas gathering pipeline sections and their integration into existing infrastructure at Iona Gas Storage Facility in south-west Victoria. The scope encompassed excavation, pipeline fabrication and installation, welding, NDE, coating, hydrostatic testing and shutdown-critical tie-ins, all undertaken within a complex brownfield operating environment requiring rigorous management of live assets, SIMOPS, safety, quality and pipeline compliance.",
     image: imageAsset(
       "/assets/images/projects/bmc-group-project-heytesbury-iona-gathering-line-tie-in.webp",
-      4032,
-      3024,
     ),
   },
 ];

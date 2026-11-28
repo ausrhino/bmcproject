@@ -11,11 +11,13 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
+import { Photo } from "@/components/photo";
 import { ActionLink } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { SectionHeading } from "@/components/section-heading";
 import type { ImageAsset } from "@/data/image-assets";
 import type { Market } from "@/data/markets";
+import { IMAGE_SIZES } from "@/lib/images";
 import { cn } from "@/lib/utils";
 
 const icons: Record<Market["icon"], LucideIcon> = {
@@ -109,27 +111,21 @@ export function MarketSelector({
             it, so sweeping along the pills cross-fades rather than flashing the
             teal base between sectors. */}
         {outgoing ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Photo
             key={outgoing.src}
-            src={outgoing.src}
+            asset={outgoing}
             alt=""
-            width={outgoing.width}
-            height={outgoing.height}
-            decoding="async"
+            sizes={IMAGE_SIZES.hero}
             className="absolute inset-0 size-full object-cover object-center"
           />
         ) : null}
         {/* The key remounts the photograph so a new preview always restarts the
             fade, even when it replaces one that is still arriving. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Photo
           key={image.src}
-          src={image.src}
+          asset={image}
           alt=""
-          width={image.width}
-          height={image.height}
-          decoding="async"
+          sizes={IMAGE_SIZES.hero}
           className="absolute inset-0 size-full object-cover object-center animate-in fade-in-0 duration-300 ease-in-out motion-reduce:animate-none"
         />
       </div>

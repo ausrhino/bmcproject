@@ -96,6 +96,8 @@ Configuration is read from `.env` and the shell **when the site is built**, on t
 - `NEXT_PUBLIC_SITE_URL` - canonical public site URL used for metadata, sitemap, robots, and structured data. With it set, a build is indexable by default.
 - `NEXT_PUBLIC_ALLOW_INDEXING` - optional. Set to `false` to make a build deliberately non-indexable; any value other than `true` or `false` fails the build.
 - `NEXT_PUBLIC_DOWNLOADS_BASE_URL` - optional. Base URL for public documents served from the R2 downloads bucket. Defaults to `https://downloads.sentdata.pro`, so a build works without it.
+- `NEXT_PUBLIC_IMAGE_BASE_URL` - optional. Host that serves Cloudflare-transformed images. Unset (the default) composes same-origin `/cdn-cgi/image/` URLs, which suits the preview host; release builds point at `https://images.sentdata.pro`. See [Images](#images).
+- `NEXT_PUBLIC_IMAGE_TRANSFORMS` - optional. `off` renders the committed files with no `srcset`. `.env.development` sets it, because `next dev` has no transform endpoint.
 
 If `NEXT_PUBLIC_SITE_URL` is not set, absolute metadata URLs and indexing are suppressed. See [Indexing](#indexing) for the release rules.
 
@@ -135,6 +137,14 @@ npm run serve
 ```
 
 This serves the contents of `out/` locally for a production-style preview.
+
+The export points its images at `/cdn-cgi/image/...`, which only exists on the
+Cloudflare zone, so a locally served export has no photographs. Build it with
+transforms off when you need to look at the real files:
+
+```bash
+NEXT_PUBLIC_IMAGE_TRANSFORMS=off npm run build && npm run serve
+```
 
 ### Validate and push
 
@@ -189,12 +199,13 @@ A plain `git push` targets `origin`, which is Gitea. Pushing never triggers a de
 - `npm run deploy:dev` - build and publish the `dev` branch to `bmc-dev` at `bmc-dev.sentdata.pro`
 - `npm run deploy:preview` - build and publish a preview for the current branch
 - `npm run social-image` - regenerate the 1200x630 social share card from `public/assets/`
+- `npm run images:manifest` - regenerate `src/data/image-manifest.ts` after adding, replacing or re-encoding anything under `public/assets`
 - `npm run hooks:install` - point git at the repo-managed hook directory (also run automatically by `npm install`)
 
 ## Build Notes
 
 - The project is configured with `output: "export"` in `next.config.ts`
-- Image optimization is disabled because the site is exported statically
+- Next's own image optimiser is off (`images.unoptimized`) because a static export has no server to run it. Photos are resized at the Cloudflare edge instead; see [Images](#images)
 - Routes use trailing slashes
 - Pages should rely on assets in `public/` and content in `src/data/`
 - The manifest and metadata routes are generated statically during build
@@ -281,6 +292,26 @@ wrangler prints the deployment URL when it finishes. Preview hosts are noindexed
 ### Documents
 
 Public documents are served from R2, not from the Pages export: the combined capability statement is 26.4 MiB, over Pages' 25 MiB per-file limit. The bucket is `bmc-downloads` and its custom domain is `downloads.sentdata.pro`; the site builds the link from `NEXT_PUBLIC_DOWNLOADS_BASE_URL`. `public/_redirects` 301s the old `/downloads/BMC-Capability-Statement-2026.pdf` path to the R2 object so existing links keep working.
+
+### Images
+
+Photographs are committed once, at up to 1920px on the longest edge. The browser is handed a small ladder and Cloudflare renders, caches and format-negotiates the rendition it picks; the committed file is the last rung. Nothing generates a variant set into `public/`.
+
+The ladder stops at 1280 because of what the edge actually does. Measured on `bmc-dev.sentdata.pro`: transforms up to 1280 come back as AVIF at 24–208 KB, but past 1280 Cloudflare decides the AVIF encode is too slow and silently serves WebP instead, and that WebP runs 460–816 KB — larger than the source it was made from. Above 1280 the honest answer is the source file, so the source is the widest `srcset` entry.
+
+- `src/data/image-manifest.ts` is generated from `public/assets` by `npm run images:manifest` and holds every source's intrinsic size. `imageAsset(path)` reads it, so a photograph cannot be described two ways; `npm test` fails if the manifest drifts from the files or if a referenced image has no entry.
+- `src/components/photo.tsx` is the only place a photo is rendered. It composes `srcset`/`sizes` from the candidates in `src/lib/images.ts`, sets `width`/`height` from the manifest (so nothing shifts while loading), and takes `priority` for the LCP image. A test fails the suite if a raw `<img>` appears anywhere else.
+- `src/lib/images.ts` builds the transform URL: `width`, `fit=scale-down`, `quality=75`, `format=auto` and `onerror=redirect`, the last so a failed transform falls back to the original rather than a broken image.
+
+The transform endpoint lives on a zone, not on a page. Release builds therefore point `NEXT_PUBLIC_IMAGE_BASE_URL` at `https://images.sentdata.pro`, a custom domain on the `bmc` Pages project inside our own zone: the launch page is served from `bmc.monadel.com.au`, whose DNS sits in Monadelphous' Netregistry estate, where `/cdn-cgi/image/` does not exist. The dev preview leaves the variable unset and uses relative URLs, which work on `bmc-dev.sentdata.pro` because that host is in the same zone.
+
+One-time setup on the Sentinel Data Solutions account (`bf9b89...`):
+
+1. Zone `sentdata.pro` > Images > Transformations: on. URL-based transforms are available on every plan; the free allowance is 5,000 unique transformations a month, and 84 photographs across three widths is roughly 250. `format` and `quality` do not count towards uniqueness.
+2. Pages project `bmc` > Custom domains: add `images.sentdata.pro`. The CNAME is in place; verification completes when that project has its first deployment.
+3. `public/_headers` marks that host `noindex`: it serves the same export, and only its `/assets/` are meant to be used.
+
+A photo replaced at the same path can stay stale at the edge for up to the source's `Cache-Control` (one day on `/assets/*`). Purging the original URL purges its transformed copies; `/cdn-cgi/` URLs cannot be purged directly.
 
 ### Indexing
 

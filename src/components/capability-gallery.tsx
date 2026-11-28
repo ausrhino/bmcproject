@@ -10,7 +10,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Photo } from "@/components/photo";
 import type { ImageAsset } from "@/data/image-assets";
+import { IMAGE_SIZES } from "@/lib/images";
 
 export function CapabilityGallery({
   images,
@@ -42,14 +44,11 @@ export function CapabilityGallery({
                   <span className="sr-only">{`Open image: ${caption}`}</span>
                 </button>
               </DialogTrigger>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={image.src}
+              <Photo
+                asset={image}
                 alt={caption}
-                width={image.width}
-                height={image.height}
+                sizes={IMAGE_SIZES.tile}
                 className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
-                loading="lazy"
               />
               <div className="image-caption-scrim pointer-events-none absolute inset-x-0 bottom-0 h-28" />
               <div className="pointer-events-none absolute right-3 top-3 flex items-center gap-2 rounded-full border border-overlay-foreground/25 bg-overlay/85 px-3 py-1.5 text-xs font-medium text-overlay-foreground backdrop-blur-sm">
@@ -64,12 +63,10 @@ export function CapabilityGallery({
             <DialogContent className="max-h-[92vh] overflow-y-auto p-0">
               <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_20rem]">
                 <div className="relative flex min-h-[20rem] items-center justify-center bg-muted p-4 sm:p-6">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={image.src}
+                  <Photo
+                    asset={image}
                     alt={caption}
-                    width={image.width}
-                    height={image.height}
+                    sizes={IMAGE_SIZES.lightbox}
                     className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain"
                   />
                 </div>

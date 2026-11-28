@@ -28,6 +28,13 @@ const DEV_BRANCH = "dev";
 const MAIN_SITE_URL = process.env.BMC_MAIN_SITE_URL ?? "https://bmc-main.sentdata.pro";
 const DEV_SITE_URL = process.env.BMC_DEV_SITE_URL ?? "https://bmc-dev.sentdata.pro";
 
+// Photographs are resized at the Cloudflare edge, which only answers on a
+// hostname in a zone we control. The preview host is in that zone, so its URLs
+// can stay relative; the launch domain is not (Monadelphous' DNS is on
+// Netregistry), so main, production and branch previews point at the image
+// host, a custom domain on the same Pages project.
+const IMAGE_HOST = process.env.BMC_IMAGE_HOST ?? "https://images.sentdata.pro";
+
 // Indexing is baked into the static export at build time, so the build runs
 // here with the mode's env. Cloudflare Pages env vars never reach it.
 //   production: BMC_RELEASE=true, which fails the build if NEXT_PUBLIC_SITE_URL
@@ -40,7 +47,7 @@ const DEV_SITE_URL = process.env.BMC_DEV_SITE_URL ?? "https://bmc-dev.sentdata.p
 const MODES = {
   production: {
     project: MAIN_PROJECT,
-    buildEnv: { BMC_RELEASE: "true" },
+    buildEnv: { BMC_RELEASE: "true", NEXT_PUBLIC_IMAGE_BASE_URL: IMAGE_HOST },
     branch: () => PRODUCTION_BRANCH,
     done: () => `Production deploy complete for project "${MAIN_PROJECT}".`,
   },
@@ -50,6 +57,7 @@ const MODES = {
       BMC_RELEASE: "",
       NEXT_PUBLIC_SITE_URL: MAIN_SITE_URL,
       NEXT_PUBLIC_ALLOW_INDEXING: "false",
+      NEXT_PUBLIC_IMAGE_BASE_URL: IMAGE_HOST,
     },
     branch: () => PRODUCTION_BRANCH,
     done: () =>
@@ -57,6 +65,8 @@ const MODES = {
   },
   dev: {
     project: DEV_PROJECT,
+    // No image base: bmc-dev.sentdata.pro is in the same zone as the image
+    // host, so relative /cdn-cgi/image/ URLs work there.
     buildEnv: {
       BMC_RELEASE: "",
       NEXT_PUBLIC_SITE_URL: DEV_SITE_URL,
@@ -68,7 +78,11 @@ const MODES = {
   },
   preview: {
     project: MAIN_PROJECT,
-    buildEnv: { BMC_RELEASE: "", NEXT_PUBLIC_ALLOW_INDEXING: "false" },
+    buildEnv: {
+      BMC_RELEASE: "",
+      NEXT_PUBLIC_ALLOW_INDEXING: "false",
+      NEXT_PUBLIC_IMAGE_BASE_URL: IMAGE_HOST,
+    },
     branch: () => process.argv[3] ?? git(["branch", "--show-current"]),
     done: (branch) =>
       `Preview deploy complete for branch "${branch}". The URL is printed above; previews are noindexed by public/_headers.`,
@@ -180,6 +194,30 @@ if (process.env.CLOUDFLARE_ACCOUNT_ID && RETIRED_ACCOUNT_IDS.includes(process.en
 
 const branch = config.branch();
 if (!branch) fail("Could not determine a branch. Pass one explicitly: node scripts/deploy.mjs preview <branch>.");
+
+// A release whose image host is not transforming would ship a page of missing
+// photographs, and both prerequisites — the zone toggle and the custom domain —
+// are dashboard steps that nothing in this repo can see. Probe before building.
+if (mode === "production") {
+  const probe = `${IMAGE_HOST}/cdn-cgi/image/width=480,format=auto/assets/brand/logos/bmc-group-logo-primary.png`;
+  let response;
+  try {
+    response = await fetch(probe);
+  } catch (error) {
+    fail(
+      `The image host ${IMAGE_HOST} could not be reached, so a release would ship broken images.\n` +
+        `Check the custom domain and TLS: ${error.message}`,
+    );
+  }
+  const type = response.headers.get("content-type") ?? "";
+  if (!response.ok || !type.startsWith("image/")) {
+    fail(
+      `The image host answered ${response.status} (${type || "no content type"}) for a transform URL.\n` +
+        `Enable Images > Transformations on the sentdata.pro zone and confirm ${IMAGE_HOST} is a custom domain on project "${MAIN_PROJECT}".\n` +
+        `See README "Images".`,
+    );
+  }
+}
 
 process.stdout.write(`\nBuilding the static export for ${mode}.\n\n`);
 runBin("next", ["build"], "next build", { ...process.env, ...config.buildEnv });

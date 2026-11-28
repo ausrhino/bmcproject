@@ -1,6 +1,8 @@
+import { Photo } from "@/components/photo";
 import { Card, CardContent } from "@/components/ui/card";
 import { ActionLink, LinkArrow, linkVariants } from "@/components/ui/link";
 import { capabilityHref, type Capability } from "@/data/capabilities";
+import { IMAGE_SIZES } from "@/lib/images";
 import { cn } from "@/lib/utils";
 
 /**
@@ -13,14 +15,11 @@ export function CapabilityCard({ capability }: { capability: Capability }) {
     <ActionLink href={capabilityHref(capability.slug)} variant="card">
       <Card className="flex h-full min-h-[360px] flex-col gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10">
         <div className="relative h-48 shrink-0 overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={capability.heroImage.src}
+          <Photo
+            asset={capability.heroImage}
             alt=""
-            width={capability.heroImage.width}
-            height={capability.heroImage.height}
+            sizes={IMAGE_SIZES.card}
             className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
-            loading="lazy"
           />
           <div
             aria-hidden
