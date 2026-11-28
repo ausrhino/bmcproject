@@ -132,3 +132,23 @@ test("the mobile navigation sheet supplies the description its dialog expects", 
     "the navigation sheet renders a description instead of suppressing the warning",
   );
 });
+
+test("project photographs are named by their card heading, not a duplicate alt", () => {
+  const gallery = read("src/components/project-gallery.tsx");
+
+  assert.doesNotMatch(
+    gallery,
+    /project\.image\.alt \?\? label/,
+    "the fallback no longer repeats the client and title already in the heading",
+  );
+  assert.equal(
+    [...gallery.matchAll(/alt=\{project\.image\.alt \?\? ""\}/g)].length,
+    2,
+    "the card and the lightbox both treat a missing alt as decorative",
+  );
+  assert.match(
+    gallery,
+    /aria-label=\{`Open image for \$\{label\}`\}/,
+    "the zoom control keeps the accessible name the image no longer carries",
+  );
+});

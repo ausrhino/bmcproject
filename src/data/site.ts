@@ -6,9 +6,9 @@ import {
   FaPeopleGroup,
   FaThumbsUp,
 } from "react-icons/fa6";
-import { imageAsset } from "@/data/image-assets";
-import { workshopCopy } from "@/data/claims";
-import { resolveCapabilityStatementUrl } from "@/lib/downloads";
+import { imageAsset } from "./image-assets.ts";
+import { workshopCopy } from "./claims.ts";
+import { resolveCapabilityStatementUrl } from "../lib/downloads.ts";
 
 /**
  * Central site content. Items marked [REVIEW] are placeholders or claims

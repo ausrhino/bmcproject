@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { FolderKanban, HardHat, Phone } from "lucide-react";
 import { Container } from "@/components/container";
 import { Photo } from "@/components/photo";
@@ -8,6 +9,21 @@ import { companyNavigation, site } from "@/data/site";
 import { IMAGE_SIZES } from "@/lib/images";
 import { mainContentId } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+
+/**
+ * The not-found route inherits the layout's title template but nothing above
+ * it should own its title, description or address claim. The static export
+ * serves `/404/` at 200, so it must not borrow the home page's identity.
+ *
+ * Next writes the not-found page's single `<meta name="robots" content=
+ * "noindex">` itself; declaring `robots` here as well would emit a second,
+ * contradictory-looking tag (as it did before this fix).
+ */
+export const metadata: Metadata = {
+  title: "Page not found",
+  description:
+    "This page is not on BMC's site. Use the recovery links to reach our capabilities, recent projects or contact details.",
+};
 
 const recoveryLinks = [
   {

@@ -56,19 +56,26 @@ export type ImageOptions = {
   transforms?: boolean;
 };
 
+export function resolveImageBaseUrl(rawBaseUrl?: string): string {
+  const configured = rawBaseUrl?.trim();
+  return (configured || DEFAULT_IMAGE_BASE_URL).replace(/\/+$/, "");
+}
+
+/**
+ * The configured image host, resolved once at build time. The image helpers
+ * read it through `imageOptions`; the root layout reuses it for the preconnect
+ * hint instead of resolving the same environment variable a second time.
+ */
+export const imageBaseUrl = resolveImageBaseUrl(process.env.NEXT_PUBLIC_IMAGE_BASE_URL);
+
 /**
  * The build-time configuration every render point shares. Next inlines
  * `NEXT_PUBLIC_*` into the static export, so these are constants at runtime.
  */
 export const imageOptions: ImageOptions = {
-  baseUrl: process.env.NEXT_PUBLIC_IMAGE_BASE_URL,
+  baseUrl: imageBaseUrl,
   transforms: process.env.NEXT_PUBLIC_IMAGE_TRANSFORMS !== "off",
 };
-
-export function resolveImageBaseUrl(rawBaseUrl?: string): string {
-  const configured = rawBaseUrl?.trim();
-  return (configured || DEFAULT_IMAGE_BASE_URL).replace(/\/+$/, "");
-}
 
 export function imageTransformsEnabled(rawFlag?: string): boolean {
   return rawFlag !== "off";
@@ -163,8 +170,11 @@ export function widestCandidate(src: string, options: ImageOptions = {}): ImageC
  * than a per-call-site string.
  */
 export const IMAGE_SIZES = {
-  /** Full-bleed hero. */
-  hero: "100vw",
+  /** Full-bleed hero. The ladder stops at 1280, so above that breakpoint the
+   * hint asks for the top rung instead of the viewport: the browser then picks
+   * the 1280 AVIF rather than the ~1800 px source (296 KB vs 129 KB at 1350 px),
+   * trading a small upscale for the larger download. */
+  hero: "(min-width: 1280px) 1280px, 100vw",
   /** Half of a two-column band, full width on phones. */
   half: "(min-width: 1024px) 50vw, 100vw",
   /** One of three across a wide band. */

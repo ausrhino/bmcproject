@@ -123,6 +123,25 @@ test("every sizes preset describes a width, not a height", () => {
   }
 });
 
+test("a full-bleed hero never asks for more than the top ladder rung", () => {
+  /**
+   * Above the top rung the browser can only pick the committed source, which is
+   * 2-3x the 1280 rendition (R3 measured 296,641 B vs 129,312 B at 1350 px). The
+   * cap is the rung, so the widest viewport still settles on a transformed AVIF.
+   */
+  const cap = [...IMAGE_SIZES.hero.matchAll(/\(min-width:\s*(\d+)px\)\s*(\d+)px/g)];
+  assert.equal(cap.length, 1, "the hero declares exactly one minimum-width cap");
+
+  const [, breakpoint, rung] = cap[0];
+  assert.equal(
+    Number(breakpoint),
+    IMAGE_LADDER[IMAGE_LADDER.length - 1],
+    "the cap starts at the top rung's breakpoint",
+  );
+  assert.equal(Number(rung), IMAGE_LADDER[IMAGE_LADDER.length - 1], "the cap is the top rung");
+  assert.match(IMAGE_SIZES.hero, /,\s*100vw$/, "narrower viewports still render full-bleed");
+});
+
 test("the checked-in manifest matches the files on disk", async () => {
   const generated = await buildImageManifest();
   assert.deepEqual(

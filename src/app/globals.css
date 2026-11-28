@@ -250,6 +250,15 @@
     animation-fill-mode: both;
   }
 
+  /* The first frame is the LCP image, so it is painted from the first frame
+     rather than faded in: the rotation pausing on black for 2.1s kept the
+     preloaded hero out of the largest-paint record entirely. It still hands
+     over to the second frame on the same schedule. */
+  .hero-rotating-image:first-child {
+    opacity: 1;
+    animation-name: hero-image-rotation-first;
+  }
+
   @keyframes hero-image-rotation {
     0%,
     3%,
@@ -263,6 +272,17 @@
     }
   }
 
+  @keyframes hero-image-rotation-first {
+    0%,
+    17% {
+      opacity: 1;
+    }
+    20%,
+    100% {
+      opacity: 0;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hero-rotating-image {
       animation: none;
@@ -270,6 +290,7 @@
     }
 
     .hero-rotating-image:first-child {
+      animation: none;
       opacity: 1;
     }
 

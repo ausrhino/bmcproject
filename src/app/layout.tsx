@@ -2,15 +2,14 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { contact } from "@/data/contact";
 import { site } from "@/data/site";
-import { openGraphSocialImage, twitterSocialImage } from "@/lib/social-image";
+import { imageBaseUrl } from "@/lib/images";
 import {
-  absoluteSiteUrl,
   allowIndexing,
   mainContentId,
   siteUrl,
 } from "@/lib/site-config";
+import { buildSiteSchemas } from "@/lib/structured-data";
 // @ts-ignore: Global CSS import is handled by Next.js
 import "./globals.css";
 
@@ -19,6 +18,11 @@ const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
 });
 
+/**
+ * Shell metadata only. Each page owns its title, description, canonical and
+ * social card through `buildPageMetadata`; a sitewide `openGraph` or `twitter`
+ * here would give the not-found route the home page's identity and URL.
+ */
 export const metadata: Metadata = {
   title: {
     default: "BMC Maintenance & Construction Services | A Monadelphous business",
@@ -26,31 +30,13 @@ export const metadata: Metadata = {
   },
   description: site.description,
   metadataBase: allowIndexing ? siteUrl ?? undefined : undefined,
-  alternates: allowIndexing ? { canonical: "/" } : undefined,
   appleWebApp: {
     title: site.name,
     capable: true,
     statusBarStyle: "default",
   },
-  openGraph: {
-    type: "website",
-    title: site.fullName,
-    description: site.description,
-    siteName: site.name,
-    url: allowIndexing ? absoluteSiteUrl("/") ?? undefined : undefined,
-    images: openGraphSocialImage(),
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: site.fullName,
-    description: site.description,
-    images: twitterSocialImage(),
-  },
   robots: allowIndexing
-    ? {
-        index: true,
-        follow: true,
-      }
+    ? undefined
     : {
         index: false,
         follow: false,
@@ -72,46 +58,29 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const organizationSchema = allowIndexing && siteUrl
-    ? {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        name: site.name,
-        legalName: contact.legalEntity,
-        description: site.description,
-        url: siteUrl.toString(),
-        logo: absoluteSiteUrl("/icon.png"),
-        sameAs: [contact.linkedin],
-      }
-    : null;
-
-  const websiteSchema = allowIndexing && siteUrl
-    ? {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        name: site.name,
-        description: site.description,
-        url: siteUrl.toString(),
-      }
-    : null;
+  const siteSchemas = buildSiteSchemas({ allowIndexing, siteUrl, site });
 
   return (
     <html lang="en">
+      <head>
+        {/* Release builds serve every photograph from the image host, a second
+            origin, so the LCP preload would otherwise wait on DNS and TLS
+            there. The hint is emitted only when a host is configured; the
+            preview build is same-origin and has nothing to connect to. */}
+        {imageBaseUrl ? (
+          <link rel="preconnect" href={imageBaseUrl} crossOrigin="anonymous" />
+        ) : null}
+      </head>
       <body
         className={`${instrumentSans.variable} font-sans antialiased`}
       >
-        {organizationSchema ? (
+        {siteSchemas.map((schema) => (
           <script
+            key={String(schema["@type"])}
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
           />
-        ) : null}
-        {websiteSchema ? (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-          />
-        ) : null}
+        ))}
         <a
           href={`#${mainContentId}`}
           className="sr-only transition-all duration-300 ease-in-out focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:rounded-md focus-visible:bg-background focus-visible:px-4 focus-visible:py-3 focus-visible:text-sm focus-visible:font-semibold focus-visible:text-foreground focus-visible:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

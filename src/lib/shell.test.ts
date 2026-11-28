@@ -218,6 +218,36 @@ test("the count-up animation is gone and figures are static", () => {
   );
 });
 
+test("the release build preconnects to the image host, and only when it is set", () => {
+  const layout = read("app/layout.tsx");
+
+  assert.match(
+    layout,
+    /import \{ imageBaseUrl \} from "@\/lib\/images"/,
+    "the layout reuses the host resolved with the image configuration",
+  );
+  assert.doesNotMatch(
+    layout,
+    /resolveImageBaseUrl|NEXT_PUBLIC_IMAGE_BASE_URL/,
+    "the layout does not derive the configured host a second time",
+  );
+
+  const hint = layout.match(/<link\b[^>]*rel="preconnect"[^>]*\/>/);
+  assert.ok(hint, "the layout emits a preconnect hint");
+  assert.match(hint[0], /href=\{imageBaseUrl\}/, "the hint points at the image host");
+  assert.match(
+    hint[0],
+    /crossOrigin="anonymous"/,
+    "the hint matches a cross-origin image fetch",
+  );
+
+  assert.match(
+    layout,
+    /imageBaseUrl \? \([\s\S]{0,200}?rel="preconnect"/,
+    "an unset host emits no hint, so the preview build stays same-origin",
+  );
+});
+
 test("the 404 carries the skip-link target", () => {
   const source = read("app/not-found.tsx");
   assert.match(source, /mainContentId/, "the 404 imports the shared target id");
@@ -225,6 +255,50 @@ test("the 404 carries the skip-link target", () => {
     source,
     /<main id=\{mainContentId\} tabIndex=\{-1\}>/,
     "the 404 main is the skip target and can receive focus",
+  );
+});
+
+test("the 404 has its own metadata and never claims a canonical", () => {
+  const layout = read("app/layout.tsx");
+  assert.doesNotMatch(
+    layout,
+    /alternates\s*:/,
+    "the layout no longer imposes a sitewide canonical on every route",
+  );
+  assert.doesNotMatch(
+    layout,
+    /\bindex:\s*true/,
+    "the layout no longer writes a second robots meta on an indexable build",
+  );
+  assert.doesNotMatch(
+    layout,
+    /openGraph\s*:|twitter\s*:/,
+    "the layout leaves social metadata to each page, so the 404 inherits none",
+  );
+  assert.doesNotMatch(
+    layout,
+    /absoluteSiteUrl/,
+    "the layout injects no sitewide social URL for the not-found route to inherit",
+  );
+
+  const notFound = read("app/not-found.tsx");
+  assert.match(notFound, /title:\s*"Page not found"/, "the 404 names itself");
+  assert.match(notFound, /description:\s*"[^"]+"/, "the 404 has its own description");
+  assert.doesNotMatch(
+    notFound,
+    /robots\s*:/,
+    "Next emits the not-found noindex itself; a second declaration duplicates it",
+  );
+  assert.doesNotMatch(
+    notFound,
+    /alternates|canonical/,
+    "the not-found route has no canonical to inherit or claim",
+  );
+
+  assert.match(
+    read("app/page.tsx"),
+    /buildPageMetadata\(\{[\s\S]*?path:\s*"\/"/,
+    "the home page still declares its own canonical through buildPageMetadata",
   );
 });
 

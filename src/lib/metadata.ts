@@ -1,13 +1,23 @@
 import type { Metadata } from "next";
-import { site } from "@/data/site";
-import { openGraphSocialImage, twitterSocialImage } from "@/lib/social-image";
-import { absoluteSiteUrl, allowIndexing, siteUrl } from "@/lib/site-config";
+import { site } from "../data/site.ts";
+import { openGraphSocialImage, twitterSocialImage } from "./social-image.ts";
+import { absoluteSiteUrl, allowIndexing, siteUrl } from "./site-config.ts";
 
 type PageMetadataInput = {
   description: string;
   path: string;
   title?: string;
 };
+
+/**
+ * The canonical a page advertises: its own path when the build has a public
+ * origin to resolve it against, and nothing otherwise. Kept pure and free of
+ * `@/` aliases so `node --test` can import this module and assert the decision
+ * directly; the old guard only grepped the page for a `path:` declaration.
+ */
+export function canonicalPath(path: string, indexableWithSiteUrl: boolean): string | null {
+  return indexableWithSiteUrl ? path : null;
+}
 
 export function buildPageMetadata({
   description,
@@ -16,7 +26,7 @@ export function buildPageMetadata({
 }: PageMetadataInput): Metadata {
   const pageTitle = title ? `${title} | ${site.name}` : site.fullName;
   const canUsePublicOrigin = allowIndexing && siteUrl !== null;
-  const canonicalUrl = canUsePublicOrigin ? path : undefined;
+  const canonicalUrl = canonicalPath(path, canUsePublicOrigin) ?? undefined;
   const openGraphUrl = canUsePublicOrigin ? absoluteSiteUrl(path) ?? undefined : undefined;
 
   return {

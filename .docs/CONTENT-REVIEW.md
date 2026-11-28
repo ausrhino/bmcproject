@@ -69,7 +69,9 @@ confirming only once:
 - Careers URL: supplied by the client and wired in #22. All application calls
   to action on /careers/ point at Monadelphous Careers
   (`careersUrl` in `src/data/contact.ts`).
-- Site URL in `.env.example` (assumed bmcgroup.com.au)
+- Site URL in `.env.example`: `https://bmc.monadel.com.au`, the launch host the
+  deploy script now bakes into every release build. The host itself is still
+  pending confirmation on #123 - this records the baked value, not an approval.
 
 ## Acknowledgement of Country
 

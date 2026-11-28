@@ -278,7 +278,7 @@ npm run deploy:main    # main build, noindex, the bmc project (no domain yet)
 npm run deploy         # release build (indexable) for the launch switchover
 ```
 
-`deploy:main` and `deploy:dev` set their own canonical URL and force `NEXT_PUBLIC_ALLOW_INDEXING=false`, so neither can be indexed by accident. `npm run deploy` keeps the release guard: it refuses a noindex build and refuses anything but a clean `main` level with `origin/main`.
+`deploy:main` and `deploy:dev` set their own canonical URL and force `NEXT_PUBLIC_ALLOW_INDEXING=false`, so neither can be indexed by accident. `npm run deploy` keeps the release guard: it refuses a noindex build and refuses anything but a clean `main` level with `origin/main`. The production and `main` modes take the launch domain from `scripts/site-hosts.mjs` (`BMC_LAUNCH_SITE_URL` overrides it), not from whatever `NEXT_PUBLIC_SITE_URL` the shell happens to carry.
 
 ### Preview
 

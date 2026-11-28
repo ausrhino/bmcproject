@@ -74,18 +74,23 @@ test("the card alt text names BMC and describes what is shown", () => {
   assert.doesNotMatch(socialImage.alt, new RegExp(retiredBrand));
 });
 
-test("both metadata surfaces point at the one share card", () => {
-  for (const file of ["app/layout.tsx", "lib/metadata.ts"]) {
-    const source = readFileSync(join(srcDir, file), "utf8");
-    assert.match(
-      source,
-      /openGraphSocialImage\(\)/,
-      `${file} declares the Open Graph card through the shared helper`,
-    );
-    assert.match(
-      source,
-      /twitterSocialImage\(\)/,
-      `${file} declares the Twitter card through the shared helper`,
-    );
-  }
+test("the page metadata is the one surface that points at the share card", () => {
+  const metadata = readFileSync(join(srcDir, "lib/metadata.ts"), "utf8");
+  assert.match(
+    metadata,
+    /openGraphSocialImage\(\)/,
+    "the page metadata declares the Open Graph card through the shared helper",
+  );
+  assert.match(
+    metadata,
+    /twitterSocialImage\(\)/,
+    "the page metadata declares the Twitter card through the shared helper",
+  );
+
+  const layout = readFileSync(join(srcDir, "app/layout.tsx"), "utf8");
+  assert.doesNotMatch(
+    layout,
+    /openGraphSocialImage|twitterSocialImage/,
+    "the layout declares no card of its own, so the 404 cannot inherit one",
+  );
 });

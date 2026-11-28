@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveLaunchSiteUrl } from "./site-hosts.mjs";
 
 /**
  * Build the static export for a mode, then publish `out/` to the matching
@@ -25,7 +26,10 @@ const MAIN_PROJECT = process.env.CLOUDFLARE_PAGES_PROJECT ?? "bmc";
 const DEV_PROJECT = process.env.CLOUDFLARE_PAGES_DEV_PROJECT ?? "bmc-dev";
 const PRODUCTION_BRANCH = process.env.CLOUDFLARE_PAGES_PRODUCTION_BRANCH ?? "main";
 const DEV_BRANCH = "dev";
-const MAIN_SITE_URL = process.env.BMC_MAIN_SITE_URL ?? "https://bmc-main.sentdata.pro";
+// The launch domain, named once in scripts/site-hosts.mjs. Every mode below
+// that bakes a public site URL sets it explicitly, so a stray value in the
+// operator's or CI's environment cannot become the canonical host.
+const LAUNCH_SITE_URL = resolveLaunchSiteUrl();
 const DEV_SITE_URL = process.env.BMC_DEV_SITE_URL ?? "https://bmc-dev.sentdata.pro";
 
 // Photographs are resized at the Cloudflare edge, which only answers on a
@@ -47,7 +51,11 @@ const IMAGE_HOST = process.env.BMC_IMAGE_HOST ?? "https://images.sentdata.pro";
 const MODES = {
   production: {
     project: MAIN_PROJECT,
-    buildEnv: { BMC_RELEASE: "true", NEXT_PUBLIC_IMAGE_BASE_URL: IMAGE_HOST },
+    buildEnv: {
+      BMC_RELEASE: "true",
+      NEXT_PUBLIC_SITE_URL: LAUNCH_SITE_URL,
+      NEXT_PUBLIC_IMAGE_BASE_URL: IMAGE_HOST,
+    },
     branch: () => PRODUCTION_BRANCH,
     done: () => `Production deploy complete for project "${MAIN_PROJECT}".`,
   },
@@ -55,7 +63,7 @@ const MODES = {
     project: MAIN_PROJECT,
     buildEnv: {
       BMC_RELEASE: "",
-      NEXT_PUBLIC_SITE_URL: MAIN_SITE_URL,
+      NEXT_PUBLIC_SITE_URL: LAUNCH_SITE_URL,
       NEXT_PUBLIC_ALLOW_INDEXING: "false",
       NEXT_PUBLIC_IMAGE_BASE_URL: IMAGE_HOST,
     },

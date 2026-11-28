@@ -47,7 +47,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                   </DialogTrigger>
                   <Photo
                     asset={project.image}
-                    alt={project.image.alt ?? label}
+                    alt={project.image.alt ?? ""}
                     sizes={IMAGE_SIZES.tile}
                     className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
                   />
@@ -87,7 +87,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                   <div className="relative flex min-h-[20rem] items-center justify-center bg-muted p-4 sm:p-6">
                     <Photo
                       asset={project.image}
-                      alt={project.image.alt ?? label}
+                      alt={project.image.alt ?? ""}
                       sizes={IMAGE_SIZES.lightbox}
                       className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain"
                     />

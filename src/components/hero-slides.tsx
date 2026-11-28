@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Photo } from "@/components/photo";
-import { imageAsset } from "@/data/image-assets";
+import { imageAsset, type ImageAsset } from "@/data/image-assets";
 import { IMAGE_SIZES } from "@/lib/images";
 
 /**
@@ -10,11 +10,22 @@ import { IMAGE_SIZES } from "@/lib/images";
  * shipped in the HTML: it is the LCP image, so it loads eagerly at high
  * priority with a preload hint and the ladder the browser should choose from.
  *
- * The other six mount after the page has finished loading. They are decorative
- * and each is visible for under two seconds in the rotation, so making a phone
- * download all seven before the headline settles — which is what the CSS
- * background slideshow did, 3.0 MB of it — is pure waste. Under reduced motion
- * the stylesheet only shows the first frame, so the rest are never requested.
+ * The rest arrive one rotation step at a time. Mounting all six after `load`
+ * looked deferred but was not: the frames sit in the viewport, so the browser
+ * fetched the whole 312 KB set at high priority before the first handover. Each
+ * following frame now mounts while the frame before it is on screen, which
+ * gives it a full interval on the wire and keeps one extra photograph in
+ * flight instead of six.
+ *
+ * A frame mounted late still has to join the rotation where it already is, so
+ * its delay is the time from the start of the cycle to its own slot, not a
+ * delay counted from its mount. Otherwise every frame would drift a step
+ * further behind the one before it. The start of the cycle is read from the
+ * first frame's running CSS animation, so a slow hydration does not push every
+ * later frame back by the same amount.
+ *
+ * Under reduced motion the stylesheet only shows the first frame, so the rest
+ * are never requested.
  */
 const slides = [
   imageAsset("/assets/images/general/bmc-group-team-overlooking-industrial-facility.webp"),
@@ -28,26 +39,69 @@ const slides = [
 
 /** Seconds each frame holds, matching the 70s rotation in globals.css. */
 const FRAME_INTERVAL_SECONDS = 10;
+const FRAME_INTERVAL_MS = FRAME_INTERVAL_SECONDS * 1000;
+
+type MountedSlide = { asset: ImageAsset; delaySeconds: number };
 
 export function HeroSlides() {
-  const [rotating, setRotating] = useState(false);
+  const [mounted, setMounted] = useState<MountedSlide[]>([
+    { asset: slides[0], delaySeconds: 0 },
+  ]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const reveal = () => setRotating(true);
+    const hydrationStart = performance.now();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let next = 1;
+
+    /**
+     * How far into the rotation the first frame's CSS animation already is.
+     * The stylesheet starts it at paint, so counting from hydration would land
+     * every later frame a hydration-delay late. `currentTime` is milliseconds
+     * into the animation; fall back to the hydration clock only when it has not
+     * resolved yet.
+     */
+    const rotationSeconds = () => {
+      const currentTime = document
+        .querySelector(".hero-rotating-image")
+        ?.getAnimations()[0]?.currentTime;
+      return typeof currentTime === "number"
+        ? currentTime / 1000
+        : (performance.now() - hydrationStart) / 1000;
+    };
+
+    const step = () => {
+      const index = next;
+      if (index >= slides.length) return;
+      next += 1;
+
+      const delaySeconds = index * FRAME_INTERVAL_SECONDS - rotationSeconds();
+      const asset = slides[index];
+
+      setMounted((frames) =>
+        frames.some((frame) => frame.asset.src === asset.src)
+          ? frames
+          : [...frames, { asset, delaySeconds }],
+      );
+
+      if (next < slides.length) timer = setTimeout(step, FRAME_INTERVAL_MS);
+    };
+
     if (document.readyState === "complete") {
-      reveal();
-      return;
+      step();
+      return () => clearTimeout(timer);
     }
 
+    const reveal = () => step();
     window.addEventListener("load", reveal, { once: true });
-    return () => window.removeEventListener("load", reveal);
+    return () => {
+      window.removeEventListener("load", reveal);
+      clearTimeout(timer);
+    };
   }, []);
 
-  const visible = rotating ? slides : slides.slice(0, 1);
-
-  return visible.map((asset, index) => (
+  return mounted.map(({ asset, delaySeconds }, index) => (
     <Photo
       key={asset.src}
       asset={asset}
@@ -55,7 +109,7 @@ export function HeroSlides() {
       sizes={IMAGE_SIZES.hero}
       priority={index === 0}
       className="hero-rotating-image absolute inset-0 size-full object-cover object-center"
-      style={{ animationDelay: `${index * FRAME_INTERVAL_SECONDS}s` }}
+      style={{ animationDelay: `${delaySeconds}s` }}
     />
   ));
 }

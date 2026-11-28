@@ -1,25 +1,18 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { MetadataRoute } from "next";
-import { capabilityHref, publishedCapabilities } from "@/data/capabilities";
-import { collectRoutes, expandDynamicRoutes, type RouteExpanders } from "@/lib/routes";
+import { collectSitemapRoutes } from "@/lib/sitemap-routes";
 import { absoluteSiteUrl, allowIndexing } from "@/lib/site-config";
 
 export const dynamic = "force-static";
 
-// Concrete URLs for each dynamic page, from the same data that drives its
-// generateStaticParams. A dynamic page missing here fails the build.
-const expanders: RouteExpanders = {
-  "/capabilities/[slug]/": () =>
-    publishedCapabilities.map((capability) => capabilityHref(capability.slug)),
-};
-
-// Every page under src/app reaches the sitemap without a hand-kept list.
+// Every page under src/app reaches the sitemap without a hand-kept list; the
+// route collection lives in src/lib/sitemap-routes.ts so a test can compare it
+// with the router's own output.
 function sitemapRoutes() {
   const appDir = join(process.cwd(), "src", "app");
   const pageFiles = readdirSync(appDir, { recursive: true, encoding: "utf8" });
-  const { staticRoutes, dynamicRoutes } = collectRoutes(pageFiles);
-  return [...staticRoutes, ...expandDynamicRoutes(dynamicRoutes, expanders)];
+  return collectSitemapRoutes(pageFiles);
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
