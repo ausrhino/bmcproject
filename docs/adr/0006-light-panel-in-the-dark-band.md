@@ -23,7 +23,7 @@ The obstacle is the token model. Inside `.dark` every surface inverts: `--backgr
 
 - The card renders only when a sector is pinned. With nothing pinned the summary stays as plain copy on the photograph, inside the same reserved height (`lg:min-h-[11rem]`), so pressing a pill swaps words without moving the section.
 - 12px corner via `rounded-[0.75rem]`. The theme derives its radius scale from `--radius: 0.3rem`, so `rounded-xl` lands at about 8.8px, which is too close to the 4px pills to read as a different object.
-- Heading at 700, line and links at 500. Until now 700 existed only on the capability outcome stamp and running copy was 400; the card is the first place those weights carry ordinary text, which the light surface can hold because the copy no longer competes with a photograph.
+- Heading at 700, line and links at 500. Until now 700 existed only on the capability outcome panel and running copy was 400; the card is the first place those weights carry ordinary text, which the light surface can hold because the copy no longer competes with a photograph.
 - The recent-work links move from `#77A02E` to `#5c7c24`.
 
 ## Contrast

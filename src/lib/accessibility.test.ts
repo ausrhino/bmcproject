@@ -149,6 +149,16 @@ test("the capability card mark is decorative, because the whole card is the link
   );
 });
 
+test("the outcome panel mark is decorative and clears the 40px floor", () => {
+  const page = read("src/app/capabilities/[slug]/page.tsx");
+  const mark = page.match(/<Photo\s+asset=\{brandMark\}[\s\S]*?\/>/)?.[0];
+
+  assert.ok(mark, "the outcome panel renders the shared four-blade mark");
+  assert.match(mark, /alt=""/, "the heading already names the panel, so the mark stays unread");
+  assert.match(mark, /transform=\{false\}/, "the mark is served as committed");
+  assert.match(mark, /\bh-10\b/, "the mark is 40px tall, ADR 0002's floor");
+});
+
 test("the project photographs carry the mark decoratively, at the 40px floor", () => {
   const gallery = read("src/components/project-gallery.tsx");
   const marks = gallery.match(/<Photo\s+asset=\{brandMark\}[\s\S]*?\/>/g) ?? [];

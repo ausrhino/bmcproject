@@ -245,6 +245,23 @@ test("the pressed market pill keeps moss of its own", () => {
   }
 });
 
+test("the capability outcome panel is green with white copy", () => {
+  // The client asked for the statement green as the panel fill and white copy
+  // (#145, #161). White on the green is the 3.06:1 exception ADR 0005 records
+  // for labels and ADR 0007 extends to this panel, so pinning both sides keeps
+  // someone "restoring" the ink label from silently changing the number.
+  const fill = token(light, "outcome");
+  assert.equal(fill, greenHover, "the panel fills with the statement green");
+  assert.equal(token(light, "outcome-foreground"), "#ffffff");
+
+  const copy = contrast(token(light, "outcome-foreground"), fill);
+  assert.equal(Number(copy.toFixed(2)), greenHoverRatio, "the panel copy sits at the recorded exception");
+  assert.ok(
+    contrast(greenHoverLabel, fill) < 4.5,
+    "the panel copy is a recorded exception, not body AA",
+  );
+});
+
 test("the markets panel is a light island inside the dark band", () => {
   const panel = token(light, "panel");
   assert.equal(panel, "#f7f9f8", "the card is the page's own off-white");
@@ -424,13 +441,7 @@ test("one sans-serif family replaces the display and mono voices", () => {
 
 test("mono labels and routine uppercase tracking are gone", () => {
   assert.deepEqual(sourceOffenders(/font-display|font-mono/), []);
-  // One client-approved exception (#145): the capability outcome panel is set
-  // as a stamp, and its uppercase legend is part of that treatment. The filter
-  // keeps the exception to the stamp block so routine labels stay sentence case.
-  assert.deepEqual(
-    sourceOffenders(/uppercase/).filter((line) => !line.includes("outcome-stamp")),
-    [],
-  );
+  assert.deepEqual(sourceOffenders(/uppercase/), []);
   assert.deepEqual(sourceOffenders(/tracking-\[|tracking-wide|tracking-wider|tracking-widest/), []);
 });
 

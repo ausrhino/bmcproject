@@ -8,7 +8,9 @@ import { CapabilityGallery } from "@/components/capability-gallery";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
+import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
+import { brandMark } from "@/data/brand";
 import {
   capabilityHref,
   getCapability,
@@ -96,153 +98,33 @@ export default async function CapabilityPage({
               title="What we deliver"
               lead={cap.intro}
             />
-            <div className="outcome-stamp relative mt-8 w-full -rotate-3 rounded-[11px] bg-card px-5 pt-6 pb-6 text-stamp sm:w-4/5 sm:px-7 sm:pt-9 sm:pb-7">
-              <svg aria-hidden="true" className="pointer-events-none absolute size-0">
-                <filter
-                  id="outcome-stamp-band"
-                  x="-20%"
-                  y="-20%"
-                  width="140%"
-                  height="140%"
-                  colorInterpolationFilters="sRGB"
-                >
-                  <feTurbulence
-                    type="fractalNoise"
-                    baseFrequency="0.15"
-                    numOctaves={4}
-                    seed={5}
-                    result="coarse"
-                  />
-                  <feTurbulence
-                    type="fractalNoise"
-                    baseFrequency="1.1"
-                    numOctaves={2}
-                    seed={2}
-                    result="fine"
-                  />
-                  <feDisplacementMap
-                    in="SourceGraphic"
-                    in2="coarse"
-                    scale={6}
-                    xChannelSelector="R"
-                    yChannelSelector="G"
-                    result="torn"
-                  />
-                  <feColorMatrix
-                    in="coarse"
-                    type="matrix"
-                    values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -30 18"
-                    result="chunks"
-                  />
-                  <feColorMatrix
-                    in="fine"
-                    type="matrix"
-                    values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -30 20.4"
-                    result="flecks"
-                  />
-                  <feComposite
-                    in="chunks"
-                    in2="flecks"
-                    operator="in"
-                    result="mask"
-                  />
-                  <feComposite
-                    in="torn"
-                    in2="mask"
-                    operator="in"
-                  />
-                </filter>
-                <filter
-                  id="outcome-stamp-line"
-                  x="-15%"
-                  y="-15%"
-                  width="130%"
-                  height="130%"
-                  colorInterpolationFilters="sRGB"
-                >
-                  <feTurbulence
-                    type="fractalNoise"
-                    baseFrequency="0.8"
-                    numOctaves={2}
-                    seed={6}
-                    result="grain"
-                  />
-                  <feDisplacementMap
-                    in="SourceGraphic"
-                    in2="grain"
-                    scale={1.5}
-                    xChannelSelector="R"
-                    yChannelSelector="G"
-                    result="wobble"
-                  />
-                  <feColorMatrix
-                    in="grain"
-                    type="matrix"
-                    values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -30 20.4"
-                    result="gaps"
-                  />
-                  <feComposite
-                    in="wobble"
-                    in2="gaps"
-                    operator="in"
-                  />
-                </filter>
-                <filter
-                  id="outcome-stamp-type"
-                  x="-10%"
-                  y="-10%"
-                  width="120%"
-                  height="120%"
-                  colorInterpolationFilters="sRGB"
-                >
-                  <feTurbulence
-                    type="fractalNoise"
-                    baseFrequency="0.5"
-                    numOctaves={3}
-                    seed={9}
-                    result="grain"
-                  />
-                  <feDisplacementMap
-                    in="SourceGraphic"
-                    in2="grain"
-                    scale={2.5}
-                    xChannelSelector="R"
-                    yChannelSelector="G"
-                    result="wobble"
-                  />
-                  <feColorMatrix
-                    in="grain"
-                    type="matrix"
-                    values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -18 11.4"
-                    result="gaps"
-                  />
-                  <feComposite
-                    in="wobble"
-                    in2="gaps"
-                    operator="in"
-                  />
-                </filter>
-              </svg>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-[inherit] border-[11px] border-stamp [filter:url(#outcome-stamp-band)]"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-[14px] rounded-[7px] border-[1.5px] border-stamp/65 [filter:url(#outcome-stamp-line)]"
-              />
-              <div className="relative">
-                <h3 className="outcome-stamp-heading text-3xl leading-[0.94] font-bold tracking-tight uppercase text-stamp sm:text-5xl [filter:url(#outcome-stamp-type)]">
+            <div className="mt-8 rounded-xl bg-outcome p-6 text-outcome-foreground shadow-lg shadow-overlay/25 sm:p-7">
+              <div className="flex items-start justify-between gap-4">
+                <h3 className="text-3xl font-semibold tracking-tight sm:text-4xl">
                   The outcome
                 </h3>
-                <p className="mt-4 text-base font-bold leading-snug text-stamp">
-                  {cap.outcome}
-                </p>
+                {/* The four-blade mark sits in its own light tile, as it does on
+                    the project photographs: the whole panel is copy, so the
+                    mark is decorative and the heading carries the section. The
+                    negative margins halve the copy padding around the tile, so
+                    the gap above it and beside it stay equal at 14px (12px on
+                    phones) instead of following the paragraph's 28px inset. */}
+                <span className="-mt-3 -mr-3 shrink-0 rounded-xl bg-card p-2 shadow-sm shadow-overlay/20 sm:-mt-3.5 sm:-mr-3.5">
+                  <Photo
+                    asset={brandMark}
+                    alt=""
+                    transform={false}
+                    className="h-10 w-auto"
+                  />
+                </span>
               </div>
+              <p className="mt-4 text-lg">
+                {cap.outcome}
+              </p>
             </div>
           </div>
 
-          <Card className="h-fit border-border">
+          <Card className="h-fit border-border shadow-lg shadow-overlay/15">
             <CardContent>
               <h3 className="text-base font-semibold tracking-tight text-foreground">
                 Services include
