@@ -7,13 +7,19 @@
 
 /*
   BMC palette (Brand Guideline p.12 — colours remain current):
-  - BMC Teal   PMS 3155 C  #00788A  → interactive fill and links
-  - BMC Green  PMS 377 C   #78A22F  → logo mark only, never an interface colour
-  - Moss Green PMS 7494 C  #A9C398  → photography and the mark, not a surface
-  ADR 0003 returns teal to the interface; ADR 0002's green-on-action rule is
-  superseded. The light greys are tinted teal so no green survives in the UI.
-  These hex values live ONLY in this file. Components use semantic tokens.
-  --link is the contrast-safe teal for text; --primary stays the brand fill.
+  - BMC Teal   PMS 3155 C  #00788A  → the action on white, links, focus
+  - BMC Green  PMS 377 C   #78A22F  → the interaction state, hover and press;
+    the statement measures #77A02E and that is the value shipped (one 8-bit
+    step, ADR 0005)
+  - Moss Green PMS 7494 C  #A9C398  → the action inside deep-teal bands
+  ADR 0003 returned teal to the interface; ADR 0005 then split the action
+  colour by surface, because moss only reads as a control on a dark band and
+  green is the only one of the three that works as a full fill in both. The
+  palette ink #231F20 carries every moss label; white carries the green. The
+  light greys stay tinted teal. These hex values live ONLY in this file and
+  components use semantic tokens. --link is the contrast-safe teal for text.
+  White on the statement green is 3.06:1: over the large-text threshold, under
+  body AA, and a recorded exception the client accepted (ADR 0005).
 */
 
 :root {
@@ -33,12 +39,17 @@
   --primary-foreground: #ffffff;
   /* Hover fills are tokens, never opacity modifiers: the same button class
      resolves to a defined step on white, on deep teal and over photography.
-     ADR 0004. */
-  --primary-hover: #00626f;
+     ADR 0004. Since #151 the step is the statement green rather than a darker
+     teal, so the interaction reads the same on every surface. */
+  --primary-hover: #77a02e;
 
   --secondary: #e3edee;
   --secondary-foreground: #17363c;
-  --secondary-hover: #e1eced;
+  /* The outline fills and restates its border and label, so a filled outline
+     never keeps a teal label on green (ADR 0005, amending ADR 0004). */
+  --secondary-hover: #77a02e;
+  --secondary-hover-foreground: #ffffff;
+  --secondary-hover-border: #77a02e;
 
   --muted: #eef2f3;
   --muted-foreground: #4f6469;
@@ -47,6 +58,12 @@
   --accent-foreground: #075d6b;
 
   --link: #075d6b;
+
+  /* The three recent-work links under the markets strip. They sit only inside
+     the dark band, where they take the interaction green; on a light surface
+     they keep the contrast-safe teal so the paired token never resolves to an
+     unreadable value. */
+  --link-project: #075d6b;
 
   --highlight: #00788a;
   --highlight-foreground: #ffffff;
@@ -84,15 +101,20 @@
   --popover: #0a3540;
   --popover-foreground: #eaf3f3;
 
-  --primary: #f2f7f7;
-  --primary-foreground: #06333d;
-  /* The dark primary is near-white (ADR 0003), so its hover deepens toward the
-     surface rather than brightening. */
-  --primary-hover: #d8e7ea;
+  /* Moss is the band's action: the statement's own panel colour, carrying the
+     palette ink at 8.50:1 against a surface it clears at 8.45:1 and at 3.16:1
+     over a 30%-washed photograph. Hover goes to white, keeping the ink label,
+     because a coloured fill brightens off a dark band rather than sinking into
+     it (ADR 0005). */
+  --primary: #a9c398;
+  --primary-foreground: #231f20;
+  --primary-hover: #ffffff;
 
   --secondary: #0f4450;
   --secondary-foreground: #d7e6e1;
-  --secondary-hover: #10363e;
+  --secondary-hover: #77a02e;
+  --secondary-hover-foreground: #ffffff;
+  --secondary-hover-border: #77a02e;
 
   --muted: #0c3a45;
   --muted-foreground: #d8e7ea;
@@ -101,6 +123,12 @@
   --accent-foreground: #eaf3f3;
 
   --link: #57b6c6;
+
+  /* Recent work in the markets band: the client reads these as the same green
+     as the pill hover. 5.29:1 on the band; the photograph can wash the surface
+     towards #3E565B, where it falls to 2.55:1, against the cyan's 3.32:1 on the
+     same worst case. The band's photograph is dark under the copy in practice. */
+  --link-project: #77a02e;
 
   --highlight: #57b6c6;
   --highlight-foreground: #06242b;
@@ -132,11 +160,14 @@
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-hover-foreground: var(--secondary-hover-foreground);
+  --color-secondary-hover-border: var(--secondary-hover-border);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-link: var(--link);
+  --color-link-project: var(--link-project);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
   --color-stamp: var(--stamp);

@@ -80,7 +80,7 @@ test("the page is a faint teal-grey and cards sit on white", () => {
   );
 });
 
-test("brand teal is the interactive fill and takes a white label", () => {
+test("the light surface's action is brand teal and takes a white label", () => {
   assert.equal(token(light, "primary"), "#00788a");
   assert.equal(token(light, "highlight"), "#00788a");
   assert.ok(
@@ -104,7 +104,19 @@ test("the contrast-safe teal clears AA on every light surface", () => {
   }
 });
 
-test("button hover fills clear AA with the label they carry", () => {
+/**
+ * The statement green is the interaction state on every surface, and white on
+ * it measures 3.06:1. That clears the 3:1 large-text threshold but not body
+ * AA; the client chose it over the near-black label after seeing the
+ * interaction, and ADR 0005 records the exception. Pinning the value here
+ * means the ratio cannot drift unnoticed, and every other pairing still has to
+ * clear 4.5:1.
+ */
+const greenHover = "#77a02e";
+const greenHoverLabel = "#ffffff";
+const greenHoverRatio = 3.06;
+
+test("button hover fills carry a readable label", () => {
   const sets = [
     ["light", light],
     ["dark", dark],
@@ -117,11 +129,25 @@ test("button hover fills clear AA with the label they carry", () => {
       token(set, "primary"),
       `the ${name} primary hover is a visible step, not its rest fill`,
     );
+
     const primaryLabel = contrast(token(set, "primary-foreground"), primaryHover);
-    assert.ok(
-      primaryLabel >= 4.5,
-      `the ${name} primary hover labels at ${primaryLabel.toFixed(2)}:1, expected at least 4.5:1`,
-    );
+    if (primaryHover === greenHover) {
+      assert.equal(
+        token(set, "primary-foreground"),
+        greenHoverLabel,
+        `the ${name} primary hover is the statement green, which takes white`,
+      );
+      assert.equal(
+        Number(primaryLabel.toFixed(2)),
+        greenHoverRatio,
+        `the ${name} primary hover label sits at the recorded exception`,
+      );
+    } else {
+      assert.ok(
+        primaryLabel >= 4.5,
+        `the ${name} primary hover labels at ${primaryLabel.toFixed(2)}:1, expected at least 4.5:1`,
+      );
+    }
 
     const secondaryHover = token(set, "secondary-hover");
     assert.notEqual(
@@ -129,12 +155,91 @@ test("button hover fills clear AA with the label they carry", () => {
       token(set, "background"),
       `the ${name} secondary hover lifts off the page surface`,
     );
-    const secondaryLabel = contrast(token(set, "link"), secondaryHover);
+    assert.equal(
+      token(set, "secondary-hover-border"),
+      secondaryHover,
+      `the ${name} filled outline keeps one shape, so the border takes the fill`,
+    );
+
+    const secondaryLabel = contrast(
+      token(set, "secondary-hover-foreground"),
+      secondaryHover,
+    );
+    if (secondaryHover === greenHover) {
+      assert.equal(
+        token(set, "secondary-hover-foreground"),
+        greenHoverLabel,
+        `the ${name} filled outline takes the white label on green`,
+      );
+      assert.equal(
+        Number(secondaryLabel.toFixed(2)),
+        greenHoverRatio,
+        `the ${name} filled outline label sits at the recorded exception`,
+      );
+    } else {
+      assert.ok(
+        secondaryLabel >= 4.5,
+        `the ${name} secondary hover labels at ${secondaryLabel.toFixed(2)}:1, expected at least 4.5:1`,
+      );
+    }
+  }
+});
+
+test("the dark band's action is moss carrying the palette ink", () => {
+  const band = token(dark, "primary");
+  assert.equal(band, "#a9c398", "moss is the action inside dark bands");
+  assert.equal(
+    token(dark, "primary-foreground"),
+    "#231f20",
+    "the moss label is the palette ink, not the teal",
+  );
+  assert.equal(
+    token(dark, "primary-hover"),
+    "#ffffff",
+    "the dark action brightens to white rather than sinking into the band",
+  );
+
+  const label = contrast(token(dark, "primary-foreground"), band);
+  assert.ok(
+    label >= 4.5,
+    `the ink label on moss is ${label.toFixed(2)}:1, expected at least 4.5:1`,
+  );
+
+  // A fill only reads as a control when it separates from what is behind it.
+  // The photograph bands run at 30% over the deep teal, so that is the worst
+  // surface the button can land on.
+  const washed = over("#ffffff", token(dark, "background"), 0.3);
+  for (const surface of [token(dark, "background"), token(dark, "card"), washed]) {
+    const edge = contrast(band, surface);
     assert.ok(
-      secondaryLabel >= 4.5,
-      `the ${name} secondary hover labels at ${secondaryLabel.toFixed(2)}:1, expected at least 4.5:1`,
+      edge >= 3,
+      `moss against ${surface} is ${edge.toFixed(2)}:1, expected at least 3:1`,
     );
   }
+
+  const hoverLabel = contrast(
+    token(dark, "primary-foreground"),
+    token(dark, "primary-hover"),
+  );
+  assert.ok(
+    hoverLabel >= 4.5,
+    `the ink label on the white hover is ${hoverLabel.toFixed(2)}:1, expected at least 4.5:1`,
+  );
+});
+
+test("the recent-work links take the interaction green on the dark band", () => {
+  const link = token(dark, "link-project");
+  assert.equal(link, "#77a02e", "the markets strip reads the interaction green");
+
+  const band = contrast(link, token(dark, "background"));
+  assert.ok(
+    band >= 4.5,
+    `the recent-work link on the band is ${band.toFixed(2)}:1, expected at least 4.5:1`,
+  );
+
+  // Light surfaces keep the contrast-safe teal, so the token can never resolve
+  // to green text on white, where it would measure 3.06:1.
+  assert.equal(token(light, "link-project"), token(light, "link"));
 });
 
 test("muted body copy clears AA on the page and on cards", () => {

@@ -164,17 +164,19 @@ export function MarketSelector({
                 }}
                 onClick={() => setActive(isActive ? null : market.name)}
                 className={cn(
-                  "flex items-center gap-2.5 rounded-md border px-4 py-2.5 text-sm font-medium outline-none transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                  "group flex items-center gap-2.5 rounded-md border px-4 py-2.5 text-sm font-medium outline-none transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   isActive
-                    ? "border-primary bg-primary text-primary-foreground shadow-md shadow-overlay/30"
-                    : "border-foreground/25 bg-background/60 text-foreground backdrop-blur-sm hover:border-link hover:bg-background/70 hover:text-link hover:shadow-md hover:shadow-overlay/30",
+                    ? "border-primary bg-primary font-semibold text-primary-foreground shadow-md shadow-overlay/30"
+                    : "border-foreground/25 bg-background/60 text-foreground backdrop-blur-sm hover:border-secondary-hover-border hover:bg-secondary-hover hover:text-secondary-hover-foreground hover:shadow-md hover:shadow-overlay/30",
                 )}
               >
                 <Icon
                   aria-hidden
                   className={cn(
                     "size-4",
-                    isActive ? "text-primary-foreground" : "text-link",
+                    isActive
+                      ? "text-primary-foreground"
+                      : "text-link group-hover:text-secondary-hover-foreground",
                   )}
                 />
                 {market.name}
@@ -211,7 +213,10 @@ export function MarketSelector({
                           ·
                         </span>
                       ) : null}
-                      <ActionLink href={item.href}>
+                      <ActionLink
+                        href={item.href}
+                        className="text-link-project"
+                      >
                         {item.title}
                         <span className="sr-only">, {item.client}</span>
                       </ActionLink>

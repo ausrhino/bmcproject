@@ -1,6 +1,6 @@
 # 0003 — Teal returns as the interactive colour
 
-Status: accepted (2026-11-27, #52)
+Status: accepted (2026-11-27, #52); colour clause amended by ADR 0005 (2026-11-29, #151)
 
 ## Context
 
@@ -26,3 +26,7 @@ ADR 0002's colour decision only. Its typeface, arrow and numbering decisions sti
 - **Keeping green for interaction next to teal**: two action colours, the same problem ADR 0002 avoided in the other direction.
 - **Restoring the pre-#14 tints literally**: they were green-tinted, which contradicts the request to remove green from the interface.
 - **Keeping ADR 0002's white page**: the tinted page belongs to the original look the client asked for.
+
+## Amended
+
+**2026-11-29, #151: green and moss return to the interface.** The client reviewed the 2026 statement's measured palette and asked for moss on the photographic bands and green as the interaction state. Teal still carries the action on white. Two claims above no longer hold: green is used as a fill again, and white on it measures 3.06:1, recorded as an accepted exception rather than avoided. See ADR 0005.

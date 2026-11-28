@@ -1,6 +1,6 @@
 # 0004 — Three button tiers with token-driven hovers
 
-Status: accepted (2026-11-28)
+Status: accepted (2026-11-28); amended by ADR 0005 (2026-11-29, #151)
 
 ## Context
 
@@ -36,4 +36,8 @@ Inside `.dark` the tiers resolve to the near-white primary that ADR 0003 establi
 
 ## Follow-up
 
-The market chips in `market-selector.tsx` still carry their own neutral pill styling. They move onto the secondary pair, with the pressed state on primary, in the ticket that maps each surface onto a tier.
+The market chips in `market-selector.tsx` still carry their own neutral pill styling. They move onto the secondary pair, with the pressed state on primary, in the ticket that maps each surface onto a tier. *(Done for the hover in #151: the unpressed pill reads the secondary hover tokens, and the pressed pill already used primary.)*
+
+## Amended
+
+**2026-11-29, #151: the secondary hover restates its label and border, and the filled tiers are semibold.** Once the outline fills with the statement green, leaving the teal or cyan label and border on it measured under 4.5:1, so the hover now carries `--secondary-hover-foreground` and `--secondary-hover-border` alongside `--secondary-hover`. Primary and secondary labels move to 600; tertiary keeps the body weight so it still reads as copy with an arrow. The token-step principle in this ADR is unchanged, and the hover table above is superseded by ADR 0005's colour table.

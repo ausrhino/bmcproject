@@ -4,24 +4,31 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 /**
- * The one button treatment. Three tiers, one hover language (ADR 0004):
+ * The one button treatment. Three tiers, one hover language (ADR 0004, colour
+ * and weight per ADR 0005):
  *
- * - `primary` is the band's main action, the solid brand fill.
- * - `secondary` is the accompanying action, an outline on transparent.
+ * - `primary` is the band's main action, the solid brand fill: teal on white,
+ *   moss inside `.dark`. It turns the statement green on white and white on
+ *   deep teal.
+ * - `secondary` is the accompanying action, an outline on transparent that
+ *   fills the statement green on hover and restates its label and border, so a
+ *   filled outline is never left with a teal or cyan label.
  * - `tertiary` is a quiet action, the text-link treatment with the one arrow.
  *
- * Hover fills are tokens rather than opacity modifiers, so the same class
- * resolves to a defined step on white cards, inside `.dark` blocks and over
- * photography. The size scale stays as it is.
+ * Filled tiers carry semibold labels; tertiary keeps the body weight so it
+ * still reads as copy with an arrow. Hover fills are tokens rather than opacity
+ * modifiers, so the same class resolves to a defined step on white cards,
+ * inside `.dark` blocks and over photography. The size scale stays as it is.
  */
 const buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium outline-none transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
+        primary:
+          "font-semibold bg-primary text-primary-foreground hover:bg-primary-hover",
         secondary:
-          "border border-link bg-transparent text-link hover:bg-secondary-hover",
+          "border border-link bg-transparent font-semibold text-link hover:border-secondary-hover-border hover:bg-secondary-hover hover:text-secondary-hover-foreground",
         tertiary: "text-link underline-offset-4 hover:underline",
       },
       size: {

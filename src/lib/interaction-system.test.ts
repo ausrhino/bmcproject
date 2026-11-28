@@ -140,6 +140,47 @@ test("button hover is a token step, never an opacity shim", () => {
   );
 });
 
+test("an outline that fills on hover restates its border and label", () => {
+  // Once the outline fills with a colour, the teal cue underneath it would sit
+  // on green at low contrast, so the fill has to bring its own label and edge.
+  const source = readFileSync(join(srcRoot, buttonPrimitive), "utf8");
+  const secondary = source.match(/secondary:\s*"([^"]*)"/)?.[1] ?? "";
+
+  assert.match(secondary, /hover:bg-secondary-hover/, "the outline fills on hover");
+  assert.match(
+    secondary,
+    /hover:text-secondary-hover-foreground/,
+    "the filled outline restates its label",
+  );
+  assert.match(
+    secondary,
+    /hover:border-secondary-hover-border/,
+    "the filled outline restates its border",
+  );
+});
+
+test("the filled tiers carry a semibold label and the quiet tier does not", () => {
+  const source = readFileSync(join(srcRoot, buttonPrimitive), "utf8");
+  const block = source.match(/variant:\s*\{([\s\S]*?)\n\s*\},/);
+  assert.ok(block, "the button primitive declares its variants as a map");
+
+  const declared = new Map(
+    [...block[1].matchAll(/(\w+):\s*"([^"]*)"/g)].map(([, tier, classes]) => [
+      tier,
+      classes,
+    ]),
+  );
+
+  for (const tier of ["primary", "secondary"]) {
+    assert.match(declared.get(tier) ?? "", /font-semibold/, `${tier} is semibold`);
+  }
+  assert.doesNotMatch(
+    declared.get("tertiary") ?? "",
+    /font-semibold/,
+    "tertiary reads as copy, so it keeps the body weight",
+  );
+});
+
 test("new-tab links carry screen-reader text instead of a second arrow", () => {
   assert.deepEqual(
     offenders(/target="_blank"/, [linkPrimitive]),
@@ -150,6 +191,25 @@ test("new-tab links carry screen-reader text instead of a second arrow", () => {
     offenders(/rel="noopener/, [linkPrimitive]),
     [],
     "ActionLink owns the new-tab rel attribute",
+  );
+});
+
+test("the market pills hover like the secondary tier", () => {
+  // The pills used to hover to a translucent wash with a cyan label, which was
+  // the last surface wearing its own interaction colour. They now read the same
+  // tokens as the outline, so one hover language covers the whole site.
+  const source = readFileSync(
+    join(srcRoot, "components/market-selector.tsx"),
+    "utf8",
+  );
+
+  assert.match(source, /hover:bg-secondary-hover/);
+  assert.match(source, /hover:text-secondary-hover-foreground/);
+  assert.match(source, /hover:border-secondary-hover-border/);
+  assert.doesNotMatch(
+    source,
+    /hover:bg-background\/70/,
+    "the translucent hover wash is retired",
   );
 });
 

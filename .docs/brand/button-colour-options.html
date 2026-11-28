@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMC button colour options</title>
+<meta name="description" content="Three colour treatments for BMC's action buttons on the deep-teal and photographic bands, measured against WCAG 2.2 AA.">
+<style>
+/*
+  A preview document, not part of the site. Every colour here is taken from the
+  BMC 2026 capability statement colour brief or from the site's token set, so
+  what you see is what the tokens would produce. Hovers use solid derived
+  values rather than opacity, exactly as the site's tokens do.
+*/
+:root {
+  --teal: #00788A;
+  --teal-hover: #00626F;
+  --link: #075D6B;
+  --green: #78A22F;
+  --moss: #A9C398;
+  --moss-tint: #C7D8BD;
+  --ink: #06333D;
+  --page: #F7F9F8;
+  --card: #FFFFFF;
+  --band: #06242B;
+  --band-card: #0A3540;
+  --band-text: #EAF3F3;
+  --band-muted: #D8E7EA;
+  --cyan: #57B6C6;
+  --border: #DCE6E8;
+  --rule: #DEDEDE;
+  --muted: #4F6469;
+
+  --sans: "Instrument Sans", "Segoe UI Variable Text", "Segoe UI", -apple-system,
+          BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --step: 300ms;
+  --radius: 4px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: #122B30;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3rem) 6rem;
+}
+
+/* Masthead */
+.masthead {
+  background: var(--teal);
+  color: #FFFFFF;
+  border-radius: var(--radius);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  position: relative;
+  overflow: hidden;
+}
+.masthead::after {
+  content: "";
+  position: absolute;
+  right: -120px;
+  top: -160px;
+  width: 420px;
+  height: 420px;
+  border-radius: 60% 40% 55% 45% / 50% 50% 50% 50%;
+  background: #FFFFFF;
+  opacity: 0.07;
+  pointer-events: none;
+}
+.masthead > * { position: relative; z-index: 1; }
+.masthead h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.9rem, 4.6vw, 2.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+.masthead p { margin: 0; max-width: 66ch; font-size: 1.0625rem; }
+.masthead p + p { margin-top: 0.75rem; opacity: 0.9; font-size: 0.9375rem; }
+
+/* Sections */
+section { margin-top: clamp(2.5rem, 5vw, 4rem); }
+
+h2 {
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.375rem;
+  color: var(--teal);
+}
+h3 {
+  font-size: 1.0625rem;
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.01em;
+}
+.lede { margin: 0 0 1.25rem; max-width: 76ch; color: var(--muted); }
+
+/* Palette strip */
+.palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+}
+.swatch {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+  overflow: hidden;
+}
+.swatch span.chip {
+  display: block;
+  height: 46px;
+  border-bottom: 1px solid var(--rule);
+}
+.swatch span.detail {
+  display: block;
+  padding: 0.5rem 0.75rem 0.625rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.swatch b { display: block; color: #122B30; font-size: 0.8125rem; font-weight: 600; }
+.swatch code { font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+
+/* Option header */
+.option-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; }
+.option-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--link);
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 0.0625rem 0.625rem;
+}
+.option-head h2 { margin: 0; }
+.option-note {
+  margin: 0.75rem 0 0;
+  max-width: 80ch;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* Bands */
+.band-dark {
+  position: relative;
+  margin-top: 1.25rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 120% at 88% 12%, rgba(200, 226, 232, 0.14), transparent 52%),
+    radial-gradient(80% 90% at 70% 96%, rgba(176, 106, 47, 0.18), transparent 60%),
+    linear-gradient(112deg, #0C3B45 0%, #06242B 46%, #041A1F 100%);
+  color: var(--band-text);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+.band-label {
+  font-size: 0.75rem;
+  color: var(--band-muted);
+  margin: 0 0 1rem;
+}
+.band-dark h4 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  max-width: 22ch;
+}
+.band-dark p.copy {
+  margin: 0.75rem 0 0;
+  max-width: 52ch;
+  font-size: 0.9375rem;
+  color: var(--band-muted);
+}
+
+.row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.row.hero-buttons { margin-top: 1.5rem; }
+
+/* Buttons — the site's three tiers */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--step) ease-in-out,
+              border-color var(--step) ease-in-out,
+              color var(--step) ease-in-out;
+}
+.btn.sm { height: 2.5rem; padding: 0 1.25rem; }
+.btn .arrow { transition: transform var(--step) ease-in-out; }
+.btn:hover .arrow { transform: translateX(2px); }
+
+.btn-primary { background: var(--action); color: var(--action-fg); }
+.btn-primary:hover { background: var(--action-hover); }
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--edge);
+  color: var(--edge-fg);
+}
+.btn-secondary:hover {
+  background: var(--edge-hover);
+  border-color: var(--edge-hover-border, var(--edge));
+  color: var(--edge-hover-fg, var(--edge-fg));
+}
+
+/* Markets pills */
+.pills { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 1.75rem; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(234, 243, 243, 0.25);
+  background: rgba(6, 36, 43, 0.6);
+  color: var(--band-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--step) ease-in-out;
+}
+.pill:hover { border-color: var(--cyan); color: var(--cyan); }
+.pill svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--cyan); }
+.pill[aria-pressed="true"] {
+  background: var(--pill-on);
+  border-color: var(--pill-on);
+  color: var(--pill-on-fg);
+  box-shadow: 0 4px 12px rgba(4, 26, 31, 0.3);
+}
+.pill[aria-pressed="true"] svg { color: var(--pill-on-fg); }
+
+/* Impact strip inside the dark band */
+.impact {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(234, 243, 243, 0.16);
+}
+@media (min-width: 720px) {
+  .impact { grid-template-columns: 1.2fr 1fr; align-items: center; }
+}
+.impact h4 { font-size: 1.375rem; }
+.stat {
+  border: 1px solid rgba(234, 243, 243, 0.16);
+  border-radius: var(--radius);
+  background: var(--band-card);
+  padding: 0.75rem 0.9rem;
+  color: var(--band-text);
+}
+.stat b { display: block; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.01em; }
+.stat span { font-size: 0.75rem; color: var(--band-muted); }
+
+/* Light band */
+.band-light {
+  margin-top: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--page);
+  overflow: hidden;
+}
+.fake-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+.fake-logo { font-size: 0.9375rem; font-weight: 700; color: #122B30; letter-spacing: -0.01em; }
+.fake-logo span { font-weight: 400; color: var(--muted); font-size: 0.75rem; }
+.fake-nav { display: none; gap: 1.25rem; font-size: 0.875rem; color: #122B30; }
+@media (min-width: 640px) { .fake-nav { display: flex; } }
+.light-body { padding: 1.25rem 1rem 1.375rem; }
+.light-body .row { gap: 0.75rem; }
+.light-label { font-size: 0.75rem; color: var(--muted); margin: 0 0 0.625rem; }
+
+/* Light-surface buttons (identical in all three options) */
+.btn-teal { background: var(--teal); color: #FFFFFF; }
+.btn-teal:hover { background: var(--teal-hover); }
+.btn-teal-outline { background: transparent; border-color: var(--link); color: var(--link); }
+.btn-teal-outline:hover { background: #E1ECED; }
+
+/* Both light-band buttons carry the same treatment: a step bolder, and the
+   green with a near-black label on hover and press. */
+.opt-moss .btn-teal,
+.opt-green .btn-teal,
+.opt-pair .btn-teal,
+.opt-moss399 .btn-teal,
+.opt-moss .btn-teal-outline,
+.opt-green .btn-teal-outline,
+.opt-pair .btn-teal-outline,
+.opt-moss399 .btn-teal-outline {
+  font-weight: 600;
+}
+.opt-moss .btn-teal:hover,
+.opt-moss .btn-teal:active,
+.opt-green .btn-teal:hover,
+.opt-green .btn-teal:active,
+.opt-pair .btn-teal:hover,
+.opt-pair .btn-teal:active,
+.opt-moss399 .btn-teal:hover,
+.opt-moss399 .btn-teal:active,
+.opt-moss .btn-teal-outline:hover,
+.opt-moss .btn-teal-outline:active,
+.opt-green .btn-teal-outline:hover,
+.opt-green .btn-teal-outline:active,
+.opt-pair .btn-teal-outline:hover,
+.opt-pair .btn-teal-outline:active,
+.opt-moss399 .btn-teal-outline:hover,
+.opt-moss399 .btn-teal-outline:active {
+  background: #77A02E;
+  border-color: #77A02E;
+  color: #FFFFFF;
+}
+
+/* Specs */
+.specs {
+  margin: 0.875rem 0 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 0.25rem 0.875rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.specs div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.4375rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.specs div:last-child { border-bottom: 0; }
+.specs dt { color: var(--muted); }
+.specs dd { margin: 0; }
+.specs .ratio { font-weight: 700; }
+.pass, .caution, .fail {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.0625rem 0.4375rem;
+  border-radius: 999px;
+  margin-left: 0.375rem;
+}
+.pass { background: var(--moss); color: #06333D; }
+.caution { background: #EBEBEC; color: #231F20; }
+.fail { background: var(--green); color: #FFFFFF; }
+
+/* Notes */
+.note {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 1rem 1.125rem;
+  margin-top: 1rem;
+}
+.note p { margin: 0.375rem 0 0; font-size: 0.9375rem; }
+.note p:first-child { margin-top: 0; }
+.note b { color: var(--link); }
+.note ul { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.9375rem; }
+.note li { margin: 0.1875rem 0; }
+
+/* Baseline section */
+.baseline .band-dark { padding: 1.5rem; }
+.baseline .band-light { background: var(--card); }
+
+/* Option scoping — the whole point of the page */
+.opt-moss {
+  --action: var(--moss);
+  --action-fg: #231F20;
+  --action-hover: #FFFFFF;
+  --edge: var(--cyan);
+  --edge-fg: var(--cyan);
+  --edge-hover: #77A02E;
+  --edge-hover-fg: #FFFFFF;
+  --edge-hover-border: #77A02E;
+  --pill-on: var(--moss);
+  --pill-on-fg: #231F20;
+}
+
+/* Option one: the labels sitting on moss are a step bolder than the other
+   tiers, in the palette's ink rather than the teal. */
+.opt-moss .btn-primary,
+.opt-moss .pill[aria-pressed="true"] {
+  font-weight: 600;
+}
+.opt-moss399 {
+  --action: #A9C399;
+  --action-fg: #06333D;
+  --action-hover: var(--moss-tint);
+  --edge: var(--cyan);
+  --edge-fg: var(--cyan);
+  --edge-hover: #1D3A3A;
+  --pill-on: #A9C399;
+  --pill-on-fg: #06333D;
+}
+.opt-green {
+  --action: var(--green);
+  --action-fg: #06333D;
+  --action-hover: var(--moss);
+  --edge: var(--cyan);
+  --edge-fg: var(--cyan);
+  --edge-hover: #1D3A3A;
+  --pill-on: var(--green);
+  --pill-on-fg: #06333D;
+}
+.opt-pair {
+  --action: #F2F7F7;
+  --action-fg: #06333D;
+  --action-hover: #D8E7EA;
+  --edge: var(--moss);
+  --edge-fg: var(--moss);
+  --edge-hover: #1D3A3A;
+  --pill-on: #F2F7F7;
+  --pill-on-fg: #06333D;
+}
+.opt-today {
+  --action: #F2F7F7;
+  --action-fg: #06333D;
+  --action-hover: #D8E7EA;
+  --edge: var(--cyan);
+  --edge-fg: var(--cyan);
+  --edge-hover: #10363E;
+  --pill-on: #F2F7F7;
+  --pill-on-fg: #06333D;
+}
+
+/* Appendix */
+.appendix {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  background: var(--card);
+}
+.btn-moss-bordered {
+  background: var(--moss);
+  color: #06333D;
+  border-color: var(--link);
+}
+.btn-moss-bordered:hover { background: var(--moss-tint); }
+.btn-moss-outline-white {
+  background: transparent;
+  border-color: var(--moss);
+  color: #2F4A2A;
+}
+.btn-moss-outline-white:hover { background: #EFF4EA; }
+
+footer {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+footer p { margin: 0 0 0.5rem; max-width: 92ch; }
+
+@media print {
+  body { background: #FFFFFF; }
+  .wrap { padding: 0; max-width: none; }
+  .band-dark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  section { break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <h1>Button colour options</h1>
+    <p>Four ways to colour the action buttons that sit on the deep-teal and photographic bands: the hero, the markets strip, the local-delivery band and every call-to-action banner that inherits the same treatment. Option four is the statement's own measured moss, <code>#A9C399</code>, rather than the site token.</p>
+    <p>Light bands stay teal at rest in every option and turn the statement's green <code>#77A02E</code> on hover and on press, with the label going a step bolder and white. White on that green measures 3.06:1, so it reads clearly but sits under the 4.5:1 a 14px label needs; a near-black label would be 5.32:1. On white, moss as a bare fill measures 1.92:1, below the 3:1 control-boundary rule, so it is not offered there except in the appendix at the bottom.</p>
+  </header>
+
+  <section id="palette">
+    <h2>What there is to work with</h2>
+    <p class="lede">Measured from the 2026 capability statement, with the site's own values kept where they differ by a step. Teal is the only colour that carries action on white today.</p>
+    <div class="palette">
+      <div class="swatch"><span class="chip" style="background:#00788A"></span><span class="detail"><b>Teal</b><code>#00788A</code><br>Action on white</span></div>
+      <div class="swatch"><span class="chip" style="background:#78A22F"></span><span class="detail"><b>Green</b><code>#78A22F</code><br>Cover, large headings</span></div>
+      <div class="swatch"><span class="chip" style="background:#A9C398"></span><span class="detail"><b>Moss</b><code>#A9C398</code><br>Panels behind ink copy</span></div>
+      <div class="swatch"><span class="chip" style="background:#A9C399"></span><span class="detail"><b>Statement moss</b><code>#A9C399</code><br>The PDF's measured value</span></div>
+      <div class="swatch"><span class="chip" style="background:#C7D8BD"></span><span class="detail"><b>Moss tint</b><code>#C7D8BD</code><br>Case-study blocks</span></div>
+      <div class="swatch"><span class="chip" style="background:#06242B"></span><span class="detail"><b>Deep teal</b><code>#06242B</code><br>The dark bands</span></div>
+      <div class="swatch"><span class="chip" style="background:#06333D"></span><span class="detail"><b>Ink teal</b><code>#06333D</code><br>Labels on moss</span></div>
+    </div>
+  </section>
+
+  <section class="baseline opt-today" id="today">
+    <div class="option-head">
+      <span class="option-tag">For reference</span>
+      <h2>What the site does today</h2>
+    </div>
+    <p class="option-note">A near-white fill inside dark bands, near-white label, and a cyan outline beside it. This is the treatment your screenshots are pointing at. It is the brightest thing in the frame at 15:1 against the band.</p>
+
+    <div class="band-dark">
+      <p class="band-label">Home hero, markets strip and local delivery</p>
+      <h4>Seamless project delivery for major industry and key utilities.</h4>
+      <div class="row hero-buttons">
+        <button class="btn btn-primary" type="button">Discuss your project <span class="arrow" aria-hidden>→</span></button>
+        <button class="btn btn-secondary" type="button">Explore our capabilities <span class="arrow" aria-hidden>→</span></button>
+      </div>
+
+      <div class="pills" role="group" aria-label="Markets example">
+        <button class="pill" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M3 12h13a3 3 0 1 1-3 3"/></svg>
+          Renewable energy
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><polygon points="13 2 5 14 11 14 10 22 18 10 12 10"/></svg>
+          Power
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M12 3 6.4 9.2a7.2 7.2 0 1 0 11.2 0z"/></svg>
+          Water
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M9 3h6M10 3v5L5.2 19a1 1 0 0 0 .9 1.5h11.8a1 1 0 0 0 .9-1.5L14 8V3"/><path d="M7.5 15h9"/></svg>
+          Petrochemical
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M12 2c2 5 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-4 1-7 2-9.5z"/></svg>
+          Oil &amp; gas
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M4 21V6l6-3v18"/><path d="M10 21h10V10h-6"/><path d="M14 13h2M14 17h2M7 9h1M7 13h1M7 17h1"/></svg>
+          Infrastructure
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden><path d="M12 3 7.5 11h9z"/><path d="M12 2v20"/></svg>
+          Pulp &amp; paper
+        </button>
+      </div>
+
+      <div class="impact">
+        <div>
+          <h4>Local delivery. National backing.</h4>
+          <div class="row"><button class="btn btn-primary sm" type="button">Our story <span class="arrow" aria-hidden>→</span></button></div>
+        </div>
+        <div class="stat"><b>180+</b><span>People employed in the Latrobe Valley</span></div>
+      </div>
+    </div>
+
+    <div class="band-light">
+      <div class="fake-header">
+        <span class="fake-logo">bmc <span>A Monadelphous Business</span></span>
+        <span class="fake-nav"><span>Home</span><span>Capabilities</span><span>Projects</span><span>Company</span></span>
+        <button class="btn-teal btn sm" type="button">Contact us <span class="arrow" aria-hidden>→</span></button>
+      </div>
+      <div class="light-body">
+        <p class="light-label">Light bands, as they are today</p>
+        <div class="row">
+          <button class="btn btn-teal" type="button">Contact us <span class="arrow" aria-hidden>→</span></button>
+          <button class="btn btn-teal-outline" type="button">Capability statement <span class="arrow" aria-hidden>→</span></button>
+        </div>
+      </div>
+    </div>
+
+    <dl class="specs">
+      <div><dt>Near-white label on the dark fill</dt><dd><span class="ratio">12.54:1</span><span class="pass">AA</span></dd></div>
+      <div><dt>Fill against the dark band</dt><dd><span class="ratio">15.0:1</span><span class="pass">Well past 3:1</span></dd></div>
+      <div><dt>Cyan outline label on the band</dt><dd><span class="ratio">6.88:1</span><span class="pass">AA</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="opt-moss" id="option-one">
+    <div class="option-head">
+      <span class="option-tag">Option one</span>
+      <h2>Moss carries the action inside dark bands</h2>
+    </div>
+    <p class="option-note">The band's main action is moss with near-black text, set a step bolder than the other tiers, and it turns white on hover. The outline beside it is cyan at rest and fills the statement's green <code>#77A02E</code> with a white label on hover. Moss is the palette's own panel colour, so the dark bands echo the 2026 statement, where moss panels sit behind teal headings. The light band's buttons keep their teal rest state and turn green when you hover or press, with the label going bolder and white.</p>
+
+    <div class="band-dark">
+      <p class="band-label">Home hero</p>
+      <h4>Seamless project delivery for major industry and key utilities.</h4>
+      <div class="row hero-buttons">
+        <button class="btn btn-primary" type="button">Discuss your project <span class="arrow" aria-hidden>→</span></button>
+        <button class="btn btn-secondary" type="button">Explore our capabilities <span class="arrow" aria-hidden>→</span></button>
+      </div>
+
+      <div class="pills" role="group" aria-label="Markets example">
+        <button class="pill" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M3 12h13a3 3 0 1 1-3 3"/></svg>
+          Renewable energy
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><polygon points="13 2 5 14 11 14 10 22 18 10 12 10"/></svg>
+          Power
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M12 3 6.4 9.2a7.2 7.2 0 1 0 11.2 0z"/></svg>
+          Water
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M9 3h6M10 3v5L5.2 19a1 1 0 0 0 .9 1.5h11.8a1 1 0 0 0 .9-1.5L14 8V3"/><path d="M7.5 15h9"/></svg>
+          Petrochemical
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M12 2c2 5 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-4 1-7 2-9.5z"/></svg>
+          Oil &amp; gas
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M4 21V6l6-3v18"/><path d="M10 21h10V10h-6"/><path d="M14 13h2M14 17h2M7 9h1M7 13h1M7 17h1"/></svg>
+          Infrastructure
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden><path d="M12 3 7.5 11h9z"/><path d="M12 2v20"/></svg>
+          Pulp &amp; paper
+        </button>
+      </div>
+
+      <div class="impact">
+        <div>
+          <h4>Local delivery. National backing.</h4>
+          <div class="row"><button class="btn btn-primary sm" type="button">Our story <span class="arrow" aria-hidden>→</span></button></div>
+        </div>
+        <div class="stat"><b>180+</b><span>People employed in the Latrobe Valley</span></div>
+      </div>
+    </div>
+
+    <div class="band-light">
+      <div class="fake-header">
+        <span class="fake-logo">bmc <span>A Monadelphous Business</span></span>
+        <span class="fake-nav"><span>Home</span><span>Capabilities</span><span>Projects</span><span>Company</span></span>
+        <button class="btn-teal btn sm" type="button">Contact us <span class="arrow" aria-hidden>→</span></button>
+      </div>
+      <div class="light-body">
+        <p class="light-label">Light bands: teal at rest, green on hover and on press</p>
+        <div class="row">
+          <button class="btn btn-teal" type="button">Contact us <span class="arrow" aria-hidden>→</span></button>
+          <button class="btn btn-teal-outline" type="button">Capability statement <span class="arrow" aria-hidden>→</span></button>
+        </div>
+      </div>
+    </div>
+
+    <dl class="specs">
+      <div><dt>Near-black label on moss, at rest</dt><dd><span class="ratio">8.50:1</span><span class="pass">AA</span></dd></div>
+      <div><dt>Moss fill against the dark band</dt><dd><span class="ratio">8.45:1</span><span class="pass">Well past 3:1</span></dd></div>
+      <div><dt>Moss fill against a washed photo, worst case</dt><dd><span class="ratio">3.16:1</span><span class="pass">Just past 3:1</span></dd></div>
+      <div><dt>Near-black label on the white hover</dt><dd><span class="ratio">16.30:1</span><span class="pass">AA</span></dd></div>
+      <div><dt>White label on the <code>#77A02E</code> hover, both bands</dt><dd><span class="ratio">3.06:1</span><span class="caution">Fails AA text</span></dd></div>
+      <div><dt><code>#77A02E</code> hover against a washed photo</dt><dd><span class="ratio">1.98:1</span><span class="fail">Below 3:1</span></dd></div>
+      <div><dt>Near-black on the same green, for comparison</dt><dd><span class="ratio">5.32:1</span><span class="pass">Passes AA</span></dd></div>
+      <div><dt>Moss as a bare fill on white</dt><dd><span class="ratio">1.92:1</span><span class="fail">Below 3:1, excluded</span></dd></div>
+    </dl>
+
+    <div class="note">
+      <p><b>Hover, as asked:</b> the main action jumps from moss to plain white keeping its near-black label, so its fill goes from 8.45:1 to 16.22:1 against the band. The outline goes from a cyan edge to a solid <code>#77A02E</code> fill with a white label.</p>
+      <p><b>The light band's pair</b> uses the same green with the same white label, so all four interaction states across the page now read the same way. White on <code>#77A02E</code> is 3.06:1: it clears 3:1 for large text and misses the 4.5:1 a 14px label needs. Near-black on that green is 5.32:1 if you ever want the passing version.</p>
+      <p><b>Label weight and colour:</b> the moss-tier labels are set at 600 instead of 500, in <code>#231F20</code>, the ink the statement uses for body copy. It reads black on moss at 8.50:1. If you want literal <code>#000000</code> it measures 10.95:1; it is one value, but it is the only colour on the page outside the client's palette.</p>
+      <p><b>The one warning:</b> white on <code>#77A02E</code> is 3.06:1. That clears the 3:1 large-text line but not the 4.5:1 this 14px label needs, and green on light backgrounds is the exact failure the colour brief calls out. The ink-teal label on the same green is 4.42:1, also a hair short. If you want the green and a passing label, the hover fill has to darken: <code>#5C7C24</code> gives white 4.81:1 and still reads as the same green.</p>
+      <p><b>Boundary:</b> against the brightest patch of the local-delivery photograph the green fill measures 1.98:1, so the hovered outline softens into the image there. Moss at rest is 3.16:1 on the same surface.</p>
+      <p><b>One consequence:</b> both light-band buttons now resolve to the same green fill on hover and press, so the pair loses its filled-against-outline distinction while the pointer is down. If you would rather keep them apart, the outline can keep its transparent fill and take the green on the border and label only.</p>
+    </div>
+  </section>
+
+  <section class="opt-green" id="option-two">
+    <div class="option-head">
+      <span class="option-tag">Option two</span>
+      <h2>Brand green carries the action inside dark bands</h2>
+    </div>
+    <p class="option-note">The same structure as option one, but the fill is the green from the cover and the large headings, lifting to moss on hover. It is the more saturated, more obviously on-brand colour, and it is the one the brief warns about: green is a large-size colour, and its label contrast is only just over AA.</p>
+
+    <div class="band-dark">
+      <p class="band-label">Home hero</p>
+      <h4>Seamless project delivery for major industry and key utilities.</h4>
+      <div class="row hero-buttons">
+        <button class="btn btn-primary" type="button">Discuss your project <span class="arrow" aria-hidden>→</span></button>
+        <button class="btn btn-secondary" type="button">Explore our capabilities <span class="arrow" aria-hidden>→</span></button>
+      </div>
+
+      <div class="pills" role="group" aria-label="Markets example">
+        <button class="pill" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M3 12h13a3 3 0 1 1-3 3"/></svg>
+          Renewable energy
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><polygon points="13 2 5 14 11 14 10 22 18 10 12 10"/></svg>
+          Power
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M12 3 6.4 9.2a7.2 7.2 0 1 0 11.2 0z"/></svg>
+          Water
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M9 3h6M10 3v5L5.2 19a1 1 0 0 0 .9 1.5h11.8a1 1 0 0 0 .9-1.5L14 8V3"/><path d="M7.5 15h9"/></svg>
+          Petrochemical
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M12 2c2 5 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-4 1-7 2-9.5z"/></svg>
+          Oil &amp; gas
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M4 21V6l6-3v18"/><path d="M10 21h10V10h-6"/><path d="M14 13h2M14 17h2M7 9h1M7 13h1M7 17h1"/></svg>
+          Infrastructure
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden><path d="M12 3 7.5 11h9z"/><path d="M12 2v20"/></svg>
+          Pulp &amp; paper
+        </button>
+      </div>
+
+      <div class="impact">
+        <div>
+          <h4>Local delivery. National backing.</h4>
+          <div class="row"><button class="btn btn-primary sm" type="button">Our story <span class="arrow" aria-hidden>→</span></button></div>
+        </div>
+        <div class="stat"><b>180+</b><span>People employed in the Latrobe Valley</span></div>
+      </div>
+    </div>
+
+    <div class="band-light">
+      <div class="fake-header">
+        <span class="fake-logo">bmc <span>A Monadelphous Business</span></span>
+        <span class="fake-nav"><span>Home</span><span>Capabilities</span><span>Projects</span><span>Company</span></span>
+        <button class="btn-teal btn sm" type="button">Contact us <span class="arrow" aria-hidden>→</span></button>
+      </div>
+      <div class="light-body">
+        <p class="light-label">Light bands: teal at rest, green on hover and on press</p>
+        <div class="row">
+          <button class="btn btn-teal" type="button">Contact us <span class="arrow" aria-hidden>→</span></button>
+          <button class="btn btn-teal-outline" type="button">Capability statement <span class="arrow" aria-hidden>→</span></button>
+        </div>
+      </div>
+    </div>
+
+    <dl class="specs">
+      <div><dt>Ink-teal label on green</dt><dd><span class="ratio">4.53:1</span><span class="caution">AA, only just</span></dd></div>
+      <div><dt>Green fill against the dark band</dt><dd><span class="ratio">5.41:1</span><span class="pass">Past 3:1</span></dd></div>
+      <div><dt>Green fill against a washed photo, worst case</dt><dd><span class="ratio">2.02:1</span><span class="fail">Below 3:1</span></dd></div>
+      <div><dt>Ink-teal label on the moss hover</dt><dd><span class="ratio">7.07:1</span><span class="pass">AA</span></dd></div>
+      <div><dt>Green on white, for reference</dt><dd><span class="ratio">3.06:1</span><span class="fail">Large text only</span></dd></div>
+    </dl>
+
+    <div class="note">
+      <p><b>Why it is second:</b> on the local-delivery band the photograph washes the surface towards <code>#51666B</code>, and green against that is 2.02:1. The button edge sinks into the photo before you even hover it. Moss clears the same test at 3.16:1.</p>
+      <p><b>Also:</b> green is a large-size colour in the statement. Putting it behind 14px interface text is the exact move the brief advises against.</p>
+    </div>
+  </section>
+
+  <section class="opt-pair" id="option-three">
+    <div class="option-head">
+      <span class="option-tag">Option three</span>
+      <h2>Moss becomes the accompanying action, not the main one</h2>
+    </div>
+    <p class="option-note">The main action stays near-white, so the hero keeps its brightest element, and moss takes the outline beside it: a moss border and label, filling with a deep moss wash on hover. One accent per band, and the safer reading of the hierarchy. The pressed market pill still returns to near-white.</p>
+
+    <div class="band-dark">
+      <p class="band-label">Home hero</p>
+      <h4>Seamless project delivery for major industry and key utilities.</h4>
+      <div class="row hero-buttons">
+        <button class="btn btn-primary" type="button">Discuss your project <span class="arrow" aria-hidden>→</span></button>
+        <button class="btn btn-secondary" type="button">Explore our capabilities <span class="arrow" aria-hidden>→</span></button>
+      </div>
+
+      <div class="pills" role="group" aria-label="Markets example">
+        <button class="pill" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M3 12h13a3 3 0 1 1-3 3"/></svg>
+          Renewable energy
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><polygon points="13 2 5 14 11 14 10 22 18 10 12 10"/></svg>
+          Power
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M12 3 6.4 9.2a7.2 7.2 0 1 0 11.2 0z"/></svg>
+          Water
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M9 3h6M10 3v5L5.2 19a1 1 0 0 0 .9 1.5h11.8a1 1 0 0 0 .9-1.5L14 8V3"/><path d="M7.5 15h9"/></svg>
+          Petrochemical
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M12 2c2 5 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-4 1-7 2-9.5z"/></svg>
+          Oil &amp; gas
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M4 21V6l6-3v18"/><path d="M10 21h10V10h-6"/><path d="M14 13h2M14 17h2M7 9h1M7 13h1M7 17h1"/></svg>
+          Infrastructure
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden><path d="M12 3 7.5 11h9z"/><path d="M12 2v20"/></svg>
+          Pulp &amp; paper
+        </button>
+      </div>
+
+      <div class="impact">
+        <div>
+          <h4>Local delivery. National backing.</h4>
+          <div class="row"><button class="btn btn-primary sm" type="button">Our story <span class="arrow" aria-hidden>→</span></button></div>
+        </div>
+        <div class="stat"><b>180+</b><span>People employed in the Latrobe Valley</span></div>
+      </div>
+    </div>
+
+    <div class="band-light">
+      <div class="fake-header">
+        <span class="fake-logo">bmc <span>A Monadelphous Business</span></span>
+        <span class="fake-nav"><span>Home</span><span>Capabilities</span><span>Projects</span><span>Company</span></span>
+        <button class="btn-teal btn sm" type="button">Contact us <span class="arrow" aria-hidden>→</span></button>
+      </div>
+      <div class="light-body">
+        <p class="light-label">Light bands: teal at rest, green on hover and on press</p>
+        <div class="row">
+          <button class="btn btn-teal" type="button">Contact us <span class="arrow" aria-hidden>→</span></button>
+          <button class="btn btn-teal-outline" type="button">Capability statement <span class="arrow" aria-hidden>→</span></button>
+        </div>
+      </div>
+    </div>
+
+    <dl class="specs">
+      <div><dt>Moss outline label on the band</dt><dd><span class="ratio">8.45:1</span><span class="pass">AA</span></dd></div>
+      <div><dt>Moss border against the band</dt><dd><span class="ratio">8.45:1</span><span class="pass">Past 3:1</span></dd></div>
+      <div><dt>Moss outline against a washed photo</dt><dd><span class="ratio">3.16:1</span><span class="pass">Just past 3:1</span></dd></div>
+      <div><dt>Moss label on the hover wash</dt><dd><span class="ratio">6.37:1</span><span class="pass">AA</span></dd></div>
+      <div><dt>Near-white main action, unchanged</dt><dd><span class="ratio">12.54:1</span><span class="pass">AA</span></dd></div>
+    </dl>
+
+    <div class="note">
+      <p><b>Trade-off:</b> the client's colour arrives, but the main call-to-action does not change. If the request is "make the buttons brand green", this option does not fully answer it.</p>
+      <p><b>Strength:</b> the hero keeps a single bright focus and one accent, so nothing competes.</p>
+    </div>
+  </section>
+
+  <section class="opt-moss399" id="option-four">
+    <div class="option-head">
+      <span class="option-tag">Option four</span>
+      <h2>The statement's measured moss, <code>#A9C399</code></h2>
+    </div>
+    <p class="option-note">Exactly the hex you asked for: the value the 2026 capability statement actually ships with, rather than the site token <code>#A9C398</code>. It is one 8-bit step apart on the blue channel, so it looks identical on screen and every ratio below lands in the same place. Same fill and label as option one, but it still lifts to the moss tint on hover: the white and green hovers you asked for in option one are two values, so they can be applied here as well if this is the hex that ships.</p>
+
+    <div class="band-dark">
+      <p class="band-label">Home hero</p>
+      <h4>Seamless project delivery for major industry and key utilities.</h4>
+      <div class="row hero-buttons">
+        <button class="btn btn-primary" type="button">Discuss your project <span class="arrow" aria-hidden>→</span></button>
+        <button class="btn btn-secondary" type="button">Explore our capabilities <span class="arrow" aria-hidden>→</span></button>
+      </div>
+
+      <div class="pills" role="group" aria-label="Markets example">
+        <button class="pill" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M3 12h13a3 3 0 1 1-3 3"/></svg>
+          Renewable energy
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><polygon points="13 2 5 14 11 14 10 22 18 10 12 10"/></svg>
+          Power
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M12 3 6.4 9.2a7.2 7.2 0 1 0 11.2 0z"/></svg>
+          Water
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M9 3h6M10 3v5L5.2 19a1 1 0 0 0 .9 1.5h11.8a1 1 0 0 0 .9-1.5L14 8V3"/><path d="M7.5 15h9"/></svg>
+          Petrochemical
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M12 2c2 5 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-4 1-7 2-9.5z"/></svg>
+          Oil &amp; gas
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden><path d="M4 21V6l6-3v18"/><path d="M10 21h10V10h-6"/><path d="M14 13h2M14 17h2M7 9h1M7 13h1M7 17h1"/></svg>
+          Infrastructure
+        </button>
+        <button class="pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden><path d="M12 3 7.5 11h9z"/><path d="M12 2v20"/></svg>
+          Pulp &amp; paper
+        </button>
+      </div>
+
+      <div class="impact">
+        <div>
+          <h4>Local delivery. National backing.</h4>
+          <div class="row"><button class="btn btn-primary sm" type="button">Our story <span class="arrow" aria-hidden>→</span></button></div>
+        </div>
+        <div class="stat"><b>180+</b><span>People employed in the Latrobe Valley</span></div>
+      </div>
+    </div>
+
+    <div class="band-light">
+      <div class="fake-header">
+        <span class="fake-logo">bmc <span>A Monadelphous Business</span></span>
+        <span class="fake-nav"><span>Home</span><span>Capabilities</span><span>Projects</span><span>Company</span></span>
+        <button class="btn-teal btn sm" type="button">Contact us <span class="arrow" aria-hidden>→</span></button>
+      </div>
+      <div class="light-body">
+        <p class="light-label">Light bands: teal at rest, green on hover and on press</p>
+        <div class="row">
+          <button class="btn btn-teal" type="button">Contact us <span class="arrow" aria-hidden>→</span></button>
+          <button class="btn btn-teal-outline" type="button">Capability statement <span class="arrow" aria-hidden>→</span></button>
+        </div>
+      </div>
+    </div>
+
+    <dl class="specs">
+      <div><dt>Ink-teal label on <code>#A9C399</code></dt><dd><span class="ratio">7.07:1</span><span class="pass">AA</span></dd></div>
+      <div><dt>Fill against the dark band</dt><dd><span class="ratio">8.46:1</span><span class="pass">Well past 3:1</span></dd></div>
+      <div><dt>Fill against the dark card</dt><dd><span class="ratio">6.86:1</span><span class="pass">Past 3:1</span></dd></div>
+      <div><dt>Fill against a washed photo, worst case</dt><dd><span class="ratio">3.16:1</span><span class="pass">Just past 3:1</span></dd></div>
+      <div><dt>Label on the moss-tint hover</dt><dd><span class="ratio">9.03:1</span><span class="pass">AA</span></dd></div>
+      <div><dt><code>#A9C399</code> against <code>#A9C398</code></dt><dd><span class="ratio">1.00:1</span><span class="caution">One 8-bit step</span></dd></div>
+      <div><dt>As a bare fill on white</dt><dd><span class="ratio">1.92:1</span><span class="fail">Below 3:1, excluded</span></dd></div>
+    </dl>
+
+    <div class="note">
+      <p><b>Which hex to ship:</b> the brief is explicit about this one. The statement's moss measures <code>#A9C399</code> against the site token <code>#A9C398</code>, a single step on one channel produced by InDesign's export, and it says to treat them as the same colour and keep the website value rather than change the tokens to match the PDF. So option one and option four are the same design decision; the only question is whether <code>globals.css</code> carries <code>#a9c398</code> or <code>#a9c399</code>.</p>
+      <p><b>Practical answer:</b> if you want the site to quote the statement's exact value, use <code>#a9c399</code> and this option is what ships. If you want the palette to stay aligned with the logo files and the print swatches already in the repo, keep <code>#a9c398</code>. Neither choice changes a single measured ratio at two decimal places.</p>
+    </div>
+  </section>
+
+  <section id="appendix">
+    <h2>Appendix: moss on a white band</h2>
+    <p class="lede">Only if you decide you want it there. Moss as a bare fill is 1.92:1 against white, below the 3:1 needed for a control boundary, so it has to carry a border to exist at all. Shown here on white and inside a card.</p>
+    <div class="appendix">
+      <div class="row">
+        <button class="btn btn-moss-bordered" type="button">Discuss your project <span class="arrow" aria-hidden>→</span></button>
+        <button class="btn btn-moss-outline-white" type="button">Capability statement <span class="arrow" aria-hidden>→</span></button>
+        <span class="pill" style="background:#A9C398;border-color:#A9C398;color:#06333D">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M3 12h13a3 3 0 1 1-3 3"/></svg>
+          Moss pill without a border
+        </span>
+      </div>
+      <dl class="specs">
+        <div><dt>Moss fill with an ink-teal label</dt><dd><span class="ratio">7.07:1</span><span class="pass">AA text</span></dd></div>
+        <div><dt>Moss fill against white</dt><dd><span class="ratio">1.92:1</span><span class="fail">Needs the border</span></dd></div>
+        <div><dt>Teal border against white</dt><dd><span class="ratio">7.53:1</span><span class="pass">Supplies the edge</span></dd></div>
+        <div><dt>Moss tint fill against white</dt><dd><span class="ratio">1.81:1</span><span class="fail">Also needs the border</span></dd></div>
+      </dl>
+      <div class="note">
+        <p>The unbordered pill on the end is there to show the failure rather than describe it: on its own it reads as a label, not a control.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Every ratio on this page was calculated from the hex values shown, using the WCAG relative-luminance formula. The washed-photo figure is the worst case the site can produce: a photograph at 30 per cent over the deep-teal band, which resolves to <code>#51666B</code>.</p>
+    <p>This is a design record, kept beside the capability statement colour brief. It documents the four treatments that were reviewed and the one that was chosen; the tokens in <code>src/app/globals.css</code> and ADR 0005 are the source of truth, and this file is not part of the site.</p>
+  </footer>
+
+</div>
+</body>
+</html>
