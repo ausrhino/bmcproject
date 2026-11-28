@@ -179,6 +179,21 @@ test("the project photographs carry the mark decoratively, at the 40px floor", (
   }
 });
 
+test("the recent-works images carry the mark in the caption corner, decoratively", () => {
+  const gallery = read("src/components/capability-gallery.tsx");
+  const mark = gallery.match(/<Photo\s+asset=\{brandMark\}[\s\S]*?\/>/)?.[0];
+
+  assert.ok(mark, "each gallery tile renders the shared four-blade mark");
+  assert.match(
+    mark,
+    /alt=""/,
+    "the zoom button already names the image, so the mark stays unread",
+  );
+  assert.match(mark, /transform=\{false\}/, "the mark is served as committed");
+  assert.match(mark, /\bh-10\b/, "the mark is 40px tall, ADR 0002's floor");
+  assert.match(mark, /\bbottom-3\b/, "the mark closes the caption corner");
+});
+
 test("the projects page lockup is committed, decorative and leaves phones alone", () => {
   const page = read("src/app/projects/page.tsx");
   const lockup = page

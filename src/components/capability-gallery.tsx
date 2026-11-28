@@ -11,6 +11,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Photo } from "@/components/photo";
+import { brandMark } from "@/data/brand";
 import type { ImageAsset } from "@/data/image-assets";
 import { IMAGE_SIZES } from "@/lib/images";
 
@@ -55,7 +56,13 @@ export function CapabilityGallery({
                 <Expand className="size-3.5" />
                 View image
               </div>
-              <figcaption className="absolute inset-x-0 bottom-0 px-4 py-3 text-xs font-medium text-overlay-foreground">
+              <Photo
+                asset={brandMark}
+                alt=""
+                transform={false}
+                className="pointer-events-none absolute right-3 bottom-3 h-10 w-auto drop-shadow-lg"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 py-3 pl-4 pr-14 text-xs font-medium text-overlay-foreground">
                 {caption}
               </figcaption>
             </figure>
