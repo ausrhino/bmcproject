@@ -1,7 +1,7 @@
 import { Container } from "@/components/container";
 import { Photo } from "@/components/photo";
 import { imageAsset } from "@/data/image-assets";
-import { IMAGE_SIZES } from "@/lib/images";
+import { HERO_PHOTO_MEDIA, IMAGE_SIZES } from "@/lib/images";
 
 /**
  * Dark-wrapper hero for interior pages, with photography under a deep-teal wash.
@@ -11,6 +11,10 @@ import { IMAGE_SIZES } from "@/lib/images";
  * width ladder rather than one full-size file. A CSS `background-image` here
  * would look identical and quietly skip both, which is why `src/lib/images.test.ts`
  * fails the suite on an asset URL in a background image.
+ *
+ * Below `md` the wash has already taken the photograph, so it is gated out of
+ * the markup rather than hidden after the fact: the band is the deep-teal
+ * background on its own, and a phone spends no bytes on it.
  */
 export function PageHero({
   title,
@@ -32,7 +36,8 @@ export function PageHero({
             alt=""
             sizes={IMAGE_SIZES.hero}
             priority
-            className="absolute inset-0 size-full object-cover object-center"
+            media={HERO_PHOTO_MEDIA}
+            className="absolute inset-0 size-full object-cover object-center max-md:hidden"
           />
           <div
             aria-hidden

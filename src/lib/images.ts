@@ -187,4 +187,18 @@ export const IMAGE_SIZES = {
   lightbox: "(min-width: 1024px) 80vw, 100vw",
 } as const;
 
+/**
+ * Hero photography starts at this width.
+ *
+ * Below it the hero wash covers nearly the whole photograph: on a portrait
+ * phone the vertical gradient is already at 80-95% opacity two thirds of the
+ * way down, so what survives of the image is a strip of dark texture nobody
+ * reads. The heroes therefore skip the photograph outright, and `Photo`'s
+ * `media` prop keeps it from being downloaded to justify skipping it.
+ *
+ * This has to agree with the `md` breakpoint the heroes hide the image at, or a
+ * phone ends up hiding a photograph it has already paid for.
+ */
+export const HERO_PHOTO_MEDIA = "(min-width: 768px)";
+
 export type ImageSizes = (typeof IMAGE_SIZES)[keyof typeof IMAGE_SIZES];

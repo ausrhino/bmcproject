@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { Photo } from "@/components/photo";
 import { imageAsset, type ImageAsset } from "@/data/image-assets";
-import { IMAGE_SIZES } from "@/lib/images";
+import { HERO_PHOTO_MEDIA, IMAGE_SIZES } from "@/lib/images";
+import { cn } from "@/lib/utils";
 
 /**
  * The landing hero is a seven-photograph rotation. Only the first frame is
@@ -25,7 +26,9 @@ import { IMAGE_SIZES } from "@/lib/images";
  * later frame back by the same amount.
  *
  * Under reduced motion the stylesheet only shows the first frame, so the rest
- * are never requested.
+ * are never requested. Below `md` the same is true for a different reason: the
+ * hero wash has already covered the photograph, so the rotation is not mounted
+ * at all and each frame is gated out of the markup by `Photo`'s `media` prop.
  */
 const slides = [
   imageAsset("/assets/images/general/bmc-group-team-overlooking-industrial-facility.webp"),
@@ -50,6 +53,11 @@ export function HeroSlides() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    /**
+     * A phone never shows the rotation, so it never asks for frames 2-7. The
+     * first frame is already in the HTML and gated by its own media query.
+     */
+    if (!window.matchMedia(HERO_PHOTO_MEDIA).matches) return;
 
     const hydrationStart = performance.now();
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -108,7 +116,11 @@ export function HeroSlides() {
       alt=""
       sizes={IMAGE_SIZES.hero}
       priority={index === 0}
-      className="hero-rotating-image absolute inset-0 size-full object-cover object-center"
+      media={HERO_PHOTO_MEDIA}
+      className={cn(
+        "hero-rotating-image absolute inset-0 size-full object-cover object-center max-md:hidden",
+        index === 0 && "hero-rotating-image--lead",
+      )}
       style={{ animationDelay: `${delaySeconds}s` }}
     />
   ));

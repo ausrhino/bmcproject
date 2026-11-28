@@ -325,11 +325,15 @@
     animation-fill-mode: both;
   }
 
-  /* The first frame is the LCP image, so it is painted from the first frame
+  /* The lead frame is the LCP image, so it is painted from the first frame
      rather than faded in: the rotation pausing on black for 2.1s kept the
      preloaded hero out of the largest-paint record entirely. It still hands
-     over to the second frame on the same schedule. */
-  .hero-rotating-image:first-child {
+     over to the second frame on the same schedule.
+
+     It is a class rather than `:first-child` because the photograph is a media-
+     gated `<picture>` now, which makes every frame the first child of its own
+     wrapper and every frame opaque. */
+  .hero-rotating-image--lead {
     opacity: 1;
     animation-name: hero-image-rotation-first;
   }
@@ -364,7 +368,7 @@
       opacity: 0;
     }
 
-    .hero-rotating-image:first-child {
+    .hero-rotating-image--lead {
       animation: none;
       opacity: 1;
     }

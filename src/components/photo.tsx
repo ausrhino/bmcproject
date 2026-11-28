@@ -9,6 +9,17 @@ import {
 } from "@/lib/images";
 
 /**
+ * What a media-gated photograph paints where its media query does not match.
+ *
+ * An `<img>` has to carry a `src`, and inside a `<picture>` that `src` is the
+ * fallback the browser uses once it has rejected every `<source>`. Pointing it
+ * at a transparent SVG is what keeps a phone from downloading a hero photograph
+ * it was never going to show: no request leaves the browser, and nothing draws
+ * where the photograph would have been.
+ */
+const NO_PHOTO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E";
+
+/**
  * The only place the site renders a photograph.
  *
  * It emits a width ladder (`srcset` + `sizes`) for Cloudflare to pick from, and
@@ -19,6 +30,13 @@ import {
  * Logos pass `transform={false}`: they are small, often vector, and a transform
  * would only add a quota entry for no visible gain.
  *
+ * `media` is for the hero photographs the phone does not show at all. Hiding one
+ * with a display class would still download it — an eager image is fetched
+ * whether or not it paints — so the ladder moves to a `<source>` the browser
+ * only selects when the query matches, and the `src` falls back to
+ * `NO_PHOTO`. React builds the LCP preload off the `<img>`, so the gated form
+ * carries its own media-scoped preload hint instead.
+ *
  * `src/lib/images.test.ts` fails the suite if a raw `<img>` appears anywhere
  * else in `src/`, so a new image cannot quietly skip this contract.
  */
@@ -28,6 +46,7 @@ export function Photo({
   priority = false,
   eager = false,
   transform = true,
+  media,
   alt,
   className,
   style,
@@ -43,6 +62,8 @@ export function Photo({
   eager?: boolean;
   /** False for logos and other assets that should be served as committed. */
   transform?: boolean;
+  /** Show the photograph only where this query matches; see the component note. */
+  media?: string;
   /** Overrides the manifest's alt text; an empty string marks the image decorative. */
   alt?: string;
   className?: string;
@@ -52,11 +73,19 @@ export function Photo({
   const srcSet = imageSrcSet(asset.src, options);
   const widest = widestCandidate(asset.src, options);
 
-  return (
+  /**
+   * The renditions on offer. Transforms are off under `next dev`, where there is
+   * no `/cdn-cgi/image/` to ask, so the ladder is the committed file alone —
+   * which still has to reach a gated `<source>`, or the desktop hero vanishes in
+   * the one place it is meant to be visible.
+   */
+  const ladder = srcSet || widest.url;
+
+  const image = (
     <img
-      src={widest.url}
-      srcSet={srcSet || undefined}
-      sizes={srcSet ? sizes : undefined}
+      src={media ? NO_PHOTO : widest.url}
+      srcSet={media ? undefined : srcSet || undefined}
+      sizes={!srcSet || media ? undefined : sizes}
       width={asset.width}
       height={asset.height}
       alt={alt ?? asset.alt ?? ""}
@@ -66,5 +95,27 @@ export function Photo({
       className={className}
       style={style}
     />
+  );
+
+  if (!media) return image;
+
+  return (
+    <>
+      {priority && srcSet ? (
+        <link
+          rel="preload"
+          as="image"
+          href={widest.url}
+          imageSrcSet={ladder}
+          imageSizes={sizes}
+          media={media}
+          fetchPriority="high"
+        />
+      ) : null}
+      <picture>
+        <source srcSet={ladder} sizes={srcSet ? sizes : undefined} media={media} />
+        {image}
+      </picture>
+    </>
   );
 }
