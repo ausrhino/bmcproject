@@ -130,10 +130,13 @@ test("button hover fills carry a readable label", () => {
       `the ${name} primary hover is a visible step, not its rest fill`,
     );
 
-    const primaryLabel = contrast(token(set, "primary-foreground"), primaryHover);
+    const primaryLabel = contrast(
+      token(set, "primary-hover-foreground"),
+      primaryHover,
+    );
     if (primaryHover === greenHover) {
       assert.equal(
-        token(set, "primary-foreground"),
+        token(set, "primary-hover-foreground"),
         greenHoverLabel,
         `the ${name} primary hover is the statement green, which takes white`,
       );
@@ -185,24 +188,24 @@ test("button hover fills carry a readable label", () => {
   }
 });
 
-test("the dark band's action is moss carrying the palette ink", () => {
-  const band = token(dark, "primary");
-  assert.equal(band, "#a9c398", "moss is the action inside dark bands");
+test("the dark band's action is white, turning green on interaction", () => {
+  assert.equal(token(dark, "primary"), "#ffffff", "the band's action is white");
   assert.equal(
     token(dark, "primary-foreground"),
     "#231f20",
-    "the moss label is the palette ink, not the teal",
+    "the white fill carries the palette ink",
   );
   assert.equal(
     token(dark, "primary-hover"),
-    "#ffffff",
-    "the dark action brightens to white rather than sinking into the band",
+    "#77a02e",
+    "the action turns the statement green on hover and press",
   );
+  assert.equal(token(dark, "primary-hover-foreground"), "#ffffff");
 
-  const label = contrast(token(dark, "primary-foreground"), band);
+  const rest = contrast(token(dark, "primary-foreground"), token(dark, "primary"));
   assert.ok(
-    label >= 4.5,
-    `the ink label on moss is ${label.toFixed(2)}:1, expected at least 4.5:1`,
+    rest >= 4.5,
+    `the ink label on the white fill is ${rest.toFixed(2)}:1, expected at least 4.5:1`,
   );
 
   // A fill only reads as a control when it separates from what is behind it.
@@ -210,21 +213,36 @@ test("the dark band's action is moss carrying the palette ink", () => {
   // surface the button can land on.
   const washed = over("#ffffff", token(dark, "background"), 0.3);
   for (const surface of [token(dark, "background"), token(dark, "card"), washed]) {
-    const edge = contrast(band, surface);
+    const edge = contrast(token(dark, "primary"), surface);
     assert.ok(
       edge >= 3,
-      `moss against ${surface} is ${edge.toFixed(2)}:1, expected at least 3:1`,
+      `the white fill against ${surface} is ${edge.toFixed(2)}:1, expected at least 3:1`,
     );
   }
+});
 
-  const hoverLabel = contrast(
-    token(dark, "primary-foreground"),
-    token(dark, "primary-hover"),
-  );
+test("the pressed market pill keeps moss of its own", () => {
+  // The band's action is white since #155, so the selected pill can no longer
+  // borrow it: moss is the thing being pointed at, not the thing to press.
+  const fill = token(dark, "pill-active");
+  assert.equal(fill, "#a9c398");
+  assert.equal(token(dark, "pill-active-foreground"), "#231f20");
+  assert.equal(token(light, "pill-active"), "#a9c398");
+
+  const label = contrast(token(dark, "pill-active-foreground"), fill);
   assert.ok(
-    hoverLabel >= 4.5,
-    `the ink label on the white hover is ${hoverLabel.toFixed(2)}:1, expected at least 4.5:1`,
+    label >= 4.5,
+    `the ink label on the pill is ${label.toFixed(2)}:1, expected at least 4.5:1`,
   );
+
+  const washed = over("#ffffff", token(dark, "background"), 0.3);
+  for (const surface of [token(dark, "background"), token(dark, "card"), washed]) {
+    const edge = contrast(fill, surface);
+    assert.ok(
+      edge >= 3,
+      `the pill against ${surface} is ${edge.toFixed(2)}:1, expected at least 3:1`,
+    );
+  }
 });
 
 test("the markets panel is a light island inside the dark band", () => {

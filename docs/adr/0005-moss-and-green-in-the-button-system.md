@@ -68,3 +68,9 @@ The dark outline's 1.98:1 boundary only arises where a photograph is washed towa
 - **A near-black label on the green.** It measures 5.32:1 and passes; the client chose white after seeing both.
 - **A fourth moss-only variant.** It would have left the home page and the rest of the site with two different dark-band action colours, which is what three tiers exist to prevent.
 - **Darkening the hover to `#5c7c24`.** It keeps white at 4.81:1 and needs no exception, but it is not the hex the client specified. Recorded as the fallback rather than the decision.
+
+## Amended
+
+**2026-11-29, #155: the dark-band action is white, and moss moves to the pill.** The client asked for "Discuss your project", "Our story" and the CTA banners to sit as a white fill and turn green on hover and press. Inside `.dark`, `--primary` is therefore `#ffffff` carrying `#231f20`, and `--primary-hover` is `#77a02e` with `--primary-hover-foreground` white. The decision table above no longer describes the dark primary; everything else in it stands. Moss survives as `--pill-active` / `--pill-active-foreground` on the pressed market pill, where it marks the sector being shown rather than the action to take. The white-on-green exception now covers one more state, and `design-tokens.test.ts` pins it in the same place. The "green as the dark-band primary" rejection below still applies: green is the interaction state, never the rest fill.
+
+- **Rejected:** keeping moss on the hero and applying white only to the CTA banners. Two dark-band action colours on one site is the problem the three tiers exist to prevent.

@@ -26,9 +26,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "font-semibold bg-primary text-primary-foreground hover:bg-primary-hover",
+          "font-semibold bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-hover-foreground active:bg-primary-hover active:text-primary-hover-foreground",
         secondary:
-          "border border-link bg-transparent font-semibold text-link hover:border-secondary-hover-border hover:bg-secondary-hover hover:text-secondary-hover-foreground",
+          "border border-link bg-transparent font-semibold text-link hover:border-secondary-hover-border hover:bg-secondary-hover hover:text-secondary-hover-foreground active:border-secondary-hover-border active:bg-secondary-hover active:text-secondary-hover-foreground",
         tertiary: "text-link underline-offset-4 hover:underline",
       },
       size: {

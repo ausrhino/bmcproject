@@ -166,7 +166,7 @@ export function MarketSelector({
                 className={cn(
                   "group flex items-center gap-2.5 rounded-md border px-4 py-2.5 text-sm font-medium outline-none transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   isActive
-                    ? "border-primary bg-primary font-semibold text-primary-foreground shadow-md shadow-overlay/30"
+                    ? "border-pill-active bg-pill-active font-semibold text-pill-active-foreground shadow-md shadow-overlay/30"
                     : "border-foreground/25 bg-background/60 text-foreground backdrop-blur-sm hover:border-secondary-hover-border hover:bg-secondary-hover hover:text-secondary-hover-foreground hover:shadow-md hover:shadow-overlay/30",
                 )}
               >
@@ -175,7 +175,7 @@ export function MarketSelector({
                   className={cn(
                     "size-4",
                     isActive
-                      ? "text-primary-foreground"
+                      ? "text-pill-active-foreground"
                       : "text-link group-hover:text-secondary-hover-foreground",
                   )}
                 />

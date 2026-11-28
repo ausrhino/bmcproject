@@ -11,15 +11,17 @@
   - BMC Green  PMS 377 C   #78A22F  → the interaction state, hover and press;
     the statement measures #77A02E and that is the value shipped (one 8-bit
     step, ADR 0005)
-  - Moss Green PMS 7494 C  #A9C398  → the action inside deep-teal bands
-  ADR 0003 returned teal to the interface; ADR 0005 then split the action
-  colour by surface, because moss only reads as a control on a dark band and
-  green is the only one of the three that works as a full fill in both. The
-  palette ink #231F20 carries every moss label; white carries the green. The
-  light greys stay tinted teal. These hex values live ONLY in this file and
-  components use semantic tokens. --link is the contrast-safe teal for text.
-  White on the statement green is 3.06:1: over the large-text threshold, under
-  body AA, and a recorded exception the client accepted (ADR 0005).
+  - Moss Green PMS 7494 C  #A9C398  → the pressed market pill, and the panel
+    colour the statement builds its pages from
+  ADR 0003 returned teal to the interface; ADR 0005 gave it a green interaction
+  state, and #155 settled the split: teal on white, white on deep teal, green
+  when either is hovered or pressed. Moss is not an action colour any more, so
+  nothing presses moss into service as a button. The palette ink #231F20
+  carries every white and moss fill; white carries the green. The light greys
+  stay tinted teal. These hex values live ONLY in this file and components use
+  semantic tokens. White on the statement green is 3.06:1: over the large-text
+  threshold, under body AA, and a recorded exception the client accepted
+  (ADR 0005). --link is the contrast-safe teal for text.
 */
 
 :root {
@@ -40,8 +42,11 @@
   /* Hover fills are tokens, never opacity modifiers: the same button class
      resolves to a defined step on white, on deep teal and over photography.
      ADR 0004. Since #151 the step is the statement green rather than a darker
-     teal, so the interaction reads the same on every surface. */
+     teal, so the interaction reads the same on every surface; the hover label
+     is its own token because on the dark band the rest label is the palette
+     ink and the green needs white (#155). */
   --primary-hover: #77a02e;
+  --primary-hover-foreground: #ffffff;
 
   --secondary: #e3edee;
   --secondary-foreground: #17363c;
@@ -50,6 +55,11 @@
   --secondary-hover: #77a02e;
   --secondary-hover-foreground: #ffffff;
   --secondary-hover-border: #77a02e;
+
+  /* The pressed market pill keeps moss as its selected fill, independent of the
+     band's action colour (#155). Ink on moss is 8.50:1. */
+  --pill-active: #a9c398;
+  --pill-active-foreground: #231f20;
 
   --muted: #eef2f3;
   --muted-foreground: #4f6469;
@@ -107,20 +117,24 @@
   --popover: #0a3540;
   --popover-foreground: #eaf3f3;
 
-  /* Moss is the band's action: the statement's own panel colour, carrying the
-     palette ink at 8.50:1 against a surface it clears at 8.45:1 and at 3.16:1
-     over a 30%-washed photograph. Hover goes to white, keeping the ink label,
-     because a coloured fill brightens off a dark band rather than sinking into
-     it (ADR 0005). */
-  --primary: #a9c398;
+  /* The band's action is white carrying the palette ink (16.30:1, and 15.34:1
+     against the band itself), turning the statement green on hover and press
+     with a white label. Moss left the action in #155: it stays on the selected
+     market pill, where it is the thing being pointed at rather than the thing
+     to press. */
+  --primary: #ffffff;
   --primary-foreground: #231f20;
-  --primary-hover: #ffffff;
+  --primary-hover: #77a02e;
+  --primary-hover-foreground: #ffffff;
 
   --secondary: #0f4450;
   --secondary-foreground: #d7e6e1;
   --secondary-hover: #77a02e;
   --secondary-hover-foreground: #ffffff;
   --secondary-hover-border: #77a02e;
+
+  --pill-active: #a9c398;
+  --pill-active-foreground: #231f20;
 
   --muted: #0c3a45;
   --muted-foreground: #d8e7ea;
@@ -160,11 +174,14 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
+  --color-primary-hover-foreground: var(--primary-hover-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary-hover: var(--secondary-hover);
   --color-secondary-hover-foreground: var(--secondary-hover-foreground);
   --color-secondary-hover-border: var(--secondary-hover-border);
+  --color-pill-active: var(--pill-active);
+  --color-pill-active-foreground: var(--pill-active-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);

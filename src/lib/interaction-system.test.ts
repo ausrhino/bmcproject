@@ -235,6 +235,28 @@ test("the markets panel is a light card with its own link colour", () => {
   );
 });
 
+test("the filled tiers declare a press state as well as a hover", () => {
+  // "Clicked" has to be a defined state, not whatever the hover happens to be.
+  const source = readFileSync(join(srcRoot, buttonPrimitive), "utf8");
+  const block = source.match(/variant:\s*\{([\s\S]*?)\n\s*\},/);
+  assert.ok(block, "the button primitive declares its variants as a map");
+
+  const declared = new Map(
+    [...block[1].matchAll(/(\w+):\s*"([^"]*)"/g)].map(([, tier, classes]) => [
+      tier,
+      classes,
+    ]),
+  );
+
+  for (const tier of ["primary", "secondary"]) {
+    assert.match(
+      declared.get(tier) ?? "",
+      /active:bg-/,
+      `${tier} defines its press fill`,
+    );
+  }
+});
+
 test("navigation links carry the teal interactive cue", () => {
   const linkSource = readFileSync(join(srcRoot, linkPrimitive), "utf8");
   assert.match(linkSource, /hover:text-link/);
