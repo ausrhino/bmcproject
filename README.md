@@ -237,9 +237,9 @@ The site is a static export published to **Cloudflare Pages**. There is one live
 | Project | Branch | Custom domain | Notes |
 | --- | --- | --- | --- |
 | `bmc-dev` | `dev` | `bmc-dev.sentdata.pro` | The live client preview. Noindex. |
-| `bmc` | `main` | none | Kept for the launch. It has no deployment and no domain yet, so `bmc-dfc.pages.dev` answers 522 until something is published to it. |
+| `bmc` | `main` | none | Kept for the launch. It has no deployment and no domain yet, so nothing is published to `bmc-anp.pages.dev` until `npm run deploy:main` runs. |
 
-`bmc-dfc.pages.dev` is the `bmc` project's own host. Deploys are pushed by wrangler, from a workstation or from Gitea Actions.
+`bmc-anp.pages.dev` is the `bmc` project's own host. Cloudflare appends a suffix when a project name is already taken on `pages.dev`, which is why neither project answers on the bare name. Deploys are pushed by wrangler, from a workstation or from Gitea Actions.
 
 ### Gitea Actions
 
@@ -252,7 +252,7 @@ A deploy authenticates to Cloudflare in one of two ways:
 - **On a workstation**, `wrangler login` is enough. The stored session already carries the account, so with neither variable set `scripts/deploy.mjs` notes the fallback and lets wrangler publish.
 - **In Gitea Actions there is no login**, so both variables are required and a missing one fails before the build runs:
 
-  - `CLOUDFLARE_ACCOUNT_ID` - `480eb51ece6047bbcd829dd5b60e8d8d`
+  - `CLOUDFLARE_ACCOUNT_ID` - `bf9b89ccc40e8c076e8056916c3339e7`
   - `CLOUDFLARE_API_TOKEN` - a Cloudflare API token carrying the Pages:Edit permission
 
 Setting only one of the two fails on either path, since a half-configured deploy is a mistake rather than a fallback. Both are trimmed before use, so a secret pasted with a trailing newline no longer produces an unparsable `Authorization` header and a misleading `6003/6111` from Cloudflare.

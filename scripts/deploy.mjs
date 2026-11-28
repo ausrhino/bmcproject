@@ -136,6 +136,15 @@ if (mode === "production") {
 // Authorization header, which Cloudflare reports as an authentication failure
 // far away from the real cause, so normalise them before wrangler sees them.
 const CREDENTIAL_KEYS = ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"];
+
+// The account this repo used to deploy to. A stale CLOUDFLARE_ACCOUNT_ID is the
+// one credential mistake that still looks healthy: the token is valid, the build
+// succeeds and wrangler reports a deployment, just not in the account anyone is
+// watching. Refusing the retired ID is the only check that catches a stale token
+// and a stale ID together, so it is named here rather than left to fail inside
+// wrangler with a misleading message.
+const RETIRED_ACCOUNT_IDS = ["480eb51ece6047bbcd829dd5b60e8d8d"];
+
 for (const key of CREDENTIAL_KEYS) {
   if (process.env[key]) process.env[key] = process.env[key].trim();
 }
@@ -157,7 +166,15 @@ if (missing.length === CREDENTIAL_KEYS.length && !process.env.CI) {
       "Set both, or neither on a workstation that has run `wrangler login`.\n" +
       "Create a Cloudflare API token with the Pages:Edit permission, then export it alongside your account ID:\n\n" +
       "  CLOUDFLARE_API_TOKEN=<token>\n" +
-      "  CLOUDFLARE_ACCOUNT_ID=480eb51ece6047bbcd829dd5b60e8d8d\n",
+      "  CLOUDFLARE_ACCOUNT_ID=bf9b89ccc40e8c076e8056916c3339e7\n",
+  );
+}
+
+if (process.env.CLOUDFLARE_ACCOUNT_ID && RETIRED_ACCOUNT_IDS.includes(process.env.CLOUDFLARE_ACCOUNT_ID)) {
+  fail(
+    `CLOUDFLARE_ACCOUNT_ID points at the retired account ${process.env.CLOUDFLARE_ACCOUNT_ID}.\n` +
+      "The bmc and bmc-dev Pages projects live in the account that replaced it.\n" +
+      "Update the value, and the one in .gitea/workflows/deploy.yml, before deploying.",
   );
 }
 
@@ -167,8 +184,9 @@ if (!branch) fail("Could not determine a branch. Pass one explicitly: node scrip
 process.stdout.write(`\nBuilding the static export for ${mode}.\n\n`);
 runBin("next", ["build"], "next build", { ...process.env, ...config.buildEnv });
 
+const account = process.env.CLOUDFLARE_ACCOUNT_ID ? ` in account ${process.env.CLOUDFLARE_ACCOUNT_ID}` : "";
 process.stdout.write(
-  `\nDeploying out/ to Cloudflare Pages project "${config.project}" as ${mode} (branch: ${branch}).\n\n`,
+  `\nDeploying out/ to Cloudflare Pages project "${config.project}"${account} as ${mode} (branch: ${branch}).\n\n`,
 );
 
 runBin(
