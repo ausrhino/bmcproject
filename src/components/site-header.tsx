@@ -38,11 +38,21 @@ type DesktopMenuKey = "capabilities" | "company";
 const MENU_CLOSE_DELAY_MS = 120;
 
 /**
- * A drawer row keeps the bar's type size, so a long capability name wraps
- * instead of running under the sheet edge; the padding carries the tap target.
+ * A drawer row wraps rather than running under the sheet edge, and carries its
+ * own padding as the tap target.
+ *
+ * The drawer runs on a condensed rhythm: 4px of padding above and below the
+ * line, with 2px between rows, against 8px and 4px before. The row also steps
+ * down from the bar's text-lg to text-base — 2px off the type, and with it a
+ * 24px line instead of 28px — so a row stands 32px where it stood 48px. The
+ * 17 rows take about 245px off the list, roughly a quarter. A wrapped entry
+ * such as "Structural, Mechanical & Piping" keeps its own leading, so the rows
+ * still read apart without a gap added on top. The section breaks — the
+ * headings and their separators — stay at their old weight, since those are
+ * the pause, not the rows.
  */
 const MOBILE_NAV_ITEM_CLASS =
-  "h-auto w-full justify-start whitespace-normal py-2 text-left";
+  "h-auto w-full justify-start whitespace-normal py-1 text-left text-base";
 
 function DropdownListItem({ title, href }: NavItem) {
   return (
@@ -369,7 +379,7 @@ export function SiteHeader() {
               <nav
                 id="mobile-navigation"
                 aria-label="Mobile navigation"
-                className="flex flex-col gap-1 px-4 pb-8"
+                className="flex flex-col gap-0.5 px-4 pb-8"
               >
                 <ActionLink
                   href="/"
