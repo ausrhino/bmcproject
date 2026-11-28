@@ -59,11 +59,17 @@
 
   --link: #075d6b;
 
-  /* The three recent-work links under the markets strip. They sit only inside
-     the dark band, where they take the interaction green; on a light surface
-     they keep the contrast-safe teal so the paired token never resolves to an
-     unreadable value. */
-  --link-project: #075d6b;
+  /* The markets detail panel is a light card inside the dark band, so it cannot
+     borrow the card or foreground tokens, which invert inside .dark. These four
+     are declared once here and inherited into .dark unchanged, which keeps the
+     card a light island wherever it renders, and a guard fails the build if any
+     of them is redefined in the dark block. The panel link is a green step
+     deeper than the buttons: #77A02E measures 2.90:1 on this surface, so it
+     cannot be green text on a light card (ADR 0006). */
+  --panel: #f7f9f8;
+  --panel-foreground: #122b30;
+  --panel-muted-foreground: #4f6469;
+  --panel-link: #5c7c24;
 
   --highlight: #00788a;
   --highlight-foreground: #ffffff;
@@ -124,11 +130,8 @@
 
   --link: #57b6c6;
 
-  /* Recent work in the markets band: the client reads these as the same green
-     as the pill hover. 5.29:1 on the band; the photograph can wash the surface
-     towards #3E565B, where it falls to 2.55:1, against the cyan's 3.32:1 on the
-     same worst case. The band's photograph is dark under the copy in practice. */
-  --link-project: #77a02e;
+  /* No --panel overrides here on purpose: the markets card is a light island in
+     the band, so it inherits the :root values unchanged (ADR 0006). */
 
   --highlight: #57b6c6;
   --highlight-foreground: #06242b;
@@ -167,7 +170,10 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-link: var(--link);
-  --color-link-project: var(--link-project);
+  --color-panel: var(--panel);
+  --color-panel-foreground: var(--panel-foreground);
+  --color-panel-muted-foreground: var(--panel-muted-foreground);
+  --color-panel-link: var(--panel-link);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
   --color-stamp: var(--stamp);

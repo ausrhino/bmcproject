@@ -227,19 +227,31 @@ test("the dark band's action is moss carrying the palette ink", () => {
   );
 });
 
-test("the recent-work links take the interaction green on the dark band", () => {
-  const link = token(dark, "link-project");
-  assert.equal(link, "#77a02e", "the markets strip reads the interaction green");
+test("the markets panel is a light island inside the dark band", () => {
+  const panel = token(light, "panel");
+  assert.equal(panel, "#f7f9f8", "the card is the page's own off-white");
+  assert.equal(token(light, "panel-foreground"), "#122b30");
+  assert.equal(token(light, "panel-muted-foreground"), "#4f6469");
+  assert.equal(token(light, "panel-link"), "#5c7c24");
 
-  const band = contrast(link, token(dark, "background"));
-  assert.ok(
-    band >= 4.5,
-    `the recent-work link on the band is ${band.toFixed(2)}:1, expected at least 4.5:1`,
-  );
+  for (const copy of ["panel-foreground", "panel-muted-foreground", "panel-link"]) {
+    const ratio = contrast(token(light, copy), panel);
+    assert.ok(
+      ratio >= 4.5,
+      `--${copy} on the panel is ${ratio.toFixed(2)}:1, expected at least 4.5:1`,
+    );
+  }
 
-  // Light surfaces keep the contrast-safe teal, so the token can never resolve
-  // to green text on white, where it would measure 3.06:1.
-  assert.equal(token(light, "link-project"), token(light, "link"));
+  // The card has to stay light while everything around it inverts, so none of
+  // these may be redefined inside .dark.
+  for (const key of [
+    "panel",
+    "panel-foreground",
+    "panel-muted-foreground",
+    "panel-link",
+  ]) {
+    assert.equal(dark.has(key), false, `--${key} is not redefined inside .dark`);
+  }
 });
 
 test("muted body copy clears AA on the page and on cards", () => {

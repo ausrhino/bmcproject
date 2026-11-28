@@ -213,6 +213,28 @@ test("the market pills hover like the secondary tier", () => {
   );
 });
 
+test("the markets panel is a light card with its own link colour", () => {
+  // The card sits inside .dark but must stay light, so it may only use the
+  // panel tokens; anything borrowed from the band would invert with it.
+  const source = readFileSync(
+    join(srcRoot, "components/market-selector.tsx"),
+    "utf8",
+  );
+
+  assert.match(source, /bg-panel/, "the panel carries its own light surface");
+  assert.match(source, /text-panel-link/, "the links use the panel's green");
+  assert.match(
+    source,
+    /rounded-\[0\.75rem\]/,
+    "the card keeps the 12px corner rather than a theme radius step",
+  );
+  assert.doesNotMatch(
+    source,
+    /text-link-project/,
+    "the retired band link token cannot come back",
+  );
+});
+
 test("navigation links carry the teal interactive cue", () => {
   const linkSource = readFileSync(join(srcRoot, linkPrimitive), "utf8");
   assert.match(linkSource, /hover:text-link/);

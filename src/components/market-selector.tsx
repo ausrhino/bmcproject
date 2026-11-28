@@ -186,37 +186,41 @@ export function MarketSelector({
         </div>
 
         {/* At desktop the panel reserves the height of its tallest state — Power,
-            whose sector line and three project links run to about 130 px — so
-            pressing a pill swaps the words without resizing the band. */}
+            whose sector line and three project links run to about 130 px — plus
+            the card's own padding, so pressing a pill swaps the words without
+            resizing the band. */}
         <div
           id={panelId}
           aria-live="polite"
-          className="mx-auto mt-8 max-w-3xl text-center lg:min-h-[8.5rem]"
+          className="mx-auto mt-8 max-w-3xl text-center lg:min-h-[11rem]"
         >
           {sector ? (
-            <>
-              <h3 className="text-base font-semibold tracking-tight">
+            /* A light card on the photograph. The panel tokens are declared once
+               in :root and inherit into .dark, so this surface stays light while
+               everything around it inverts (ADR 0006). */
+            <div className="rounded-[0.75rem] bg-panel px-6 py-6 text-panel-foreground shadow-lg shadow-overlay/30 sm:px-7">
+              <h3 className="text-base font-bold tracking-tight">
                 {sector.name}
               </h3>
-              <p className="mx-auto mt-2 max-w-2xl text-sm text-muted-foreground">
+              <p className="mx-auto mt-2 max-w-2xl text-sm font-medium text-panel-muted-foreground">
                 {sector.line}
               </p>
               {sector.proof.length > 0 ? (
-                <p className="mx-auto mt-4 flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
-                  <span className="text-xs font-medium text-foreground">
+                <p className="mx-auto mt-4 flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 text-sm font-medium text-panel-muted-foreground">
+                  <span className="text-xs font-semibold text-panel-foreground">
                     Recent work
                   </span>
                   {sector.proof.map((item, index) => (
                     <Fragment key={item.href}>
                       {index > 0 ? (
-                        <span aria-hidden className="text-foreground/40">
+                        <span
+                          aria-hidden
+                          className="text-panel-muted-foreground/50"
+                        >
                           ·
                         </span>
                       ) : null}
-                      <ActionLink
-                        href={item.href}
-                        className="text-link-project"
-                      >
+                      <ActionLink href={item.href} className="text-panel-link">
                         {item.title}
                         <span className="sr-only">, {item.client}</span>
                       </ActionLink>
@@ -224,7 +228,7 @@ export function MarketSelector({
                   ))}
                 </p>
               ) : null}
-            </>
+            </div>
           ) : (
             <p className="text-sm text-muted-foreground">{summary}</p>
           )}
