@@ -6,7 +6,7 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/dev.mjs",
     "test": "next typegen && tsc --noEmit && node --test \"src/**/*.test.ts\"",
     "verify": "npm run test && npm run build",
     "build": "next build",

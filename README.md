@@ -120,7 +120,15 @@ npm install
 npm run dev
 ```
 
-The site will run locally with Next.js development tooling.
+The site will run locally with Next.js development tooling, at
+<http://localhost:3000>.
+
+`npm run dev` starts one server per working copy and refuses to start a second
+one. Next would otherwise take the next free port and share this checkout's
+`.next` directory between two servers, which stops hot reloading from working
+(the newest server cannot finish a compile). If a server is already running,
+stop it first, or pick a port deliberately:
+`npm run dev -- --port 3001`.
 
 ### Build the static site
 
