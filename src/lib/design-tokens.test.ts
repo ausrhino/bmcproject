@@ -104,6 +104,39 @@ test("the contrast-safe teal clears AA on every light surface", () => {
   }
 });
 
+test("button hover fills clear AA with the label they carry", () => {
+  const sets = [
+    ["light", light],
+    ["dark", dark],
+  ] as const;
+
+  for (const [name, set] of sets) {
+    const primaryHover = token(set, "primary-hover");
+    assert.notEqual(
+      primaryHover,
+      token(set, "primary"),
+      `the ${name} primary hover is a visible step, not its rest fill`,
+    );
+    const primaryLabel = contrast(token(set, "primary-foreground"), primaryHover);
+    assert.ok(
+      primaryLabel >= 4.5,
+      `the ${name} primary hover labels at ${primaryLabel.toFixed(2)}:1, expected at least 4.5:1`,
+    );
+
+    const secondaryHover = token(set, "secondary-hover");
+    assert.notEqual(
+      secondaryHover,
+      token(set, "background"),
+      `the ${name} secondary hover lifts off the page surface`,
+    );
+    const secondaryLabel = contrast(token(set, "link"), secondaryHover);
+    assert.ok(
+      secondaryLabel >= 4.5,
+      `the ${name} secondary hover labels at ${secondaryLabel.toFixed(2)}:1, expected at least 4.5:1`,
+    );
+  }
+});
+
 test("muted body copy clears AA on the page and on cards", () => {
   for (const surface of ["background", "card", "muted", "secondary", "accent"]) {
     const ratio = contrast(token(light, "muted-foreground"), token(light, surface));

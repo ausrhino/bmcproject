@@ -77,7 +77,7 @@ type ActionLinkProps = Omit<
 };
 
 function isButtonVariant(value: string): value is ButtonVariant {
-  return value === "primary" || value === "secondary";
+  return value === "primary" || value === "secondary" || value === "tertiary";
 }
 
 function ActionLink({

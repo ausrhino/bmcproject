@@ -100,9 +100,9 @@ test("no page reintroduces an ad-hoc button or CTA override", () => {
   }
 });
 
-test("the button fill and text-link treatment live only in their primitives", () => {
+test("the three button tiers live only in the button primitive", () => {
   assert.deepEqual(
-    offenders(/bg-primary text-primary-foreground hover:bg-primary\/90/, [
+    offenders(/bg-primary text-primary-foreground hover:bg-primary-hover/, [
       buttonPrimitive,
     ]),
     [],
@@ -110,10 +110,33 @@ test("the button fill and text-link treatment live only in their primitives", ()
   );
   assert.deepEqual(
     offenders(/(?<!group-)hover:underline|underline-offset-4/, [
+      buttonPrimitive,
       linkPrimitive,
     ]),
     [],
-    "text-link styling is defined once",
+    "the tertiary and text-link treatment is defined in the primitives only",
+  );
+});
+
+test("every button tier declares a hover state", () => {
+  const source = readFileSync(join(srcRoot, buttonPrimitive), "utf8");
+  const block = source.match(/variant:\s*\{([\s\S]*?)\n\s*\},/);
+  assert.ok(block, "the button primitive declares its variants as a map");
+
+  const declared = [...block[1].matchAll(/(\w+):\s*"([^"]*)"/g)];
+  assert.ok(declared.length >= 3, "primary, secondary and tertiary exist");
+  for (const [, tier, classes] of declared) {
+    assert.match(classes, /hover:/, `${tier} declares a hover state`);
+  }
+});
+
+test("button hover is a token step, never an opacity shim", () => {
+  // Badges are metadata, not one of the three tiers, so their link hover stays
+  // out of the rule until they are mapped onto a tier.
+  assert.deepEqual(
+    offenders(/hover:bg-(?:primary|secondary|link)\/\d+/, ["components/ui/badge.tsx"]),
+    [],
+    "hover fills read a token instead of compositing the rest colour",
   );
 });
 

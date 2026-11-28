@@ -4,18 +4,25 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 /**
- * The one button treatment. Primary is the solid brand fill with a white label;
- * secondary is the contrast-safe teal outline. Both read from semantic tokens,
- * so the same pair works on white cards and inside `.dark` sections.
+ * The one button treatment. Three tiers, one hover language (ADR 0004):
+ *
+ * - `primary` is the band's main action, the solid brand fill.
+ * - `secondary` is the accompanying action, an outline on transparent.
+ * - `tertiary` is a quiet action, the text-link treatment with the one arrow.
+ *
+ * Hover fills are tokens rather than opacity modifiers, so the same class
+ * resolves to a defined step on white cards, inside `.dark` blocks and over
+ * photography. The size scale stays as it is.
  */
 const buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium outline-none transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        primary: "bg-primary text-primary-foreground hover:bg-primary/90",
+        primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
         secondary:
-          "border border-link bg-transparent text-link hover:bg-link hover:text-background",
+          "border border-link bg-transparent text-link hover:bg-secondary-hover",
+        tertiary: "text-link underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 px-5 py-2",
@@ -25,6 +32,14 @@ const buttonVariants = cva(
         "icon-sm": "size-8",
       },
     },
+    /**
+     * Tertiary carries no chrome, so the height and padding scales would only
+     * push it away from the copy it sits with. Compound variants land after the
+     * size classes, so these win in `tailwind-merge`.
+     */
+    compoundVariants: [
+      { variant: "tertiary", className: "h-auto px-0 py-0" },
+    ],
     defaultVariants: {
       variant: "primary",
       size: "default",

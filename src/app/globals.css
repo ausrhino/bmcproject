@@ -31,9 +31,14 @@
 
   --primary: #00788a;
   --primary-foreground: #ffffff;
+  /* Hover fills are tokens, never opacity modifiers: the same button class
+     resolves to a defined step on white, on deep teal and over photography.
+     ADR 0004. */
+  --primary-hover: #00626f;
 
   --secondary: #e3edee;
   --secondary-foreground: #17363c;
+  --secondary-hover: #e1eced;
 
   --muted: #eef2f3;
   --muted-foreground: #4f6469;
@@ -77,9 +82,13 @@
 
   --primary: #f2f7f7;
   --primary-foreground: #06333d;
+  /* The dark primary is near-white (ADR 0003), so its hover deepens toward the
+     surface rather than brightening. */
+  --primary-hover: #d8e7ea;
 
   --secondary: #0f4450;
   --secondary-foreground: #d7e6e1;
+  --secondary-hover: #10363e;
 
   --muted: #0c3a45;
   --muted-foreground: #d8e7ea;
@@ -115,8 +124,10 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
