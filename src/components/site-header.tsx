@@ -325,6 +325,9 @@ export function SiteHeader() {
             {navigation.company.map((item) => (
               <DropdownListItem key={item.href} {...item} />
             ))}
+            {navigation.policies.map((item) => (
+              <DropdownListItem key={item.href} {...item} />
+            ))}
           </DesktopMenu>
 
           {navigation.afterCompany.map((item) => (
@@ -398,6 +401,18 @@ export function SiteHeader() {
                   Company
                 </p>
                 {companyNavigation.map((item) => (
+                  <ActionLink
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    variant="nav"
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className={MOBILE_NAV_ITEM_CLASS}
+                  >
+                    {item.title}
+                  </ActionLink>
+                ))}
+                {navigation.policies.map((item) => (
                   <ActionLink
                     key={item.href}
                     href={item.href}

@@ -56,6 +56,12 @@ export const navigation = {
   beforeCompany: [{ title: "Projects", href: "/projects/" }],
   /** Flat bar links that sit to the right of the Company menu. */
   afterCompany: [{ title: "Careers", href: "/careers/" }],
+  /**
+   * Policy pages, shown at the end of the Company menu in the bar and the
+   * mobile sheet. They stay out of `companyNavigation` because the footer
+   * already carries its own privacy link beside the copyright line.
+   */
+  policies: [{ title: "Privacy Policy", href: "/privacy/" }],
 };
 
 /** The Company column in the mobile sheet, footer and 404 list, in reading order. */

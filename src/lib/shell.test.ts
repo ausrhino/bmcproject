@@ -176,6 +176,27 @@ test("the company menu reads alphabetically", () => {
   ]);
 });
 
+test("the company menu carries the privacy policy, but the footer column does not repeat it", () => {
+  const header = read("components/site-header.tsx");
+  assert.match(
+    header,
+    /navigation\.policies\.map/,
+    "the bar and the mobile sheet render the policy links",
+  );
+
+  const site = read("data/site.ts");
+  assert.match(
+    site,
+    /policies:\s*\[\{ title: "Privacy Policy", href: "\/privacy\/" \}\]/,
+    "the privacy page is stored once with the other menu content",
+  );
+  assert.doesNotMatch(
+    site.match(/company:\s*\[([\s\S]*?)\]\.sort/)?.[1] ?? "",
+    /privacy/i,
+    "the footer column keeps its own privacy link beside the copyright line",
+  );
+});
+
 test("the acknowledgement names the Gippsland custodians and is stored once", () => {
   const footer = read("components/site-footer.tsx");
   assert.match(
