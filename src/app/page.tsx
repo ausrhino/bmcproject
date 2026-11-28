@@ -302,13 +302,11 @@ export default function Home() {
 
       {/* ============ IMPACT CALLOUT ============ */}
       <section className="dark relative overflow-hidden bg-background pb-20 pt-14 text-foreground sm:pb-28 sm:pt-20">
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-cover bg-center opacity-30"
-          style={{
-            backgroundImage:
-              "url(/assets/images/services/fabrication/bmc-group-fabrication-egp-valve-skids.webp)",
-          }}
+        <Photo
+          asset={imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-egp-valve-skids.webp")}
+          alt=""
+          sizes={IMAGE_SIZES.hero}
+          className="absolute inset-0 size-full object-cover object-center opacity-30"
         />
         <Container className="relative">
           <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:items-center">

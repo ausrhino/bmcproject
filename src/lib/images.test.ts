@@ -163,6 +163,24 @@ test("no page renders a raw img outside the primitive", () => {
   );
 });
 
+test("no page paints an asset URL as a CSS background", () => {
+  const files = walk(join(projectRoot, "src"), (name) => name.endsWith(".tsx") || name.endsWith(".css"));
+  const offenders = files
+    .filter((file) => !file.endsWith(join("src", "app", "globals.css")))
+    .filter((file) => {
+      const source = readFileSync(file, "utf8");
+      return /background(-image)?\s*:\s*[^;]*url\(\s*["']?\/assets\//.test(source) ||
+        /backgroundImage\s*:\s*[^,}]*url\([^)]*\/assets\//.test(source);
+    })
+    .map((file) => relative(projectRoot, file));
+
+  assert.deepEqual(
+    offenders,
+    [],
+    "a background image bypasses srcset and intrinsic size; render it through the Photo component",
+  );
+});
+
 test("committed photographs stay inside the edge ceiling the source can serve", () => {
   const oversized = Object.entries(imageManifest)
     .filter(([src]) => src.startsWith("/assets/images/"))

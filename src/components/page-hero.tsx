@@ -1,6 +1,17 @@
 import { Container } from "@/components/container";
+import { Photo } from "@/components/photo";
+import { imageAsset } from "@/data/image-assets";
+import { IMAGE_SIZES } from "@/lib/images";
 
-/** Dark-wrapper hero for interior pages, with photography under a deep-teal wash. */
+/**
+ * Dark-wrapper hero for interior pages, with photography under a deep-teal wash.
+ *
+ * The photograph is the LCP candidate on these pages, so it renders through the
+ * shared photo primitive: `priority` for the preload and fetch priority, and the
+ * width ladder rather than one full-size file. A CSS `background-image` here
+ * would look identical and quietly skip both, which is why `src/lib/images.test.ts`
+ * fails the suite on an asset URL in a background image.
+ */
 export function PageHero({
   title,
   lead,
@@ -16,10 +27,12 @@ export function PageHero({
     <section className="dark relative overflow-hidden bg-background text-foreground">
       {image ? (
         <>
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url(${image})` }}
+          <Photo
+            asset={imageAsset(image)}
+            alt=""
+            sizes={IMAGE_SIZES.hero}
+            priority
+            className="absolute inset-0 size-full object-cover object-center"
           />
           <div
             aria-hidden

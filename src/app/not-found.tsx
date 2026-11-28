@@ -1,8 +1,11 @@
 import { FolderKanban, HardHat, Phone } from "lucide-react";
 import { Container } from "@/components/container";
+import { Photo } from "@/components/photo";
 import { ActionLink, LinkArrow, linkVariants } from "@/components/ui/link";
 import { capabilityNavigation } from "@/data/capabilities";
+import { imageAsset } from "@/data/image-assets";
 import { companyNavigation, site } from "@/data/site";
+import { IMAGE_SIZES } from "@/lib/images";
 import { mainContentId } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -41,13 +44,12 @@ export default function NotFound() {
   return (
     <main id={mainContentId} tabIndex={-1}>
       <section className="dark relative overflow-hidden bg-background text-foreground">
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-cover bg-center opacity-20"
-          style={{
-            backgroundImage:
-              "url(/assets/images/general/bmc-group-team-overlooking-industrial-facility.webp)",
-          }}
+        <Photo
+          asset={imageAsset("/assets/images/general/bmc-group-team-overlooking-industrial-facility.webp")}
+          alt=""
+          sizes={IMAGE_SIZES.hero}
+          priority
+          className="absolute inset-0 size-full object-cover object-center opacity-20"
         />
         <div
           aria-hidden
