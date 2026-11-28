@@ -34,6 +34,7 @@ export const imageManifest: Record<string, ImageManifestEntry> = {
   "/assets/brand/customer-logos/customer-logo-wpa.webp": { width: 510, height: 170, bytes: 16294 },
   "/assets/brand/customer-logos/customer-logo-zenviron.webp": { width: 1024, height: 361, bytes: 34348 },
   "/assets/brand/customer-logos/customer-logo-zinfra.png": { width: 541, height: 222, bytes: 4245 },
+  "/assets/brand/logos/bmc-group-logo-cropped.webp": { width: 1270, height: 1377, bytes: 23462 },
   "/assets/brand/logos/bmc-group-logo-primary.png": { width: 1200, height: 640, bytes: 22049 },
   "/assets/brand/logos/bmc-group-logo-white.png": { width: 1200, height: 640, bytes: 19531 },
   "/assets/brand/partner-logos/bsi-mark-of-trust-white.png": { width: 1200, height: 234, bytes: 27334 },

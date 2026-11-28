@@ -2,13 +2,15 @@ import { Photo } from "@/components/photo";
 import { Card, CardContent } from "@/components/ui/card";
 import { ActionLink, LinkArrow, linkVariants } from "@/components/ui/link";
 import { capabilityHref, type Capability } from "@/data/capabilities";
+import { brandMark } from "@/data/brand";
 import { IMAGE_SIZES } from "@/lib/images";
 import { cn } from "@/lib/utils";
 
 /**
  * The photograph card the home grid and the capabilities landing page share:
- * image, name, tagline and the one arrow. The whole card is the link, so the
- * photograph is decorative and the heading carries the name.
+ * image, name, tagline, the one arrow, and the mark closing the card's
+ * bottom-right corner. The whole card is the link, so the photograph and the
+ * mark are decorative and the heading carries the name.
  */
 export function CapabilityCard({ capability }: { capability: Capability }) {
   return (
@@ -35,15 +37,23 @@ export function CapabilityCard({ capability }: { capability: Capability }) {
               {capability.tagline}
             </p>
           </div>
-          <span
-            className={cn(
-              linkVariants({ variant: "text" }),
-              "mt-3 group-hover:underline",
-            )}
-          >
-            View capability
-            <LinkArrow />
-          </span>
+          <div className="mt-3 flex items-end justify-between gap-4">
+            <span
+              className={cn(
+                linkVariants({ variant: "text" }),
+                "group-hover:underline",
+              )}
+            >
+              View capability
+              <LinkArrow />
+            </span>
+            <Photo
+              asset={brandMark}
+              alt=""
+              transform={false}
+              className="h-12 w-auto shrink-0"
+            />
+          </div>
         </CardContent>
       </Card>
     </ActionLink>

@@ -10,6 +10,15 @@
 
 import { imageAsset } from "./image-assets.ts";
 
+/**
+ * The mark on its own, without the wordmark. It is decorative wherever it is
+ * used, so it carries no alt text: on a capability card it sits inside the
+ * card's link, and a description here would be appended to that link's name.
+ */
+export const brandMark = imageAsset(
+  "/assets/brand/logos/bmc-group-logo-cropped.webp",
+);
+
 export const brandLogos = {
   bmcPrimary: imageAsset(
     "/assets/brand/logos/bmc-group-logo-primary.png",

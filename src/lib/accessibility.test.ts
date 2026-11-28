@@ -4,10 +4,11 @@ import { readFileSync } from "node:fs";
 import ts from "typescript";
 
 /**
- * Guards the two accessibility behaviours that markup and CSS own: the logo
+ * Guards the accessibility behaviours that markup and CSS own: the logo
  * marquee has to stop when the visitor asks for less motion or holds it with
- * hover or keyboard focus, and the two blocks that read as section headings
- * have to be headings. The automated audit covers the rest.
+ * hover or keyboard focus, the two blocks that read as section headings have to
+ * be headings, and the capability card's mark has to stay decorative so it does
+ * not join the card link's name. The automated audit covers the rest.
  */
 const read = (path: string) =>
   readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
@@ -130,6 +131,21 @@ test("the mobile navigation sheet supplies the description its dialog expects", 
     header,
     /<SheetDescription[\s>]/,
     "the navigation sheet renders a description instead of suppressing the warning",
+  );
+});
+
+test("the capability card mark is decorative, because the whole card is the link", () => {
+  const card = read("src/components/capability-card.tsx");
+
+  assert.match(
+    card,
+    /<Photo\s+asset=\{brandMark\}\s+alt=""\s+transform=\{false\}/,
+    "an alt would be appended to the card link's accessible name",
+  );
+  assert.match(
+    card,
+    /className="h-12 w-auto shrink-0"/,
+    "the mark is 48px tall, above the 40px floor ADR 0002 sets for it",
   );
 });
 

@@ -26,6 +26,8 @@ Measured: white text on lime `#78A22F` is about 3.0:1, which fails AA for normal
 
 So the numbering is retired but nothing replaces it. Cards open straight on their heading, and section labels stand on their own. The curve is not used as an ornament anywhere; it belongs to the logo mark only.
 
+**2026-11-28, #140: the full mark returns, on the capability cards.** The ornament withdrawn in #50 was a single green blade at 19x16 px, which rasterised to a smudge. The client's mockup instead places the complete four-blade mark, in brand colour, at 48 px in the bottom-right of each capability card, closing the row that carries "View capability". At that size it reads as the logo rather than as an ornament, and it does not reintroduce the retired numbering. The rule is narrowed, not overturned: the curve is never used as an ornament, and the full mark may appear decoratively at no less than 40 px, on the capability cards only. It is decorative there, so it carries an empty `alt` — the card is one link, and a description would be appended to that link's accessible name.
+
 **2026-11-27, #52: the colour decision is reversed.** The client asked for the original teal back. Teal is the interactive colour again, the page and dark sections return to their earlier teal treatment, and green leaves the interface. See ADR 0003. Everything else in this ADR, including the one typeface, the single arrow and the retired numbering, remains in force.
 
 ## Rejected
