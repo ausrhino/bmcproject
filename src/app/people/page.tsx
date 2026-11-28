@@ -4,6 +4,7 @@ import { ActionLink } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
+import { PersonAvatar } from "@/components/person-avatar";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
 import { apprentices, headcount, yearsDelivering } from "@/data/claims";
@@ -17,13 +18,6 @@ export const metadata: Metadata = buildPageMetadata({
     "At BMC, our people are the key to our ongoing success, with experienced leadership, excellent staff retention and a growing local apprentice program.",
   path: "/people/",
 });
-
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((n) => n[0])
-    .join("");
-}
 
 export default function PeoplePage() {
   return (
@@ -62,16 +56,12 @@ export default function PeoplePage() {
           <div className="mt-12 grid gap-4 md:grid-cols-2">
             {people.map((person) => (
               <Card
-                key={person.name}
-                className="border-border transition-all duration-300 ease-in-out hover:border-link hover:shadow-lg hover:shadow-primary/5"
+                key={person.slug}
+                id={person.slug}
+                className="scroll-mt-28 border-border transition-all duration-300 ease-in-out hover:border-link hover:shadow-lg hover:shadow-primary/5 target:border-link target:ring-2 target:ring-ring target:ring-offset-2 target:ring-offset-background sm:scroll-mt-32"
               >
                 <CardContent className="flex gap-5">
-                  <div
-                    aria-hidden
-                    className="flex size-14 shrink-0 items-center justify-center rounded-md bg-primary text-lg font-semibold text-primary-foreground"
-                  >
-                    {initials(person.name)}
-                  </div>
+                  <PersonAvatar name={person.name} />
                   <div>
                     <h3 className="text-lg font-semibold tracking-tight">
                       {person.name}

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { Linkedin, Mail, MapPin, Phone, Wrench } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { ActionLink } from "@/components/ui/link";
+import { ActionLink, LinkArrow } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { PageHero } from "@/components/page-hero";
+import { PersonAvatar } from "@/components/person-avatar";
 import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
 import { bsiMarkAlt, workshopCopy, workshopSpecs, workshops } from "@/data/claims";
 import { contact, emailLink, phoneLink } from "@/data/contact";
+import { people, personHref } from "@/data/people";
 import { brandLogos } from "@/data/brand";
 import { imageAsset } from "@/data/image-assets";
 import { site } from "@/data/site";
@@ -51,6 +53,56 @@ export default function ContactPage() {
           </ActionLink>
         </div>
       </PageHero>
+
+      {/* Leadership */}
+      <section className="border-b border-border pb-16 pt-14 sm:pb-24 sm:pt-16">
+        <Container>
+          <SectionHeading
+            title="Who you'll be dealing with"
+            lead="Every scope has a named leader behind it. These are the people accountable for operations, delivery, safety, quality and commercial outcomes."
+          />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {people.map((person) => (
+              <ActionLink
+                key={person.slug}
+                href={personHref(person)}
+                variant="card"
+                aria-label={`${person.name}, ${person.role} — read bio`}
+                className="h-full"
+              >
+                <Card className="h-full gap-0 border-border py-0 transition-all duration-300 ease-in-out group-hover:-translate-y-1 group-hover:border-link group-hover:shadow-lg group-hover:shadow-primary/5">
+                  <CardContent className="flex h-full gap-4 p-5">
+                    <PersonAvatar
+                      name={person.name}
+                      className="size-11 text-base"
+                    />
+                    <div className="min-w-0">
+                      <h3 className="text-base font-semibold tracking-tight">
+                        {person.name}
+                      </h3>
+                      <p className="text-xs font-medium text-link">
+                        {person.role}
+                      </p>
+                      <p className="mt-2 text-sm text-muted-foreground">
+                        {person.summary}
+                      </p>
+                    </div>
+                    <LinkArrow className="ml-auto self-end pl-2 text-link" />
+                  </CardContent>
+                </Card>
+              </ActionLink>
+            ))}
+          </div>
+          <ActionLink
+            href="/people/"
+            variant="secondary"
+            arrow
+            className="mt-8"
+          >
+            Read the leadership bios
+          </ActionLink>
+        </Container>
+      </section>
 
       {/* Workshops */}
       <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">
