@@ -161,14 +161,15 @@ test("the outcome panel mark is decorative and clears the 40px floor", () => {
 
 test("the project photographs carry the mark decoratively, at the 40px floor", () => {
   const gallery = read("src/components/project-gallery.tsx");
-  const marks = gallery.match(/<Photo\s+asset=\{brandMark\}[\s\S]*?\/>/g) ?? [];
+  const lightbox = read("src/components/image-lightbox.tsx");
+  const cardMark = gallery.match(/<Photo\s+asset=\{brandMark\}[\s\S]*?\/>/)?.[0];
+  const lightboxMark = lightbox.match(
+    /<Photo\s+asset=\{brandMark\}[\s\S]*?\/>/,
+  )?.[0];
 
-  assert.equal(
-    marks.length,
-    2,
-    "the card photo and the lightbox photo both carry the mark",
-  );
-  for (const mark of marks) {
+  assert.ok(cardMark, "the card photograph carries the mark");
+  assert.ok(lightboxMark, "the enlarged photograph carries the mark");
+  for (const mark of [cardMark, lightboxMark]) {
     assert.match(
       mark,
       /alt=""/,
@@ -178,12 +179,12 @@ test("the project photographs carry the mark decoratively, at the 40px floor", (
     assert.match(mark, /\bh-10\b/, "the mark is 40px tall, ADR 0002's floor");
   }
   assert.match(
-    marks[0],
+    cardMark,
     /\bright-3 bottom-3\b/,
     "the card mark closes the bottom-right corner",
   );
   assert.match(
-    marks[1],
+    lightboxMark,
     /\bright-4 top-4\b/,
     "the lightbox keeps the mark in the enlarged photo's top-right",
   );
@@ -238,6 +239,7 @@ test("the projects page lockup is committed, decorative and leaves phones alone"
 
 test("project photographs are named by their card heading, not a duplicate alt", () => {
   const gallery = read("src/components/project-gallery.tsx");
+
   assert.doesNotMatch(
     gallery,
     /project\.image\.alt \?\? label/,
@@ -245,12 +247,87 @@ test("project photographs are named by their card heading, not a duplicate alt",
   );
   assert.equal(
     [...gallery.matchAll(/alt=\{project\.image\.alt \?\? ""\}/g)].length,
-    2,
-    "the card and the lightbox both treat a missing alt as decorative",
+    1,
+    "the card treats a missing alt as decorative",
+  );
+  assert.match(
+    gallery,
+    /alt: projects\[activeIndex\]\.image\.alt \?\? ""/,
+    "the opened photograph treats a missing alt as decorative too",
   );
   assert.match(
     gallery,
     /aria-label=\{`Open image for \$\{label\}`\}/,
     "the zoom control keeps the accessible name the image no longer carries",
+  );
+});
+
+test("the lightbox steps through its gallery from one instance", () => {
+  const lightbox = read("src/components/image-lightbox.tsx");
+
+  for (const gallery of [
+    "src/components/capability-gallery.tsx",
+    "src/components/project-gallery.tsx",
+  ]) {
+    const source = read(gallery);
+    assert.match(
+      source,
+      /<ImageLightbox/,
+      `${gallery} opens the shared lightbox`,
+    );
+    assert.doesNotMatch(
+      source,
+      /DialogContent/,
+      `${gallery} no longer mounts a dialog per photograph`,
+    );
+  }
+
+  assert.match(
+    lightbox,
+    /\(position \+ delta \+ count\) % count/,
+    "previous and next wrap at both ends instead of stopping",
+  );
+  assert.match(
+    lightbox,
+    /onIndexChange\(\(position \+ delta \+ count\) % count\)/,
+    "the wrapped position is handed back to the gallery",
+  );
+});
+
+test("the lightbox navigation is named and announced", () => {
+  const lightbox = read("src/components/image-lightbox.tsx");
+
+  assert.match(lightbox, /type="button"/, "the controls never submit a form");
+  assert.match(
+    lightbox,
+    /aria-label=\{label\}/,
+    "each control takes an accessible name",
+  );
+  assert.match(lightbox, /label="Previous image"/);
+  assert.match(lightbox, /label="Next image"/);
+  assert.match(
+    lightbox,
+    /event\.key === "ArrowLeft"/,
+    "the left arrow steps back from anywhere inside the lightbox",
+  );
+  assert.match(
+    lightbox,
+    /event\.key === "ArrowRight"/,
+    "the right arrow steps forward from anywhere inside the lightbox",
+  );
+  assert.match(
+    lightbox,
+    /aria-live="polite"/,
+    "the move is announced without interrupting the visitor",
+  );
+  assert.match(
+    lightbox,
+    /Image \$\{position \+ 1\} of \$\{count\}: \$\{announcement\}/,
+    "the announcement names the position and the photograph",
+  );
+  assert.match(
+    lightbox,
+    /\bcount > 1\b/,
+    "a single image keeps a quiet lightbox with no controls",
   );
 });

@@ -76,8 +76,10 @@ test("there is one arrow glyph, defined once", () => {
     "the only arrow glyph lives in the link primitive",
   );
 
+  // The browser's key names ("ArrowLeft", "ArrowRight") are comparisons, not
+  // icon identifiers, so the guard ignores an arrow name inside a string.
   const arrowIcons =
-    /\bArrow(?:UpRight|DownRight|UpLeft|DownLeft|Right|Left|Up|Down)\b/;
+    /(?<!")\bArrow(?:UpRight|DownRight|UpLeft|DownLeft|Right|Left|Up|Down)\b(?!")/;
   assert.deepEqual(
     offenders(arrowIcons),
     [],

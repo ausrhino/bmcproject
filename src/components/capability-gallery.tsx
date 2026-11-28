@@ -3,13 +3,11 @@
 import { useState } from "react";
 import { Expand } from "lucide-react";
 import {
-  Dialog,
-  DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
+import { ImageLightbox } from "@/components/image-lightbox";
 import { Photo } from "@/components/photo";
 import { brandMark } from "@/data/brand";
 import type { ImageAsset } from "@/data/image-assets";
@@ -22,29 +20,41 @@ export function CapabilityGallery({
   images: ImageAsset[];
   title: string;
 }) {
-  const [activeImage, setActiveImage] = useState<ImageAsset | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [open, setOpen] = useState(false);
+
+  const opened =
+    activeIndex === null
+      ? null
+      : {
+          position: activeIndex,
+          image: images[activeIndex],
+          caption:
+            images[activeIndex].alt ?? `${title} image ${activeIndex + 1}`,
+        };
 
   return (
-    <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {images.map((image, index) => {
-        const caption = image.alt ?? `${title} image ${index + 1}`;
+    <>
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {images.map((image, index) => {
+          const caption = image.alt ?? `${title} image ${index + 1}`;
 
-        return (
-          <Dialog
-            key={image.src}
-            open={activeImage?.src === image.src}
-            onOpenChange={(open) => setActiveImage(open ? image : null)}
-          >
-            <figure className="group relative aspect-[4/3] overflow-hidden rounded-md border border-border">
-              <DialogTrigger asChild>
-                <button
-                  type="button"
-                  className="absolute inset-0 z-10 cursor-zoom-in rounded-md outline-none transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-                  aria-label={`Open image: ${caption}`}
-                >
-                  <span className="sr-only">{`Open image: ${caption}`}</span>
-                </button>
-              </DialogTrigger>
+          return (
+            <figure
+              key={image.src}
+              className="group relative aspect-[4/3] overflow-hidden rounded-md border border-border"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveIndex(index);
+                  setOpen(true);
+                }}
+                className="absolute inset-0 z-10 cursor-zoom-in rounded-md outline-none transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                aria-label={`Open image: ${caption}`}
+              >
+                <span className="sr-only">{`Open image: ${caption}`}</span>
+              </button>
               <Photo
                 asset={image}
                 alt={caption}
@@ -66,31 +76,28 @@ export function CapabilityGallery({
                 {caption}
               </figcaption>
             </figure>
+          );
+        })}
+      </div>
 
-            <DialogContent className="max-h-[92vh] overflow-y-auto p-0">
-              <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_20rem]">
-                <div className="relative flex min-h-[20rem] items-center justify-center bg-muted p-4 sm:p-6">
-                  <Photo
-                    asset={image}
-                    alt={caption}
-                    sizes={IMAGE_SIZES.lightbox}
-                    className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain"
-                  />
-                </div>
-                <div className="border-t border-border bg-card/50 p-6 lg:border-t-0 lg:border-l">
-                  <DialogHeader>
-                    <p className="text-xs font-medium text-link">
-                      Recent works in the field
-                    </p>
-                    <DialogTitle>{title}</DialogTitle>
-                    <DialogDescription>{caption}</DialogDescription>
-                  </DialogHeader>
-                </div>
-              </div>
-            </DialogContent>
-          </Dialog>
-        );
-      })}
-    </div>
+      <ImageLightbox
+        image={opened?.image ?? null}
+        alt={opened?.caption ?? ""}
+        position={opened?.position ?? 0}
+        count={images.length}
+        open={open && opened !== null}
+        onOpenChange={setOpen}
+        onIndexChange={setActiveIndex}
+        announcement={opened?.caption ?? ""}
+      >
+        <DialogHeader>
+          <p className="text-xs font-medium text-link">
+            Recent works in the field
+          </p>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{opened?.caption}</DialogDescription>
+        </DialogHeader>
+      </ImageLightbox>
+    </>
   );
 }
