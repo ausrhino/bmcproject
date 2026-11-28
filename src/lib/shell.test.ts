@@ -102,6 +102,17 @@ test("the header is solid white and the logo scales 48 to 64 pixels", () => {
   );
 });
 
+test("the header navigation reads at 18 pixels, and its drawer rows wrap", () => {
+  const nav = read("components/ui/link.tsx").match(/nav:\s*"[^"]*"/)?.[0];
+  assert.ok(nav, "the nav variant is the one link treatment the header uses");
+  assert.match(nav, /\btext-lg\b/, "the bar and the drawer share the 18 px menu type");
+  assert.match(
+    read("components/site-header.tsx"),
+    /whitespace-normal[^"]*"/,
+    "a long capability name wraps in the drawer instead of running under the edge",
+  );
+});
+
 test("the capabilities item in the bar opens the capabilities page", () => {
   const header = read("components/site-header.tsx");
   assert.match(
@@ -136,6 +147,12 @@ test("the footer holds the whole capability list and the company column", () => 
     site,
     /title: "Governance", href: "\/governance\/"/,
     "governance sits in the shared company list, so the bar, sheet and footer agree",
+  );
+
+  assert.match(
+    footer,
+    /item\.title === "Fabrication"[\s\S]{0,160}item\.title === "Plant & Equipment Servicing"/,
+    "the footer swaps those two entries so its two-line rows pair up",
   );
 });
 

@@ -13,6 +13,26 @@ import { companyNavigation, site } from "@/data/site";
 const estimatingEmail = emailLink(contact.email.estimating);
 
 /**
+ * The footer lays the capability list out two columns at a time, and each row
+ * takes the height of its tallest entry. Fabrication and Plant & Equipment
+ * Servicing trade places so the two-line entries sit opposite each other and
+ * the rows below them start level; the list stays alphabetical in the bar, the
+ * dropdown and the mobile sheet, so this order is footer-only.
+ */
+function footerCapabilities() {
+  const list = [...capabilityNavigation];
+  const fabrication = list.findIndex((item) => item.title === "Fabrication");
+  const plant = list.findIndex(
+    (item) => item.title === "Plant & Equipment Servicing"
+  );
+  if (fabrication === -1 || plant === -1) return list;
+  [list[fabrication], list[plant]] = [list[plant], list[fabrication]];
+  return list;
+}
+
+const footerCapabilityList = footerCapabilities();
+
+/**
  * The copyright year is fixed at build time on purpose.
  *
  * This site is a static export: this module is evaluated once while `next
@@ -54,7 +74,7 @@ export function SiteFooter() {
               Capabilities
             </p>
             <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2">
-              {capabilityNavigation.map((item) => (
+              {footerCapabilityList.map((item) => (
                 <li key={item.href}>
                   <ActionLink href={item.href} variant="quiet">
                     {item.title}

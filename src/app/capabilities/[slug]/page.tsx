@@ -96,11 +96,11 @@ export default async function CapabilityPage({
               title="What we deliver"
               lead={cap.intro}
             />
-            <div className="mt-8 border-l-2 border-highlight bg-secondary/50 p-6">
-              <h3 className="text-base font-semibold tracking-tight text-foreground">
+            <div className="dark mt-8 rounded-xl bg-background p-6 text-foreground sm:p-7">
+              <h3 className="text-base font-semibold tracking-tight">
                 The outcome
               </h3>
-              <p className="mt-2.5 text-foreground">
+              <p className="mt-2.5 text-balance text-lg">
                 {cap.outcome}
               </p>
             </div>

@@ -128,7 +128,11 @@ still needs the client's word.
 | 23 | **E&I contractor approvals** — registered electrical contractor, approved High Voltage Distribution Networks contractor, VicRoads Assets contractor | Electrical & Instrumentation, as the closing line of the page's service list; the REC No. 21220 renders in the footer compliance line | Capability statement p.11 | ⚠️ Client to confirm each approval is current and correctly named |
 | 24 | **The capability statement is the single source for this copy** | `.docs/content/BMC-Capability-Statement-2026.md`, cited as "statement p.12" | Capability statement, April 2026 | ✅ In the repository; keep it in step with any later statement |
 | 25 | **Fleet Servicing renamed Plant & Equipment Servicing** — a deliberate departure from the client's web brief, which called the page Fleet Servicing, following the statement's "Plant & Equipment Mechanical Servicing" heading | Capability name, navigation, call to action and `/capabilities/plant-equipment-servicing/`; the old `/capabilities/fleet-servicing/` URL 301s in both slash forms | Capability statement p.8 | ⚠️ Client to confirm the name; links and bookmarks to the old address keep working |
+| 26 | **Two lead paragraphs added to Testing and Commissioning** — the asset classes tested and where testing happens, then how work follows the asset through acceptance, diagnostic and post-repair testing, with recent scopes named | `/capabilities/testing-commissioning/`, paragraphs two and three of "What we deliver"; the client's opening paragraph stays first and unmoved | Capability statement p.12 for the primary plant and secondary systems coverage and the p.5 test compound; the project records for Basslink, Jeeralang and Origin | ⚠️ Our copy, not the client's — client to read and sign off, and to confirm the 100 kV facility is still current |
 
 The client-supplied intros are published byte-for-byte, so the transformer
 ranges, the test facility and the E&I contractor approvals sit in the service
 lists rather than in the opening paragraphs. Confirm that reads as intended.
+Testing and Commissioning is the one page that carries copy of ours after the
+client's paragraph, because its test menu runs long enough to leave the column
+beside it empty; row 26 covers it.

@@ -273,12 +273,18 @@ export const capabilities: Capability[] = [
     navDescription: "Testing, commissioning and test result reporting",
     // [REVIEW] Client-supplied intro, kept verbatim for the tender writer —
     // including "BMC's Testing Group". "state-of-the-art voltage asset
-    // protection" is flagged as possible missing words. The menu below is the
-    // capability statement's own testing section (p.12), grouped by asset class
-    // so the groups render as headings on the page.
+    // protection" is flagged as possible missing words. The opening paragraph
+    // is also the page's meta description, so it stays first and unchanged.
+    // The two paragraphs after it are ours, drawn from the statement's testing
+    // section (p.12), the test compound rating (p.5) and the project records;
+    // they are pending client sign-off. The menu below is the capability
+    // statement's own testing section (p.12), grouped by asset class so the
+    // groups render as headings on the page.
     tagline: "Testing and commissioning support for new and upgraded electrical assets.",
     intro:
-      "BMC's Testing Group provides comprehensive testing and diagnostic services for both primary plant and secondary systems, with a focus on predictive and preventative maintenance to optimise productivity and reliability of high voltage assets. Having invested in state-of-the-art voltage asset protection during maintenance, retrofit, and refurbishment, BMC also provides commissioning and technical support for HV assets, including protection and control equipment.",
+      "BMC's Testing Group provides comprehensive testing and diagnostic services for both primary plant and secondary systems, with a focus on predictive and preventative maintenance to optimise productivity and reliability of high voltage assets. Having invested in state-of-the-art voltage asset protection during maintenance, retrofit, and refurbishment, BMC also provides commissioning and technical support for HV assets, including protection and control equipment.\n\n" +
+      `That covers both the plant that carries the power and the systems that control it: power transformers and bushings, high voltage cables, rotating machines, switchboards and circuit breakers, and the protection, metering, SCADA and instrumentation behind them. Testing runs from our Morwell workshop and ${hvPlant.testCompoundKv.display} test compound and onto site through shutdowns, outages and commissioning programs.\n\n` +
+      "Work follows the asset through its life: acceptance testing on new and upgraded plant, diagnostic testing before maintenance or life extension, and re-testing after repair, retrofit or refurbishment. Recent work includes Basslink transformer testing, bushing replacement and electrical testing at EnergyAustralia's Jeeralang stations, and generator and rotor testing for Origin.",
     outcome:
       "Customers get assets verified before energisation, with test results and defects captured in one handover record.",
     // The grouped menu replaces the flat list; exactly one of `services` and

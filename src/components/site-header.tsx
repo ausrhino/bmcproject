@@ -37,6 +37,13 @@ type DesktopMenuKey = "capabilities" | "company";
 /** Grace period so a pointer crossing the panel's top padding keeps it open. */
 const MENU_CLOSE_DELAY_MS = 120;
 
+/**
+ * A drawer row keeps the bar's type size, so a long capability name wraps
+ * instead of running under the sheet edge; the padding carries the tap target.
+ */
+const MOBILE_NAV_ITEM_CLASS =
+  "h-auto w-full justify-start whitespace-normal py-2 text-left";
+
 function DropdownListItem({ title, href }: NavItem) {
   return (
     <li>
@@ -45,7 +52,7 @@ function DropdownListItem({ title, href }: NavItem) {
         variant="card"
         className="select-none rounded-md p-3 hover:bg-accent"
       >
-        <p className="text-sm font-semibold leading-tight group-hover:text-link">
+        <p className="text-base font-semibold leading-tight group-hover:text-link">
           {title}
         </p>
       </ActionLink>
@@ -274,7 +281,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
-      <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:h-24 sm:px-8">
+      <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-3 px-5 sm:h-24 sm:gap-6 sm:px-8">
         <ActionLink
           href="/"
           variant="plain"
@@ -325,12 +332,12 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <ActionLink
             href="/contact/"
             variant="primary"
             arrow
-            className="hidden sm:inline-flex"
+            className="px-3 sm:px-5"
           >
             Contact us
           </ActionLink>
@@ -366,7 +373,7 @@ export function SiteHeader() {
                   onClick={() => setOpen(false)}
                   variant="nav"
                   aria-current={pathname === "/" ? "page" : undefined}
-                  className="w-full justify-start"
+                  className={MOBILE_NAV_ITEM_CLASS}
                 >
                   Home
                 </ActionLink>
@@ -381,7 +388,7 @@ export function SiteHeader() {
                     onClick={() => setOpen(false)}
                     variant="nav"
                     aria-current={pathname === item.href ? "page" : undefined}
-                    className="w-full justify-start"
+                    className={MOBILE_NAV_ITEM_CLASS}
                   >
                     {item.title}
                   </ActionLink>
@@ -397,7 +404,7 @@ export function SiteHeader() {
                     onClick={() => setOpen(false)}
                     variant="nav"
                     aria-current={pathname === item.href ? "page" : undefined}
-                    className="w-full justify-start"
+                    className={MOBILE_NAV_ITEM_CLASS}
                   >
                     {item.title}
                   </ActionLink>

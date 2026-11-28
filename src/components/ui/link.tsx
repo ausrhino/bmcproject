@@ -26,7 +26,7 @@ const linkVariants = cva(
         text: "inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-link underline-offset-4 hover:underline",
         inline:
           "rounded-sm font-medium text-link underline-offset-4 hover:underline",
-        nav: "inline-flex h-9 items-center whitespace-nowrap rounded-md px-4 text-sm font-medium text-foreground hover:text-link aria-[current=page]:text-link aria-expanded:text-link",
+        nav: "inline-flex h-9 items-center whitespace-nowrap rounded-md px-4 text-lg font-medium text-foreground hover:text-link aria-[current=page]:text-link aria-expanded:text-link",
         quiet: "text-sm text-muted-foreground hover:text-link",
         plain: "inline-flex rounded-sm hover:opacity-80",
         card: "group block rounded-xl",

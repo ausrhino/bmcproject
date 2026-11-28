@@ -439,6 +439,27 @@ test("High Voltage Plant Services publishes the ranges from the claim set", () =
   );
 });
 
+test("the Testing and Commissioning lead keeps the client's opening paragraph", () => {
+  const paragraphs = capabilityFor("testing-commissioning").intro.split(/\n{2,}/);
+
+  assert.equal(
+    paragraphs.length,
+    3,
+    "the lead runs to three paragraphs, to sit alongside the long test menu",
+  );
+
+  // Client-supplied copy, kept verbatim for the tender writer — and the page's
+  // meta description, which reads the first paragraph.
+  assert.equal(
+    paragraphs[0],
+    "BMC's Testing Group provides comprehensive testing and diagnostic services for both primary plant and secondary systems, with a focus on predictive and preventative maintenance to optimise productivity and reliability of high voltage assets. Having invested in state-of-the-art voltage asset protection during maintenance, retrofit, and refurbishment, BMC also provides commissioning and technical support for HV assets, including protection and control equipment.",
+  );
+
+  for (const paragraph of paragraphs) {
+    assert.ok(paragraph.trim().length > 0, "no paragraph is empty");
+  }
+});
+
 const testingMenuGroupTitles = [
   "Power transformers",
   "High voltage cables",
