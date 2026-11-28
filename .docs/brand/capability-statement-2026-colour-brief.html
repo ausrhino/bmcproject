@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMC Colour Brief — Combined Capability Statement 2026</title>
+<meta name="description" content="Colour brief for the BMC Group Combined Capability Statement 2026: measured hex, RGB and CMYK values, usage and contrast.">
+<style>
+/*
+  This page uses only colours measured from the source document, plus alpha
+  derivations of them. Nothing here is an invented brand colour — where a tone
+  is needed for hover or a border it is the same hex at a lower alpha.
+*/
+:root {
+  --teal: #00788A;
+  --green: #77A02E;
+  --moss: #A9C399;
+  --moss-tint: #C7D8BD;
+  --ink: #231F20;
+  --ink-80: #58595B;
+  --ink-90: #404041;
+  --neutral: #B8BABC;
+  --grey: #DEDEDE;
+  --off-white: #F9FAFB;
+  --off-white-80: #F4F5F5;
+  --off-white-92: #EBEBEC;
+  --steel-blue: #559BB5;
+  --white: #FFFFFF;
+
+  --page: var(--off-white);
+  --card: var(--white);
+  --text: var(--ink);
+  --text-muted: var(--ink-80);
+  --rule: var(--grey);
+  --link: var(--teal);
+
+  --hover-teal: rgba(0, 120, 138, 0.08);
+  --hover-ink: rgba(35, 31, 32, 0.06);
+  --shadow: 0 1px 2px rgba(35, 31, 32, 0.06), 0 8px 24px rgba(0, 120, 138, 0.06);
+
+  --sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont,
+          "Helvetica Neue", Arial, sans-serif;
+  --step: 300ms;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-feature-settings: "tnum" 0;
+}
+
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3rem) 5rem;
+}
+
+/* Masthead */
+.masthead {
+  background: var(--teal);
+  color: var(--white);
+  border-radius: 4px;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.masthead::after {
+  content: "";
+  position: absolute;
+  right: -120px;
+  top: -160px;
+  width: 420px;
+  height: 420px;
+  border-radius: 60% 40% 55% 45% / 50% 50% 50% 50%;
+  background: var(--white);
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.masthead > * { position: relative; z-index: 1; }
+
+.masthead h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.masthead .lede {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 1.0625rem;
+  color: var(--white);
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem 2rem;
+  margin: 2rem 0 0;
+  font-size: 0.875rem;
+}
+
+.meta div { margin: 0; }
+
+.meta dt {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.125rem;
+}
+
+.meta dd {
+  margin: 0;
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+/* Sections */
+section { margin-top: clamp(3rem, 6vw, 4.5rem); }
+
+h2 {
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+  color: var(--teal);
+}
+
+h3 {
+  font-size: 1.0625rem;
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.01em;
+}
+
+.section-lede {
+  margin: 0 0 1.75rem;
+  max-width: 72ch;
+  color: var(--text-muted);
+}
+
+/* Swatch grids */
+.grid-primary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.grid-support {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow var(--step) ease-in-out, transform var(--step) ease-in-out;
+}
+
+.card:hover { transform: translateY(-2px); }
+
+.chip {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 1.5rem 1.25rem;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: filter var(--step) ease-in-out;
+}
+
+.chip:hover { filter: brightness(0.96); }
+
+.chip:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: -3px;
+}
+
+.chip .hex {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip .hint {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0;
+  transition: opacity var(--step) ease-in-out;
+}
+
+.chip:hover .hint,
+.chip:focus-visible .hint { opacity: 0.85; }
+
+.card-body { padding: 1.125rem 1.25rem 1.375rem; flex: 1; }
+
+.role {
+  display: inline-block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.0625rem 0.5rem;
+  margin-bottom: 0.625rem;
+}
+
+.card-body p { margin: 0.5rem 0 0; font-size: 0.9375rem; color: var(--text-muted); }
+
+.specs {
+  margin: 0.875rem 0 0;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.specs div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.1875rem 0;
+}
+
+.specs dt { color: var(--text-muted); }
+.specs dd { margin: 0; }
+
+.pages {
+  margin: 0.875rem 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 0.5rem;
+}
+
+.card.is-caveat { border-color: var(--steel-blue); }
+
+.caveat {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink);
+  background: var(--off-white-80);
+  border-left: 3px solid var(--steel-blue);
+  padding: 0.375rem 0.5rem;
+  margin-top: 0.625rem;
+}
+
+/* Compact support swatches */
+.mini { flex-direction: row; align-items: stretch; }
+
+.mini .chip {
+  flex: 0 0 84px;
+  padding: 1rem;
+  font-size: 0;
+}
+
+.mini .card-body { padding: 0.875rem 1rem; }
+
+.mini .specs { margin-top: 0.5rem; }
+
+/* Ranking */
+.bars { margin: 0; }
+
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 190px) 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+
+.bar-row > * { min-width: 0; }
+
+.bar-row:last-child { border-bottom: 0; }
+
+.bar-name { font-size: 0.9375rem; }
+
+.bar-track {
+  background: var(--off-white-92);
+  border-radius: 2px;
+  height: 14px;
+  overflow: hidden;
+}
+
+.bar-fill { display: block; height: 100%; border-radius: 2px; }
+
+.bar-value {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Pairings */
+.pair-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.pair {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.sample { padding: 1.25rem 1.25rem 1.375rem; }
+
+.sample h3 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 0.375rem; }
+
+.sample p { margin: 0; font-size: 0.9375rem; }
+
+.pair-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.ratio { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 700; }
+
+.badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.125rem 0.4375rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.badge-pass { background: var(--moss); color: var(--ink); }
+.badge-large { background: var(--off-white-92); color: var(--ink); }
+.badge-fail { background: var(--green); color: var(--white); }
+
+/* Notes */
+.notes { margin: 0; display: grid; gap: 1.25rem; }
+
+.notes > div {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--teal);
+  border-radius: 4px;
+  padding: 1.125rem 1.25rem;
+}
+
+.notes h3 { color: var(--teal); }
+
+.notes p { margin: 0.375rem 0 0; }
+
+.notes code, .inline-code {
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--off-white-92);
+  padding: 0.0625rem 0.3125rem;
+  border-radius: 3px;
+}
+
+footer {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+footer p { margin: 0 0 0.375rem; max-width: 90ch; }
+
+/* Copy toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translate(-50%, 1rem);
+  background: var(--ink);
+  color: var(--white);
+  padding: 0.625rem 1.125rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--step) ease-in-out, transform var(--step) ease-in-out;
+}
+
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 560px) {
+  .bar-row { grid-template-columns: 1fr auto; }
+  .bar-track { grid-column: 1 / -1; }
+  .specs div { gap: 0.5rem; }
+  .specs dd { text-align: right; overflow-wrap: anywhere; }
+  .meta { grid-template-columns: 1fr; }
+}
+
+@media print {
+  :root { --page: #FFFFFF; }
+  body { background: #FFFFFF; }
+  .wrap { padding: 0; max-width: none; }
+  .masthead { border-radius: 0; }
+  .card, .pair, .notes > div { break-inside: avoid; box-shadow: none; }
+  section { break-inside: avoid-page; }
+  .toast { display: none; }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <h1>Colour brief</h1>
+    <p class="lede">The colour the BMC Group 2026 Combined Capability Statement actually ships with — measured from the file, with the values needed to match it on screen and in print.</p>
+    <dl class="meta">
+      <div><dt>Source document</dt><dd>BMC-Combined-Capability-Statement-2026.pdf</dd></div>
+      <div><dt>Extent</dt><dd>25 pages, A4 portrait</dd></div>
+      <div><dt>Authored in</dt><dd>Adobe InDesign 20.2</dd></div>
+      <div><dt>Method</dt><dd>Vector fill and stroke extraction, checked against rendered pages</dd></div>
+    </dl>
+  </header>
+
+  <main>
+
+    <section id="primary" aria-labelledby="primary-h">
+      <h2 id="primary-h">Primary palette</h2>
+      <p class="section-lede">Four colours carry the document. Teal is the voice of it: it sets every section heading and takes whole pages outright. Green and moss appear as bands and panels behind copy, and ink is the text colour throughout. Select any swatch to copy its hex.</p>
+
+      <div class="grid-primary">
+        <article class="card">
+          <button class="chip" data-hex="#00788A" style="background:#00788A;color:#FFFFFF" aria-label="Copy teal, hex 00788A">
+            <span class="hex">#00788A</span>
+            <span class="hint">Select to copy</span>
+          </button>
+          <div class="card-body">
+            <span class="role">Primary, action, headings</span>
+            <h3>Teal</h3>
+            <p>Every section heading on white, the cover title, page numbers, rules, and the full-bleed dark pages. The colour the document is remembered for.</p>
+            <dl class="specs">
+              <div><dt>RGB</dt><dd>0 120 138</dd></div>
+              <div><dt>CMYK</dt><dd>100 / 0 / 24 / 38</dd></div>
+              <div><dt>On white</dt><dd>5.18:1</dd></div>
+            </dl>
+            <p class="pages">Used on 11 of 25 pages, including the cover and pages 12, 13, 16–18 and 25.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="chip" data-hex="#77A02E" style="background:#77A02E;color:#FFFFFF" aria-label="Copy green, hex 77A02E">
+            <span class="hex">#77A02E</span>
+            <span class="hint">Select to copy</span>
+          </button>
+          <div class="card-body">
+            <span class="role">Secondary brand, large headings</span>
+            <h3>Green</h3>
+            <p>The cover swash and its repeats, workshop and capability headings set on grey cards, and the rule above every footer. Always large, never body copy.</p>
+            <dl class="specs">
+              <div><dt>RGB</dt><dd>119 160 46</dd></div>
+              <div><dt>CMYK</dt><dd>45 / 0 / 100 / 25</dd></div>
+              <div><dt>On white</dt><dd>3.06:1</dd></div>
+            </dl>
+            <p class="pages">Used on 7 of 25 pages, including the cover and pages 4, 5, 6 and 9.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="chip" data-hex="#A9C399" style="background:#A9C399;color:#231F20" aria-label="Copy moss, hex A9C399">
+            <span class="hex">#A9C399</span>
+            <span class="hint">Select to copy</span>
+          </button>
+          <div class="card-body">
+            <span class="role">Panel, background</span>
+            <h3>Moss</h3>
+            <p>Flat bands that carry ink body copy and a teal or green heading, splitting a page in two so a capability page reads as two subjects.</p>
+            <dl class="specs">
+              <div><dt>RGB</dt><dd>169 195 153</dd></div>
+              <div><dt>CMYK</dt><dd>25 / 0 / 40 / 15</dd></div>
+              <div><dt>With ink</dt><dd>8.50:1</dd></div>
+            </dl>
+            <p class="pages">Panels on pages 2, 5, 15, 20, 22 and 23.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="chip" data-hex="#231F20" style="background:#231F20;color:#FFFFFF" aria-label="Copy ink, hex 231F20">
+            <span class="hex">#231F20</span>
+            <span class="hint">Select to copy</span>
+          </button>
+          <div class="card-body">
+            <span class="role">Body text</span>
+            <h3>Ink</h3>
+            <p>The body copy colour: almost everything you read is set in it. It also takes whole panels on the darker pages.</p>
+            <dl class="specs">
+              <div><dt>RGB</dt><dd>35 31 32</dd></div>
+              <div><dt>Print</dt><dd>Not DeviceCMYK</dd></div>
+              <div><dt>On white</dt><dd>16.3:1</dd></div>
+            </dl>
+            <p class="pages">Body copy on 20 of the 25 pages, about 25,500 characters. It is drawn through the document's print colour settings rather than a plain CMYK or RGB value, so on screen it reads softer than pure black.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="support" aria-labelledby="support-h">
+      <h2 id="support-h">Supporting colours</h2>
+      <p class="section-lede">Tints, neutrals and one inherited colour that looks like part of the palette but is not. The light greys are load-bearing: most equipment and project panels are one of them, so they set how bright the document feels.</p>
+
+      <div class="grid-support">
+        <article class="card mini">
+          <button class="chip" data-hex="#C7D8BD" style="background:#C7D8BD" aria-label="Copy moss tint, hex C7D8BD"><span>Copy moss tint</span></button>
+          <div class="card-body">
+            <h3>Moss tint</h3>
+            <dl class="specs">
+              <div><dt>RGB</dt><dd>199 216 189</dd></div>
+              <div><dt>CMYK</dt><dd>15 / 0 / 24 / 9</dd></div>
+            </dl>
+            <p>Project case-study blocks, pages 16–18.</p>
+          </div>
+        </article>
+
+        <article class="card mini">
+          <button class="chip" data-hex="#F9FAFB" style="background:#F9FAFB" aria-label="Copy off-white, hex F9FAFB"><span>Copy off-white</span></button>
+          <div class="card-body">
+            <h3>Off-white</h3>
+            <dl class="specs">
+              <div><dt>RGB</dt><dd>249 250 251</dd></div>
+              <div><dt>CMYK</dt><dd>2 / 1 / 1 / 0</dd></div>
+            </dl>
+            <p>The page itself on the cover and section openers — not pure white.</p>
+          </div>
+        </article>
+
+        <article class="card mini">
+          <button class="chip" data-hex="#F4F5F5" style="background:#F4F5F5" aria-label="Copy lightest grey, hex F4F5F5"><span>Copy lightest grey</span></button>
+          <div class="card-body">
+            <h3>Lightest grey</h3>
+            <dl class="specs">
+              <div><dt>RGB</dt><dd>244 245 245</dd></div>
+              <div><dt>CMYK</dt><dd>0 / 0 / 0 / 4</dd></div>
+            </dl>
+            <p>Large quiet panels, page 19.</p>
+          </div>
+        </article>
+
+        <article class="card mini">
+          <button class="chip" data-hex="#EBEBEC" style="background:#EBEBEC" aria-label="Copy near white grey, hex EBEBEC"><span>Copy near white grey</span></button>
+          <div class="card-body">
+            <h3>Near-white grey</h3>
+            <dl class="specs">
+              <div><dt>RGB</dt><dd>235 235 236</dd></div>
+              <div><dt>CMYK</dt><dd>0 / 0 / 0 / 8</dd></div>
+            </dl>
+            <p>Second panel tone beside the lightest grey.</p>
+          </div>
+        </article>
+
+        <article class="card mini">
+          <button class="chip" data-hex="#DEDEDE" style="background:#DEDEDE" aria-label="Copy light grey, hex DEDEDE"><span>Copy light grey</span></button>
+          <div class="card-body">
+            <h3>Light grey</h3>
+            <dl class="specs">
+              <div><dt>RGB</dt><dd>222 222 222</dd></div>
+              <div><dt>CMYK*</dt><dd>0 / 0 / 0 / 13</dd></div>
+            </dl>
+            <p>Equipment spec cards, page 5.</p>
+          </div>
+        </article>
+
+        <article class="card mini">
+          <button class="chip" data-hex="#B8BABC" style="background:#B8BABC" aria-label="Copy neutral grey, hex B8BABC"><span>Copy neutral grey</span></button>
+          <div class="card-body">
+            <h3>Neutral grey</h3>
+            <dl class="specs">
+              <div><dt>RGB</dt><dd>184 186 188</dd></div>
+              <div><dt>CMYK*</dt><dd>0 / 0 / 0 / 28</dd></div>
+            </dl>
+            <p>Photo mounts and quiet blocks, pages 6, 7 and 20–21.</p>
+          </div>
+        </article>
+
+        <article class="card mini">
+          <button class="chip" data-hex="#58595B" style="background:#58595B;color:#FFFFFF" aria-label="Copy grey text, hex 58595B"><span>Copy grey text</span></button>
+          <div class="card-body">
+            <h3>Grey text</h3>
+            <dl class="specs">
+              <div><dt>RGB</dt><dd>88 89 91</dd></div>
+              <div><dt>CMYK</dt><dd>0 / 0 / 0 / 80</dd></div>
+              <div><dt>On white</dt><dd>7.01:1</dd></div>
+            </dl>
+            <p>Secondary copy, captions and small print.</p>
+          </div>
+        </article>
+
+        <article class="card mini">
+          <button class="chip" data-hex="#404041" style="background:#404041;color:#FFFFFF" aria-label="Copy dark grey text, hex 404041"><span>Copy dark grey text</span></button>
+          <div class="card-body">
+            <h3>Dark grey text</h3>
+            <dl class="specs">
+              <div><dt>RGB</dt><dd>64 64 65</dd></div>
+              <div><dt>CMYK</dt><dd>0 / 0 / 0 / 90</dd></div>
+              <div><dt>On white</dt><dd>10.36:1</dd></div>
+            </dl>
+            <p>Emphasis within body copy, close to ink.</p>
+          </div>
+        </article>
+
+        <article class="card mini is-caveat">
+          <button class="chip" data-hex="#559BB5" style="background:#559BB5;color:#231F20" aria-label="Copy steel blue, hex 559BB5"><span>Copy steel blue</span></button>
+          <div class="card-body">
+            <h3>Steel blue</h3>
+            <dl class="specs">
+              <div><dt>RGB</dt><dd>85 155 181</dd></div>
+              <div><dt>CMYK</dt><dd>56 / 9 / 9 / 21</dd></div>
+            </dl>
+            <span class="caveat">Monadelphous diagram on pages 20–21 only. Not a BMC brand colour — do not adopt it.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="rank" aria-labelledby="rank-h">
+      <h2 id="rank-h">Where the colour sits</h2>
+      <p class="section-lede">Pages each colour appears on, which is the honest measure of which colour is “main”. Photography fills most of the document, so these rank the brand elements rather than total ink on the page.</p>
+      <div class="bars">
+        <div class="bar-row"><span class="bar-name">Teal #00788A</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#00788A"></span></span><span class="bar-value">11 pages</span></div>
+        <div class="bar-row"><span class="bar-name">Green #77A02E</span><span class="bar-track"><span class="bar-fill" style="width:64%;background:#77A02E"></span></span><span class="bar-value">7 pages</span></div>
+        <div class="bar-row"><span class="bar-name">Moss #A9C399</span><span class="bar-track"><span class="bar-fill" style="width:55%;background:#A9C399"></span></span><span class="bar-value">6 pages</span></div>
+        <div class="bar-row"><span class="bar-name">Ink #231F20</span><span class="bar-track"><span class="bar-fill" style="width:55%;background:#231F20"></span></span><span class="bar-value">body copy on 20 pages, panel on 6</span></div>
+        <div class="bar-row"><span class="bar-name">Moss tint #C7D8BD</span><span class="bar-track"><span class="bar-fill" style="width:27%;background:#C7D8BD"></span></span><span class="bar-value">3 pages</span></div>
+        <div class="bar-row"><span class="bar-name">Neutral #B8BABC</span><span class="bar-track"><span class="bar-fill" style="width:36%;background:#B8BABC"></span></span><span class="bar-value">4 pages</span></div>
+        <div class="bar-row"><span class="bar-name">Steel blue #559BB5</span><span class="bar-track"><span class="bar-fill" style="width:18%;background:#559BB5"></span></span><span class="bar-value">2 pages</span></div>
+      </div>
+    </section>
+
+    <section id="pairings" aria-labelledby="pairings-h">
+      <h2 id="pairings-h">Pairings and contrast</h2>
+      <p class="section-lede">The combinations as the document uses them, with the contrast ratio each one produces. Ratios are calculated from the hex values on this page. WCAG 2.2 AA asks for 4.5:1 on body text and 3:1 on large text.</p>
+      <div class="pair-grid">
+        <article class="pair">
+          <div class="sample" style="background:#FFFFFF">
+            <h3 style="color:#00788A">Teal heading on white</h3>
+            <p style="color:#231F20">Ink body copy underneath. The document’s default page and the safest pairing to take forward.</p>
+          </div>
+          <div class="pair-foot"><span>Teal on white, heading</span><span class="ratio" data-fg="#00788A" data-bg="#FFFFFF"></span></div>
+        </article>
+
+        <article class="pair">
+          <div class="sample" style="background:#00788A">
+            <h3 style="color:#FFFFFF">White on teal</h3>
+            <p style="color:#FFFFFF">The reverse of the same pairing, used for whole capability pages and the closing spread.</p>
+          </div>
+          <div class="pair-foot"><span>White on teal</span><span class="ratio" data-fg="#FFFFFF" data-bg="#00788A"></span></div>
+        </article>
+
+        <article class="pair">
+          <div class="sample" style="background:#A9C399">
+            <h3 style="color:#00788A">Teal heading on moss</h3>
+            <p style="color:#231F20">Panel and heading together, which is how the mid-page bands are built.</p>
+          </div>
+          <div class="pair-foot"><span>Teal on moss, heading</span><span class="ratio" data-fg="#00788A" data-bg="#A9C399"></span></div>
+        </article>
+
+        <article class="pair">
+          <div class="sample" style="background:#DEDEDE">
+            <h3 style="color:#77A02E">Green heading on grey</h3>
+            <p style="color:#231F20">The workshop and equipment cards on page 5, at 10 point bold.</p>
+          </div>
+          <div class="pair-foot"><span>Green on light grey, heading</span><span class="ratio" data-fg="#77A02E" data-bg="#DEDEDE"></span></div>
+        </article>
+
+        <article class="pair">
+          <div class="sample" style="background:#FFFFFF">
+            <h3 style="color:#77A02E">Green heading on white</h3>
+            <p style="color:#231F20">Green used as a heading colour on white cards and lists.</p>
+          </div>
+          <div class="pair-foot"><span>Green on white, heading</span><span class="ratio" data-fg="#77A02E" data-bg="#FFFFFF"></span></div>
+        </article>
+
+        <article class="pair">
+          <div class="sample" style="background:#231F20">
+            <h3 style="color:#FFFFFF">White on ink</h3>
+            <p style="color:#FFFFFF">Ink used as a surface rather than a text colour, on the dark capability pages.</p>
+          </div>
+          <div class="pair-foot"><span>White on ink</span><span class="ratio" data-fg="#FFFFFF" data-bg="#231F20"></span></div>
+        </article>
+      </div>
+      <p class="section-lede" style="margin-top:1.5rem">Green is the one to watch. It is a heading colour at large sizes in print, and it does not clear 4.5:1 on white or on the light greys, so carrying it into small interface text on the web would fail where the brochure got away with it.</p>
+    </section>
+
+    <section id="notes" aria-labelledby="notes-h">
+      <h2 id="notes-h">Notes</h2>
+      <div class="notes">
+        <div>
+          <h3>Green reads one step greener than the brand value</h3>
+          <p>The document’s green measures <span class="inline-code">#77A02E</span> against the guideline and website value <span class="inline-code">#78A22F</span>, and its moss measures <span class="inline-code">#A9C399</span> against the site token <span class="inline-code">#A9C398</span>. A single 8-bit step on one or two channels, which is what InDesign colour management does to the same swatch on export. Treat them as the same colour and keep the website values; do not change the site tokens to match this PDF.</p>
+        </div>
+        <div>
+          <h3>The steel blue is borrowed</h3>
+          <p><span class="inline-code">#559BB5</span> appears only in the “Sustainability at Monadelphous” panel on pages 20 and 21, inherited with that graphic. It is the one colour in the file that is not BMC’s, and the only one worth excluding from a palette on purpose.</p>
+        </div>
+        <div>
+          <h3>Minor teal variants are not a scale</h3>
+          <p>A handful of runs measure <span class="inline-code">#008193</span>, <span class="inline-code">#00A08E</span> and <span class="inline-code">#00778A</span>. Together they account for well under 1 per cent of the file and are the by-product of overlays and separate assets, not a hover or active state. Build a tint scale deliberately; do not lift one of these.</p>
+        </div>
+        <div>
+          <h3>Print values</h3>
+          <p>The CMYK on these swatches is read from the file's own colour definitions rather than converted through a profile, so they are the values to hand a print job. Two are marked <span class="inline-code">*</span>: the light and neutral greys are not defined as CMYK in the file, so those figures are straight conversions. The body black is drawn through the document's print colour settings rather than a DeviceCMYK value, so ask for the plate specification before reprinting rather than converting <span class="inline-code">#231F20</span> yourself.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Values were extracted from the PDF’s own vector fill, stroke and text operators and cross-checked by rendering all 25 pages and quantising them; the two methods agree, so these are the file’s swatches rather than an eyeballed match.</p>
+    <p>Area figures count vector fills, which undercounts anything drawn as photography, so page counts are the more reliable ranking. Colour-adjacent tones inside photographs are not part of this brief.</p>
+  </footer>
+
+</div>
+
+<div class="toast" role="status" aria-live="polite"><span id="toast-text"></span></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var toast = document.querySelector(".toast");
+  var toastText = document.getElementById("toast-text");
+  var timer = null;
+
+  function show(message) {
+    toastText.textContent = message;
+    toast.classList.add("show");
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove("show"); }, 1600);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; },
+        function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function legacyCopy(text) {
+    var field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.left = "-100%";
+    document.body.appendChild(field);
+    field.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(field);
+    return ok;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (chip) {
+    chip.addEventListener("click", function () {
+      var hex = chip.getAttribute("data-hex");
+      copyText(hex).then(function (ok) {
+        show(ok ? "Copied " + hex : "Copy blocked — " + hex);
+      });
+    });
+  });
+
+  // Contrast ratios, calculated so they can never drift from the swatches above.
+  function channel(v) {
+    var c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  }
+
+  function luminance(hex) {
+    var h = hex.replace("#", "");
+    var r = parseInt(h.substring(0, 2), 16);
+    var g = parseInt(h.substring(2, 4), 16);
+    var b = parseInt(h.substring(4, 6), 16);
+    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+  }
+
+  function ratio(fg, bg) {
+    var a = luminance(fg), b = luminance(bg);
+    var light = Math.max(a, b), dark = Math.min(a, b);
+    return (light + 0.05) / (dark + 0.05);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".ratio"), function (el) {
+    var value = ratio(el.getAttribute("data-fg"), el.getAttribute("data-bg"));
+    var badge;
+    if (value >= 4.5) {
+      badge = '<span class="badge badge-pass">Passes AA text</span>';
+    } else if (value >= 3) {
+      badge = '<span class="badge badge-large">AA large text only</span>';
+    } else {
+      badge = '<span class="badge badge-fail">Below AA</span>';
+    }
+    el.innerHTML = value.toFixed(2) + ":1 " + badge +
+      '<span class="visually-hidden"> contrast ratio</span>';
+  });
+})();
+</script>
+</body>
+</html>
