@@ -87,6 +87,29 @@ export default function CareersPage() {
         </Container>
       </section>
 
+      {/* Retention & investment */}
+      <section className="dark bg-background bg-blueprint py-16 text-foreground sm:py-24">
+        <Container className="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <SectionHeading
+            title="We invest in our workforce for the long term"
+            lead="Strong staff retention, experienced tradespeople and a growing apprentice program mean customers deal with people who understand the work and who stay."
+          />
+          <div className="flex flex-col gap-4">
+            <p className="text-muted-foreground">
+              We are committed to attracting, developing and retaining people
+              who are highly competent, live the Monadelphous values, and
+              actively contribute to the long-term success of the business,
+              building local skills and capability across the Latrobe Valley.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <ActionLink href="/people/" variant="secondary" arrow>
+                Meet our people
+              </ActionLink>
+            </div>
+          </div>
+        </Container>
+      </section>
+
       {/* Trades */}
       <section className="py-16 sm:py-24">
         <Container>
