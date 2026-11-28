@@ -30,7 +30,7 @@ export default function GovernancePage() {
 
       <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">
         <Container>
-          <div className="max-w-3xl">
+          <div>
             <p className="text-base text-muted-foreground">
               As a wholly owned subsidiary of Monadelphous Group Limited,{" "}
               {contact.legalEntity} ("BMC") has a corporate governance
