@@ -177,6 +177,35 @@ test("the project photographs carry the mark decoratively, at the 40px floor", (
     assert.match(mark, /transform=\{false\}/, "the mark is served as committed");
     assert.match(mark, /\bh-10\b/, "the mark is 40px tall, ADR 0002's floor");
   }
+  assert.match(
+    marks[0],
+    /\bright-3 bottom-3\b/,
+    "the card mark closes the bottom-right corner",
+  );
+  assert.match(
+    marks[1],
+    /\bright-4 top-4\b/,
+    "the lightbox keeps the mark in the enlarged photo's top-right",
+  );
+});
+
+test("the project card's zoom pill takes the corner the mark gave up", () => {
+  const gallery = read("src/components/project-gallery.tsx");
+  const pill = gallery.match(
+    /<div className="pointer-events-none absolute right-3 [^"]*">\s*<Expand[\s\S]*?View image\s*<\/div>/,
+  )?.[0];
+
+  assert.ok(pill, "the card photograph carries the View image pill");
+  assert.match(
+    pill,
+    /\bright-3 top-3\b/,
+    "the pill sits opposite the market badge, leaving the mark the bottom-right corner",
+  );
+  assert.doesNotMatch(
+    pill,
+    /\bpointer-events-auto\b/,
+    "the card's zoom button still owns the click over the whole photo",
+  );
 });
 
 test("the recent-works images carry the mark in the caption corner, decoratively", () => {

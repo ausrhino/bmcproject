@@ -60,9 +60,9 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                     asset={brandMark}
                     alt=""
                     transform={false}
-                    className="pointer-events-none absolute right-3 top-3 h-10 w-auto drop-shadow-lg"
+                    className="pointer-events-none absolute right-3 bottom-3 h-10 w-auto drop-shadow-lg"
                   />
-                  <div className="pointer-events-none absolute right-3 bottom-3 flex items-center gap-2 rounded-full border border-overlay-foreground/25 bg-overlay/85 px-3 py-1.5 text-xs font-medium text-overlay-foreground backdrop-blur-sm">
+                  <div className="pointer-events-none absolute right-3 top-3 flex items-center gap-2 rounded-full border border-overlay-foreground/25 bg-overlay/85 px-3 py-1.5 text-xs font-medium text-overlay-foreground backdrop-blur-sm">
                     <Expand className="size-3.5" />
                     View image
                   </div>
