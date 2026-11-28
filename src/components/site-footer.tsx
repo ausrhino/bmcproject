@@ -46,8 +46,18 @@ const COPYRIGHT_YEAR = new Date().getFullYear();
 export function SiteFooter() {
   return (
     <footer className="dark bg-background text-foreground">
-      <Container className="py-12">
-        <div className="grid gap-10 lg:grid-cols-[1.5fr_1.9fr_1fr_1.1fr]">
+      {/*
+       * The footer runs on a condensed rhythm: the band padding, the space
+       * around the separator and the list spacing all sit one step tighter
+       * than the page sections above, which takes about a quarter off the
+       * block's height without changing a type size. The lists stop at 6px
+       * between rows rather than 4px: a wrapped entry such as "Structural,
+       * Mechanical & Piping" already carries 6px of leading between its own
+       * lines, and a tighter row gap would read as a line break. It also keeps
+       * each link's 24px tap target clear of its neighbour (WCAG 2.5.8).
+       */}
+      <Container className="py-5">
+        <div className="grid gap-8 lg:grid-cols-[1.5fr_1.9fr_1fr_1.1fr]">
           <div className="max-w-sm">
             <Photo
               asset={brandLogos.bmcWhite}
@@ -73,7 +83,7 @@ export function SiteFooter() {
             <p className="text-xs font-medium text-foreground">
               Capabilities
             </p>
-            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2">
+            <ul className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1.5">
               {footerCapabilityList.map((item) => (
                 <li key={item.href}>
                   <ActionLink href={item.href} variant="quiet">
@@ -88,7 +98,7 @@ export function SiteFooter() {
             <p className="text-xs font-medium text-foreground">
               Company
             </p>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-2 space-y-1.5">
               {companyNavigation.map((item) => (
                 <li key={item.href}>
                   <ActionLink href={item.href} variant="quiet">
@@ -103,7 +113,7 @@ export function SiteFooter() {
             <p className="text-xs font-medium text-foreground">
               Contact
             </p>
-            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <ul className="mt-2 space-y-1.5 text-sm text-muted-foreground">
               <li>{contact.address}</li>
               <li>
                 <ActionLink href={phoneLink.href} variant="quiet">
@@ -129,10 +139,10 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <Separator className="my-8" />
+        <Separator className="my-4" />
 
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-col items-start gap-6 shrink-0 md:flex-row md:items-center">
+        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col items-start gap-5 shrink-0 md:flex-row md:items-center">
             <ActionLink
               href={site.monadelphousUrl}
               variant="plain"
@@ -159,11 +169,11 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p className="mt-6 text-xs text-muted-foreground">
+        <p className="mt-3 text-xs text-muted-foreground">
           {site.acknowledgementOfCountry}
         </p>
 
-        <p className="mt-3 text-xs text-muted-foreground">
+        <p className="mt-2 text-xs text-muted-foreground">
           © {COPYRIGHT_YEAR} BMC, a Monadelphous business. All rights reserved.
           <span aria-hidden className="mx-2">
             ·
