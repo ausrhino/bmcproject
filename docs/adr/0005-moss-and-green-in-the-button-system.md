@@ -1,6 +1,6 @@
 # 0005 — Moss for the dark bands, green for interaction
 
-Status: accepted (2026-11-29, #151)
+Status: accepted (2026-11-29, #151); the dark-band action amended to white by #155
 
 ## Context
 
@@ -51,7 +51,7 @@ The dark outline's 1.98:1 boundary only arises where a photograph is washed towa
 
 - Every surface changes at once, because the change is confined to the token block and the button primitive. No page or component outside `globals.css`, `button.tsx` and the pressed market pill needed an edit.
 - The header's mobile menu trigger is a secondary, so it now flashes the green fill with a white icon on a light header. Consistent with the tier, worth a look on a real device.
-- The market pills' pressed state inherits moss and the semibold label from the primary tokens, and their unpressed hover now reads the secondary hover tokens rather than its own translucent wash, so the band carries the same green as every other control. The icon follows the label to white on hover.
+- The pressed market pill reads its own pair, `--pill-active` / `--pill-active-foreground` (moss with the palette ink), and the unpressed hover reads the secondary hover tokens rather than its own translucent wash, so the band carries the same green as every other control. The icon follows the label to white on hover. *(The pill pair arrived in #155, when the band's action stopped being moss.)*
 - The three recent-work links under the strip take the same green through `--link-project`, which resolves to the contrast-safe teal outside `.dark` so the token can never become green text on white. Against the band they measure 5.29:1; a photograph washed 30 per cent toward white takes the band to `#3e565b`, where the green falls to 2.55:1 against the cyan's 3.32:1 on the same worst case. The photograph behind that copy is dark in practice, but this is now the weakest text pairing in the system and the first thing to revisit if the artwork changes. *(Superseded by ADR 0006: the links moved onto the light panel at `#5c7c24`, and `--link-project` is retired.)*
 - Reverting is one commit, and switching the exception to a passing value is one token: `#5c7c24`, where white measures 4.81:1.
 - The four option sheets the decision was taken from are kept at `.docs/brand/button-colour-options.html`, beside the colour brief. They show the rejected treatments and their measured ratios; the tokens and this ADR decide if the two ever disagree.

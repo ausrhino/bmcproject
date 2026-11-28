@@ -29,4 +29,4 @@ ADR 0002's colour decision only. Its typeface, arrow and numbering decisions sti
 
 ## Amended
 
-**2026-11-29, #151: green and moss return to the interface.** The client reviewed the 2026 statement's measured palette and asked for moss on the photographic bands and green as the interaction state. Teal still carries the action on white. Two claims above no longer hold: green is used as a fill again, and white on it measures 3.06:1, recorded as an accepted exception rather than avoided. See ADR 0005.
+**2026-11-29, #151: green and moss return to the interface.** The client reviewed the 2026 statement's measured palette and asked for moss on the photographic bands and green as the interaction state. Teal still carries the action on white. Two claims above no longer hold: green is used as a fill again, and white on it measures 3.06:1, recorded as an accepted exception rather than avoided. See ADR 0005. *(The moss half was reversed the same day in #155: the dark-band action is white. ADR 0005 records both moves.)*
