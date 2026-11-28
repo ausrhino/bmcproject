@@ -57,10 +57,32 @@ export default function ContactPage() {
       {/* Leadership */}
       <section className="border-b border-border pb-16 pt-14 sm:pb-24 sm:pt-16">
         <Container>
-          <SectionHeading
-            title="Who you'll be dealing with"
-            lead="Every scope has a named leader behind it. These are the people accountable for operations, delivery, safety, quality and commercial outcomes."
-          />
+          {/* The heading and the call tile share the card grid's columns, so at
+              lg the tile is exactly one card wide, above the third card. */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:items-start">
+            <div className="sm:col-span-2">
+              <SectionHeading
+                title="Who you'll be dealing with"
+                lead="Every scope has a named leader behind it. These are the people accountable for operations, delivery, safety, quality and commercial outcomes."
+              />
+            </div>
+            <ActionLink
+              href={phoneLink.href}
+              variant="card"
+              aria-label={`Call BMC on ${phoneLink.label}`}
+              className="sm:col-span-2 lg:col-span-1"
+            >
+              <Card className="h-full gap-0 border-border py-0 transition-all duration-300 ease-in-out group-hover:-translate-y-1 group-hover:border-link group-hover:shadow-lg group-hover:shadow-primary/5">
+                {/* The icon is sized in em so it tracks the number's step. */}
+                <CardContent className="flex items-center justify-center gap-4 p-5 text-2xl sm:text-3xl xl:text-4xl">
+                  <Phone aria-hidden className="size-[1em] shrink-0 text-link" />
+                  <span className="min-w-0 font-semibold tracking-tight text-link tabular-nums">
+                    {phoneLink.label}
+                  </span>
+                </CardContent>
+              </Card>
+            </ActionLink>
+          </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {people.map((person) => (
               <ActionLink
