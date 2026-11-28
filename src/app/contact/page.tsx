@@ -37,7 +37,15 @@ export default function ContactPage() {
             <Mail aria-hidden />
             {estimatingEmail.label}
           </ActionLink>
-          <ActionLink href={phoneLink.href} variant="secondary" size="lg">
+          {/* On a phone the call tile under the leadership heading carries the
+              number, so the hero does not repeat it in a row that has no width
+              for three actions. */}
+          <ActionLink
+            href={phoneLink.href}
+            variant="secondary"
+            size="lg"
+            className="max-sm:hidden"
+          >
             <Phone aria-hidden />
             {phoneLink.label}
           </ActionLink>
@@ -58,7 +66,9 @@ export default function ContactPage() {
       <section className="border-b border-border pb-16 pt-14 sm:pb-24 sm:pt-16">
         <Container>
           {/* The heading and the call tile share the card grid's columns, so at
-              lg the tile is exactly one card wide, above the third card. */}
+              lg the tile is exactly one card wide, above the third card. On a
+              phone the tile comes first, directly under the hero, so the number
+              is the first thing after the pitch rather than the last. */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:items-start">
             <div className="sm:col-span-2">
               <SectionHeading
@@ -70,7 +80,7 @@ export default function ContactPage() {
               href={phoneLink.href}
               variant="card"
               aria-label={`Call BMC on ${phoneLink.label}`}
-              className="sm:col-span-2 lg:col-span-1"
+              className="order-first sm:order-none sm:col-span-2 lg:col-span-1"
             >
               <Card className="h-full gap-0 border-border py-0 transition-all duration-300 ease-in-out group-hover:-translate-y-1 group-hover:border-link group-hover:shadow-lg group-hover:shadow-primary/5">
                 {/* The icon is sized in em so it tracks the number's step. */}
