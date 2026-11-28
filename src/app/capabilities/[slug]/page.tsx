@@ -96,13 +96,149 @@ export default async function CapabilityPage({
               title="What we deliver"
               lead={cap.intro}
             />
-            <div className="dark mt-8 rounded-xl bg-background p-6 text-foreground sm:p-7">
-              <h3 className="text-base font-semibold tracking-tight">
-                The outcome
-              </h3>
-              <p className="mt-2.5 text-balance text-lg">
-                {cap.outcome}
-              </p>
+            <div className="outcome-stamp relative mt-8 w-full -rotate-3 rounded-[11px] bg-card px-5 pt-6 pb-6 text-stamp sm:w-4/5 sm:px-7 sm:pt-9 sm:pb-7">
+              <svg aria-hidden="true" className="pointer-events-none absolute size-0">
+                <filter
+                  id="outcome-stamp-band"
+                  x="-20%"
+                  y="-20%"
+                  width="140%"
+                  height="140%"
+                  colorInterpolationFilters="sRGB"
+                >
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.15"
+                    numOctaves={4}
+                    seed={5}
+                    result="coarse"
+                  />
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="1.1"
+                    numOctaves={2}
+                    seed={2}
+                    result="fine"
+                  />
+                  <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="coarse"
+                    scale={6}
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                    result="torn"
+                  />
+                  <feColorMatrix
+                    in="coarse"
+                    type="matrix"
+                    values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -30 18"
+                    result="chunks"
+                  />
+                  <feColorMatrix
+                    in="fine"
+                    type="matrix"
+                    values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -30 20.4"
+                    result="flecks"
+                  />
+                  <feComposite
+                    in="chunks"
+                    in2="flecks"
+                    operator="in"
+                    result="mask"
+                  />
+                  <feComposite
+                    in="torn"
+                    in2="mask"
+                    operator="in"
+                  />
+                </filter>
+                <filter
+                  id="outcome-stamp-line"
+                  x="-15%"
+                  y="-15%"
+                  width="130%"
+                  height="130%"
+                  colorInterpolationFilters="sRGB"
+                >
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.8"
+                    numOctaves={2}
+                    seed={6}
+                    result="grain"
+                  />
+                  <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="grain"
+                    scale={1.5}
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                    result="wobble"
+                  />
+                  <feColorMatrix
+                    in="grain"
+                    type="matrix"
+                    values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -30 20.4"
+                    result="gaps"
+                  />
+                  <feComposite
+                    in="wobble"
+                    in2="gaps"
+                    operator="in"
+                  />
+                </filter>
+                <filter
+                  id="outcome-stamp-type"
+                  x="-10%"
+                  y="-10%"
+                  width="120%"
+                  height="120%"
+                  colorInterpolationFilters="sRGB"
+                >
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.5"
+                    numOctaves={3}
+                    seed={9}
+                    result="grain"
+                  />
+                  <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="grain"
+                    scale={2.5}
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                    result="wobble"
+                  />
+                  <feColorMatrix
+                    in="grain"
+                    type="matrix"
+                    values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -18 11.4"
+                    result="gaps"
+                  />
+                  <feComposite
+                    in="wobble"
+                    in2="gaps"
+                    operator="in"
+                  />
+                </filter>
+              </svg>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-[inherit] border-[11px] border-stamp [filter:url(#outcome-stamp-band)]"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[14px] rounded-[7px] border-[1.5px] border-stamp/65 [filter:url(#outcome-stamp-line)]"
+              />
+              <div className="relative">
+                <h3 className="outcome-stamp-heading text-3xl leading-[0.94] font-bold tracking-tight uppercase text-stamp sm:text-5xl [filter:url(#outcome-stamp-type)]">
+                  The outcome
+                </h3>
+                <p className="mt-4 text-base font-bold leading-snug text-stamp">
+                  {cap.outcome}
+                </p>
+              </div>
             </div>
           </div>
 

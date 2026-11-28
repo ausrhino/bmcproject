@@ -51,6 +51,10 @@
   --highlight: #00788a;
   --highlight-foreground: #ffffff;
 
+  /* Stamp ink for the capability outcome panel (#145). Decorative, not an
+     interactive colour: it stays out of the button, link and hover palette. */
+  --stamp: #286c2e;
+
   --destructive: #b3362a;
   --destructive-foreground: #ffffff;
 
@@ -135,6 +139,7 @@
   --color-link: var(--link);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
+  --color-stamp: var(--stamp);
   --color-overlay: var(--overlay);
   --color-overlay-foreground: var(--overlay-foreground);
   --color-destructive: var(--destructive);

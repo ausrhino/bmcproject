@@ -289,7 +289,13 @@ test("one sans-serif family replaces the display and mono voices", () => {
 
 test("mono labels and routine uppercase tracking are gone", () => {
   assert.deepEqual(sourceOffenders(/font-display|font-mono/), []);
-  assert.deepEqual(sourceOffenders(/uppercase/), []);
+  // One client-approved exception (#145): the capability outcome panel is set
+  // as a stamp, and its uppercase legend is part of that treatment. The filter
+  // keeps the exception to the stamp block so routine labels stay sentence case.
+  assert.deepEqual(
+    sourceOffenders(/uppercase/).filter((line) => !line.includes("outcome-stamp")),
+    [],
+  );
   assert.deepEqual(sourceOffenders(/tracking-\[|tracking-wide|tracking-wider|tracking-widest/), []);
 });
 
