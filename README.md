@@ -174,22 +174,34 @@ This pushes the current branch to `origin`. It does not run the checks itself an
 
 | Branch | Role | Deploy |
 | --- | --- | --- |
-| `main` | Production. Moves only by fast-forward from `dev` | not deployed at present (`npm run deploy:main` when needed) |
-| `dev` | Integration and client review | `npm run deploy:dev` → `bmc-dev.sentdata.pro` |
+| `main` | Production. Moves only by fast-forward from `uat` | `npm run deploy` (indexable release) |
+| `uat` | Client acceptance. Moves only by fast-forward from `dev` | `npm run deploy:uat` → `bmc-uat.sentdata.pro` (noindex) |
+| `dev` | Integration and internal review | `npm run deploy:dev` → `bmc-dev.sentdata.pro` (noindex) |
 | `feature/<n>-slug`, `fix/<n>-slug` | One ticket each, cut from `dev` | optional `npm run deploy:preview` |
 
 1. `git checkout -b feature/12-hero-copy origin/dev`, do the work, then `npm run push`.
 2. Open a Gitea PR into `dev`, titled with the ticket (`Hero copy (#12)`). After review it is **squash-merged**, so the ticket lands as one commit.
 3. A push to `dev` runs the deploy workflow, which publishes `bmc-dev.sentdata.pro`.
-4. Once the client signs off, release:
+4. When the change is ready for client acceptance, promote it to UAT:
 
 ```bash
-npm run promote   # fast-forward main to origin/dev and push it
+npm run uat   # fast-forward uat to origin/dev and push it
 ```
 
-A push to `dev` runs the deploy workflow. Pushes to `main` do not deploy: the production environment is not live yet, so `npm run deploy:main` is the deliberate step when it is needed. Nothing is published at a `main` domain at present; `npm run deploy` is the manual release build for the launch switchover.
+The push deploys `bmc-uat.sentdata.pro`. The client signs off on that build.
 
-`promote` is fast-forward only, so `main` is always a commit that `dev` already had. Hotfixes take the same path through `dev`. The reasoning is in [ADR 0001](docs/adr/0001-branch-model.md).
+5. Once the client signs off, release the tested commit:
+
+```bash
+npm run promote   # fast-forward main to origin/uat and push it
+npm run deploy    # indexable release to bmc-prod
+```
+
+Or run both in one step with `npm run release`.
+
+A push to `dev` or `uat` runs the deploy workflow. Pushes to `main` do not deploy: production is the deliberate `npm run deploy` after promotion. Feature branches do not deploy unless the workflow is run by hand.
+
+`uat` and `promote` are fast-forward only, so UAT is always a commit `dev` already had and `main` is always the commit the client signed off. Hotfixes take the same path through `dev` and `uat`. The reasoning is in [ADR 0001](docs/adr/0001-branch-model.md).
 
 A plain `git push` targets `origin`, which is Gitea. Pushing never triggers a deploy — see [Deployment](#deployment).
 
@@ -201,9 +213,12 @@ A plain `git push` targets `origin`, which is Gitea. Pushing never triggers a de
 - `npm run build` - create the static export
 - `npm run serve` - serve the built static export from `out/`; run `npm run build` first
 - `npm run push` - push the current branch to `origin` through the pre-push hook (refuses if the hook is not installed, and refuses `main`)
-- `npm run promote` - fast-forward `main` to `origin/dev` and push it
+- `npm run uat` - fast-forward `uat` to `origin/dev` and push it; the push deploys `bmc-uat`
+- `npm run promote` - fast-forward `main` to `origin/uat` and push it
+- `npm run release` - `promote` then `deploy`, the full UAT-to-production release
 - `npm run deploy` - release build and production publish (indexable; refuses a noindex build)
-- `npm run deploy:main` - build and publish the `main` branch to the `bmc` project (no domain yet; noindex)
+- `npm run deploy:main` - build and publish the `main` branch to the `bmc-prod` project (no domain yet; noindex)
+- `npm run deploy:uat` - build and publish the `uat` branch to `bmc-uat` at `bmc-uat.sentdata.pro`
 - `npm run deploy:dev` - build and publish the `dev` branch to `bmc-dev` at `bmc-dev.sentdata.pro`
 - `npm run deploy:preview` - build and publish a preview for the current branch
 - `npm run social-image` - regenerate the 1200x630 social share card from `public/assets/`
@@ -251,18 +266,19 @@ Pure logic modules have `node:test` suites next to them (`src/**/*.test.ts`), ru
 
 ## Deployment
 
-The site is a static export published to **Cloudflare Pages**. There is one live environment at present:
+The site is a static export published to **Cloudflare Pages**. The review environments are listed below; production is not live yet:
 
 | Project | Branch | Custom domain | Notes |
 | --- | --- | --- | --- |
-| `bmc-dev` | `dev` | `bmc-dev.sentdata.pro` | The live client preview. Noindex. |
-| `bmc` | `main` | none | Kept for the launch. It has no deployment and no domain yet, so nothing is published to `bmc-anp.pages.dev` until `npm run deploy:main` runs. |
+| `bmc-dev` | `dev` | `bmc-dev.sentdata.pro` | The internal client preview. Noindex. |
+| `bmc-uat` | `uat` | `bmc-uat.sentdata.pro` | The client acceptance build. Noindex. Its custom domain is live, so its photos resize on the same zone rather than through the image host. |
+| `bmc-prod` | `main` | `bmc.monadel.com.au` and `www` (DNS pending) | The launch project. The first noindex deployment is live on `bmc-prod.pages.dev`, behind a Cloudflare Access login wall until launch, and `images.sentdata.pro` has moved here. |
 
-`bmc-anp.pages.dev` is the `bmc` project's own host. Cloudflare appends a suffix when a project name is already taken on `pages.dev`, which is why neither project answers on the bare name. Deploys are pushed by wrangler, from a workstation or from Gitea Actions.
+`bmc-prod.pages.dev` is the production project's own host. `bmc.pages.dev` already belongs to another project, and a Pages subdomain cannot be renamed after creation, so production is a separate project from the old `bmc` one, which was deleted on 29 November 2026. `bmc-uat` and `bmc-dev` keep their own hosts. Deploys are pushed by wrangler, from a workstation or from Gitea Actions.
 
 ### Gitea Actions
 
-`.gitea/workflows/deploy.yml` is the Git integration. A push to `dev` installs, tests, builds and deploys through `scripts/deploy.mjs`. Pushes to `main` do not deploy: the production environment is not live yet, so `npm run deploy:main` is the deliberate step when it is needed. Feature branches do not deploy unless the workflow is run by hand. The runner must be registered on the Gitea host, and the `CLOUDFLARE_API_TOKEN` repository secret must carry Pages:Edit.
+`.gitea/workflows/deploy.yml` is the Git integration. A push to `dev` or `uat` installs, tests, builds and deploys through `scripts/deploy.mjs`. Pushes to `main` do not deploy: production is the deliberate `npm run deploy` after UAT sign-off and promotion. Feature branches do not deploy unless the workflow is run by hand. The runner must be registered on the Gitea host, and the `CLOUDFLARE_API_TOKEN` repository secret must carry Pages:Edit.
 
 ### Credentials
 
@@ -276,17 +292,18 @@ A deploy authenticates to Cloudflare in one of two ways:
 
 Setting only one of the two fails on either path, since a half-configured deploy is a mistake rather than a fallback. Both are trimmed before use, so a secret pasted with a trailing newline no longer produces an unparsable `Authorization` header and a misleading `6003/6111` from Cloudflare.
 
-`CLOUDFLARE_PAGES_PROJECT` overrides the main project name (`bmc`), `CLOUDFLARE_PAGES_DEV_PROJECT` overrides the preview project (`bmc-dev`), and `CLOUDFLARE_PAGES_PRODUCTION_BRANCH` overrides `main`.
+`CLOUDFLARE_PAGES_PROJECT` overrides the main project name (`bmc-prod`), `CLOUDFLARE_PAGES_UAT_PROJECT` overrides the UAT project (`bmc-uat`), `CLOUDFLARE_PAGES_DEV_PROJECT` overrides the preview project (`bmc-dev`), and `CLOUDFLARE_PAGES_PRODUCTION_BRANCH` overrides `main`.
 
 ### Branches
 
 ```bash
 npm run deploy:dev     # dev build, noindex, bmc-dev.sentdata.pro
-npm run deploy:main    # main build, noindex, the bmc project (no domain yet)
+npm run deploy:uat     # uat build, noindex, bmc-uat.sentdata.pro
+npm run deploy:main    # main build, noindex, the bmc-prod project (no domain yet)
 npm run deploy         # release build (indexable) for the launch switchover
 ```
 
-`deploy:main` and `deploy:dev` set their own canonical URL and force `NEXT_PUBLIC_ALLOW_INDEXING=false`, so neither can be indexed by accident. `npm run deploy` keeps the release guard: it refuses a noindex build and refuses anything but a clean `main` level with `origin/main`. The production and `main` modes take the launch domain from `scripts/site-hosts.mjs` (`BMC_LAUNCH_SITE_URL` overrides it), not from whatever `NEXT_PUBLIC_SITE_URL` the shell happens to carry.
+`deploy:dev`, `deploy:uat` and `deploy:main` set their own canonical URL and force `NEXT_PUBLIC_ALLOW_INDEXING=false`, so none can be indexed by accident. `npm run deploy` keeps the release guard: it refuses a noindex build and refuses anything but a clean `main` level with `origin/main`. The production and `main` modes take the launch domain from `scripts/site-hosts.mjs` (`BMC_LAUNCH_SITE_URL` overrides it), not from whatever `NEXT_PUBLIC_SITE_URL` the shell happens to carry.
 
 ### Preview
 
@@ -311,12 +328,12 @@ The ladder stops at 1280 because of what the edge actually does. Measured on `bm
 - `src/components/photo.tsx` is the only place a photo is rendered. It composes `srcset`/`sizes` from the candidates in `src/lib/images.ts`, sets `width`/`height` from the manifest (so nothing shifts while loading), and takes `priority` for the LCP image. A test fails the suite if a raw `<img>` appears anywhere else.
 - `src/lib/images.ts` builds the transform URL: `width`, `fit=scale-down`, `quality=75`, `format=auto` and `onerror=redirect`, the last so a failed transform falls back to the original rather than a broken image.
 
-The transform endpoint lives on a zone, not on a page. Release builds therefore point `NEXT_PUBLIC_IMAGE_BASE_URL` at `https://images.sentdata.pro`, a custom domain on the `bmc` Pages project inside our own zone: the launch page is served from `bmc.monadel.com.au`, whose DNS sits in Monadelphous' Netregistry estate, where `/cdn-cgi/image/` does not exist. The dev preview leaves the variable unset and uses relative URLs, which work on `bmc-dev.sentdata.pro` because that host is in the same zone.
+The transform endpoint lives on a zone, not on a page. Release builds therefore point `NEXT_PUBLIC_IMAGE_BASE_URL` at `https://images.sentdata.pro`, a custom domain on the `bmc-prod` Pages project inside our own zone: the launch page is served from `bmc.monadel.com.au`, whose DNS sits in Monadelphous' Netregistry estate, where `/cdn-cgi/image/` does not exist. The dev preview leaves the variable unset and uses relative URLs, which work on `bmc-dev.sentdata.pro` because that host is in the same zone.
 
 One-time setup on the Sentinel Data Solutions account (`bf9b89...`):
 
 1. Zone `sentdata.pro` > Images > Transformations: on. URL-based transforms are available on every plan; the free allowance is 5,000 unique transformations a month, and 84 photographs across three widths is roughly 250. `format` and `quality` do not count towards uniqueness.
-2. Pages project `bmc` > Custom domains: add `images.sentdata.pro`. The CNAME is in place; verification completes when that project has its first deployment.
+2. Pages project `bmc-prod` > Custom domains: add `images.sentdata.pro`, with the proxied in-zone CNAME `images` → `bmc-prod.pages.dev`. The domain is active: the host serves the export and its transforms, and `public/_headers` keeps its HTML out of the index.
 3. `public/_headers` marks that host `noindex`: it serves the same export, and only its `/assets/` are meant to be used.
 
 A photo replaced at the same path can stay stale at the edge for up to the source's `Cache-Control` (one day on `/assets/*`). Purging the original URL purges its transformed copies; `/cdn-cgi/` URLs cannot be purged directly.
@@ -334,6 +351,8 @@ Indexing is decided at **build time**. The build runs on the workstation or in G
 A release must therefore have `NEXT_PUBLIC_SITE_URL` set to the launch domain, and must not set `NEXT_PUBLIC_ALLOW_INDEXING=false`.
 
 `deploy:main`, `deploy:dev` and `deploy:preview` all build with `NEXT_PUBLIC_ALLOW_INDEXING=false`, and `public/_headers` adds `X-Robots-Tag: noindex` on preview hosts as well, so neither environment is indexed before launch.
+
+`bmc-prod.pages.dev` and its deployment hosts also sit behind a Cloudflare Access application (`bmc-prod - Cloudflare Pages`), so the pre-launch production build cannot be read by anyone who guesses the URL. `noindex` hides a site from search engines; the access wall hides it from people. The application covers `bmc-prod.pages.dev` and `*.bmc-prod.pages.dev` with 24-hour sessions, allowing `code@cjdata.pro` and `@monadel.com.au` addresses by one-time PIN. It is scoped to those hosts only: `bmc-uat`, `bmc-dev` and `images.sentdata.pro` are unaffected, and the launch domain does not exist inside the application, so going live needs no Access change. The team domain is `bmc-prod-pages.cloudflareaccess.com`.
 
 The sitemap is derived: every static `page.tsx` under `src/app/` is listed (route groups and `_private` folders are handled). Dynamic pages are expanded through the map in `src/app/sitemap.ts` (`/capabilities/[slug]/` from `src/data/capabilities`); a dynamic page with no entry there fails the build rather than going missing. A new static page reaches the sitemap without editing a list.
 

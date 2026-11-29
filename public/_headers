@@ -33,6 +33,14 @@ https://:project.pages.dev/*
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
 
+# Client review and acceptance hosts are never indexed, even if a build
+# accidentally ships indexable metadata.
+https://bmc-dev.sentdata.pro/*
+  X-Robots-Tag: noindex
+
+https://bmc-uat.sentdata.pro/*
+  X-Robots-Tag: noindex
+
 # The image host serves the same export so Cloudflare can transform its assets.
 # It exists for /assets/ only, so keep its HTML out of the index.
 https://images.sentdata.pro/*

@@ -263,7 +263,7 @@ export const workshopCopy = {
   heading: `${workshopFacts.countWord} Morwell workshops on a ${workshopFacts.acres}-acre site`,
   cardBody: `${workshopFacts.undercoverArea} of undercover workshop area and ${workshopFacts.hardstandArea} of hardstand and laydown, so we can prepare, fabricate and stage offsite, then deliver to site on a controlled program.`,
   contactTitle: `${workshopFacts.countWord} major workshops. ${workshopFacts.acresWord} acres.`,
-  contactLead: `${workshopFacts.hardstandArea} of hardstand and laydown lets BMC prepare and transport items to site as required, on a controlled and managed delivery program.`,
+  contactLead: `Our Morwell workshops let us prepare, fabricate, test and stage work before it goes to site, with local crews and the right equipment. ${workshopFacts.hardstandArea} of hardstand and laydown supports that work, so deliveries reach site on a controlled program.`,
   contactMeta: `Talk to BMC about your project: ${workshopFacts.countWordLower} major workshops on a ${workshopFacts.acres}-acre site in Morwell, Victoria, with crews ready for sites across the state and beyond.`,
 } as const;
 

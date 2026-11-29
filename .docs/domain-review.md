@@ -5,6 +5,11 @@ gTLDs, live DNS, certificate transparency logs (crt.sh), HTTP/TLS probes and
 Wayback Machine captures. Nothing here is client-confidential — it is all public
 data — but treat it as an assessment, not a client statement.
 
+> **Superseded for client-facing use.** The technical assessment at
+> `.docs/technical/DNS-and-hosting-assessment.md` (29 November 2026) adds the
+> CAA analysis, the `www` record and the `bmc-prod` project name. This file
+> remains the 28 November working note.
+
 ## Summary
 
 - **`monadel.com.au` is not an empty domain.** It resolves and serves the same

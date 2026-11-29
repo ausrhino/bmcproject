@@ -11,6 +11,7 @@ import { resolveLaunchSiteUrl } from "./site-hosts.mjs";
  *   node scripts/deploy.mjs production        -> release build (indexable), production deployment
  *                                                (main only: clean tree, level with origin/main)
  *   node scripts/deploy.mjs main              -> main-branch deployment, noindex until launch
+ *   node scripts/deploy.mjs uat               -> uat-branch deployment (client acceptance), noindex
  *   node scripts/deploy.mjs dev               -> dev-branch deployment (client preview), noindex
  *   node scripts/deploy.mjs preview [branch]  -> noindex preview deployment for any branch
  *
@@ -22,15 +23,18 @@ import { resolveLaunchSiteUrl } from "./site-hosts.mjs";
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const requireFromRoot = createRequire(join(repoRoot, "package.json"));
 
-const MAIN_PROJECT = process.env.CLOUDFLARE_PAGES_PROJECT ?? "bmc";
+const MAIN_PROJECT = process.env.CLOUDFLARE_PAGES_PROJECT ?? "bmc-prod";
 const DEV_PROJECT = process.env.CLOUDFLARE_PAGES_DEV_PROJECT ?? "bmc-dev";
+const UAT_PROJECT = process.env.CLOUDFLARE_PAGES_UAT_PROJECT ?? "bmc-uat";
 const PRODUCTION_BRANCH = process.env.CLOUDFLARE_PAGES_PRODUCTION_BRANCH ?? "main";
 const DEV_BRANCH = "dev";
+const UAT_BRANCH = "uat";
 // The launch domain, named once in scripts/site-hosts.mjs. Every mode below
 // that bakes a public site URL sets it explicitly, so a stray value in the
 // operator's or CI's environment cannot become the canonical host.
 const LAUNCH_SITE_URL = resolveLaunchSiteUrl();
 const DEV_SITE_URL = process.env.BMC_DEV_SITE_URL ?? "https://bmc-dev.sentdata.pro";
+const UAT_SITE_URL = process.env.BMC_UAT_SITE_URL ?? "https://bmc-uat.sentdata.pro";
 
 // Photographs are resized at the Cloudflare edge, which only answers on a
 // hostname in a zone we control. The preview host is in that zone, so its URLs
@@ -47,6 +51,7 @@ const IMAGE_HOST = process.env.BMC_IMAGE_HOST ?? "https://images.sentdata.pro";
 //               stays noindexed. BMC_RELEASE is left unset because a release
 //               build refuses noindex on purpose.
 //   dev:        noindex client preview.
+//   uat:        noindex client acceptance; the build is what the client signs off.
 //   preview:    noindex preview; public/_headers adds X-Robots-Tag as well.
 const MODES = {
   production: {
@@ -84,6 +89,19 @@ const MODES = {
     done: () =>
       `Dev deploy complete for project "${DEV_PROJECT}". The client preview is noindexed by public/_headers.`,
   },
+  uat: {
+    project: UAT_PROJECT,
+    // No image base: bmc-uat.sentdata.pro is in the same zone as the image
+    // host, so relative /cdn-cgi/image/ URLs work there.
+    buildEnv: {
+      BMC_RELEASE: "",
+      NEXT_PUBLIC_SITE_URL: UAT_SITE_URL,
+      NEXT_PUBLIC_ALLOW_INDEXING: "false",
+    },
+    branch: () => UAT_BRANCH,
+    done: () =>
+      `UAT deploy complete for project "${UAT_PROJECT}". The client acceptance build is noindexed by public/_headers.`,
+  },
   preview: {
     project: MAIN_PROJECT,
     buildEnv: {
@@ -99,7 +117,7 @@ const MODES = {
 
 const mode = process.argv[2] ?? "preview";
 const config = Object.hasOwn(MODES, mode) ? MODES[mode] : null;
-if (!config) fail(`Unknown mode "${mode}". Use "production", "main", "dev" or "preview".`);
+if (!config) fail(`Unknown mode "${mode}". Use "production", "main", "uat", "dev" or "preview".`);
 
 function fail(message) {
   process.stderr.write(`\n${message}\n\n`);
@@ -195,7 +213,7 @@ if (missing.length === CREDENTIAL_KEYS.length && !process.env.CI) {
 if (process.env.CLOUDFLARE_ACCOUNT_ID && RETIRED_ACCOUNT_IDS.includes(process.env.CLOUDFLARE_ACCOUNT_ID)) {
   fail(
     `CLOUDFLARE_ACCOUNT_ID points at the retired account ${process.env.CLOUDFLARE_ACCOUNT_ID}.\n` +
-      "The bmc and bmc-dev Pages projects live in the account that replaced it.\n" +
+      "The bmc-prod and bmc-dev Pages projects live in the account that replaced it.\n" +
       "Update the value, and the one in .gitea/workflows/deploy.yml, before deploying.",
   );
 }

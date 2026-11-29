@@ -1,6 +1,6 @@
 # 0001 — main / dev / short-lived feature branches
 
-Status: accepted (2026-11-27, #33); amended (2026-11-27: `staging` renamed to `dev`, deploys moved to Gitea Actions)
+Status: accepted (2026-11-27, #33); amended (2026-11-27: `staging` renamed to `dev`, deploys moved to Gitea Actions); amended (2026-11-29: `uat` added between `dev` and `main`)
 
 ## Context
 
@@ -9,6 +9,8 @@ Until now each ticket was committed straight to `main`. That was fine while the 
 The repo is on self-hosted Gitea, and Cloudflare Pages cannot read that remote, so a Pages Git integration cannot drive the build. The branch model is enforced by the scripts, Gitea branch protection and the Gitea Actions workflow that builds and pushes the export with wrangler.
 
 ## Decision
+
+**Amended 2026-11-29:** `main` now fast-forwards from `uat`, and `uat` deploys the acceptance build. See the amendment at the end. The bullets below describe the original two-environment model.
 
 - `main` is production and changes only by a **fast-forward** to `origin/dev` (`npm run promote`). Only `dev` deploys at present: `main` has no live environment, and `npm run deploy:main` (noindex) and `npm run deploy` (indexable release) are the deliberate steps for the launch switchover.
 - `dev` is for integration and is published as the client preview at `bmc-dev.sentdata.pro`. It is noindexed too.
@@ -22,3 +24,13 @@ The repo is on self-hosted Gitea, and Cloudflare Pages cannot read that remote, 
 - **dev → staging → main**: a third environment branch with no audience of its own.
 - **Trunk only** (status quo): gives no place for client review that production cannot reach.
 - **Mirroring the repo to GitHub** so Cloudflare's Git integration can build it: a second remote and a second source of truth just to trigger a deploy, when wrangler can push the same export from Gitea Actions.
+
+## Amended - 2026-11-29: UAT between dev and main
+
+The client now signs off a separate UAT build before production. The model becomes:
+
+- `dev` is integration and the internal preview at `bmc-dev.sentdata.pro`.
+- `uat` is cut from `dev` by fast-forward (`npm run uat`) and deploys the client acceptance build at `bmc-uat.sentdata.pro`. It is noindex.
+- `main` fast-forwards to `origin/uat` after sign-off (`npm run promote`). `npm run deploy` then publishes the indexable release to `bmc-prod`.
+
+This reverses the earlier rejection of a three-environment model. UAT now has an audience of its own, the client, and the sign-off gate is the reason the branch exists. The rest of the model is unchanged: feature work still lands on `dev` through a squash-merged PR, and hotfixes still take the same path through `dev` and `uat`.
