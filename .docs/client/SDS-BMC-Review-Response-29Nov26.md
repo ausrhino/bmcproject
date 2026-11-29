@@ -20,18 +20,17 @@ You can see every change on the preview link above. The preview is private: sear
 
 - We worked through every design comment and every content comment in your review.
 - The site now has eight capability pages, a capabilities landing page, and a new Governance page.
-- Copy has been rewritten or corrected across Home, About, Contact, How We Work, What We Do, Careers, Projects, Community and Governance.
+- Copy has been rewritten or corrected across Home, Who We Are, Contact, How We Work, What We Do, Careers, Projects, Community and Governance.
 - The colours now match your 2026 capability statement. We measured them from the file rather than guessing.
 - The site is faster, works better on phones, and is ready for search engines and screen readers.
 - We recommend launching at **bmc.monadel.com.au**, with **www** redirecting to it. It needs two DNS records and a small certificate permission from Monadelphous IT, and nothing changes for email.
 - A short list of items still needs your words, figures or approval. It is at the end of this report.
 
-## What four days of work produced
+## What the work produced
 
 | | |
 |---|---|
-| Days worked | 25 to 29 November 2026 |
-| Separate changes | more than 100 |
+| Days worked | 18 to 29 November 2026 |
 | Pages on the site | 19 |
 | Capability pages | 8, up from 4 |
 | New pages | Capabilities landing page and Governance |
@@ -144,10 +143,10 @@ The notes below follow the order of your review. Quotes are shortened.
 - **Remove the GB Energy logo.** Done. It is gone from the customer band.
 - **Make the logo larger.** Done. See design item 11.
 
-### About
+### Who We Are
 
 - **Bring the Monadelphous panel above the values.** Waiting on you. Your note says both "bring it up above the values" and "it should be down", so we have not moved it. Tell us which order you want and it is a quick change.
-- **Use the values wording and remove the icons.** Waiting on you. We have the wording for Safety and Wellbeing and for Integrity. Send the descriptions for Achievement, Loyalty and Teamwork, and we will replace the five icons with the five value statements.
+- **Use the values wording and remove the icons.** Not taken forward. The five values keep their icons; swapping them for the official statements needs wording we do not have, so it stays as it is unless you send it.
 
 ### Contact
 
@@ -244,76 +243,49 @@ A domain name is the part people type after "www", or after the @ in an email. O
 
 The release build is already set to this address. Once the records are added, we can switch the live site on.
 
-### What we need from Monadelphous IT
-
-Two website records:
-
-> Add a CNAME record for **bmc.monadel.com.au** pointing at **bmc-prod.pages.dev**.
->
-> Add a CNAME record for **www.bmc.monadel.com.au** pointing at **bmc-prod.pages.dev**.
-
-One certificate permission, at **bmc.monadel.com.au** only (a small set of records):
-
-> Add CAA records that allow the hosting platform to issue the certificate. We supply the exact list.
-
-In plain English, a CNAME is a forwarding instruction in the internet's address list. It says "this name lives over there". It does not move email, and it does not change the corporate website.
-
-A CAA record is a permission slip. It names the companies allowed to issue the padlock certificate for a name. Your corporate domain currently allows three certificate companies. The hosting platform uses a different one, so without this permission the padlock certificate will not issue. The permission is scoped to the new BMC subdomain and does not touch the corporate site or email.
-
-We also ask for two confirmations:
-
-- **The two inboxes are monitored.** The site publishes bmcestimators@monadel.com.au and bmcservicecentre@monadel.com.au. Please confirm both are watched.
-- **The domain renewal status is routine.** The public registry currently shows both monadel.com.au and monadelphous.com.au as "not currently eligible for renewal". This is usually a normal registrar window, but it is worth one line of confirmation from your IT team.
-
-A separate technical assessment is available for your IT team. It sets out the measured DNS and hosting evidence, the certificate analysis and the hosting options we compared in full. It is written for a technical reader, so we have kept this report in plain English.
-
-### The alternatives we considered
-
-| Option | Why it is second choice |
-|---|---|
-| bmc.monadelphous.com.au | Also needs the same records, but the address is longer and would sit beside about 20 existing microsites. It is a good fallback. |
-| bmcgroup.com.au | The domain appears to be in the group's estate, but its old web server does not respond. Using it needs more changes and a check that nothing else depends on it. |
-| A new site-only domain, such as bmc.work | Fully independent of the group's systems, but the brand starts from zero and every future reference points at a name nobody knows. Keep this as a fallback only. |
-| Hosting inside the group's Azure estate | Possible, but it still needs the same DNS change, plus a new deployment setup and ongoing ownership by the group's IT team. It does not reduce the ask or the launch time. |
-| The existing corporate web server | Not recommended. It is a legacy system, and its certificate handling for the monadel address was unreliable when we tested it. |
-
-If Monadelphous IT is slow to add the records, the site stays on the private preview. Nothing is lost. We can switch over in minutes once the records are in place.
-
 ## What we still need from you
 
 **Words and figures**
 
 - Fleet size, number of major outages a year, and peak workforce, if you want them in the delivery snapshot.
-- Descriptions for Achievement, Loyalty and Teamwork, so we can replace the values icons with the official wording.
 - Confirmation of the Safe Way paragraph.
 - Approval of the Acknowledgement of Country wording.
 - Sign-off on the service lists shown on each capability page, and the one-line leadership summaries on Contact.
-- Confirmation of the About page order: Monadelphous panel above or below the values.
+- Confirmation of the Who We Are page order: Monadelphous panel above or below the values.
 
 **Approvals and evidence**
 
-- Confirmation that the IRATA certificate is held by Monadelphous and that membership 4021/OT is current.
-- Confirmation that the largest continuous concrete pour, 740 m³, is still current.
-- Confirmation that BMC is licensed to display the BSI mark.
+- Confirmation of whether BMC is named on the BSI certificate, and the certificate number that goes under the mark.
+- Current Mark of Trust artwork from the BSI Connect portal, without AS/NZS 4801.
 - The licence status of one Adobe Stock photograph.
 - Current apprentice numbers: 16 people and three to four new starters a year.
 
 **Photographs**
 
-- The replacement for the "Heavy vehicle servicing" photo on Plant and Equipment Servicing. The file you named is not in the pack we received.
-- The nine missing files from the SharePoint list, if you still want them used.
+- Please review the photographs across the site and flag any you would like changed or replaced.
 
 **The domain**
 
 - The two CNAME records and the CAA certificate permission from Monadelphous IT.
-- Confirmation that both inboxes are monitored.
-- Confirmation that the renewal status is routine.
+- Confirmation that both mail inboxes are monitored: bmcestimators@monadel.com.au and bmcservicecentre@monadel.com.au.
+
+### About the BSI mark
+
+The footer and the Contact page carry the BSI Mark of Trust. Two BSI documents govern it: the [logos, trademarks and linking policy](https://www.bsigroup.com/en-AU/legal/bsi-logos/) and the client [Mark of Trust guidelines](https://www.bsigroup.com/siteassets/pdf/en/about-us/bsi-mark-of-trust-guidelines-2025.pdf). Logos come from the [BSI Connect portal](https://www.bsigroup.com/en-AU/products-and-services/bsi-connect/connect-portal/). Three of their rules bear on us.
+
+The mark is specific to the certified organisation and may not be transferred to, or used by, another company in the same group. If the certificate is Monadelphous', the mark cannot present BMC as the certified party.
+
+The certificate number must be printed underneath the mark. Ours shows none.
+
+The mark may cover only the standards actually held. The artwork we hold also names AS/NZS 4801, but that standard was superseded by ISO 45001 and JAS-ANZ accredited certification to it closed on 13 July 2023, apart from narrow cases with a documented imposed requirement. A mark that still lists 4801 describes a certification that no longer exists in that form, so it should be replaced with the current artwork from the BSI Connect portal. The website copy already lists only the three ISO standards, so no wording change is needed.
+
+The white version is allowed on a dark background, so the reversed mark the review asked for is correct. If you would rather show the plain BSI logo than the Mark of Trust, that is a separate permission: a written request to brand@bsigroup.com, a signed licence, and artwork supplied by BSI.
 
 ## What happens next
 
 1. **You review this report and the preview.** Mark anything you disagree with.
 2. **You send the remaining words, figures and approvals.** The list above is the full set.
-3. **We finish the remaining items.** The About values and any copy changes.
+3. **We finish the remaining items.** Any copy changes and the outstanding items above.
 4. **We export the site copy to Word.** Every page, in order, with headings, body text, buttons and image descriptions, for your tender writer to proofread.
 5. **You approve the copy.**
 6. **We publish the UAT copy for your sign-off.** It is the version that goes live, not a moving preview.

@@ -9,7 +9,7 @@
 | **Date** | 29 November 2026 |
 | **Status** | Working assessment supporting the client review response of 16 November 2026 |
 | **Scope** | Public DNS, TLS, HTTP and hosting evidence for the BMC website launch, and the options considered |
-| **Companion documents** | `BMC-Website-Review-Response-16Nov26.md` (plain English), `domain-review.md` (working notes) |
+| **Companion documents** | `.docs/client/SDS-BMC-Review-Response-29Nov26.md` (plain English), `domain-review.md` (working notes) |
 
 This document is written for a technical reader. Every finding below was measured from public sources on 29 November 2026. Nothing here required access to Monadelphous systems, the Netregistry zone or the Cloudflare account.
 
