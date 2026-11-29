@@ -5,7 +5,7 @@ Working copy of the domain section from the client review response of 16 Novembe
 | | |
 |---|---|
 | **Source** | `.docs/client/SDS-BMC-Review-Response-29Nov26.md`, sections "Your website address" and "The domain" |
-| **Technical detail** | `.docs/technical/DNS-and-hosting-assessment.md` |
+| **Technical detail** | `.docs/client/SDS-BMC-Hosting-Assessment-29Nov26.md` |
 | **Earlier notes** | `.docs/domain-review.md` (working notes, 28 November 2026) |
 | **Status** | Waiting on Monadelphous IT |
 | **Recommended address** | `bmc.monadel.com.au`, with `www.bmc.monadel.com.au` redirecting to it |
@@ -84,7 +84,7 @@ If Monadelphous IT is slow to add the records, the site stays on the private pre
 - [ ] Cloudflare custom domains `bmc.monadel.com.au` and `www.bmc.monadel.com.au` show as active
 - [ ] Certificates issued for both hosts
 - [ ] `www` returns a 301 to the bare host
-- [ ] Run the verification checks in `.docs/technical/DNS-and-hosting-assessment.md` §7
+- [ ] Run the verification checks in `.docs/client/SDS-BMC-Hosting-Assessment-29Nov26.md`
 
 ## Choices still open
 

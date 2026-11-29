@@ -16,6 +16,18 @@ This report explains what we changed, why we changed it, and what we still need 
 
 You can see every change on the preview link above. The preview is private: search engines are blocked from it until you are ready to launch.
 
+## The three things that matter most
+
+The rest of this report is detail. These three decide when the site can launch.
+
+**The site review.** Work through the preview and the page notes, and tell us anything that still reads wrong. The site is built; what remains is your copy confirmations and the short list of items at the end. Nothing is published under your name until you approve it.
+
+**The address.** We recommend **bmc.monadel.com.au**, with **www** redirecting to it. It needs two website records and one certificate permission from Monadelphous IT, with no email change and no access to your systems. The case and the exact values are under "Your website address".
+
+**The BSI mark.** Two problems need settling before launch. The artwork we hold names AS/NZS 4801, a standard superseded by ISO 45001 in 2023. And BSI does not allow one group company to use another's certification mark, so we need to know whether the certificate names BMC. "About the BSI mark" sets out the BSI rules behind both points.
+
+Each is covered in more detail below, including what we need from you.
+
 ## In short
 
 - We worked through every design comment and every content comment in your review.
@@ -23,8 +35,6 @@ You can see every change on the preview link above. The preview is private: sear
 - Copy has been rewritten or corrected across Home, Who We Are, Contact, How We Work, What We Do, Careers, Projects, Community and Governance.
 - The colours now match your 2026 capability statement. We measured them from the file rather than guessing.
 - The site is faster, works better on phones, and is ready for search engines and screen readers.
-- We recommend launching at **bmc.monadel.com.au**, with **www** redirecting to it. It needs two DNS records and a small certificate permission from Monadelphous IT, and nothing changes for email.
-- A short list of items still needs your words, figures or approval. It is at the end of this report.
 
 ## What the work produced
 
@@ -243,6 +253,8 @@ A domain name is the part people type after "www", or after the @ in an email. O
 
 The release build is already set to this address. Once the records are added, we can switch the live site on.
 
+The options paper covers the alternatives and the reasons we set them aside. The technical assessment has the record values, the console paths and the checks your IT team can run once the records are live.
+
 ## What we still need from you
 
 **Words and figures**
@@ -281,17 +293,8 @@ The mark may cover only the standards actually held. The artwork we hold also na
 
 The white version is allowed on a dark background, so the reversed mark the review asked for is correct. If you would rather show the plain BSI logo than the Mark of Trust, that is a separate permission: a written request to brand@bsigroup.com, a signed licence, and artwork supplied by BSI.
 
-## What happens next
-
-1. **You review this report and the preview.** Mark anything you disagree with.
-2. **You send the remaining words, figures and approvals.** The list above is the full set.
-3. **We finish the remaining items.** Any copy changes and the outstanding items above.
-4. **We export the site copy to Word.** Every page, in order, with headings, body text, buttons and image descriptions, for your tender writer to proofread.
-5. **You approve the copy.**
-6. **We publish the UAT copy for your sign-off.** It is the version that goes live, not a moving preview.
-7. **Monadelphous IT adds the DNS records.** We switch the live address on and enable search indexing.
-8. **Handover.** We show you how to request changes, and we keep the site maintained.
-
-The Word export is the next big step. It is the easiest way for your tender writer to read the whole site in one document and make changes in context.
-
-If anything in this report is unclear, or you would like to walk through the preview together, we can set up a short session and go through it page by page.
+**Clint Ryan**  
+Sentinel Data Solutions  
+0428 616 598  
+clint@sentineldatasolutions.com.au  
+sentineldatasolutions.com.au

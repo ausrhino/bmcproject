@@ -6,7 +6,7 @@ Wayback Machine captures. Nothing here is client-confidential — it is all publ
 data — but treat it as an assessment, not a client statement.
 
 > **Superseded for client-facing use.** The technical assessment at
-> `.docs/technical/DNS-and-hosting-assessment.md` (29 November 2026) adds the
+> `.docs/client/SDS-BMC-Hosting-Assessment-29Nov26.md` (29 November 2026) adds the
 > CAA analysis, the `www` record and the `bmc-prod` project name. This file
 > remains the 28 November working note.
 
