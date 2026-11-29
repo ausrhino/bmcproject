@@ -2,19 +2,30 @@ name: deploy
 
 # Cloudflare Pages cannot read the self-hosted Gitea remote, so this workflow
 # is the Git integration: it builds here and pushes the static export with
-# wrangler. `dev` deploys the client preview and `uat` deploys the client
-# acceptance build. `main` is the release line and deploys by hand after UAT
-# sign-off with `npm run promote` and `npm run deploy`.
+# wrangler. `dev` deploys the client preview, `uat` the client acceptance
+# build, and `main` the production release. A push to `main` is the promotion
+# after UAT sign-off, so the workflow publishes `bmc-prod` and tags the commit
+# it shipped. `npm run deploy` remains the manual retry from a workstation.
+
 on:
   push:
     branches:
       - dev
       - uat
+      - main
   workflow_dispatch:
+
+# The built-in GITEA_TOKEN pushes the release tag. Creating a tag needs
+# contents: write; the default mode already grants it, but naming it keeps the
+# requirement visible if the repo is switched to restricted tokens.
+permissions:
+  contents: write
 
 concurrency:
   group: deploy-${{ github.ref }}
-  cancel-in-progress: true
+  # Never cancel a production deploy: a second push to main would otherwise
+  # interrupt wrangler mid-publish. dev and uat lose only a preview rebuild.
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -35,6 +46,19 @@ jobs:
       - name: Test
         run: npm test
 
+      # A release needs a new version: the tag names what shipped, and a tag is
+      # never moved. Checked before the deploy so a stale version fails before
+      # anything is published.
+      - name: Check the release tag is free
+        if: github.ref_name == 'main'
+        run: |
+          TAG="v$(node -p 'require("./package.json").version')"
+          if [ -n "$(git ls-remote --tags origin "refs/tags/$TAG")" ]; then
+            echo "::error::Tag $TAG already exists on origin. Bump the version in package.json before releasing."
+            exit 1
+          fi
+          echo "Releasing $TAG."
+
       - name: Deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -43,5 +67,17 @@ jobs:
           case "$GITHUB_REF_NAME" in
             dev) node scripts/deploy.mjs dev ;;
             uat) node scripts/deploy.mjs uat ;;
-            *) echo "Only dev and uat deploy automatically; use npm run deploy for production."; exit 1 ;;
+            main) node scripts/deploy.mjs production ;;
+            *) echo "Only dev, uat and main deploy automatically; use npm run deploy for a manual retry."; exit 1 ;;
           esac
+
+      # After the deploy, so the tag only ever points at something live. The
+      # checkout action has already configured the origin credentials.
+      - name: Tag the release
+        if: github.ref_name == 'main'
+        run: |
+          TAG="v$(node -p 'require("./package.json").version')"
+          git config user.name "gitea-actions"
+          git config user.email "gitea-actions@noreply.localhost"
+          git tag -a "$TAG" -m "BMC website ${TAG#v}"
+          git push origin "refs/tags/$TAG"

@@ -2,16 +2,16 @@ import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// The full release: promote the signed-off UAT line to main, publish it, then
-// tag the commit that actually shipped. Deploying before tagging means the tag
-// always points at something live; the pre-flight check on the tag runs before
-// main moves, so a stale tag cannot leave main promoted and undeployed.
+// The release preflight: confirm the version is new, then promote the
+// signed-off UAT line to main. The push is what deploys: the Gitea Actions
+// `deploy` workflow publishes `bmc-prod` and tags the commit it shipped.
+// Deploying here as well would publish twice, so this script stops at the push.
 //
 //   npm run release
 //
 // The source is `uat`, matching `npm run promote`. Version comes from
-// package.json on the source branch, so the tag names what is being released
-// rather than whatever happens to be checked out locally.
+// package.json on the source branch, so the preflight names the tag the
+// workflow will create rather than whatever happens to be checked out locally.
 
 const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const SOURCE = "uat";
@@ -69,7 +69,7 @@ try {
     throw new Error("The working tree has uncommitted changes. Commit or stash them before releasing.");
   }
 
-  git(["fetch", "origin", SOURCE, "main"]);
+  git(["fetch", "origin", SOURCE]);
 
   const version = readSourceVersion();
   const tag = `v${version}`;
@@ -81,19 +81,15 @@ try {
     );
   }
 
-  process.stdout.write(`Releasing ${version}: promote ${SOURCE} to main, deploy, then tag ${tag}.\n`);
+  process.stdout.write(
+    `Releasing ${version}: promote ${SOURCE} to main, where the deploy workflow publishes production and tags ${tag}.\n`,
+  );
 
   runScript("promote.mjs");
-  runScript("deploy.mjs", ["production"]);
-
-  const head = gitOrFail(["rev-parse", "HEAD"]);
-  const short = gitOrFail(["rev-parse", "--short", "HEAD"]);
-  git(["tag", "-a", tag, "-m", `BMC website ${version}`]);
-  git(["push", "origin", tag]);
 
   process.stdout.write(
-    `\nReleased ${tag} at ${short} (${head}).\n` +
-      `The privacy page now shows "Site version ${version} · ${short}".\n`,
+    `\nPromoted. The push to main is deploying production; the workflow creates ${tag} once the deploy succeeds.\n` +
+      'Watch the run in Gitea Actions (workflow "deploy", branch main).\n',
   );
 } catch (error) {
   process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);

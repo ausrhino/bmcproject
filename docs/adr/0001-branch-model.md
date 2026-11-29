@@ -1,6 +1,6 @@
 # 0001 — main / dev / short-lived feature branches
 
-Status: accepted (2026-11-27, #33); amended (2026-11-27: `staging` renamed to `dev`, deploys moved to Gitea Actions); amended (2026-11-29: `uat` added between `dev` and `main`)
+Status: accepted (2026-11-27, #33); amended (2026-11-27: `staging` renamed to `dev`, deploys moved to Gitea Actions); amended (2026-11-29: `uat` added between `dev` and `main`); amended (2026-11-29: `main` deploys from its push and tags the release)
 
 ## Context
 
@@ -34,3 +34,11 @@ The client now signs off a separate UAT build before production. The model becom
 - `main` fast-forwards to `origin/uat` after sign-off (`npm run promote`). `npm run deploy` then publishes the indexable release to `bmc-prod`.
 
 This reverses the earlier rejection of a three-environment model. UAT now has an audience of its own, the client, and the sign-off gate is the reason the branch exists. The rest of the model is unchanged: feature work still lands on `dev` through a squash-merged PR, and hotfixes still take the same path through `dev` and `uat`.
+
+## Amended - 2026-11-29: production deploys from the main push
+
+The Gitea Actions `deploy` workflow now runs on a push to `main` as well as `dev` and `uat`. A production deploy leaves a visible run, rather than happening only on a workstation with a tag as its sole record. The push publishes the indexable release to `bmc-prod` and then creates the `v<version>` tag on the commit it shipped. A preflight fails the run before deploying when the version has not advanced, so a tag is never moved and a release still means a new version.
+
+`npm run release` keeps the version and tag check and the promotion, but no longer deploys or tags locally, so one release is not published twice. `npm run deploy` remains the manual retry from a clean `main`, and is the one path that can publish without a new tag.
+
+The sign-off gate is unchanged: `main` still moves only by fast-forward from `uat` after client acceptance, so the push that deploys is the promotion itself. `npm run deploy:main` is retired separately; until then it can still overwrite the production project with a noindex build.

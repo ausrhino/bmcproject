@@ -174,7 +174,7 @@ This pushes the current branch to `origin`. It does not run the checks itself an
 
 | Branch | Role | Deploy |
 | --- | --- | --- |
-| `main` | Production. Moves only by fast-forward from `uat` | `npm run deploy` (indexable release) |
+| `main` | Production. Moves only by fast-forward from `uat` | The main push deploys through Gitea Actions (indexable release, tagged); `npm run deploy` retries |
 | `uat` | Client acceptance. Moves only by fast-forward from `dev` | `npm run deploy:uat` → `bmc-uat.sentdata.pro` (noindex) |
 | `dev` | Integration and internal review | `npm run deploy:dev` → `bmc-dev.sentdata.pro` (noindex) |
 | `feature/<n>-slug`, `fix/<n>-slug` | One ticket each, cut from `dev` | optional `npm run deploy:preview` |
@@ -194,16 +194,17 @@ The push deploys `bmc-uat.sentdata.pro`. The client signs off on that build.
 
 ```bash
 npm run promote   # fast-forward main to origin/uat and push it
-npm run deploy    # indexable release to bmc-prod
 ```
 
-Or run both in one step with `npm run release`, which promotes, deploys and then tags the commit it published.
+The push runs the deploy workflow, which publishes the indexable release to `bmc-prod` and then creates the `v<version>` tag on the commit it shipped. `npm run release` does the version and tag preflight and the promotion in one step.
 
-A push to `dev` or `uat` runs the deploy workflow. Pushes to `main` do not deploy: production is the deliberate `npm run deploy` after promotion. Feature branches do not deploy unless the workflow is run by hand.
+`npm run deploy` is the manual retry: it builds and publishes production from a clean `main` level with `origin/main`, and does not create a tag.
+
+A push to `dev`, `uat` or `main` runs the deploy workflow. `dev` and `uat` publish their preview builds, and `main` publishes production. Feature branches do not deploy unless the workflow is run by hand.
 
 `uat` and `promote` are fast-forward only, so UAT is always a commit `dev` already had and `main` is always the commit the client signed off. Hotfixes take the same path through `dev` and `uat`. The reasoning is in [ADR 0001](docs/adr/0001-branch-model.md).
 
-A plain `git push` targets `origin`, which is Gitea. Pushing never triggers a deploy — see [Deployment](#deployment).
+A plain `git push` targets `origin`, which is Gitea. Pushing `dev`, `uat` or `main` triggers the deploy workflow; see [Deployment](#deployment).
 
 ## Scripts
 
@@ -215,9 +216,9 @@ A plain `git push` targets `origin`, which is Gitea. Pushing never triggers a de
 - `npm run push` - push the current branch to `origin` through the pre-push hook (refuses if the hook is not installed, and refuses `main`)
 - `npm run uat` - fast-forward `uat` to `origin/dev` and push it; the push deploys `bmc-uat`
 - `npm run promote` - fast-forward `main` to `origin/uat` and push it
-- `npm run release` - promote, deploy production, then tag the published commit (see [Version and build stamp](#version-and-build-stamp))
-- `npm run deploy` - release build and production publish (indexable; refuses a noindex build)
-- `npm run deploy:main` - build and publish the `main` branch to the `bmc-prod` project (no domain yet; noindex)
+- `npm run release` - check the version and tag are new, then promote `main` to `origin/uat`; the push deploys production and the workflow tags the commit (see [Version and build stamp](#version-and-build-stamp))
+- `npm run deploy` - manual retry: release build and production publish (indexable; refuses a noindex build)
+- `npm run deploy:main` - build and publish the `main` branch to the `bmc-prod` project as a noindex pre-launch build (superseded by the workflow for releases)
 - `npm run deploy:uat` - build and publish the `uat` branch to `bmc-uat` at `bmc-uat.sentdata.pro`
 - `npm run deploy:dev` - build and publish the `dev` branch to `bmc-dev` at `bmc-dev.sentdata.pro`
 - `npm run deploy:preview` - build and publish a preview for the current branch
@@ -278,7 +279,7 @@ The site is a static export published to **Cloudflare Pages**. The review enviro
 
 ### Gitea Actions
 
-`.gitea/workflows/deploy.yml` is the Git integration. A push to `dev` or `uat` installs, tests, builds and deploys through `scripts/deploy.mjs`. Pushes to `main` do not deploy: production is the deliberate `npm run deploy` after UAT sign-off and promotion. Feature branches do not deploy unless the workflow is run by hand. The runner must be registered on the Gitea host, and the `CLOUDFLARE_API_TOKEN` repository secret must carry Pages:Edit.
+`.gitea/workflows/deploy.yml` is the Git integration. A push to `dev`, `uat` or `main` installs, tests, builds and deploys through `scripts/deploy.mjs`. `main` publishes the indexable release to `bmc-prod` and then tags the commit `v<version>`. Feature branches do not deploy unless the workflow is run by hand. The runner must be registered on the Gitea host, and the `CLOUDFLARE_API_TOKEN` repository secret must carry Pages:Edit. The workflow pushes the tag with its built-in `GITEA_TOKEN`, which needs `contents: write`; a repository switched to restricted token permissions clamps that silently, so check the setting if a tag push fails with 403.
 
 ### Credentials
 
@@ -299,11 +300,11 @@ Setting only one of the two fails on either path, since a half-configured deploy
 ```bash
 npm run deploy:dev     # dev build, noindex, bmc-dev.sentdata.pro
 npm run deploy:uat     # uat build, noindex, bmc-uat.sentdata.pro
-npm run deploy:main    # main build, noindex, the bmc-prod project (no domain yet)
-npm run deploy         # release build (indexable) for the launch switchover
+npm run deploy:main    # main build, noindex, the bmc-prod project (pre-launch only)
+npm run deploy         # release build (indexable), the manual production retry
 ```
 
-`deploy:dev`, `deploy:uat` and `deploy:main` set their own canonical URL and force `NEXT_PUBLIC_ALLOW_INDEXING=false`, so none can be indexed by accident. `npm run deploy` keeps the release guard: it refuses a noindex build and refuses anything but a clean `main` level with `origin/main`. The production and `main` modes take the launch domain from `scripts/site-hosts.mjs` (`BMC_LAUNCH_SITE_URL` overrides it), not from whatever `NEXT_PUBLIC_SITE_URL` the shell happens to carry.
+`deploy:dev`, `deploy:uat` and `deploy:main` set their own canonical URL and force `NEXT_PUBLIC_ALLOW_INDEXING=false`, so none can be indexed by accident. `npm run deploy` keeps the release guard: it refuses a noindex build and refuses anything but a clean `main` level with `origin/main`. The production and `main` modes take the launch domain from `scripts/site-hosts.mjs` (`BMC_LAUNCH_SITE_URL` overrides it), not from whatever `NEXT_PUBLIC_SITE_URL` the shell happens to carry. `deploy:main` predates the release workflow: it publishes a noindex build to the same project, so it is for the pre-launch state only.
 
 ### Preview
 
@@ -370,7 +371,7 @@ Site version 0.8.3 · 680d801
 
 The stamp is baked at build time, so it names the commit that deployment was built from. `-dirty` is appended when the tree had uncommitted changes, and the revision is dropped entirely when git is unavailable, rather than printing a guess. It is labelled "Site version" because the number tracks the site, not a revision of the policy text.
 
-Releases are tagged `v<version>`. `npm run release` promotes, deploys, then creates the annotated tag on the commit that shipped and pushes it. It refuses before touching `main` if the tag already exists, because a tag is never moved — the fix for a bad release is a new version, not a rewritten tag. `npm run promote` and `npm run deploy` run separately leave the tag to you, so use `npm run release` when the version number should advance with the deployment.
+Releases are tagged `v<version>`. A push to `main` deploys, then the workflow creates the annotated tag on the commit that shipped and pushes it. It fails before deploying if the tag already exists, because a tag is never moved — the fix for a bad release is a new version, not a rewritten tag. `npm run release` runs the same version and tag check locally and promotes; `npm run deploy` does not create a tag.
 
 ## Reference Material
 

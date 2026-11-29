@@ -32,7 +32,7 @@ Premium static marketing website for BMC (a Monadelphous business) — a Morwell
 - Work one ticket at a time from the Gitea board. Open a Gitea PR into `dev`; it is squash-merged, so each ticket lands as one commit. Never commit or push to `main` directly.
 - The repo owner reviews each ticket's PR before the next one starts, so keep a ticket small enough to review in one pass.
 - Reference the ticket in the commit subject and PR title, e.g. `Fix tel: links (#4)`.
-- Release: `npm run uat` fast-forwards `uat` to `origin/dev` for client sign-off. After sign-off, `npm run promote` fast-forwards `main` to `origin/uat`, and `npm run deploy` publishes the indexable release to `bmc-prod`. `npm run release` does both and tags the published commit. The privacy page prints the site version and build commit; see README "Version and build stamp".
+- Release: `npm run uat` fast-forwards `uat` to `origin/dev` for client sign-off. After sign-off, `npm run promote` fast-forwards `main` to `origin/uat`; the main push deploys the indexable release to `bmc-prod` and tags the commit through Gitea Actions. `npm run release` preflights the version and tag, then promotes. `npm run deploy` is the manual retry. The privacy page prints the site version and build commit; see README "Version and build stamp".
 - Deploys run through Gitea Actions (`.gitea/workflows/deploy.yml`) because Cloudflare cannot read the self-hosted Gitea remote. Credentials and the workflow are in `README.md`.
 
 ## Hard rules

@@ -155,19 +155,36 @@ function git(args) {
 
 // A release only ships what dev promoted to main: the production branch, a
 // clean tree, and level with origin. Checked before credentials or a build.
+//
+// Gitea Actions checks out the pushed SHA detached and has already run the
+// tests, so those workstation checks do not apply there. The trigger is the
+// gate instead: the workflow calls this mode only for a push to main.
+const IN_ACTIONS = process.env.GITHUB_ACTIONS === "true";
+
 if (mode === "production") {
-  const current = git(["branch", "--show-current"]);
-  if (current !== PRODUCTION_BRANCH) {
-    fail(
-      `Production deploys only from "${PRODUCTION_BRANCH}" (you are on "${current || "a detached HEAD"}").
+  if (IN_ACTIONS) {
+    if (process.env.GITHUB_REF_NAME !== PRODUCTION_BRANCH) {
+      fail(
+        `Production deploys only from "${PRODUCTION_BRANCH}" (this run is "${process.env.GITHUB_REF_NAME || "unknown"}").`,
+      );
+    }
+    if (process.env.GITHUB_SHA && git(["rev-parse", "HEAD"]) !== process.env.GITHUB_SHA) {
+      fail("The checked-out commit does not match GITHUB_SHA, so the deploy would not be the pushed commit.");
+    }
+  } else {
+    const current = git(["branch", "--show-current"]);
+    if (current !== PRODUCTION_BRANCH) {
+      fail(
+        `Production deploys only from "${PRODUCTION_BRANCH}" (you are on "${current || "a detached HEAD"}").
 ` +
-        "Promote dev first: npm run promote",
-    );
-  }
-  if (git(["status", "--porcelain"])) fail("The working tree has uncommitted changes. Commit or stash them before a production deploy.");
-  git(["fetch", "origin", PRODUCTION_BRANCH]);
-  if (git(["rev-parse", "HEAD"]) !== git(["rev-parse", `origin/${PRODUCTION_BRANCH}`])) {
-    fail(`Local "${PRODUCTION_BRANCH}" is not level with origin/${PRODUCTION_BRANCH}. Pull or push it first.`);
+          "Promote dev first: npm run promote",
+      );
+    }
+    if (git(["status", "--porcelain"])) fail("The working tree has uncommitted changes. Commit or stash them before a production deploy.");
+    git(["fetch", "origin", PRODUCTION_BRANCH]);
+    if (git(["rev-parse", "HEAD"]) !== git(["rev-parse", `origin/${PRODUCTION_BRANCH}`])) {
+      fail(`Local "${PRODUCTION_BRANCH}" is not level with origin/${PRODUCTION_BRANCH}. Pull or push it first.`);
+    }
   }
 }
 

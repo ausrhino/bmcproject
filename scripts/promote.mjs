@@ -2,9 +2,10 @@ import { spawnSync } from "node:child_process";
 
 // Promote UAT to production: fast-forward main to origin/uat and push it
 // through the pre-push hook. Fast-forward only, so main is always a commit that
-// uat (and the client) already signed off. Deploying is a separate step:
-// `npm run deploy` once this succeeds. Pass a branch name to promote something
-// else, e.g. `npm run promote -- dev`.
+// uat (and the client) already signed off. The push deploys production: the
+// Gitea Actions workflow publishes `bmc-prod` and tags the commit. `npm run
+// deploy` is the manual retry. Pass a branch name to promote something else,
+// e.g. `npm run promote -- dev`.
 //
 //   npm run promote            -> main to origin/uat (the signed-off build)
 //   npm run promote -- dev     -> main to origin/dev (escape hatch)
@@ -46,7 +47,7 @@ try {
   });
   if (push.status !== 0) throw new Error("Push failed; main was fast-forwarded locally but not pushed.");
 
-  process.stdout.write(`Promoted ${source} to main. Deploy production with \`npm run deploy\`.\n`);
+  process.stdout.write(`Promoted ${source} to main. The push is deploying production; watch the Gitea Actions run.\n`);
 } catch (error) {
   process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
   process.exit(1);
