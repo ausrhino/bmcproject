@@ -30,6 +30,21 @@ export function resolveBuildInfo(env: BuildInfoEnv, fallbackVersion: string): Bu
 }
 
 /**
+ * The dirty flag the build stamp reports. A deploy environment records the
+ * verdict itself (`BMC_BUILD_DIRTY`, written by the workflow straight after
+ * checkout, before the toolchain rewrites tracked files — `next typegen`
+ * touches `tsconfig.json` on every run); anything that is neither true nor
+ * false falls back to what the build detected from git.
+ */
+export function resolveBuildDirty(
+  explicit: string | null | undefined,
+  detected: "true" | "false",
+): "true" | "false" {
+  const value = explicit?.trim().toLowerCase();
+  return value === "true" || value === "false" ? value : detected;
+}
+
+/**
  * The one place the build variables map onto the stamp. The default reads each
  * variable literally (`process.env.NEXT_PUBLIC_…`) because Next inlines
  * NEXT_PUBLIC_* into client bundles only for literal accesses; reading them off

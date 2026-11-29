@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
+import { resolveBuildDirty } from "./src/lib/build-info.ts";
 import { resolveIndexingFromEnv } from "./src/lib/indexing-policy.ts";
 
 const projectRoot = dirname(fileURLToPath(import.meta.url));
@@ -33,7 +34,13 @@ const packageVersion: string =
 // The commit and dirty flag describe the tree that is being built, so the
 // privacy page can name the exact revision a deployment came from.
 const buildCommit = gitValue(["rev-parse", "--short", "HEAD"]);
-const buildDirty = buildCommit && gitValue(["status", "--porcelain"]) ? "true" : "false";
+// Prefer the deploy environment's verdict: by the time this config loads in
+// CI, `npm test` has already run and `next typegen` has rewritten
+// tsconfig.json, which would otherwise stamp every published build dirty.
+const buildDirty = resolveBuildDirty(
+  process.env.BMC_BUILD_DIRTY,
+  buildCommit && gitValue(["status", "--porcelain"]) ? "true" : "false",
+);
 
 const nextConfig: NextConfig = {
   output: "export",
