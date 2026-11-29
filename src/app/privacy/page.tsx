@@ -4,6 +4,7 @@ import { ActionLink } from "@/components/ui/link";
 import { PageHero } from "@/components/page-hero";
 import { contact, emailLink, phoneLink } from "@/data/contact";
 import { site } from "@/data/site";
+import { formatBuildStamp, resolveBuildInfoFromEnv } from "@/lib/build-info";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 
@@ -126,6 +127,10 @@ export default function PrivacyPage() {
 
             <p className="mt-10 text-xs font-medium text-muted-foreground">
               Last updated: July 2026
+            </p>
+
+            <p className="mt-2 text-xs text-muted-foreground">
+              {formatBuildStamp(resolveBuildInfoFromEnv())}
             </p>
           </div>
         </Container>

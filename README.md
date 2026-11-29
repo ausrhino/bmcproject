@@ -197,7 +197,7 @@ npm run promote   # fast-forward main to origin/uat and push it
 npm run deploy    # indexable release to bmc-prod
 ```
 
-Or run both in one step with `npm run release`.
+Or run both in one step with `npm run release`, which promotes, deploys and then tags the commit it published.
 
 A push to `dev` or `uat` runs the deploy workflow. Pushes to `main` do not deploy: production is the deliberate `npm run deploy` after promotion. Feature branches do not deploy unless the workflow is run by hand.
 
@@ -215,7 +215,7 @@ A plain `git push` targets `origin`, which is Gitea. Pushing never triggers a de
 - `npm run push` - push the current branch to `origin` through the pre-push hook (refuses if the hook is not installed, and refuses `main`)
 - `npm run uat` - fast-forward `uat` to `origin/dev` and push it; the push deploys `bmc-uat`
 - `npm run promote` - fast-forward `main` to `origin/uat` and push it
-- `npm run release` - `promote` then `deploy`, the full UAT-to-production release
+- `npm run release` - promote, deploy production, then tag the published commit (see [Version and build stamp](#version-and-build-stamp))
 - `npm run deploy` - release build and production publish (indexable; refuses a noindex build)
 - `npm run deploy:main` - build and publish the `main` branch to the `bmc-prod` project (no domain yet; noindex)
 - `npm run deploy:uat` - build and publish the `uat` branch to `bmc-uat` at `bmc-uat.sentdata.pro`
@@ -359,6 +359,18 @@ The sitemap is derived: every static `page.tsx` under `src/app/` is listed (rout
 ### Response headers
 
 `public/_headers` is copied into the export and applied by Pages: revalidation for HTML, immutable caching for fingerprinted assets, security headers, and `X-Robots-Tag: noindex` on preview hosts.
+
+### Version and build stamp
+
+`package.json` holds the one version number. `next.config.ts` reads it, along with the short commit and whether the tree was dirty, and inlines the three values as `NEXT_PUBLIC_BUILD_VERSION`, `NEXT_PUBLIC_BUILD_COMMIT` and `NEXT_PUBLIC_BUILD_DIRTY`. The privacy page renders them under its last-updated line:
+
+```
+Site version 0.8.3 · 680d801
+```
+
+The stamp is baked at build time, so it names the commit that deployment was built from. `-dirty` is appended when the tree had uncommitted changes, and the revision is dropped entirely when git is unavailable, rather than printing a guess. It is labelled "Site version" because the number tracks the site, not a revision of the policy text.
+
+Releases are tagged `v<version>`. `npm run release` promotes, deploys, then creates the annotated tag on the commit that shipped and pushes it. It refuses before touching `main` if the tag already exists, because a tag is never moved — the fix for a bad release is a new version, not a rewritten tag. `npm run promote` and `npm run deploy` run separately leave the tag to you, so use `npm run release` when the version number should advance with the deployment.
 
 ## Reference Material
 
