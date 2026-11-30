@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils";
 export function ImageLightbox({
   image,
   alt,
+  images,
   position,
   count,
   open,
@@ -36,6 +37,8 @@ export function ImageLightbox({
   image: ImageAsset | null;
   /** The enlarged photograph's accessible description. */
   alt: string;
+  /** The whole set, so the images either side of `position` can be prefetched. */
+  images: ImageAsset[];
   /** Zero-based position of `image` in the set. */
   position: number;
   /** How many images the gallery holds. */
@@ -52,6 +55,20 @@ export function ImageLightbox({
 }) {
   const step = (delta: number) =>
     onIndexChange((position + delta + count) % count);
+
+  /**
+   * The photographs either side of the one on show. They are never rendered,
+   * only hinted, so an arrow press lands on a cached photograph rather than a
+   * cold edge transform. Only while open: a closed lightbox should not fetch
+   * anything, and the dialog is unmounted anyway.
+   */
+  const neighbours =
+    open && count > 1
+      ? [images[(position - 1 + count) % count], images[(position + 1) % count]].filter(
+          (candidate, index, all) =>
+            candidate !== undefined && all.indexOf(candidate) === index,
+        )
+      : [];
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -71,12 +88,21 @@ export function ImageLightbox({
       >
         <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="relative flex min-h-[20rem] items-center justify-center bg-muted p-4 sm:p-6">
+            {neighbours.map((neighbour) => (
+              <Photo
+                key={neighbour.src}
+                asset={neighbour}
+                sizes={IMAGE_SIZES.lightbox}
+                prefetch
+              />
+            ))}
             {image ? (
               <div className="relative">
                 <Photo
                   asset={image}
                   alt={alt}
                   sizes={IMAGE_SIZES.lightbox}
+                  eager
                   className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain"
                 />
                 {mark ? (

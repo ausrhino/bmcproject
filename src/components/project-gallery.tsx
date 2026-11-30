@@ -18,6 +18,8 @@ import { IMAGE_SIZES } from "@/lib/images";
 export function ProjectGallery({ projects }: { projects: Project[] }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
+  /** The carousel set, in the same order `activeIndex` counts. */
+  const projectImages = projects.map((project) => project.image);
 
   const opened =
     activeIndex === null
@@ -97,6 +99,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
       <ImageLightbox
         image={opened?.project.image ?? null}
         alt={opened?.alt ?? ""}
+        images={projectImages}
         position={opened?.position ?? 0}
         count={projects.length}
         open={open && opened !== null}
