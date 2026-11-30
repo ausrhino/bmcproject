@@ -37,6 +37,11 @@ const NO_PHOTO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%
  * `NO_PHOTO`. React builds the LCP preload off the `<img>`, so the gated form
  * carries its own media-scoped preload hint instead.
  *
+ * A transformed rendition that never lands leaves a browser's broken-image
+ * placeholder, because a browser does not retry an image. Every `<img>` here
+ * carries its committed file as `data-fallback-src`, and the single
+ * `PhotoFailureRecovery` mounted in the layout swaps it in on a failure.
+ *
  * `src/lib/images.test.ts` fails the suite if a raw `<img>` appears anywhere
  * else in `src/`, so a new image cannot quietly skip this contract.
  */
@@ -121,6 +126,15 @@ export function Photo({
       loading={priority || eager ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
       decoding="async"
+      /**
+       * The committed file, for `PhotoFailureRecovery` to fall back to if the
+       * transformed rendition never lands. Never set for a media-gated
+       * photograph: its `src` is `NO_PHOTO` because the query does not match, so
+       * falling back would draw a hero the phone is deliberately not showing.
+       * A source narrower than the first rung has no ladder, so needs no
+       * fallback either.
+       */
+      data-fallback-src={srcSet && !media ? widest.url : undefined}
       className={className}
       style={style}
     />
