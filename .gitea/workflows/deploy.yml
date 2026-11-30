@@ -34,6 +34,19 @@ jobs:
       - name: Check out
         uses: actions/checkout@v4
 
+      # The build stamp's dirty flag comes from here, not from the build's own
+      # git probe: by the time `next build` loads the config, `npm test` has
+      # already let `next typegen` rewrite tsconfig.json, and the stamp would
+      # blame the published tree for the toolchain's own edit.
+      - name: Record checkout dirtiness
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "BMC_BUILD_DIRTY=false" >> "$GITHUB_ENV"
+          else
+            echo "BMC_BUILD_DIRTY=true" >> "$GITHUB_ENV"
+            echo "::warning::Published commit was dirty at checkout: $(git status --porcelain)"
+          fi
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:

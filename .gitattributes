@@ -1,0 +1,7 @@
+# The image manifest (scripts/generate-image-manifest.mjs) records the byte
+# size of each checked-out file, and SVG is the only text format it measures.
+# Pin SVG line endings so the checked-out bytes, the manifest and the drift
+# test in src/lib/images.test.ts agree on every machine, whatever
+# core.autocrlf a contributor's clone happens to use: a CRLF working copy
+# measures 30-51 bytes fatter per SVG and fails `npm test` on Windows.
+*.svg text eol=lf

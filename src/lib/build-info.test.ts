@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   formatBuildStamp,
+  resolveBuildDirty,
   resolveBuildInfo,
   resolveBuildInfoFromEnv,
 } from "./build-info.ts";
@@ -36,4 +37,17 @@ test("an empty version falls back instead of rendering a blank stamp", () => {
   assert.equal(info.version, "0.8.3");
   const fromEnv = resolveBuildInfoFromEnv({});
   assert.equal(fromEnv.version, "0.0.0");
+});
+
+test("the checkout verdict overrides what the build detected", () => {
+  assert.equal(resolveBuildDirty("true", "false"), "true");
+  assert.equal(resolveBuildDirty("false", "true"), "false");
+  assert.equal(resolveBuildDirty(" FALSE ", "true"), "false");
+});
+
+test("an unset or unusable verdict falls back to the build's own detection", () => {
+  assert.equal(resolveBuildDirty(undefined, "true"), "true");
+  assert.equal(resolveBuildDirty("", "false"), "false");
+  assert.equal(resolveBuildDirty("maybe", "true"), "true");
+  assert.equal(resolveBuildDirty("1", "false"), "false");
 });

@@ -150,11 +150,19 @@ export default async function CapabilityPage({
                 />
               )}
               {cap.cta ? (
+                /*
+                  The mailto CTA's label is the longest on the site, and the
+                  button tier is nowrap by default: on phones that label ran
+                  wider than the card and pushed the whole page sideways. Like
+                  the drawer rows, this button wraps instead; `h-auto` lets it
+                  grow to two lines and `min-h-10` keeps the 40px height while
+                  it still fits on one.
+                */
                 <ActionLink
                   href={cap.cta.href}
                   variant="primary"
                   arrow
-                  className="mt-7 w-full"
+                  className="mt-7 h-auto min-h-10 w-full whitespace-normal"
                 >
                   {cap.cta.label}
                 </ActionLink>

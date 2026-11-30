@@ -369,7 +369,7 @@ The sitemap is derived: every static `page.tsx` under `src/app/` is listed (rout
 Site version 0.8.3 · 680d801
 ```
 
-The stamp is baked at build time, so it names the commit that deployment was built from. `-dirty` is appended when the tree had uncommitted changes, and the revision is dropped entirely when git is unavailable, rather than printing a guess. It is labelled "Site version" because the number tracks the site, not a revision of the policy text.
+The stamp is baked at build time, so it names the commit that deployment was built from. `-dirty` is appended when the tree had uncommitted changes, and the revision is dropped entirely when git is unavailable, rather than printing a guess. The deploy workflow records `BMC_BUILD_DIRTY` from `git status --porcelain` immediately after checkout, because `npm test` later lets `next typegen` rewrite `tsconfig.json` and the build must not stamp itself dirty for the toolchain's own edit; the explicit verdict wins over the config's auto-detection, which stays the default for local builds. It is labelled "Site version" because the number tracks the site, not a revision of the policy text.
 
 Releases are tagged `v<version>`. A push to `main` deploys, then the workflow creates the annotated tag on the commit that shipped and pushes it. It fails before deploying if the tag already exists, because a tag is never moved — the fix for a bad release is a new version, not a rewritten tag. `npm run release` runs the same version and tag check locally and promotes; `npm run deploy` does not create a tag.
 
