@@ -45,6 +45,7 @@ export function Photo({
   sizes = IMAGE_SIZES.card,
   priority = false,
   eager = false,
+  prefetch = false,
   transform = true,
   media,
   alt,
@@ -60,6 +61,14 @@ export function Photo({
   /** Load now at normal priority. For an above-the-fold mark that is not the
    * image the page is waiting on, so it must not be preloaded. */
   eager?: boolean;
+  /**
+   * Warm this photograph's rendition without rendering it: the lightbox uses it
+   * for the images either side of the one on show, so an arrow press finds the
+   * bytes in the cache instead of waiting on a cold edge transform. The hint is
+   * a head-only `<link>` but no `<img>` is emitted, so nothing paints, nothing
+   * shifts, and the accessibility tree is untouched.
+   */
+  prefetch?: boolean;
   /** False for logos and other assets that should be served as committed. */
   transform?: boolean;
   /** Show the photograph only where this query matches; see the component note. */
@@ -80,6 +89,26 @@ export function Photo({
    * the one place it is meant to be visible.
    */
   const ladder = srcSet || widest.url;
+
+  /**
+   * The prefetch hint warms the same rendition the `<img>` would paint, so the
+   * response is reused rather than fetched twice. It carries the ladder and
+   * `sizes` exactly as the visible image does, which lets the browser resolve
+   * the rung itself; `href` is the fallback for a browser that ignores the
+   * `imagesrcset` attribute on a prefetch.
+   */
+  if (prefetch) {
+    return (
+      <link
+        rel="prefetch"
+        as="image"
+        href={widest.url}
+        imageSrcSet={srcSet || undefined}
+        imageSizes={srcSet ? sizes : undefined}
+        fetchPriority="low"
+      />
+    );
+  }
 
   const image = (
     <img

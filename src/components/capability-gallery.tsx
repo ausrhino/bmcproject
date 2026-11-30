@@ -83,6 +83,7 @@ export function CapabilityGallery({
       <ImageLightbox
         image={opened?.image ?? null}
         alt={opened?.caption ?? ""}
+        images={images}
         position={opened?.position ?? 0}
         count={images.length}
         open={open && opened !== null}
