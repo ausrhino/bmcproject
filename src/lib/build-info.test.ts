@@ -1,11 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import {
   formatBuildStamp,
   resolveBuildDirty,
   resolveBuildInfo,
   resolveBuildInfoFromEnv,
 } from "./build-info.ts";
+
+const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
+const read = (path: string) => readFileSync(`${projectRoot}/${path}`, "utf8");
 
 test("a clean build names the version and the short commit", () => {
   const info = resolveBuildInfo(
@@ -50,4 +55,39 @@ test("an unset or unusable verdict falls back to the build's own detection", () 
   assert.equal(resolveBuildDirty("", "false"), "false");
   assert.equal(resolveBuildDirty("maybe", "true"), "true");
   assert.equal(resolveBuildDirty("1", "false"), "false");
+});
+
+test("a manual deploy records dirtiness before the toolchain rewrites tsconfig", () => {
+  // `npm test` runs `next typegen`, which rewrites tsconfig.json on every run.
+  // A workstation deploy that probed after the build would always stamp
+  // itself -dirty for the toolchain's own edit.
+  const source = read("scripts/deploy.mjs");
+  const probe = source.indexOf('git(["status", "--porcelain"])');
+  const build = source.indexOf('runBin("next", ["build"]');
+  assert.ok(probe > 0, "deploy.mjs probes the tree");
+  assert.ok(build > probe, "the probe must run before next build");
+  assert.match(source, /BMC_BUILD_DIRTY: buildDirty/, "the verdict is handed to the build");
+});
+
+test("the committed tsconfig is the one typegen writes", () => {
+  // Next rewrites jsx to preserve on every build. Leaving react-jsx checked in
+  // makes the tree dirty after each build, which stamps -dirty into the next
+  // deployment even when nothing was actually edited.
+  const tsconfig = JSON.parse(read("tsconfig.json"));
+  assert.equal(
+    tsconfig.compilerOptions.jsx,
+    "preserve",
+    "a committed react-jsx is rewritten by every build, dirtying the tree",
+  );
+});
+
+test("the published version is the one in package.json", () => {
+  const pkg = JSON.parse(read("package.json"));
+  const lock = JSON.parse(read("package-lock.json"));
+  assert.equal(lock.version, pkg.version, "package-lock.json records a different version");
+  assert.equal(
+    lock.packages[""].version,
+    pkg.version,
+    "the lock's root package entry records a different version",
+  );
 });

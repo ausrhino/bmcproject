@@ -274,8 +274,37 @@ if (mode === "production") {
   }
 }
 
+/**
+ * Record the tree's cleanliness before the toolchain touches it.
+ *
+ * `npm test` runs `next typegen`, which rewrites `tsconfig.json` on every run,
+ * so by the time `next build` loads the config the tree is always dirty by one
+ * file. Probing here, before the build, is what stops a manual deploy stamping
+ * itself `-dirty` for the toolchain's own edit — the deploy workflow records the
+ * same verdict straight after checkout. An explicit `BMC_BUILD_DIRTY` in the
+ * environment still wins, so CI keeps its own reading.
+ */
+const buildDirty =
+  process.env.BMC_BUILD_DIRTY?.trim().toLowerCase() === "true"
+    ? "true"
+    : process.env.BMC_BUILD_DIRTY?.trim().toLowerCase() === "false"
+      ? "false"
+      : git(["status", "--porcelain"])
+        ? "true"
+        : "false";
+if (buildDirty === "true") {
+  process.stderr.write(
+    "\nThe tree has uncommitted changes, so this build will be stamped -dirty.\n" +
+      `  ${git(["status", "--porcelain"]).split("\n").join("\n  ")}\n`,
+  );
+}
+
 process.stdout.write(`\nBuilding the static export for ${mode}.\n\n`);
-runBin("next", ["build"], "next build", { ...process.env, ...config.buildEnv });
+runBin("next", ["build"], "next build", {
+  ...process.env,
+  ...config.buildEnv,
+  BMC_BUILD_DIRTY: buildDirty,
+});
 
 const account = process.env.CLOUDFLARE_ACCOUNT_ID ? ` in account ${process.env.CLOUDFLARE_ACCOUNT_ID}` : "";
 process.stdout.write(
