@@ -22,6 +22,7 @@
     "deploy:preview": "node scripts/deploy.mjs preview",
     "social-image": "node scripts/generate-social-image.mjs",
     "images:manifest": "node scripts/generate-image-manifest.mjs",
+    "images:warm": "node scripts/warm-images.mjs",
     "hooks:install": "git config core.hooksPath .githooks",
     "prepare": "node -e \"try{require('child_process').execSync('git config core.hooksPath .githooks',{stdio:'ignore'})}catch{}\""
   },

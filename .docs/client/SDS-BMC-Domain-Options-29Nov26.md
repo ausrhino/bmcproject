@@ -256,3 +256,9 @@ The site stays on the private preview, out of search engines. Nothing is lost, n
 ## The decision we need
 
 Confirm option 1, or nominate one of the others and we will set out the extra checks it brings. Once the address is agreed, we send the record values above to Monadelphous IT and switch the live site on when they are in place.
+
+**Clint Ryan**  
+Sentinel Data Solutions  
+0428 616 598  
+clint@sentineldatasolutions.com.au  
+sentineldatasolutions.com.au

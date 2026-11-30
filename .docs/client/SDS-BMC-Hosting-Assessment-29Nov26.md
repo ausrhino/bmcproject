@@ -1,30 +1,33 @@
 # DNS and hosting assessment
 
-## BMC website launch domain
+## Technical evidence for the BMC website address
 
 | | |
 |---|---|
-| **Prepared for** | BMC and Monadelphous IT |
+| **Prepared for** | BMC, a Monadelphous business, and Monadelphous IT |
 | **Prepared by** | Sentinel Data Solutions |
 | **Date** | 29 November 2026 |
-| **Status** | Working assessment supporting the client review response of 16 November 2026 |
-| **Scope** | Public DNS, TLS, HTTP and hosting evidence for the BMC website launch, and the options considered |
-| **Companion documents** | `.docs/client/SDS-BMC-Review-Response-29Nov26.md` (plain English), `domain-review.md` (working notes) |
+| **Purpose** | The public evidence behind the recommended website address, and the configuration needed to launch on it |
+| **Companion report** | Website address: options, evidence and recommendation |
 
-This document is written for a technical reader. Every finding below was measured from public sources on 29 November 2026. Nothing here required access to Monadelphous systems, the Netregistry zone or the Cloudflare account.
+This document is written for a technical reader. Every finding below was measured from public sources on 29 November 2026. Nothing here required access to Monadelphous systems, the Netregistry zone, the Azure portal or the Cloudflare dashboard.
 
-## 1. Summary
+The recommendation and the plain-English explanation are in the companion report. This one records the evidence, the configuration and the checks that show the launch has worked.
+
+As at 29 November 2026 the launch records are not yet published. Everything behind them is in place: `bmc-prod.pages.dev` and `bmc-uat.pages.dev` resolve and serve noindex builds, and the in-zone custom domains `images.sentdata.pro` and `bmc-uat.sentdata.pro` are live. The launch domains are the only outstanding piece.
+
+## Summary
 
 - The recommended launch address is **`bmc.monadel.com.au`**, with **`www.bmc.monadel.com.au`** redirecting to it.
-- It needs **two CNAME records** pointing at the Cloudflare Pages project `bmc-prod` (`bmc-prod.pages.dev`), plus a **scoped CAA set** on `bmc.monadel.com.au` so Cloudflare can issue the TLS certificate.
+- It needs **two CNAME records** pointing at the Cloudflare Pages project `bmc-prod` (`bmc-prod.pages.dev`), plus a **scoped CAA set** of seven records on `bmc.monadel.com.au` so Cloudflare can issue the TLS certificate.
 - No email records change. The CNAMEs are website records only.
 - The public website is **not hosted on Azure**. The domain's Microsoft footprint is email, identity and one Azure App Service (`mprove.monadel.com.au`). The corporate website is a legacy IIS/ASP.NET/Umbraco host at `103.4.173.163`.
 - The only non-obvious dependency is the CAA record. The apex CAA currently allows DigiCert, Microsoft and Sectigo. Cloudflare uses Let's Encrypt, Google Trust Services, SSL.com and Sectigo, so issuance is not guaranteed unless the new subdomain permits the Cloudflare CAs.
 - The existing corporate web host returned TLS handshake failures for `monadel.com.au` and `www.monadel.com.au` during this assessment. It is not a suitable origin for the new site.
 
-## 2. Method and limits
+## Method and limits
 
-### 2.1 Sources
+### Sources
 
 - **Registration:** auDA RDAP for `.com.au` domains; APNIC RDAP for IP allocation and ASN.
 - **DNS:** Cloudflare DNS-over-HTTPS (`https://cloudflare-dns.com/dns-query`) for A, CNAME, TXT, MX, NS and CAA records; `Resolve-DnsName` and `nslookup` for cross-checks.
@@ -32,19 +35,19 @@ This document is written for a technical reader. Every finding below was measure
 - **Hosting fingerprints:** HTTP response headers, PTR records, CNAME targets, TLS behaviour.
 - **Platform behaviour:** Cloudflare Pages documentation for custom domains, CAA and redirects; Cloudflare's known-issues page for `*.pages.dev` naming.
 
-### 2.2 Date and time
+### Date and time
 
-Probes were run on **29 November 2026 between 09:00 and 09:15 AEDT** (28 November 2026, 22:00–23:15 UTC).
+Probes were run on **29 November 2026 between 09:00 and 09:15 AEDT** (28 November 2026, 22:00–23:15 UTC). The project and image-host checks in the summary were repeated at 12:19 AEDT the same day.
 
-### 2.3 Limits
+### Limits
 
 - No access to the Netregistry zone, Monadelphous' internal DNS, the Azure portal or the Cloudflare dashboard.
 - The assessment describes public behaviour, not intent. A record that is absent may be managed internally or added later.
 - TLS behaviour can vary by network and client. The failures below were reproducible from the test location at the time of measurement.
 
-## 3. Current estate
+## Current estate
 
-### 3.1 Registration and delegation
+### Registration and delegation
 
 | Item | `monadel.com.au` | `monadelphous.com.au` | `bmcgroup.com.au` |
 |---|---|---|---|
@@ -56,7 +59,7 @@ Probes were run on **29 November 2026 between 09:00 and 09:15 AEDT** (28 Novembe
 
 The renewal status is normally a registrar renewal-window artefact, but it appears on both group domains at the same time. It is worth one confirmation from Monadelphous IT.
 
-### 3.2 Web hosting
+### Web hosting
 
 | Host | Record | Result |
 |---|---|---|
@@ -71,10 +74,10 @@ Supporting evidence:
 - **PTR for `103.4.173.163`:** `monadelphous.claritycommunications.com.au`.
 - **APNIC allocation for `103.4.173.163`:** `KOHENTECH-AU`, Australia.
 - **APNIC allocation for `202.124.241.178`:** `INT-5GN-AU`, Australia.
-- **Platform fingerprint:** the corporate site is served by IIS with ASP.NET and Umbraco. The domain review recorded this from `robots.txt` and response headers.
+- **Platform fingerprint:** the corporate site is served by IIS with ASP.NET and Umbraco, observed from `robots.txt` and response headers.
 - **TLS:** the `monadel.com.au` and `www.monadel.com.au` virtual hosts fail the handshake while `www.monadelphous.com.au` succeeds on the same IP. That points to a host or binding problem specific to the `monadel` names, not a network problem.
 
-### 3.3 The Microsoft and Azure footprint
+### The Microsoft and Azure footprint
 
 The domain looks Azure-connected because most of its Microsoft records are about **email and identity**, not web hosting.
 
@@ -92,9 +95,9 @@ The domain looks Azure-connected because most of its Microsoft records are about
 
 **Conclusion:** the corporate website is not on Azure. The Azure and Microsoft presence is mail, identity and one application. Hosting the new BMC site in Azure would be a new decision, not a continuation of the current website platform.
 
-## 4. Certificate and CAA analysis
+## Certificate and CAA analysis
 
-### 4.1 Current CAA set
+### Current CAA set
 
 `monadel.com.au` publishes the following CAA records:
 
@@ -108,7 +111,7 @@ The domain looks Azure-connected because most of its Microsoft records are about
 
 Only DigiCert, Microsoft and Sectigo may issue a normal certificate for the domain. Only DigiCert may issue a wildcard.
 
-### 4.2 Cloudflare's certificate authorities
+### Cloudflare's certificate authorities
 
 Cloudflare uses Let's Encrypt, Google Trust Services, SSL.com and Sectigo. Its Pages custom-domain certificates are single-host certificates.
 
@@ -116,7 +119,7 @@ When the `bmc.monadel.com.au` custom domain was added on 29 November 2026, Cloud
 
 Sectigo overlaps with the current CAA set, so a different CA choice might have worked without a change. The platform's choice is not exposed to the client, which is why the set below authorises all four Cloudflare CAs.
 
-### 4.3 Proposed CAA records
+### Proposed CAA records
 
 Add a CAA set on the new subdomain, not on the apex:
 
@@ -127,21 +130,21 @@ bmc.monadel.com.au. 300 IN CAA 0 issue "ssl.com"
 bmc.monadel.com.au. 300 IN CAA 0 issue "sectigo.com"
 bmc.monadel.com.au. 300 IN CAA 0 issue "digicert.com"
 bmc.monadel.com.au. 300 IN CAA 0 issue "microsoft.com"
+bmc.monadel.com.au. 300 IN CAA 0 issuewild ";"
 ```
 
 Why this shape:
 
 - CAA lookup starts at the requested name and walks up the tree. A CAA set at `bmc.monadel.com.au` applies to `bmc.monadel.com.au` and `www.bmc.monadel.com.au`, and overrides the apex set for that subtree.
-- The set includes all four Cloudflare CAs, so issuance succeeds whichever one the platform chooses.
-- It also keeps DigiCert and Microsoft allowed, so the change does not reduce the corporate certificate options for that name.
-- No `issuewild` record is needed because the launch uses single-host certificates. If a wildcard is ever required for the subtree, add matching `issuewild` records.
+- The six `issue` records include all four Cloudflare CAs, so issuance succeeds whichever one the platform chooses. They also keep DigiCert and Microsoft allowed, so the change does not reduce the corporate certificate options for that name.
+- The final record is the wildcard block. Under RFC 8659, where a CAA set names `issue` authorities but no `issuewild`, those same authorities may also issue wildcards. `issuewild ";"` authorises nobody to issue a wildcard for the subtree, which matches the single-host certificates the launch uses.
 - The apex CAA, the corporate site and every other subdomain are untouched.
 
-### 4.4 Existing host TLS
+### Existing host TLS
 
 The existing corporate host fails the TLS handshake for `monadel.com.au` and `www.monadel.com.au` from the test location, while `www.monadelphous.com.au` succeeds on the same IP. This is a second reason not to place the new site behind that host: the certificate and binding state on the `monadel` names is already unreliable.
 
-## 5. Hosting options
+## Hosting options
 
 | Option | Assessment | Choose when |
 |---|---|---|
@@ -154,9 +157,9 @@ The existing corporate host fails the TLS handshake for `monadel.com.au` and `ww
 
 The practical choice is between A and B. A matches the published inboxes and keeps the address short; B matches the existing microsite pattern. C and D remain fallbacks. E is a platform decision for the group, not a technical improvement for a static marketing site.
 
-## 6. Proposed configuration
+## Proposed configuration
 
-### 6.1 Cloudflare Pages
+### Cloudflare Pages
 
 | Item | Value |
 |---|---|
@@ -178,9 +181,9 @@ The practical choice is between A and B. A matches the published inboxes and kee
 
 `bmc.pages.dev` already belongs to another project, and Cloudflare does not allow a Pages subdomain to be renamed after creation. `bmc-prod` and `bmc-uat` were therefore created as new projects on 29 November 2026. Both have their first noindex deployment: `bmc-prod.pages.dev` and `bmc-uat.pages.dev`. The old `bmc` project was deleted the same day, after `images.sentdata.pro` moved. The in-zone custom domains came up the same day: `images.sentdata.pro` now has its proxied CNAME to `bmc-prod.pages.dev` and serves transforms, and `bmc-uat.sentdata.pro` has its proxied CNAME to `bmc-uat.pages.dev`. The launch domains are the only records still outstanding.
 
-`bmc-prod.pages.dev` and `*.bmc-prod.pages.dev` are also behind a Cloudflare Access application, so the pre-launch build is closed to anyone who guesses the URL rather than merely hidden from search. Details are in `README.md` under "Indexing"; the short version is a self-hosted application with 24-hour sessions, allowing `code@cjdata.pro` and `@monadel.com.au` by one-time PIN, on the team domain `bmc-prod-pages.cloudflareaccess.com`. The images host, `bmc-uat` and `bmc-dev` are outside the application, and no destination matches the launch domain, so publishing does not require an Access change.
+`bmc-prod.pages.dev` and `*.bmc-prod.pages.dev` also sit behind a Cloudflare Access application, so the pre-launch build is closed to anyone who guesses the URL rather than merely hidden from search. The application uses 24-hour sessions, allows named Sentinel accounts and any `@monadel.com.au` address by one-time PIN, and runs on the team domain `bmc-prod-pages.cloudflareaccess.com`. The images host, `bmc-uat` and `bmc-dev` sit outside it, and no destination matches the launch domain, so publishing does not require an Access change.
 
-### 6.2 DNS records for Monadelphous IT
+### DNS records for Monadelphous IT
 
 | Type | Name | Value | TTL | Purpose |
 |---|---|---|---|---|
@@ -192,6 +195,7 @@ The practical choice is between A and B. A matches the published inboxes and kee
 | CAA | `bmc.monadel.com.au` | `0 issue "sectigo.com"` | 300 | Cloudflare CA, already allowed at the apex |
 | CAA | `bmc.monadel.com.au` | `0 issue "digicert.com"` | 300 | Keeps the existing corporate CA allowed |
 | CAA | `bmc.monadel.com.au` | `0 issue "microsoft.com"` | 300 | Keeps the existing corporate CA allowed |
+| CAA | `bmc.monadel.com.au` | `0 issuewild ";"` | 300 | Blocks wildcard issuance for the subtree |
 | TXT | only if Cloudflare shows one | value from the dashboard | 300 | Domain verification, if the platform asks for it |
 
 Rules for the change:
@@ -199,6 +203,7 @@ Rules for the change:
 - Do not alter the apex A records, MX, SPF, DMARC or any existing subdomain.
 - Do not add `www` as a separate site; it is a redirect to the bare host.
 - Keep the TTL short (300 seconds) until the launch is stable.
+- Do not add any other `issuewild` value. The lone semicolon is deliberate.
 
 Paste-ready request for the IT ticket:
 
@@ -216,12 +221,15 @@ CAA records at bmc.monadel.com.au, TTL 300:
   0 issue "sectigo.com"
   0 issue "digicert.com"
   0 issue "microsoft.com"
+  0 issuewild ";"
 
 The CAA records let the hosting platform issue the TLS certificate for the new
 subdomain. They do not affect the corporate site, existing subdomains or email.
+The issuewild record is a deliberate block: no authority may issue a wildcard
+certificate for the new subdomain.
 ```
 
-### 6.3 `www` redirect
+### The `www` redirect
 
 The canonical URL is `https://bmc.monadel.com.au`. `www.bmc.monadel.com.au` should answer with a 301 to the same path on the bare host.
 
@@ -239,7 +247,7 @@ Two implementations, in order of preference:
 
 The first keeps one project and one CNAME target. The second is guaranteed to work because the redirect is evaluated by the Pages project that receives the request. The choice should be confirmed during setup, before the DNS handout is finalised.
 
-### 6.4 Certificate path
+### Certificate path
 
 1. Monadelphous IT adds the CNAMEs and the CAA set.
 2. Cloudflare validates the hostnames and issues single-host certificates.
@@ -248,11 +256,11 @@ The first keeps one project and one CNAME target. The second is guaranteed to wo
 
 If Cloudflare reports a CAA error after the records are in place, check the CAA lookup at both `bmc.monadel.com.au` and `www.bmc.monadel.com.au`, and confirm the records were saved at the subdomain rather than the apex. The set above is deliberately inclusive.
 
-## 7. Verification plan
+## Verification plan
 
 Run these after the DNS records are added and the custom domains show as active.
 
-### 7.1 DNS
+### DNS
 
 ```bash
 dig +short bmc.monadel.com.au CNAME
@@ -264,9 +272,9 @@ dig +short www.bmc.monadel.com.au CAA
 Expected:
 
 - both CNAMEs return `bmc-prod.pages.dev.` (or `bmc-prod-www.pages.dev.` for the redirect variant);
-- the CAA query returns the six `issue` records above.
+- the CAA query returns seven records: six `issue` entries and one `issuewild` with a value of `;`.
 
-### 7.2 HTTP and TLS
+### HTTP and TLS
 
 ```bash
 curl -sI https://bmc.monadel.com.au/
@@ -281,7 +289,7 @@ Expected:
 - certificate subject/SAN includes the requested hostname;
 - no certificate warning in a browser.
 
-### 7.3 Site behaviour
+### Site behaviour
 
 - canonical links point at `https://bmc.monadel.com.au`;
 - `sitemap.xml` lists the production host;
@@ -290,14 +298,13 @@ Expected:
 - the old `/downloads/BMC-Capability-Statement-2026.pdf` path redirects to the R2 object;
 - a 404 page returns the site's own 404, not a Cloudflare error.
 
-## 8. Risks and rollback
+## Risks and rollback
 
 | Risk | Effect | Mitigation |
 |---|---|---|
 | CAA refusal | Certificate stays pending; site not live | The scoped CAA set above; if it still fails, read the Cloudflare error and add the named CA |
 | Monadelphous IT delay | Launch waits | The site stays on the private preview; no data or work is lost |
 | DNS propagation | Temporary inconsistency | TTL 300; verify from more than one resolver |
-| `bmc-prod` name unavailable | Different `pages.dev` host | Create `bmc-production` or similar and update the CNAME target before the handout |
 | `www` redirect unsupported by Bulk Redirects | www serves the site instead of redirecting | Use the `bmc-prod-www` project fallback |
 | Existing host TLS failure | If the site were placed there, unreliable HTTPS | Do not use the Clarity/IIS host; use Cloudflare Pages |
 | Email impact | None expected | No MX, SPF or DMARC records change; only new website names are added |
@@ -305,9 +312,9 @@ Expected:
 
 **Rollback:** remove the two CNAMEs and the CAA set at the subdomain. The corporate site, email and every other subdomain remain untouched. The BMC site stays on the preview.
 
-## Appendix A: raw records
+## Raw records
 
-### A.1 `monadel.com.au`
+### `monadel.com.au`
 
 ```txt
 A       monadel.com.au.          103.4.173.163
@@ -326,7 +333,7 @@ CAA     monadel.com.au.          0 issue "digicert.com"
 CAA     monadel.com.au.          0 iodef "mailto:ICT.Licensing@monadel.com.au"
 ```
 
-### A.2 Microsoft and Azure records
+### Microsoft and Azure records
 
 ```txt
 CNAME   autodiscover.monadel.com.au.            autodiscover.outlook.com.
@@ -335,7 +342,7 @@ CNAME   mprove.monadel.com.au.                  monadelcontinuousimprovement.azu
 CNAME   mprove.monadel.com.au.                  waws-prod-sy3-003.australiaeast.cloudapp.azure.com.
 ```
 
-### A.3 Other hosts
+### Other hosts
 
 ```txt
 A       monadelphous.com.au.       103.4.173.163
@@ -344,16 +351,16 @@ PTR     103.4.173.163.             monadelphous.claritycommunications.com.au.
 A       bmcgroup.com.au.           202.124.241.178
 ```
 
-### A.4 Cloudflare project hosts
+### Cloudflare project hosts
 
 ```txt
-bmc.pages.dev.          resolves (name already taken)
+bmc.pages.dev.          resolves, but belongs to another Cloudflare account; the name cannot be reused
 bmc-dev.pages.dev.      resolves (preview project)
-bmc-anp.pages.dev.      NXDOMAIN (old project deleted 29 November 2026)
-bmc-prod.pages.dev.     NXDOMAIN at the time of measurement
+bmc-uat.pages.dev.      resolves (acceptance project)
+bmc-prod.pages.dev.     resolves (launch project, behind Cloudflare Access)
 ```
 
-### A.5 HTTP observations
+### HTTP observations
 
 ```txt
 GET https://www.monadelphous.com.au/
@@ -370,15 +377,20 @@ TLS handshake failure: unexpected eof while reading
 GET https://bmcgroup.com.au/
 No response (curl status 000)
 
+GET https://bmc-prod.pages.dev/
+HTTP/1.1 302 Found
+Www-Authenticate: Cloudflare-Access
+
 GET https://images.sentdata.pro/
-HTTP/2 522
+HTTP/1.1 200 OK
+x-robots-tag: noindex
 
 GET https://images.sentdata.pro/cdn-cgi/image/width=480,format=auto/assets/brand/logos/bmc-group-logo-primary.png
-HTTP/1.1 502
-cf-resized: err=9519
+HTTP/1.1 200 OK
+Content-Type: image/png
 ```
 
-## Appendix B: sources
+## Sources
 
 - auDA RDAP: `https://rdap.cctld.au/rdap/domain/monadel.com.au`
 - APNIC RDAP: `https://rdap.apnic.net/ip/103.4.173.163`, `https://rdap.apnic.net/ip/202.124.241.178`
@@ -388,5 +400,12 @@ cf-resized: err=9519
 - Cloudflare Pages `www` redirect: `https://developers.cloudflare.com/pages/how-to/www-redirect/`
 - Cloudflare certificate authorities and CAA: `https://developers.cloudflare.com/ssl/reference/certificate-authorities/`
 - Cloudflare Pages known issues (`*.pages.dev` cannot be renamed): `https://developers.cloudflare.com/pages/platform/known-issues/`
-- Earlier working notes: `.docs/domain-review.md` (28 November 2026)
+- RFC 8659, DNS Certification Authority Authorization: `https://www.rfc-editor.org/rfc/rfc8659`
+- Earlier working notes, 28 November 2026
 - Client review: `BMC Website Review_16Nov26.docx` (16 November 2026)
+
+**Clint Ryan**  
+Sentinel Data Solutions  
+0428 616 598  
+clint@sentineldatasolutions.com.au  
+sentineldatasolutions.com.au

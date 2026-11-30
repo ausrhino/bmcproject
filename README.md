@@ -339,6 +339,22 @@ One-time setup on the Sentinel Data Solutions account (`bf9b89...`):
 
 A photo replaced at the same path can stay stale at the edge for up to the source's `Cache-Control` (one day on `/assets/*`). Purging the original URL purges its transformed copies; `/cdn-cgi/` URLs cannot be purged directly.
 
+#### Warming the edge
+
+Each unique `/cdn-cgi/image/` URL is rendered on its first request, and that render takes about a second — measured at 941–1021 ms on `bmc-dev.sentdata.pro`. A cold project gallery asks for a dozen at once, so a visitor can meet a blank tile until they refresh or the render finishes. Firefox never retries an image it gave up on, which is why the failure looks permanent in that browser.
+
+The warm step closes that gap. `scripts/warm-images.mjs` requests every rung of every photograph in the manifest, plus the committed sources, with six requests in flight:
+
+```
+npm run images:warm -- --base https://bmc-dev.sentdata.pro
+```
+
+`scripts/deploy.mjs` runs it automatically after the wrangler publish, against the host just deployed (`warmBase` in `MODES`). It runs after the publish on purpose: warming before it would cache renditions for the previous export. A warm failure is reported but never fails the deploy, because the site is already live and a cold transform falls back to the committed file. `preview` mode skips it, since wrangler prints the deployment host rather than returning it.
+
+Requests carry Firefox's image `Accept` header. Cloudflare negotiates the format from it and caches the result, so an `Accept: */*` warm would store the JPEG rendition nobody requests while leaving the AVIF that visitors do receive still cold.
+
+Warming only reaches the Cloudflare PoPs the script talks to. A visitor routed to an unwarmed region can still meet a cold render, which is what the retry in `Photo` (#193) is for.
+
 ### Indexing
 
 Indexing is decided at **build time**. The build runs on the workstation or in Gitea Actions and uploads `out/` with wrangler, so the env of that build is baked into the export. Environment variables set on the Cloudflare Pages project have no effect on this site.

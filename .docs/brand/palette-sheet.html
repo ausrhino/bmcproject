@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>BMC website — the palette</title>
+<style>
+@page { size: A4 portrait; margin: 52pt 45pt 60pt 45pt; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", -apple-system, sans-serif;
+  font-size: 10.2pt;
+  line-height: 1.55;
+  color: #334155;
+}
+h2 {
+  font-size: 15.49pt;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0 0 8pt;
+  letter-spacing: -0.01em;
+}
+.rule { border-top: 1px solid #E2E8F0; margin: 0 0 12pt; }
+p.lede { margin: 0 0 18pt; max-width: 470pt; }
+
+.swatches { display: flex; gap: 12pt; margin: 0 0 20pt; }
+.sw { width: 116.7pt; }
+.block { height: 76pt; border: 1px solid #E2E8F0; }
+.name { font-size: 10.2pt; font-weight: 600; color: #1E293B; margin: 7pt 0 3pt; }
+.hex {
+  display: inline-block;
+  font-size: 8.6pt;
+  color: #0F172A;
+  background: #F1F5F9;
+  border-radius: 2px;
+  padding: 1pt 4pt;
+}
+.specs { margin: 6pt 0 0; font-size: 8pt; color: #475569; font-variant-numeric: tabular-nums; }
+.specs div { display: flex; justify-content: space-between; gap: 6pt; padding: 0.6pt 0; }
+.specs dt { margin: 0; }
+.specs dd { margin: 0; text-align: right; }
+.use { margin: 5pt 0 0; font-size: 8pt; color: #475569; }
+
+.minor { display: flex; gap: 12pt; border-top: 1px solid #E2E8F0; padding-top: 12pt; }
+.minor-item { display: flex; gap: 8pt; width: 245pt; }
+.chip { width: 34pt; height: 34pt; border: 1px solid #E2E8F0; flex: 0 0 34pt; }
+.minor p { margin: 0; font-size: 8.4pt; color: #475569; }
+.minor strong { color: #1E293B; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<h2>The palette</h2>
+<div class="rule"></div>
+<p class="lede">The four colours the site uses, measured from your 2026 capability statement rather than matched by eye. Screen values are hex and RGB; print values are the ones printed in the statement.</p>
+
+<div class="swatches">
+  <div class="sw">
+    <div class="block" style="background:#00788A"></div>
+    <div class="name">Teal</div>
+    <span class="hex">#00788A</span>
+    <dl class="specs">
+      <div><dt>RGB</dt><dd>0 120 138</dd></div>
+      <div><dt>CMYK</dt><dd>100 / 0 / 24 / 38</dd></div>
+      <div><dt>On white</dt><dd>5.18:1</dd></div>
+    </dl>
+    <p class="use">Action on light pages, and headings.</p>
+  </div>
+
+  <div class="sw">
+    <div class="block" style="background:#77A02E"></div>
+    <div class="name">Green</div>
+    <span class="hex">#77A02E</span>
+    <dl class="specs">
+      <div><dt>RGB</dt><dd>119 160 46</dd></div>
+      <div><dt>CMYK</dt><dd>45 / 0 / 100 / 25</dd></div>
+      <div><dt>On white</dt><dd>3.06:1</dd></div>
+    </dl>
+    <p class="use">Interaction: hover, press, outcome panel.</p>
+  </div>
+
+  <div class="sw">
+    <div class="block" style="background:#A9C399"></div>
+    <div class="name">Moss</div>
+    <span class="hex">#A9C399</span>
+    <dl class="specs">
+      <div><dt>RGB</dt><dd>169 195 153</dd></div>
+      <div><dt>CMYK</dt><dd>25 / 0 / 40 / 15</dd></div>
+      <div><dt>With ink</dt><dd>8.50:1</dd></div>
+    </dl>
+    <p class="use">The selected market pill only.</p>
+  </div>
+
+  <div class="sw">
+    <div class="block" style="background:#231F20"></div>
+    <div class="name">Ink</div>
+    <span class="hex">#231F20</span>
+    <dl class="specs">
+      <div><dt>RGB</dt><dd>35 31 32</dd></div>
+      <div><dt>CMYK</dt><dd>Not DeviceCMYK</dd></div>
+      <div><dt>On white</dt><dd>16.3:1</dd></div>
+    </dl>
+    <p class="use">Body text.</p>
+  </div>
+</div>
+
+<div class="minor">
+  <div class="minor-item">
+    <div class="chip" style="background:#5C7C24"></div>
+    <p><strong>Darker green #5C7C24.</strong> Only if you would rather no button carries a contrast exception. White labels measure 4.81:1 on it. It is a one-value change.</p>
+  </div>
+  <div class="minor-item">
+    <div class="chip" style="background:#559BB5"></div>
+    <p><strong>Steel blue #559BB5.</strong> Appears in a Monadelphous diagram on pages 20 and 21 of the statement. Not a BMC colour, and not used on the site.</p>
+  </div>
+</div>
+
+</body>
+</html>
