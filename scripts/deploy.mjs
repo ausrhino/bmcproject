@@ -56,6 +56,10 @@ const IMAGE_HOST = process.env.BMC_IMAGE_HOST ?? "https://images.sentdata.pro";
 const MODES = {
   production: {
     project: MAIN_PROJECT,
+    // Where the warm step asks the edge to render. The release page lives on
+    // Monadelphous' DNS, where /cdn-cgi/image/ does not exist, so its
+    // photographs are warmed through the image host it actually points at.
+    warmBase: IMAGE_HOST,
     buildEnv: {
       BMC_RELEASE: "true",
       NEXT_PUBLIC_SITE_URL: LAUNCH_SITE_URL,
@@ -66,6 +70,7 @@ const MODES = {
   },
   main: {
     project: MAIN_PROJECT,
+    warmBase: IMAGE_HOST,
     buildEnv: {
       BMC_RELEASE: "",
       NEXT_PUBLIC_SITE_URL: LAUNCH_SITE_URL,
@@ -78,6 +83,7 @@ const MODES = {
   },
   dev: {
     project: DEV_PROJECT,
+    warmBase: DEV_SITE_URL,
     // No image base: bmc-dev.sentdata.pro is in the same zone as the image
     // host, so relative /cdn-cgi/image/ URLs work there.
     buildEnv: {
@@ -91,6 +97,7 @@ const MODES = {
   },
   uat: {
     project: UAT_PROJECT,
+    warmBase: UAT_SITE_URL,
     // No image base: bmc-uat.sentdata.pro is in the same zone as the image
     // host, so relative /cdn-cgi/image/ URLs work there.
     buildEnv: {
@@ -104,6 +111,11 @@ const MODES = {
   },
   preview: {
     project: MAIN_PROJECT,
+    // A preview deployment gets its own <hash>.bmc-prod.pages.dev host, which
+    // wrangler prints rather than returns here, so there is no host to warm
+    // without parsing its output. Skipping is honest: the preview is noindexed
+    // and short-lived.
+    warmBase: "",
     buildEnv: {
       BMC_RELEASE: "",
       NEXT_PUBLIC_ALLOW_INDEXING: "false",
@@ -275,5 +287,31 @@ runBin(
   ["pages", "deploy", "out", "--project-name", config.project, "--branch", branch, "--commit-dirty=true"],
   "wrangler pages deploy",
 );
+
+// Every photograph is a unique edge transform, rendered on first request at
+// roughly a second each. A visitor who reaches a page before its images have
+// been asked for once meets a blank tile until they refresh. Ask for them all
+// now, after the deployment is live, so the first visitor gets a cache hit.
+//
+// This runs only after a successful publish, and a failure here is reported but
+// does not fail the deploy: the site is already live, and a cold transform
+// falls back to the committed file rather than breaking the page.
+if (config.warmBase) {
+  process.stdout.write(`\nWarming image transforms on ${config.warmBase}.\n`);
+  const warm = spawnSync(
+    process.execPath,
+    [join(repoRoot, "scripts", "warm-images.mjs"), "--base", config.warmBase],
+    { stdio: "inherit", shell: false, cwd: repoRoot },
+  );
+  if (warm.error) {
+    process.stderr.write(`\nThe image warm step could not start: ${warm.error.message}\n`);
+  } else if (warm.status !== 0) {
+    process.stderr.write(
+      "\nSome image transforms could not be warmed. The deployment is unaffected and the\n" +
+        "site falls back to the committed files; re-run `npm run images:warm -- --base " +
+        `${config.warmBase}\` to retry.\n`,
+    );
+  }
+}
 
 process.stdout.write(`\n${config.done(branch)}\n`);
