@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { GraduationCap, Linkedin } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { ActionLink, LinkArrow, linkVariants } from "@/components/ui/link";
+import { ActionLink, LinkArrow } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
 import { capabilityHref } from "@/data/capabilities";
+import { careersRolesIntro, roleGroups } from "@/data/careers";
 import {
   apprentices,
   headcount,
@@ -19,7 +20,6 @@ import { contact } from "@/data/contact";
 import { values } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Careers",
@@ -27,38 +27,6 @@ export const metadata: Metadata = buildPageMetadata({
     "Civil, mechanical, electrical and instrumentation trades, apprenticeships and professional roles with BMC in the Latrobe Valley. Apply through Monadelphous Careers.",
   path: "/careers/",
 });
-
-/**
- * The trade lanes on the page. The first three open the matching capability as
- * evidence of the work; apprenticeships points at the block below, which
- * carries the detail and the application call to action.
- */
-const trades = [
-  {
-    title: "Civil",
-    copy: "Earthworks, concrete, roads, pipelines and remediation, delivered by local crews across Victorian sites.",
-    href: capabilityHref("civil"),
-    linkLabel: "View civil work",
-  },
-  {
-    title: "Mechanical & fabrication",
-    copy: "Fitting, machining, welding and workshop assembly in our Morwell workshops and on live sites.",
-    href: capabilityHref("structural-mechanical-piping"),
-    linkLabel: "View mechanical work",
-  },
-  {
-    title: "Electrical & instrumentation",
-    copy: "Industrial electrical, HV and LV work, testing and commissioning.",
-    href: capabilityHref("electrical-instrumentation"),
-    linkLabel: "View electrical work",
-  },
-  {
-    title: "Apprenticeships",
-    copy: `Earn while you learn, with ${apprentices.intakeWords} new apprentices taken on each year.`,
-    href: "#apprenticeships",
-    linkLabel: "Apprenticeships at BMC",
-  },
-] as const;
 
 export default function CareersPage() {
   return (
@@ -87,8 +55,65 @@ export default function CareersPage() {
         </Container>
       </section>
 
+      {/* Roles */}
+      <section className="py-8 sm:py-12">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading
+              title="Roles we hire for"
+              lead={careersRolesIntro}
+            />
+            <ActionLink
+              href={contact.careersUrl}
+              variant="primary"
+              size="lg"
+              arrow
+              newTab
+              className="shrink-0"
+            >
+              View current vacancies
+            </ActionLink>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {roleGroups.map((group) => (
+              <Card
+                key={group.title}
+                className="flex h-full flex-col gap-0 border-border p-6"
+              >
+                <h3 className="text-lg font-semibold tracking-tight">
+                  {group.title}
+                </h3>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  {group.copy}
+                </p>
+                <ul className="mt-5 grid gap-x-6 gap-y-2 text-sm text-muted-foreground sm:grid-cols-2">
+                  {group.roles.map((role) => (
+                    <li key={role} className="flex gap-2">
+                      <span aria-hidden className="text-link">
+                        ·
+                      </span>
+                      {role}
+                    </li>
+                  ))}
+                </ul>
+                {group.capabilitySlug ? (
+                  <ActionLink
+                    href={capabilityHref(group.capabilitySlug)}
+                    variant="text"
+                    className="mt-auto pt-6"
+                  >
+                    See the work
+                    <LinkArrow />
+                  </ActionLink>
+                ) : null}
+              </Card>
+            ))}
+          </div>
+        </Container>
+      </section>
+
       {/* Retention & investment */}
-      <section className="dark bg-background bg-blueprint py-16 text-foreground sm:py-24">
+      <section className="dark bg-background bg-blueprint py-8 text-foreground sm:py-12">
         <Container className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <SectionHeading
             title="We invest in our workforce for the long term"
@@ -110,60 +135,8 @@ export default function CareersPage() {
         </Container>
       </section>
 
-      {/* Trades */}
-      <section className="py-16 sm:py-24">
-        <Container>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading
-              title="Trades we hire"
-              lead={
-                "Our crews cover the full build, from earthworks to energisation. If you are trade-qualified, newly qualified or still deciding, there is a place here.\n\n" +
-                "All BMC roles are advertised through Monadelphous Careers."
-              }
-            />
-            <ActionLink
-              href={contact.careersUrl}
-              variant="primary"
-              size="lg"
-              arrow
-              newTab
-              className="shrink-0"
-            >
-              View current vacancies
-            </ActionLink>
-          </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {trades.map((trade) => (
-              <ActionLink key={trade.title} href={trade.href} variant="card">
-                <Card className="flex h-full flex-col gap-0 border-border p-6 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10">
-                  <h3 className="text-lg font-semibold tracking-tight">
-                    {trade.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-muted-foreground">
-                    {trade.copy}
-                  </p>
-                  <span
-                    className={cn(
-                      linkVariants({ variant: "text" }),
-                      "mt-auto pt-6 group-hover:underline",
-                    )}
-                  >
-                    {trade.linkLabel}
-                    <LinkArrow />
-                  </span>
-                </Card>
-              </ActionLink>
-            ))}
-          </div>
-          <p className="mt-8 max-w-2xl text-sm text-muted-foreground">
-            We also hire engineers, planners, HSE advisers and workshop and
-            fleet staff.
-          </p>
-        </Container>
-      </section>
-
       {/* Apprenticeships */}
-      <section id="apprenticeships" className="scroll-mt-24 pb-16 sm:pb-24">
+      <section id="apprenticeships" className="scroll-mt-24 py-8 sm:py-12">
         <Container className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <SectionHeading
@@ -233,7 +206,7 @@ export default function CareersPage() {
       </section>
 
       {/* CTA */}
-      <section className="dark bg-background bg-blueprint py-20 text-foreground sm:py-24">
+      <section className="dark bg-background bg-blueprint py-8 text-foreground sm:py-12">
         <Container className="flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">
             <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">

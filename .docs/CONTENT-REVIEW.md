@@ -23,6 +23,7 @@ code, the file is noted — most content is centralised in `src/data/`.
 | 18 | **Fabric maintenance carried on SMP** | SMP service list: passive fire protection, insulation and cladding | Statement p.6, where fabric maintenance is listed as a maintenance capability | ⚠️ Client to sign off the line, which has no page of its own |
 | 19 | **Civil continuous pour and the IRATA membership** | Civil reads `740 m³` from `civil.largestPour`; Access reads the membership number `4021/OT` from `ropeAccess` (`src/data/claims.ts`) | Statement p.10 and p.13 | ⚠️ Client to confirm the pour volume is current and that the IRATA certificate belongs to the Monadelphous Group, not BMC — both claims marked `[REVIEW]` |
 | 20 | **Leadership accountability summaries** | The seven one-line summaries under each leader on /contact/ (#166); the full bios also live on /contact/ and are already client-supplied | Condensed from the approved bios in `src/data/people.ts` | ⚠️ Client to sign off the one-liners, which are new copy rather than a quote from the bios |
+| 21 | **Careers role groups** | The five role cards on /careers/, with every job title listed under one group; the "See the work" capability link is new copy | Statement pp.3, 8, 9, 11–16 and 24, plus the Monadelphous careers trades and site management pages (`src/data/careers.ts`) | ⚠️ Client to confirm the role titles and the group split. Project management and project controls are inferred from the statement's branch and operations managers (p.23), not named in the statement |
 
 ## Market panel lines (#19)
 

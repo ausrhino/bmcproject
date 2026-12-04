@@ -117,6 +117,14 @@ test("the blocks that read as section headings are headings, at the level below 
   }
 });
 
+test("the careers role cards open on an h3, so the group title sits under the section heading", () => {
+  assert.match(
+    read("src/app/careers/page.tsx"),
+    /<h3 className="text-lg font-semibold tracking-tight">\s*\{group\.title\}/,
+    "each role group renders its data-driven title as an h3",
+  );
+});
+
 test("the mobile navigation sheet supplies the description its dialog expects", () => {
   const sheet = read("src/components/ui/sheet.tsx");
   assert.match(

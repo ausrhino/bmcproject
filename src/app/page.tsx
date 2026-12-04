@@ -275,26 +275,19 @@ export default function Home() {
         backdrop={marketsBackdrop}
       />
 
-      {/* ============ HOW WE WORK ============ */}
-      <section className="pb-14 pt-10 sm:pb-20 sm:pt-14">
-        <Container>
+      {/* ============ SOCIAL PROOF ============ */}
+      <section className="pt-6 pb-16 sm:pt-10 sm:pb-20">
+        <Container className="pb-12">
           <SectionHeading
-            title="Outcomes, not just capabilities"
-            lead="Customers work with BMC to reduce risk, meet timelines and keep critical assets operating. Here's how work moves from first conversation to safe delivery."
+            title="A trusted delivery partner"
+            lead="Much of BMC's growth has come through repeat work, referrals and long-standing customer relationships, trust built through safe delivery and practical problem solving."
           />
-          <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
-            {howWeWork.map((step) => (
-              <div
-                key={step.title}
-                className="group bg-card p-6 transition-all duration-300 ease-in-out hover:bg-accent"
-              >
-                <h3 className="text-base font-semibold tracking-tight">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {step.copy}
-                </p>
-              </div>
+        </Container>
+        <LogoMarquee />
+        <Container className="mt-12">
+          <div className="grid gap-4 md:grid-cols-3">
+            {testimonials.map((t) => (
+              <TestimonialCard key={t.attribution} {...t} />
             ))}
           </div>
         </Container>
@@ -347,19 +340,26 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ============ SOCIAL PROOF ============ */}
-      <section className="pt-6 pb-16 sm:pt-10 sm:pb-20">
-        <Container className="pb-12">
+      {/* ============ HOW WE WORK ============ */}
+      <section className="pb-14 pt-10 sm:pb-20 sm:pt-14">
+        <Container>
           <SectionHeading
-            title="A trusted delivery partner"
-            lead="Much of BMC's growth has come through repeat work, referrals and long-standing customer relationships, trust built through safe delivery and practical problem solving."
+            title="Outcomes, not just capabilities"
+            lead="Customers work with BMC to reduce risk, meet timelines and keep critical assets operating. Here's how work moves from first conversation to safe delivery."
           />
-        </Container>
-        <LogoMarquee />
-        <Container className="mt-12">
-          <div className="grid gap-4 md:grid-cols-3">
-            {testimonials.map((t) => (
-              <TestimonialCard key={t.attribution} {...t} />
+          <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
+            {howWeWork.map((step) => (
+              <div
+                key={step.title}
+                className="group bg-card p-6 transition-all duration-300 ease-in-out hover:bg-accent"
+              >
+                <h3 className="text-base font-semibold tracking-tight">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {step.copy}
+                </p>
+              </div>
             ))}
           </div>
         </Container>
