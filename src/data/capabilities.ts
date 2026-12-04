@@ -440,8 +440,9 @@ export const capabilities: Capability[] = [
     homeImage: imageAsset(
       "/assets/images/equipment/bmc-group-equipment-fleet-servicing-workshop.webp",
     ),
+    // The heavy-vehicle servicing shot was withdrawn (consent removed by the
+    // person in it) — do not restore it or re-crop it.
     gallery: [
-      imageAsset("/assets/images/equipment/bmc-group-equipment-heavy-vehicle-servicing.webp", "Heavy vehicle servicing"),
       imageAsset("/assets/images/equipment/bmc-group-equipment-prime-mover-workshop.webp", "Prime mover workshop"),
       imageAsset("/assets/images/equipment/bmc-group-equipment-fleet-servicing-workshop.webp", "Plant and equipment servicing workshop"),
     ],

@@ -8,9 +8,7 @@ import { CapabilityGallery } from "@/components/capability-gallery";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
-import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
-import { brandMark } from "@/data/brand";
 import {
   capabilityHref,
   getCapability,
@@ -98,29 +96,24 @@ export default async function CapabilityPage({
               title="What we deliver"
               lead={cap.intro}
             />
-            <div className="mt-8 rounded-xl bg-outcome p-6 text-outcome-foreground shadow-lg shadow-overlay/25 sm:p-7">
-              <div className="flex items-start justify-between gap-4">
-                <h3 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                  The outcome
-                </h3>
-                {/* The four-blade mark sits in its own light tile, as it does on
-                    the project photographs: the whole panel is copy, so the
-                    mark is decorative and the heading carries the section. The
-                    negative margins halve the copy padding around the tile, so
-                    the gap above it and beside it stay equal at 14px (12px on
-                    phones) instead of following the paragraph's 28px inset. */}
-                <span className="-mt-3 -mr-3 shrink-0 rounded-xl bg-card p-2 shadow-sm shadow-overlay/20 sm:-mt-3.5 sm:-mr-3.5">
-                  <Photo
-                    asset={brandMark}
-                    alt=""
-                    transform={false}
-                    className="h-10 w-auto"
-                  />
-                </span>
-              </div>
-              <p className="mt-4 text-lg">
+            {/*
+              A quiet closing note, not a banner. The client read the green,
+              white-on-green panel as too loud (ADR 0007, 2026-12-04 revision),
+              so it sits on the muted surface with a hairline edge instead of a
+              shadow, its heading drops to the note scale, and the copy is ink.
+              The four-blade mark left the top-right corner; the paragraph ends
+              in the one action the block has to offer.
+            */}
+            <div className="mt-8 rounded-lg border border-border bg-muted p-5 sm:p-6">
+              <h3 className="text-xl font-semibold tracking-tight text-link">
+                The outcome
+              </h3>
+              <p className="mt-3 text-lg text-foreground">
                 {cap.outcome}
               </p>
+              <ActionLink href="/contact/" variant="text" arrow className="mt-4">
+                Contact us to get started
+              </ActionLink>
             </div>
           </div>
 

@@ -34,6 +34,17 @@ test("the bio link is the person's anchor on the people page", () => {
   }
 });
 
+test("a personal LinkedIn link is an https profile URL or absent", () => {
+  for (const person of people) {
+    if (person.linkedin === undefined) continue;
+    assert.match(
+      person.linkedin,
+      /^https:\/\/www\.linkedin\.com\/in\/[a-z0-9-]+\/$/,
+      `${person.name}'s LinkedIn link should be a full profile URL`,
+    );
+  }
+});
+
 test("each accountability summary is one short line, not a second bio", () => {
   for (const person of people) {
     const summary = person.summary.trim();

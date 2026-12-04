@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Card, CardContent } from "@/components/ui/card";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
+import { LinkedInLink } from "@/components/linkedin-link";
 import { PageHero } from "@/components/page-hero";
 import { PersonAvatar } from "@/components/person-avatar";
 import { SectionHeading } from "@/components/section-heading";
@@ -63,13 +64,23 @@ export default function PeoplePage() {
               >
                 <CardContent className="flex gap-5">
                   <PersonAvatar name={person.name} />
-                  <div>
-                    <h3 className="text-lg font-semibold tracking-tight">
-                      {person.name}
-                    </h3>
-                    <p className="text-xs font-medium text-link">
-                      {person.role}
-                    </p>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h3 className="text-lg font-semibold tracking-tight">
+                          {person.name}
+                        </h3>
+                        <p className="text-xs font-medium text-link">
+                          {person.role}
+                        </p>
+                      </div>
+                      {person.linkedin ? (
+                        <LinkedInLink
+                          name={person.name}
+                          href={person.linkedin}
+                        />
+                      ) : null}
+                    </div>
                     <p className="mt-3 text-sm text-muted-foreground">
                       {person.bio}
                     </p>

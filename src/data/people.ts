@@ -6,6 +6,11 @@ export type Person = {
   /** One line of accountability, used where the full bio would be too much. */
   summary: string;
   bio: string;
+  /**
+   * Personal LinkedIn profile, when the leader has one. Omitted rather than
+   * left empty, so a card without a profile simply carries no icon.
+   */
+  linkedin?: string;
 };
 
 export const people: Person[] = [
@@ -16,6 +21,7 @@ export const people: Person[] = [
     summary:
       "Accountable for operational performance and long-term customer outcomes",
     bio: "Emma successfully leads our BMC team with a strong focus on safety, sustainability and collaboration. She brings more than two decades of experience across the resources, oil and gas and energy sectors delivering complex project management and engineering outcomes. Emma's leadership is defined by accountability, operational excellence and a commitment to delivering long-term value for customers.",
+    linkedin: "https://www.linkedin.com/in/emma-baptist-bmc-test/", // TEST link — replace with the real profile
   },
   {
     name: "Brett Ryan",
@@ -24,6 +30,7 @@ export const people: Person[] = [
     summary:
       "Accountable for branch delivery, performance and quality outcomes",
     bio: "With over two decades' experience in site operations and construction leadership, Brett brings extensive expertise across energy, oil and gas, and infrastructure sectors. He leads the BMC Branch with a strong focus on performance and delivery, committed to achieving quality outcomes through safe, efficient and well-managed operations.",
+    linkedin: "https://www.linkedin.com/in/brett-ryan-bmc-test/", // TEST link — replace with the real profile
   },
   {
     name: "Chris Monteleone",
@@ -40,6 +47,7 @@ export const people: Person[] = [
     summary:
       "Accountable for electrical construction, commissioning and maintenance",
     bio: "Eric brings strong electrical expertise to his role as BMC's Electrical Manager, with almost two decades of experience across construction, commissioning and maintenance projects. His collaborative leadership style ensures safe, efficient and cost-effective delivery across all electrical operational activities.",
+    linkedin: "https://www.linkedin.com/in/eric-barclay-bmc-test/", // TEST link — replace with the real profile
   },
   {
     name: "Darryl Soppe",

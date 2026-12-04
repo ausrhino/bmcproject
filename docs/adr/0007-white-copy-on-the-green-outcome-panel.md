@@ -1,5 +1,18 @@
 # 0007 — White copy on the green outcome panel
 
+Status: superseded on the fill by the 2026-12-04 revision below; the analysis stands as the record of the green panel
+
+## Revision (2026-12-04) — the panel is now a quiet muted note
+
+The client reviewed the green panel and read it as too loud: too bold against the column, with the brand mark floating in a light tile in the top-right corner. The panel no longer uses the statement green or white copy, so the 3.06:1 exception recorded below is withdrawn rather than carried forward.
+
+- The fill is `--muted` (`#eef2f3`) with a `--border` hairline and no drop shadow. The border, not a shadow, keeps the edge against the page's `#f7f9f8`.
+- "The outcome" drops to `text-xl` in `--link` (`#075d6b`). It is no longer the SectionHeading size, so it stops competing with "What we deliver".
+- The paragraph stays `text-lg` in `--foreground` (`#122b30`). Both pairings on `--muted` clear body AA, so the site is back to a single standard with no recorded exception.
+- The four-blade mark is removed from the panel. It is still carried decoratively on photographs and capability cards.
+- The panel ends in a call to action: `ActionLink` with `variant="text"` and `arrow`, labelled "Contact us to get started", pointing at `/contact/`. It uses the one text-link treatment, so it reads as copy with an arrow rather than as a second button.
+- `--outcome` and `--outcome-foreground` are retired from `:root` and from the theme block; `src/lib/design-tokens.test.ts` fails if either returns, and checks both new pairings at 4.5:1.
+
 Status: accepted (2026-11-29, #161); extends the white-on-green exception in ADR 0005
 
 ## Context

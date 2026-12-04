@@ -245,21 +245,27 @@ test("the pressed market pill keeps moss of its own", () => {
   }
 });
 
-test("the capability outcome panel is green with white copy", () => {
-  // The client asked for the statement green as the panel fill and white copy
-  // (#145, #161). White on the green is the 3.06:1 exception ADR 0005 records
-  // for labels and ADR 0007 extends to this panel, so pinning both sides keeps
-  // someone "restoring" the ink label from silently changing the number.
-  const fill = token(light, "outcome");
-  assert.equal(fill, greenHover, "the panel fills with the statement green");
-  assert.equal(token(light, "outcome-foreground"), "#ffffff");
+test("the capability outcome panel is a quiet muted note, not a colour block", () => {
+  // The client read the green, white-on-green panel as too loud, so the panel
+  // now borrows tokens that already exist and nothing in it is under body AA.
+  // The outcome pair is gone: one "restoring" it would bring the 3.06:1
+  // exception back without a new record.
+  assert.equal(light.has("outcome"), false, "--outcome is retired");
+  assert.equal(light.has("outcome-foreground"), false, "--outcome-foreground is retired");
+  assert.doesNotMatch(stylesheet, /--color-outcome/, "the theme drops the outcome colours");
 
-  const copy = contrast(token(light, "outcome-foreground"), fill);
-  assert.equal(Number(copy.toFixed(2)), greenHoverRatio, "the panel copy sits at the recorded exception");
-  assert.ok(
-    contrast(greenHoverLabel, fill) < 4.5,
-    "the panel copy is a recorded exception, not body AA",
-  );
+  const fill = token(light, "muted");
+  for (const copy of ["foreground", "link"]) {
+    const ratio = contrast(token(light, copy), fill);
+    assert.ok(
+      ratio >= 4.5,
+      `--${copy} on the outcome panel's --muted fill is ${ratio.toFixed(2)}:1, expected at least 4.5:1`,
+    );
+  }
+
+  // A hairline edge carries the panel against the page; no fill or shadow does.
+  const edge = contrast(token(light, "border"), token(light, "background"));
+  assert.ok(edge > 1, "the border edge separates the muted panel from the page");
 });
 
 test("the markets panel is a light island inside the dark band", () => {

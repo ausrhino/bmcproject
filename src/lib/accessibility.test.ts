@@ -149,14 +149,17 @@ test("the capability card mark is decorative, because the whole card is the link
   );
 });
 
-test("the outcome panel mark is decorative and clears the 40px floor", () => {
+test("the outcome panel ends in one named link to the contact page", () => {
   const page = read("src/app/capabilities/[slug]/page.tsx");
-  const mark = page.match(/<Photo\s+asset=\{brandMark\}[\s\S]*?\/>/)?.[0];
+  const panel = page.match(/bg-muted[\s\S]*?<\/div>\n\s*<\/div>/)?.[0] ?? "";
 
-  assert.ok(mark, "the outcome panel renders the shared four-blade mark");
-  assert.match(mark, /alt=""/, "the heading already names the panel, so the mark stays unread");
-  assert.match(mark, /transform=\{false\}/, "the mark is served as committed");
-  assert.match(mark, /\bh-10\b/, "the mark is 40px tall, ADR 0002's floor");
+  assert.ok(panel, "the outcome panel renders on the muted surface");
+  assert.doesNotMatch(panel, /<Photo\b/, "the four-blade mark left the panel");
+  assert.match(
+    panel,
+    /<ActionLink\s+href="\/contact\/"\s+variant="text"\s+arrow[^>]*>\s*Contact us to get started\s*<\/ActionLink>/,
+    "the call to action is a named text link to /contact/",
+  );
 });
 
 test("the project photographs carry the mark decoratively, at the 40px floor", () => {

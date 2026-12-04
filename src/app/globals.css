@@ -84,14 +84,6 @@
   --highlight: #00788a;
   --highlight-foreground: #ffffff;
 
-  /* The capability outcome panel fills with the statement green and carries
-     white copy (#145 client review, #161 revert). White on the green is
-     3.06:1: it clears the 3:1 large-text bar for the heading but sits under
-     body AA for the paragraph, which ADR 0007 records as an exception. The
-     pair is guarded in src/lib/design-tokens.test.ts. */
-  --outcome: #77a02e;
-  --outcome-foreground: #ffffff;
-
   --destructive: #b3362a;
   --destructive-foreground: #ffffff;
 
@@ -197,8 +189,6 @@
   --color-panel-link: var(--panel-link);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
-  --color-outcome: var(--outcome);
-  --color-outcome-foreground: var(--outcome-foreground);
   --color-overlay: var(--overlay);
   --color-overlay-foreground: var(--overlay-foreground);
   --color-destructive: var(--destructive);
