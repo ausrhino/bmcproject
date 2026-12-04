@@ -85,7 +85,7 @@ export default function Home() {
         <HeroSlides />
         <div
           aria-hidden
-          className="absolute inset-0 bg-linear-to-b from-background/90 from-0% via-background/80 via-50% to-background/25 lg:bg-linear-to-r lg:from-background lg:from-0% lg:via-background/90 lg:via-70% lg:to-transparent"
+          className="absolute inset-0 bg-linear-to-b from-background/90 from-0% via-background/80 via-50% to-background/25 lg:bg-linear-to-r lg:from-background lg:from-0% lg:via-background/90 lg:via-50% lg:to-transparent"
         />
 
         <Container className="relative pb-14 pt-10 sm:pb-16">
