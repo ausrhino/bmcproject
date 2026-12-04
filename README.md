@@ -233,6 +233,7 @@ A plain `git push` targets `origin`, which is Gitea. Pushing `dev`, `uat` or `ma
 - Pages should rely on assets in `public/` and content in `src/data/`
 - The manifest and metadata routes are generated statically during build
 - No service worker or offline cache is included; the PWA work is installability-only
+- `package.json` sets `"type": "module"` so the `node:test` suites load as ES modules without a type-detection warning; see [Testing](#testing)
 
 ## Content Review
 
@@ -258,6 +259,8 @@ The repo follows a fixed visual system:
 ## Testing
 
 Pure logic modules have `node:test` suites next to them (`src/**/*.test.ts`), run by Node's built-in type stripping with no extra dependencies. Current verification is:
+
+`package.json` declares `"type": "module"` because of those suites. Without it Node treats every `.ts` test as ambiguous, parses it twice looking for CommonJS, and warns once per file. Do not remove it to "restore" CommonJS: every script here is already `.mjs`, and the field only tells Node what it would otherwise have to guess.
 
 - `npm run verify`, which runs `npm run test` (TypeScript no-emit check, then the `node:test` suites) and `npm run build` (static production build and export)
 - a browser check of the affected pages, and a preview deploy when a change needs showing to someone
