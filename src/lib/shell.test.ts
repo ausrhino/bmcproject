@@ -169,9 +169,9 @@ test("the company menu reads alphabetically", () => {
   const titles = [...block[1].matchAll(/title: "([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(titles.slice().sort(), [
     "Community",
+    "Contact Us",
     "Governance",
     "How We Work",
-    "Our People",
     "Who We Are",
   ]);
 });

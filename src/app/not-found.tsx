@@ -73,11 +73,8 @@ export default function NotFound() {
         />
         <div aria-hidden className="absolute inset-0 bg-blueprint opacity-30" />
 
-        <Container className="relative pb-14 pt-20 sm:pb-16 sm:pt-28">
-          <p className="text-xs font-medium text-highlight">
-            Error 404
-          </p>
-          <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+        <Container className="relative pb-14 pt-16 sm:pb-16 sm:pt-20">
+          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
             <div>
               <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
                 This page is off the plan, not in the program.

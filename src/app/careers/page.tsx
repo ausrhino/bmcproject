@@ -102,8 +102,8 @@ export default function CareersPage() {
               building local skills and capability across the Latrobe Valley.
             </p>
             <div className="flex flex-wrap gap-3">
-              <ActionLink href="/people/" variant="secondary" arrow>
-                Meet our people
+              <ActionLink href="/contact/" variant="secondary" arrow>
+                Contact our team
               </ActionLink>
             </div>
           </div>

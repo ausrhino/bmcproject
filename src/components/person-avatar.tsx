@@ -2,8 +2,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * Initials stand in for a headshot until professional photographs are supplied
- * (see `.docs/CONTENT-REVIEW.md`). Shared by the people page and the contact
- * page summary so the swap happens in one place.
+ * (see `.docs/CONTENT-REVIEW.md`). Shared by the leadership grid on the contact
+ * page so the swap happens in one place.
  */
 export function PersonAvatar({
   name,

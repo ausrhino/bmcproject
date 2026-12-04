@@ -4,6 +4,7 @@ import {
   FaHandshakeAngle,
   FaHelmetSafety,
   FaPeopleGroup,
+  FaTruckFast,
   FaThumbsUp,
 } from "react-icons/fa6";
 import { imageAsset } from "./image-assets.ts";
@@ -47,15 +48,21 @@ export const navigation = {
   /** Alphabetical by title, like the capability menu. */
   company: [
     { title: "Who We Are", href: "/about/", description: "Our story, principles and values" },
-    { title: "Our People", href: "/people/", description: "Leadership and local workforce" },
+    { title: "Contact Us", href: "/contact/", description: "Talk to the team that delivers" },
     { title: "How We Work", href: "/how-we-work/", description: "Safety, quality and delivery systems" },
     { title: "Community", href: "/community/", description: "Investing back into Gippsland" },
     { title: "Governance", href: "/governance/", description: "Corporate governance and integrity" },
   ].sort((a, b) => a.title.localeCompare(b.title)),
-  /** Flat bar links that sit to the left of the Company menu. */
-  beforeCompany: [{ title: "Projects", href: "/projects/" }],
+  /**
+   * Flat bar links that sit to the left of the Company menu, in bar order. The
+   * desktop bar reads Home, Capabilities, Projects, Careers, Company.
+   */
+  beforeCompany: [
+    { title: "Projects", href: "/projects/" },
+    { title: "Careers", href: "/careers/" },
+  ] as ReadonlyArray<{ title: string; href: string }>,
   /** Flat bar links that sit to the right of the Company menu. */
-  afterCompany: [{ title: "Careers", href: "/careers/" }],
+  afterCompany: [] as ReadonlyArray<{ title: string; href: string }>,
   /**
    * Policy pages, shown at the end of the Company menu in the bar and the
    * mobile sheet. They stay out of `companyNavigation` because the footer
@@ -71,8 +78,12 @@ export const companyNavigation: ReadonlyArray<{
   description?: string;
 }> = [
   ...navigation.company,
-  ...navigation.beforeCompany,
-  ...navigation.afterCompany,
+  // Projects and Careers are flattened in alphabetically here, not bar order:
+  // the footer column and the mobile sheet stay sorted even though the desktop
+  // bar reads Projects, Careers.
+  ...[...navigation.beforeCompany, ...navigation.afterCompany].sort((a, b) =>
+    a.title.localeCompare(b.title),
+  ),
 ];
 
 export const values = [
@@ -102,16 +113,19 @@ export const guidingPrinciples = [
   {
     title: "Reliable delivery",
     copy: "We deliver what we promise.",
+    icon: FaTruckFast,
   },
   {
     title: "Scaled and skilled workforce",
     copy: "We bring deep expertise and people power to even the most demanding jobs.",
+    icon: FaPeopleGroup,
   },
   {
     title: "The right way",
     copy: "No shortcuts, no compromises. We're driven by strong partnerships, safe practices, integrity and high standards.",
+    icon: FaHandshakeAngle,
   },
-];
+] satisfies ReadonlyArray<{ title: string; copy: string; icon: IconType }>;
 
 export const testimonials = [
   {

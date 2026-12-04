@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { people, personHref } from "./people.ts";
+import { people } from "./people.ts";
 
 test("the leadership team is the seven expected names in order", () => {
   assert.deepEqual(
@@ -25,12 +25,6 @@ test("every person has a unique, kebab-case slug matching their name", () => {
     const derived = person.name.toLowerCase().replaceAll(" ", "-");
     assert.equal(person.slug, derived, `${person.name} should slug from its name`);
     assert.match(person.slug, /^[a-z]+(?:-[a-z]+)+$/, `bad slug: ${person.slug}`);
-  }
-});
-
-test("the bio link is the person's anchor on the people page", () => {
-  for (const person of people) {
-    assert.equal(personHref(person), `/people/#${person.slug}`);
   }
 });
 

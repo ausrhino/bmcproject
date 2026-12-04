@@ -65,10 +65,9 @@ The application currently includes these routes:
 - `/capabilities/[slug]/` - capability detail pages
 - `/careers/` - careers information
 - `/community/` - community and sponsorships
-- `/contact/` - contact details and enquiry path
+- `/contact/` - contact details, leadership team and enquiry path
 - `/governance/` - corporate governance and integrity hotline reporting
 - `/how-we-work/` - delivery approach and safety process
-- `/people/` - leadership and team profile
 - `/projects/` - selected project work
 
 It also generates:

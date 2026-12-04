@@ -35,22 +35,28 @@ export default function AboutPage() {
       />
 
       {/* Guiding principles */}
-      <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">
+      <section className="pb-14 pt-12 sm:pb-20 sm:pt-14">
         <Container>
-          <SectionHeading title="What you can hold us to" />
-          <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-3">
+          <SectionHeading
+            title="What you can hold us to"
+            lead="Three commitments we make on every job, from a single service call to a multi-year program."
+          />
+          <div className="mt-9 grid gap-4 sm:gap-5 md:grid-cols-3">
             {guidingPrinciples.map((p) => (
-              <div
+              <Card
                 key={p.title}
-                className="group bg-background p-8 transition-all duration-300 ease-in-out hover:bg-accent"
+                className="group border-border bg-card py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10"
               >
-                <h3 className="text-xl font-semibold tracking-tight">
-                  {p.title}
-                </h3>
-                <p className="mt-2.5 text-sm text-muted-foreground">
-                  {p.copy}
-                </p>
-              </div>
+                <CardContent className="p-6 sm:p-7">
+                  <div className="flex size-12 items-center justify-center rounded-xl bg-secondary text-secondary-foreground transition-colors duration-300 ease-in-out group-hover:bg-primary group-hover:text-primary-foreground">
+                    <p.icon aria-hidden className="size-6" />
+                  </div>
+                  <h3 className="mt-5 text-lg font-semibold tracking-tight">
+                    {p.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{p.copy}</p>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </Container>
@@ -141,9 +147,9 @@ export default function AboutPage() {
         <Container className="grid gap-4 md:grid-cols-2">
           {[
             {
-              href: "/people/",
-              title: "Meet our people",
-              copy: "Experienced leadership, excellent retention and a growing apprentice program.",
+              href: "/contact/",
+              title: "Talk to our team",
+              copy: "Experienced leadership, excellent retention and a growing apprentice program. Start the conversation.",
             },
             {
               href: "/how-we-work/",

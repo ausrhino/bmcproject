@@ -42,9 +42,16 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  surface = "dark",
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
-  showCloseButton?: boolean
+  showCloseButton?: boolean;
+  /**
+   * Which token surface the card sits on: `dark` (the primitive's original
+   * default, for the gallery lightboxes) or `light`, for reading matter on a
+   * white page such as a leadership bio.
+   */
+  surface?: "dark" | "light";
 }) {
   return (
     <DialogPortal>
@@ -52,14 +59,16 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "dark fixed top-1/2 left-1/2 z-50 w-[min(96vw,72rem)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-border bg-background/96 text-foreground shadow-2xl shadow-overlay/40 duration-300 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+          "fixed top-1/2 left-1/2 z-50 w-[min(96vw,72rem)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border text-foreground shadow-2xl shadow-overlay/40 duration-300 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+          surface === "dark" && "dark border-border bg-background/96",
+          surface === "light" && "border-border bg-card text-card-foreground",
           className
         )}
         {...props}
       >
         {children}
         {showCloseButton ? (
-          <DialogPrimitive.Close className="absolute top-3 right-3 inline-flex size-10 items-center justify-center rounded-full border border-border bg-card/60 text-muted-foreground outline-none transition-all duration-300 ease-in-out hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+          <DialogPrimitive.Close className="absolute top-4 right-4 z-10 inline-flex size-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground outline-none transition-all duration-300 ease-in-out hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
             <XIcon className="size-4" />
             <span className="sr-only">Close</span>
           </DialogPrimitive.Close>

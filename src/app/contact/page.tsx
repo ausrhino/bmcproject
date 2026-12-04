@@ -2,12 +2,22 @@ import type { Metadata } from "next";
 import { Linkedin, Mail, MapPin, Phone, Wrench } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { ActionLink } from "@/components/ui/link";
+import { CtaBanner } from "@/components/cta-banner";
 import { LeadershipGrid } from "@/components/leadership-grid";
 import { Container } from "@/components/container";
 import { PageHero } from "@/components/page-hero";
 import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
-import { bsiMarkAlt, workshopCopy, workshopSpecs, workshops } from "@/data/claims";
+import { Stat } from "@/components/stat";
+import {
+  apprentices,
+  bsiMarkAlt,
+  headcount,
+  workshopCopy,
+  workshopSpecs,
+  workshops,
+  yearsDelivering,
+} from "@/data/claims";
 import { contact, emailLink, phoneLink } from "@/data/contact";
 import { brandLogos } from "@/data/brand";
 import { imageAsset } from "@/data/image-assets";
@@ -30,6 +40,7 @@ export default function ContactPage() {
       <PageHero
         title="Talk to a team that delivers what they promise"
         lead="Whether it's an urgent breakdown, a shutdown scope or a multi-year program, start the conversation and we'll bring the right people."
+        image="/assets/images/general/bmc-group-team-members-on-site.webp"
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <ActionLink href={estimatingEmail.href} variant="primary" size="lg">
@@ -60,6 +71,24 @@ export default function ContactPage() {
           </ActionLink>
         </div>
       </PageHero>
+
+      {/* Workforce stats */}
+      <section className="border-b border-border bg-card">
+        <Container>
+          <div className="grid grid-cols-2 divide-border md:grid-cols-4 md:divide-x">
+            {[
+              { value: headcount.display, label: `Local ${headcount.label}` },
+              { value: String(apprentices.current), label: "Apprentices today" },
+              { value: apprentices.intakePerYear, label: "New apprentices each year" },
+              { value: yearsDelivering.display, label: "Years of local delivery" },
+            ].map((s) => (
+              <div key={s.label} className="px-4 py-8 text-center md:px-6">
+                <Stat value={s.value} label={s.label} className="mx-auto" />
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
 
       {/* Leadership */}
       <section className="border-b border-border pb-16 pt-14 sm:pb-24 sm:pt-16">
@@ -93,16 +122,10 @@ export default function ContactPage() {
             </ActionLink>
           </div>
           <LeadershipGrid />
-          <ActionLink
-            href="/people/"
-            variant="secondary"
-            arrow
-            className="mt-8"
-          >
-            Read the leadership bios
-          </ActionLink>
         </Container>
       </section>
+
+      <CtaBanner />
 
       {/* Workshops */}
       <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">

@@ -1,6 +1,6 @@
 export type Person = {
   name: string;
-  /** Anchor on /people/, so other pages can deep-link to the bio. */
+  /** Anchor on the leadership grid, so other pages can deep-link to the bio. */
   slug: string;
   role: string;
   /** One line of accountability, used where the full bio would be too much. */
@@ -72,8 +72,3 @@ export const people: Person[] = [
     bio: "With over 25 years of experience across financial management, project accounting and commercial reporting, Jason drives financial performance and compliance for BMC, aligning financial performance with operational outcomes and working collaboratively with operational leaders.",
   },
 ];
-
-/** Where a person's bio lives on /people/. */
-export function personHref(person: Pick<Person, "slug">) {
-  return `/people/#${person.slug}`;
-}

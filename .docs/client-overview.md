@@ -23,7 +23,6 @@ Based on the current site structure, there are **routes**.
 - `/` homepage
 - `/about/`
 - `/how-we-work/`
-- `/people/`
 - `/projects/`
 - `/community/`
 - `/careers/`

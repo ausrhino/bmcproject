@@ -22,7 +22,7 @@ code, the file is noted — most content is centralised in `src/data/`.
 | 17 | **In-service welding named on SMP** | SMP service list: hot tapping, Type B repair sleeves, PetroSleeve and golden welds | Statement p.7 (PetroSleeves) and the supplied mechanical copy | ⚠️ Client to confirm the combined line can be published |
 | 18 | **Fabric maintenance carried on SMP** | SMP service list: passive fire protection, insulation and cladding | Statement p.6, where fabric maintenance is listed as a maintenance capability | ⚠️ Client to sign off the line, which has no page of its own |
 | 19 | **Civil continuous pour and the IRATA membership** | Civil reads `740 m³` from `civil.largestPour`; Access reads the membership number `4021/OT` from `ropeAccess` (`src/data/claims.ts`) | Statement p.10 and p.13 | ⚠️ Client to confirm the pour volume is current and that the IRATA certificate belongs to the Monadelphous Group, not BMC — both claims marked `[REVIEW]` |
-| 20 | **Leadership accountability summaries** | The seven one-line summaries under each leader on /contact/ (#166); the full bios on /people/ are already client-supplied | Condensed from the approved bios in `src/data/people.ts` | ⚠️ Client to sign off the one-liners, which are new copy rather than a quote from the bios |
+| 20 | **Leadership accountability summaries** | The seven one-line summaries under each leader on /contact/ (#166); the full bios also live on /contact/ and are already client-supplied | Condensed from the approved bios in `src/data/people.ts` | ⚠️ Client to sign off the one-liners, which are new copy rather than a quote from the bios |
 
 ## Market panel lines (#19)
 

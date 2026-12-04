@@ -48,7 +48,7 @@ Each statement section mapped to the capability page that carries it. Names and 
 | Experience and projects | pp.16–18 | `/projects/`. |
 | Experience and projects contract matrix | p.19 | `/projects/`; matrix rows not yet on the site are out of scope for #121. |
 | Health, safety and environment; Sustainability | p.20 | `/about/` and `/governance/` hold the site's versions; the sustainability panel is group framing. |
-| Diversity & inclusion | p.21 | No capability page; `/people/`. |
+| Diversity & inclusion | p.21 | No capability page; `/contact/`. |
 | Continuous improvement & innovation | p.22 | No capability page; `/how-we-work/`. |
 | Community engagement | p.24 | `/community/`. |
 | Contact us | p.25 | `/contact/`. |

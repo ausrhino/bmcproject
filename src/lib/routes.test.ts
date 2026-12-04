@@ -111,7 +111,7 @@ test("the sitemap's route set equals the router's, expanded through the capabili
 test("the sitemap never advertises the 404, a framework path or an asset", () => {
   const routes = collectSitemapRoutes(pageFiles);
 
-  assert.ok(routes.length >= 19, "every public route is listed");
+  assert.ok(routes.length >= 18, "every public route is listed");
 
   for (const route of routes) {
     assert.doesNotMatch(route, /(^|\/)404\/?$/, `${route} is the not-found route`);
@@ -122,7 +122,7 @@ test("the sitemap never advertises the 404, a framework path or an asset", () =>
 
 test("every page's metadata path equals the route its directory serves", () => {
   const pages = pageFiles.filter((file) => file.split(/[\\/]/).pop() === "page.tsx");
-  assert.ok(pages.length >= 12, "the page set is discovered from src/app");
+  assert.ok(pages.length >= 11, "the page set is discovered from src/app");
   const sitemapRoutes = collectSitemapRoutes(pageFiles);
 
   for (const file of pages) {
@@ -295,7 +295,7 @@ function resolveDescription(node: ts.Node, scope: Record<string, unknown>): unkn
 
 test("every meta description is 30-160 characters except the copy awaiting sign-off", async () => {
   const pages = pageFiles.filter((file) => file.split(/[\\/]/).pop() === "page.tsx");
-  assert.ok(pages.length >= 12, "the page set is discovered from src/app");
+  assert.ok(pages.length >= 11, "the page set is discovered from src/app");
   const measuredRoutes = new Set<string>();
 
   for (const file of pages) {
@@ -329,7 +329,7 @@ test("every meta description is 30-160 characters except the copy awaiting sign-
     }
   }
 
-  assert.ok(measuredRoutes.size >= 19, "every page and published capability is measured");
+  assert.ok(measuredRoutes.size >= 18, "every page and published capability is measured");
   for (const route of DESCRIPTIONS_AWAITING_SIGN_OFF) {
     assert.ok(measuredRoutes.has(route), `${route} is allowlisted but no page declares it`);
   }
