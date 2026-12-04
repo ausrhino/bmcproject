@@ -222,7 +222,7 @@ A plain `git push` targets `origin`, which is Gitea. Pushing `dev`, `uat` or `ma
 - `npm run deploy:dev` - build and publish the `dev` branch to `bmc-dev` at `bmc-dev.sentdata.pro`
 - `npm run deploy:preview` - build and publish a preview for the current branch
 - `npm run social-image` - regenerate the 1200x630 social share card from `public/assets/`
-- `npm run images:manifest` - regenerate `src/data/image-manifest.ts` after adding, replacing or re-encoding anything under `public/assets`
+- `npm run images:manifest` - regenerate `src/data/image-manifest.ts` after adding, replacing or re-encoding anything under `public/assets`; commit the result alongside the asset
 - `npm run hooks:install` - point git at the repo-managed hook directory (also run automatically by `npm install`)
 
 ## Build Notes
@@ -324,7 +324,7 @@ Photographs are committed once, at up to 1920px on the longest edge. The browser
 
 The ladder stops at 1280 because of what the edge actually does. Measured on `bmc-dev.sentdata.pro`: transforms up to 1280 come back as AVIF at 24–208 KB, but past 1280 Cloudflare decides the AVIF encode is too slow and silently serves WebP instead, and that WebP runs 460–816 KB — larger than the source it was made from. Above 1280 the honest answer is the source file, so the source is the widest `srcset` entry.
 
-- `src/data/image-manifest.ts` is generated from `public/assets` by `npm run images:manifest` and holds every source's intrinsic size. `imageAsset(path)` reads it, so a photograph cannot be described two ways; `npm test` fails if the manifest drifts from the files or if a referenced image has no entry.
+- `src/data/image-manifest.ts` is generated from `public/assets` by `npm run images:manifest` and holds every source's intrinsic size. `imageAsset(path)` reads it, so a photograph cannot be described two ways; `npm test` fails if the manifest drifts from the files or if a referenced image has no entry. Adding, replacing or removing a file under `public/assets` is therefore only half the change: regenerate the manifest in the same commit, or the pre-push gate will stop the push and every deploy after it will fail before it builds.
 - `src/components/photo.tsx` is the only place a photo is rendered. It composes `srcset`/`sizes` from the candidates in `src/lib/images.ts`, sets `width`/`height` from the manifest (so nothing shifts while loading), and takes `priority` for the LCP image. A test fails the suite if a raw `<img>` appears anywhere else.
 - `src/lib/images.ts` builds the transform URL: `width`, `fit=scale-down`, `quality=75`, `format=auto` and `onerror=redirect`, the last so a failed transform falls back to the original rather than a broken image.
 
