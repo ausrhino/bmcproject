@@ -357,6 +357,8 @@ Requests carry Firefox's image `Accept` header. Cloudflare negotiates the format
 
 Warming only reaches the Cloudflare PoPs the script talks to. A visitor routed to an unwarmed region can still meet a cold render, which is what the retry in `Photo` (#193) is for.
 
+The warm step prints its URL count and then nothing until the final summary, so on a healthy run it looks idle for several seconds. A run that stalls there has not usually hit an unreachable image: the request timeout is 30s, so a dead host reports as failed URLs rather than a silent wait. A warm that never returns, and the job with it, has more often lost the runner than met a bad image.
+
 ### Indexing
 
 Indexing is decided at **build time**. The build runs on the workstation or in Gitea Actions and uploads `out/` with wrangler, so the env of that build is baked into the export. Environment variables set on the Cloudflare Pages project have no effect on this site.
