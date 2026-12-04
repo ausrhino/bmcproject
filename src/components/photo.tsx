@@ -4,6 +4,7 @@ import {
   IMAGE_SIZES,
   imageOptions,
   imageSrcSet,
+  imageUrl,
   widestCandidate,
   type ImageSizes,
 } from "@/lib/images";
@@ -18,6 +19,12 @@ import {
  * where the photograph would have been.
  */
 const NO_PHOTO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E";
+
+/**
+ * The width an enlarged diagram is asked for. Above the committed source, on
+ * purpose: see `Photo`'s `enlarged` note.
+ */
+const ENLARGED_WIDTH = 2560;
 
 /**
  * The only place the site renders a photograph.
@@ -53,6 +60,7 @@ export function Photo({
   prefetch = false,
   transform = true,
   media,
+  enlarged = false,
   alt,
   className,
   style,
@@ -78,6 +86,14 @@ export function Photo({
   transform?: boolean;
   /** Show the photograph only where this query matches; see the component note. */
   media?: string;
+  /**
+   * For a diagram opened full screen, where the committed file is too small to
+   * read. The edge is asked for a rendition wider than the source, which the
+   * ladder deliberately never does for photography: `fit=scale-down` means a
+   * host that will not upscale returns the source unchanged, so this is a hint
+   * rather than a promise. The committed file stays the fallback.
+   */
+  enlarged?: boolean;
   /** Overrides the manifest's alt text; an empty string marks the image decorative. */
   alt?: string;
   className?: string;
@@ -94,6 +110,16 @@ export function Photo({
    * the one place it is meant to be visible.
    */
   const ladder = srcSet || widest.url;
+
+  /**
+   * The enlarged rendition, before any `<img>` is built. A single edge width is
+   * asked for by name, so the ladder is bypassed rather than widened: the
+   * browser must not choose a smaller rung for a diagram the visitor opened to
+   * read. Off under `next dev` or with transforms disabled, where the committed
+   * file is all there is.
+   */
+  const enlargedSrc =
+    enlarged && srcSet ? imageUrl(asset.src, ENLARGED_WIDTH, options) : undefined;
 
   /**
    * The prefetch hint warms the same rendition the `<img>` would paint, so the
@@ -117,8 +143,8 @@ export function Photo({
 
   const image = (
     <img
-      src={media ? NO_PHOTO : widest.url}
-      srcSet={media ? undefined : srcSet || undefined}
+      src={media ? NO_PHOTO : enlargedSrc ?? widest.url}
+      srcSet={media || enlargedSrc ? undefined : srcSet || undefined}
       sizes={!srcSet || media ? undefined : sizes}
       width={asset.width}
       height={asset.height}

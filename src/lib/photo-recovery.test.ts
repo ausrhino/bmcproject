@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { imageSrcSet, sourceUrl, widestCandidate } from "./images.ts";
+import { imageSrcSet, imageUrl, sourceUrl, widestCandidate } from "./images.ts";
 
 const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
 const read = (path: string) => readFileSync(`${projectRoot}/${path}`, "utf8");
@@ -64,4 +64,20 @@ test("recovery is mounted exactly once, in the layout", () => {
   for (const path of ["src/components/photo.tsx", "src/components/project-gallery.tsx", "src/components/image-lightbox.tsx"]) {
     assert.doesNotMatch(read(path), /<PhotoFailureRecovery/, `${path} must not mount a second document listener`);
   }
+});
+
+test("an enlarged diagram asks for one wide rendition and keeps its fallback", () => {
+  // A zoomed diagram bypasses the ladder rather than widening it: the browser
+  // must not pick a smaller rung for the copy the visitor opened to read. Off
+  // under `next dev` (no srcSet) it stays on the committed file.
+  assert.match(photo, /const enlargedSrc =[\s\S]*?enlarged && srcSet \? imageUrl\(asset\.src, ENLARGED_WIDTH, options\) : undefined/);
+  assert.match(photo, /src=\{media \? NO_PHOTO : enlargedSrc \?\? widest\.url\}/);
+  assert.match(photo, /srcSet=\{media \|\| enlargedSrc \? undefined : srcSet \|\| undefined\}/);
+  assert.ok(
+    imageUrl(
+      "/assets/images/locations/bmc-group-operating-locations-australia.webp",
+      2560,
+    ).includes("width=2560"),
+    "the edge is asked for a rendition wider than the 1920px source",
+  );
 });

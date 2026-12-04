@@ -3,6 +3,7 @@ import { Linkedin, Mail, MapPin, Phone, Wrench } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { ActionLink } from "@/components/ui/link";
 import { CtaBanner } from "@/components/cta-banner";
+import { ZoomPhoto } from "@/components/image-zoom";
 import { LeadershipGrid } from "@/components/leadership-grid";
 import { Container } from "@/components/container";
 import { PageHero } from "@/components/page-hero";
@@ -223,13 +224,12 @@ export default function ContactPage() {
             </ActionLink>
           </div>
           <div className="overflow-hidden rounded-lg border border-border bg-background p-4">
-            <Photo
+            <ZoomPhoto
               asset={imageAsset(
                 "/assets/images/locations/bmc-group-operating-locations-australia.webp",
                 "Map of BMC and Monadelphous operating locations across Australia",
               )}
-              sizes={IMAGE_SIZES.half}
-              className="w-full object-contain"
+              caption="Map of BMC and Monadelphous operating locations across Australia"
             />
           </div>
         </Container>
