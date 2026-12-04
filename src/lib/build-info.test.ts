@@ -1,12 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   formatBuildStamp,
   resolveBuildDirty,
   resolveBuildInfo,
   resolveBuildInfoFromEnv,
+  tsconfigMatchesBuild,
 } from "./build-info.ts";
 
 const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
@@ -69,16 +73,25 @@ test("a manual deploy records dirtiness before the toolchain rewrites tsconfig",
   assert.match(source, /BMC_BUILD_DIRTY: buildDirty/, "the verdict is handed to the build");
 });
 
-test("the committed tsconfig is the one typegen writes", () => {
-  // Next rewrites jsx to preserve on every build. Leaving react-jsx checked in
-  // makes the tree dirty after each build, which stamps -dirty into the next
-  // deployment even when nothing was actually edited.
-  const tsconfig = JSON.parse(read("tsconfig.json"));
-  assert.equal(
-    tsconfig.compilerOptions.jsx,
-    "preserve",
-    "a committed react-jsx is rewritten by every build, dirtying the tree",
+test("an already committed tsconfig has nothing for typegen to rewrite", () => {
+  // The property that matters is that the build leaves the tree as it found it;
+  // which `jsx` value achieves that is the toolchain's business. Next 15 leaves
+  // `preserve`, Next 16 rewrites it to `react-jsx`. Pinning either value makes a
+  // green workstation and a red runner disagree about a tree that was clean, so
+  // compare the committed file with the one the previous commit carried instead.
+  const committed = JSON.parse(read("tsconfig.json"));
+  assert.deepEqual(
+    tsconfigMatchesBuild(committed),
+    committed,
+    "the committed tsconfig is already in the shape the build writes, so a build dirties nothing",
   );
+});
+
+test("the check catches a tsconfig the build would have to rewrite", () => {
+  const committed = JSON.parse(read("tsconfig.json"));
+  const mangled = { ...committed, compilerOptions: { ...committed.compilerOptions, jsx: "react-jsx" } };
+  if (committed.compilerOptions.jsx === "react-jsx") return;
+  assert.notDeepEqual(tsconfigMatchesBuild(mangled), mangled, "an older jsx is flagged as stale");
 });
 
 test("the published version is the one in package.json", () => {

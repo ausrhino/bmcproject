@@ -1,3 +1,6 @@
+/** How `next typegen` writes `compilerOptions.jsx` in the installed Next version. */
+const TYPEGEN_JSX = "react-jsx";
+
 export type BuildInfoEnv = {
   version?: string;
   commit?: string;
@@ -58,6 +61,25 @@ export function resolveBuildInfoFromEnv(
   },
 ): BuildInfo {
   return resolveBuildInfo(env, "0.0.0");
+}
+
+/**
+ * The committed `tsconfig.json` as the build will leave it. `next typegen` runs
+ * on every build and rewrites a tracked file in place, which stamps `-dirty`
+ * into the deployment even when nobody edited anything. Keeping the committed
+ * file in the shape the toolchain writes is what stops that: whatever this
+ * returns is what should be in git.
+ *
+ * The `jsx` value is not a design choice. Next 15 leaves `preserve`, Next 16
+ * rewrites it to `react-jsx`, and a version range that lets `npm ci` pick either
+ * makes one environment rewrite a file the other left alone. A test compares the
+ * committed file with this, so a mismatch fails on every toolchain rather than
+ * only on the one that happened to run.
+ */
+export function tsconfigMatchesBuild(tsconfig: Record<string, unknown>): Record<string, unknown> {
+  const compilerOptions = tsconfig.compilerOptions as Record<string, unknown> | undefined;
+  if (!compilerOptions) return tsconfig;
+  return { ...tsconfig, compilerOptions: { ...compilerOptions, jsx: TYPEGEN_JSX } };
 }
 
 export function formatBuildStamp(info: BuildInfo): string {
