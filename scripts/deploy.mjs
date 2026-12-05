@@ -195,20 +195,25 @@ for (const key of CREDENTIAL_KEYS) {
   if (process.env[key]) process.env[key] = process.env[key].trim();
 }
 
+// The token is the one credential that must come from the environment. The
+// account ID is named in scripts/deploy-config.mjs and assigned below, so it is
+// never required from CI: requiring it here failed every workflow run once the
+// workflow stopped exporting it (#217). It still needs setting only if it should
+// disagree with the config, which the checks below refuse.
+//
 // A workstation can reuse the `wrangler login` session, which already carries
-// the account wrangler deploys to, so a missing pair there only earns a note.
-// CI has no login to fall back on, and a deploy that fails later inside wrangler
-// is harder to read than one that fails here, so the pair is required there.
-// Setting only one of the two is a mistake on either path.
+// the account wrangler deploys to, so no token there only earns a note. CI has
+// no login to fall back on, and a deploy that fails later inside wrangler is
+// harder to read than one that fails here, so the token is required there.
 const missing = CREDENTIAL_KEYS.filter((key) => !process.env[key]);
-if (missing.length === CREDENTIAL_KEYS.length && !process.env.CI) {
+if (missing.includes("CLOUDFLARE_API_TOKEN") && !process.env.CI) {
   process.stderr.write(
     `\n${CREDENTIAL_KEYS.join(" and ")} are not set, so this deploy uses the wrangler login.\n` +
       "Run `wrangler login` if that session is missing or lacks Pages:Edit.\n\n",
   );
-} else if (missing.length) {
+} else if (missing.includes("CLOUDFLARE_API_TOKEN")) {
   fail(
-    `Missing ${missing.join(" and ")}.\n` +
+    "Missing CLOUDFLARE_API_TOKEN.\n" +
       "In CI the CLOUDFLARE_API_TOKEN secret is required; on a workstation, run `wrangler login` instead.\n" +
       "Create a Cloudflare API token with the Pages:Edit permission, then export it:\n\n" +
       "  CLOUDFLARE_API_TOKEN=<token>\n\n" +
