@@ -221,7 +221,7 @@ export default function ContactPage() {
               newTab
               className="mt-7"
             >
-              Visit monadelphous.com.au
+              Visit {site.monadelphousHost}
             </ActionLink>
           </div>
           <div className="overflow-hidden rounded-lg border border-border bg-background p-4">

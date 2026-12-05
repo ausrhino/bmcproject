@@ -8,6 +8,7 @@ import {
 } from "./claims.ts";
 import { contact, mailtoHref } from "./contact.ts";
 import { imageAsset, type ImageAsset } from "./image-assets.ts";
+import type { MarketName } from "./markets.ts";
 
 export type ServiceGroup = {
   /** Heading for a group of service lines, e.g. "Power transformers". */
@@ -44,7 +45,7 @@ export type Capability = {
    */
   homeImage?: ImageAsset;
   gallery: ImageAsset[];
-  markets: string[];
+  markets: MarketName[];
   cta?: { label: string; href: string };
 };
 

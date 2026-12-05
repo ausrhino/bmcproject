@@ -91,3 +91,6 @@ export const markets = [
 ] as const;
 
 export type Market = (typeof markets)[number];
+
+/** The market names, as a type every module keys against. */
+export type MarketName = Market["name"];

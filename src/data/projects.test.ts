@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { projectAnchor, projects } from "./projects.ts";
-import { markets, marketsBackdrop, marketsSummary } from "./markets.ts";
+import { markets, marketsBackdrop, marketsSummary, type MarketName } from "./markets.ts";
 
 /** Resolve a site-relative asset path against `public/`. */
 const publicFile = (src: string) =>
@@ -88,15 +88,12 @@ test("every market carries its own backdrop photograph that exists", () => {
   );
 });
 
-test("every project belongs to one of the named markets", () => {
-  const names = new Set<string>(markets.map((market) => market.name));
-
-  for (const project of projects) {
-    assert.ok(
-      names.has(project.market),
-      `${project.title} is filed under "${project.market}", which the strip names`,
-    );
-  }
+test("every project's market is one of the named market keys", () => {
+  // The guarantee is a type: `Project["market"]` is `MarketName`, so filing a
+  // project under a name the strip does not carry fails `tsc`. This line keeps
+  // the union imported and would fail the build if the types drifted apart.
+  const filed: readonly MarketName[] = projects.map((project) => project.market);
+  assert.ok(filed.length > 0, "the projects list is populated");
 });
 
 test("project anchors are unique and URL-safe", () => {

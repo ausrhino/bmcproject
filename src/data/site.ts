@@ -7,6 +7,7 @@ import {
   FaTruckFast,
   FaThumbsUp,
 } from "react-icons/fa6";
+import { brandLine, brandName, monadelphousUrls } from "./company.ts";
 import { imageAsset } from "./image-assets.ts";
 import { workshopCopy } from "./claims.ts";
 import { resolveCapabilityStatementUrl } from "../lib/downloads.ts";
@@ -25,9 +26,9 @@ const capabilityStatementUrl = resolveCapabilityStatementUrl(
 
 export const site = {
   /** Short brand name, e.g. title suffixes and body copy. */
-  name: "BMC",
+  name: brandName,
   /** Full brand line, for default titles and image alt text. */
-  fullName: "BMC, a Monadelphous business",
+  fullName: brandLine,
   description:
     "BMC helps major industry and utility customers deliver critical works safely, reliably and with confidence. Based in Morwell and backed by Monadelphous.",
   /**
@@ -40,7 +41,9 @@ export const site = {
    */
   acknowledgementOfCountry:
     "BMC acknowledges the Gunaikurnai and Bunurong peoples as the Traditional Custodians of the lands and waters on which we live and work across Gippsland, and pays its respects to their Elders past and present. We extend that respect to all Aboriginal and Torres Strait Islander peoples.",
-  monadelphousUrl: "https://www.monadelphous.com.au/",
+  monadelphousUrl: monadelphousUrls.home,
+  /** The bare host of the Monadelphous site, for link labels. */
+  monadelphousHost: new URL(monadelphousUrls.home).host.replace(/^www\./, ""),
   capabilityStatement: capabilityStatementUrl,
 };
 

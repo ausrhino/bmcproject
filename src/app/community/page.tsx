@@ -13,6 +13,7 @@ import { CtaBanner } from "@/components/cta-banner";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { apprentices } from "@/data/claims";
+import { monadelphousUrls } from "@/data/company";
 import { communityRelationships, communitySponsorship } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
@@ -77,7 +78,7 @@ export default function CommunityPage() {
                   support, volunteering, grassroots sponsorships and donations,
                   as outlined in the{" "}
                   <ActionLink
-                    href="https://www.monadelphous.com.au/media/5698944/bms-pol-099-community-and-engagement-policy.pdf"
+                    href={monadelphousUrls.communityEngagementPolicy}
                     variant="inline"
                     arrow
                     newTab

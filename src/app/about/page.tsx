@@ -124,9 +124,8 @@ export default function AboutPage() {
                 arrow
                 newTab
               >
-                monadelphous.com.au
-              </ActionLink>
-            </div>
+                {site.monadelphousHost}
+              </ActionLink>            </div>
           </div>
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border">
             {[

@@ -8,6 +8,7 @@
  * it directly.
  */
 
+import { companyAddress } from "./company.ts";
 import { imageAsset, type ImageAsset } from "./image-assets.ts";
 
 export const headcount = {
@@ -188,7 +189,7 @@ export type Workshop = {
 export const workshops: readonly Workshop[] = [
   {
     name: "Electrical Workshop & Branch Office",
-    address: "6 Minchington Road, Morwell VIC 3840",
+    address: companyAddress,
     floorAreaSqm: 1800,
     hardstandAreaSqm: 8000,
     image: imageAsset(

@@ -1,11 +1,12 @@
 import { imageAsset, type ImageAsset } from "./image-assets.ts";
+import type { MarketName } from "./markets.ts";
 
 export type Project = {
   client: string;
   title: string;
   location: string;
   period: string;
-  market: string;
+  market: MarketName;
   description: string;
   image: ImageAsset;
 };
