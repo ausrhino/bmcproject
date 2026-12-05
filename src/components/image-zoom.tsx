@@ -14,44 +14,61 @@ import { Photo } from "@/components/photo";
 import { IMAGE_SIZES, imageOptions, renditionUrl, type ImageAsset } from "@/lib/images";
 
 /**
- * A single diagram that opens enlarged, so the map's small labels can be read
- * or a phone can pinch into them.
+ * A figure that opens enlarged: the one-off stand-alone image, rather than
+ * a gallery.
  *
  * The galleries use `ImageLightbox`, which steps through a set and carries a
- * sidebar; this is the one-off stand-alone figure. The thumbnail stays in place
- * while the dialog holds its own copy, so closing puts the visitor back without
- * a jump. "Open original" is the plain escape hatch: the committed file in a new
- * tab, where the browser's own zoom applies.
+ * sidebar. This is the single image that a visitor asks to see bigger — the
+ * operating-locations map whose small labels cannot be read at half-column
+ * width, or a workshop photograph on the contact page. The thumbnail stays in
+ * place while the dialog holds its own copy, so closing puts the visitor back
+ * without a jump. "Open original" is the plain escape hatch: the committed file
+ * in a new tab, where the browser's own zoom applies.
  *
- * The opened copy asks for the `enlarged` role rather than the ladder, which
- * stops at the source width. A 1200px diagram in an 88rem dialog is the one
- * place the committed file is too small to read, so it takes an upscaled
- * rendition from the same edge transform (`fit=scale-down`, so nothing smaller
- * ever grows on a host that will not upscale). The width lives in
- * `RENDITION_ROLE_WIDTHS`, not here; "Open original" is the `original` role.
+ * `role` picks how the opened copy is fetched, and it is the only thing that
+ * differs between a diagram and a photograph:
+ *
+ * - `enlarged` (the default) for a diagram. It asks for an upscaled rendition
+ *   from the same edge transform (`fit=scale-down`, so nothing smaller ever
+ *   grows on a host that will not upscale). A 1200px map in an 88rem dialog is
+ *   the one place the committed file is too small to read.
+ * - `lightbox` for a photograph, which gains nothing from an upscale: the
+ *   normal ladder, stopping at the source width, is the right copy.
+ *
+ * `thumbnailClassName` lets the caller keep its own framing of the thumbnail —
+ * a fixed-height cover crop inside a card, say — while the dialog and its
+ * behaviour stay here. The button, the pill and the dialog do not change with
+ * it.
  *
  * The dialog sits on the light `surface` with a white stage, because a diagram
  * arrives printed on white: black labels on the dark gallery surface are
- * unreadable, which is exactly what this dialog exists to fix.
+ * unreadable, which is exactly what this dialog exists to fix. A photograph on
+ * that white stage reads as a white mat, consistent with the galleries.
  */
 export function ZoomPhoto({
   asset,
   caption,
+  role = "enlarged",
+  thumbnailClassName = "w-full object-contain",
 }: {
   asset: ImageAsset;
   /** The photograph's accessible description, used for the thumbnail and the dialog. */
   caption: string;
+  /** How the opened copy is fetched; `enlarged` for a diagram, `lightbox` for a photo. */
+  role?: "enlarged" | "lightbox";
+  /** The thumbnail's own classes, for a caller that frames it (crop, height, hover). */
+  thumbnailClassName?: string;
 }) {
   const [open, setOpen] = useState(false);
 
   return (
     <>
-      <figure className="group relative">
+      <figure className="group relative overflow-hidden">
         <Photo
           asset={asset}
           alt={caption}
-          sizes={IMAGE_SIZES.half}
-          className="w-full object-contain"
+          sizes={role === "lightbox" ? IMAGE_SIZES.card : IMAGE_SIZES.half}
+          className={thumbnailClassName}
         />
         <button
           type="button"
@@ -85,7 +102,7 @@ export function ZoomPhoto({
                 asset={asset}
                 alt={caption}
                 sizes={IMAGE_SIZES.lightbox}
-                role="enlarged"
+                role={role}
                 eager
                 className="max-h-[82vh] w-auto max-w-full object-contain"
               />

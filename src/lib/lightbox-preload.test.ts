@@ -66,6 +66,24 @@ test("a prefetch emits a low-priority image hint and nothing that paints", () =>
   assert.match(hint, /imageSizes=\{srcSet \? sizes : undefined\}/, "and its sizes, so the browser resolves one rung");
 });
 
+/**
+ * The contact page's workshop cards are the second one-off zoom. They frame the
+ * thumbnail themselves (the fixed-height cover band, the hover scale) and pass
+ * that framing in, so the dialog itself has one home.
+ */
+test("the workshop photographs on the contact page open enlarged", () => {
+  const contact = read("src/app/contact/page.tsx");
+  const card = contact.match(/<ZoomPhoto[\s\S]*?\/>/);
+  assert.ok(card, "the workshop cards render through ZoomPhoto");
+  assert.match(card[0], /asset=\{w\.image\}/, "each card opens its own workshop photograph");
+  assert.match(card[0], /role="lightbox"/, "a photograph asks for the lightbox role, not the map's upscale");
+  assert.match(card[0], /thumbnailClassName=\{/, "the card keeps its own framing of the thumbnail");
+
+  const zoom = read("src/components/image-zoom.tsx");
+  assert.match(zoom, /thumbnailClassName = "/, "the zoom has a default framing, so the map call site needs no change");
+  assert.match(zoom, /className=\{thumbnailClassName\}/, "the framing reaches the thumbnail");
+});
+
 test("both galleries hand the lightbox their full image set", () => {
   for (const path of ["src/components/project-gallery.tsx", "src/components/capability-gallery.tsx"]) {
     const source = read(path);

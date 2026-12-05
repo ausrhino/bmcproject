@@ -119,14 +119,12 @@ export default function ContactPage() {
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {workshops.map((w) => (
             <ImageCard key={w.name} shadow="xl" className="gap-0 overflow-hidden py-0">
-              <div className="relative h-44 overflow-hidden">
-                <Photo
-                  asset={w.image}
-                  alt=""
-                  sizes={IMAGE_SIZES.card}
-                  className={`size-full object-cover ${MOTION} group-hover:scale-105`}
-                />
-              </div>
+              <ZoomPhoto
+                asset={w.image}
+                caption={`${w.name}, ${w.address}`}
+                role="lightbox"
+                thumbnailClassName={`h-44 w-full object-cover ${MOTION} group-hover:scale-105`}
+              />
               <CardContent className="p-6">
                 <h3 className="text-lg font-semibold leading-snug tracking-tight">
                   {w.name}

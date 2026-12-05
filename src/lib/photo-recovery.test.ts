@@ -100,7 +100,10 @@ test("no sibling recovery is mounted anywhere", () => {
 });
 
 test("a call site asks for a role, not a width", () => {
-  assert.match(zoom, /role="enlarged"/, "the zoomed diagram asks for the enlarged role");
+  // The zoom composits its role onto the opened copy; a diagram keeps the
+  // upscaling `enlarged` default, and a photograph opts into `lightbox`.
+  assert.match(zoom, /role = "enlarged"/, "the zoomed diagram defaults to the enlarged role");
+  assert.match(zoom, /role=\{role\}/, "the opened copy takes the call site's role");
   assert.match(zoom, /renditionUrl\(asset, "original", imageOptions\)/, "Open original asks for the original role");
   assert.doesNotMatch(zoom, /2560/, "and no call site names the enlarged width");
   assert.doesNotMatch(zoom, /sourceUrl\(/, "nor composes the committed URL itself");
