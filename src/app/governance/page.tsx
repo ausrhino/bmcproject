@@ -3,13 +3,12 @@ import { Container } from "@/components/container";
 import { ActionLink } from "@/components/ui/link";
 import { PageHero } from "@/components/page-hero";
 import { contact } from "@/data/contact";
+import { monadelphousUrls } from "@/data/company";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 
-const corporateGovernanceUrl =
-  "https://www.monadelphous.com.au/about-us/corporate-governance/";
-const integrityHotlineUrl =
-  "https://www.monadelphous.com.au/contact/integrity-hotline/";
+const corporateGovernanceUrl = monadelphousUrls.corporateGovernance;
+const integrityHotlineUrl = monadelphousUrls.integrityHotline;
 
 /**
  * Client-supplied governance copy (#18). Only the subsidiary placeholder is

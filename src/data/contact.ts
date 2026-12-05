@@ -1,3 +1,5 @@
+import { companyAddress, monadelphousUrls } from "./company.ts";
+
 /**
  * Single source for BMC's contact and compliance details. Items marked
  * [REVIEW] are placeholders pending client approval — see
@@ -5,7 +7,8 @@
  *
  * Kept free of `@/` aliases and runtime dependencies so `node --test` can
  * load it directly. Links and display strings are always derived from the
- * stored values here, never from other display strings.
+ * stored values here, never from other display strings. The address and the
+ * Monadelphous targets come from `company.ts`, where they are written once.
  */
 
 export const contact = {
@@ -14,7 +17,7 @@ export const contact = {
     estimating: "bmcestimators@monadel.com.au", // [REVIEW] placeholder
     serviceCentre: "bmcservicecentre@monadel.com.au", // [REVIEW] placeholder
   },
-  address: "6 Minchington Road, Morwell VIC 3840",
+  address: companyAddress,
   linkedin: "https://www.linkedin.com/company/bmcgroupmorwell/",
   /** Registered legal entity, for compliance lines and structured data. */
   legalEntity: "BMC Holdings (Vic) Pty Ltd",
@@ -24,7 +27,7 @@ export const contact = {
    * BMC recruitment is managed through Monadelphous Careers; every application
    * call to action on /careers/ points here.
    */
-  careersUrl: "https://careers.monadelphous.com.au/careers/",
+  careersUrl: monadelphousUrls.careers,
 };
 
 /** `tel:` href for an E.164 number. */

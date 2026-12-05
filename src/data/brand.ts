@@ -8,6 +8,7 @@
  * different description passes `alt` to override it.
  */
 
+import { brandLine, parentName } from "./company.ts";
 import { imageAsset } from "./image-assets.ts";
 
 /**
@@ -22,15 +23,15 @@ export const brandMark = imageAsset(
 export const brandLogos = {
   bmcPrimary: imageAsset(
     "/assets/brand/logos/bmc-group-logo-primary.png",
-    "BMC, a Monadelphous business",
+    brandLine,
   ),
   bmcWhite: imageAsset(
     "/assets/brand/logos/bmc-group-logo-white.png",
-    "BMC, a Monadelphous business",
+    brandLine,
   ),
   monadelphous: imageAsset(
     "/assets/brand/partner-logos/monadelphous-logo-horizontal-white.png",
-    "Monadelphous",
+    parentName,
   ),
   bsiMark: imageAsset("/assets/brand/partner-logos/bsi-mark-of-trust-white.png", "BSI mark of trust"),
 } as const;

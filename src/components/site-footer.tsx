@@ -174,7 +174,7 @@ export function SiteFooter() {
         </p>
 
         <p className="mt-2 text-xs text-muted-foreground">
-          © {COPYRIGHT_YEAR} BMC, a Monadelphous business. All rights reserved.
+          © {COPYRIGHT_YEAR} {site.fullName}. All rights reserved.
           <span aria-hidden className="mx-2">
             ·
           </span>

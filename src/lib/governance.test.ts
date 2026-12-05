@@ -3,11 +3,13 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { collectRoutes } from "./routes.ts";
+import { monadelphousUrls } from "../data/company.ts";
 
 /**
  * Guards the governance page's legal wording and its two outbound links.
  * The copy is client-supplied and only lightly sub-edited, so the facts that
- * must not drift are the confirmed legal name and the Monadelphous targets.
+ * must not drift are the confirmed legal name and the Monadelphous targets,
+ * which the page reads from `company.ts`.
  */
 const page = readFileSync(
   new URL("../app/governance/page.tsx", import.meta.url),
@@ -22,12 +24,10 @@ const externalLinks = [
   {
     name: "Monadelphous Corporate Governance",
     constant: "corporateGovernanceUrl",
-    url: "https://www.monadelphous.com.au/about-us/corporate-governance/",
   },
   {
     name: "Monadelphous Integrity Hotline",
     constant: "integrityHotlineUrl",
-    url: "https://www.monadelphous.com.au/contact/integrity-hotline/",
   },
 ];
 
@@ -50,8 +50,17 @@ test("the governance page uses the confirmed legal name and leaves no placeholde
 });
 
 test("the governance page links to Monadelphous in a new tab and says so", () => {
-  for (const { name, constant, url } of externalLinks) {
-    assert.ok(page.includes(url), `${constant} points at ${url}`);
+  const targets: Record<string, string> = {
+    corporateGovernanceUrl: monadelphousUrls.corporateGovernance,
+    integrityHotlineUrl: monadelphousUrls.integrityHotline,
+  };
+
+  for (const { name, constant } of externalLinks) {
+    assert.ok(
+      page.includes(`const ${constant} = monadelphousUrls.`),
+      `${constant} derives from the shared Monadelphous URLs`,
+    );
+    assert.match(targets[constant], /^https:\/\/www\.monadelphous\.com\.au\//);
 
     const link = actionLinks.find((candidate) =>
       candidate.includes(`href={${constant}}`),
