@@ -94,7 +94,7 @@ export function ZoomPhoto({
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
           fullBleed
-          className="flex h-[100svh] max-w-none flex-col overflow-hidden p-0 lg:h-auto lg:w-[calc(100%-2rem)] lg:max-w-[88rem]"
+          className="flex h-[100svh] max-w-none flex-col overflow-hidden bg-transparent p-0 lg:h-auto lg:w-[calc(100%-2rem)] lg:max-w-[88rem] lg:bg-card"
           surface="light"
           aria-describedby={undefined}
         >
@@ -103,7 +103,7 @@ export function ZoomPhoto({
               screen and the caption bar is hidden, so the drawing gets every
               pixel a phone has. The caption and "Open original" belong to the
               desktop card, where there is room for them beside the artwork. */}
-          <div className="flex min-h-0 flex-1 items-center justify-center bg-card p-0 lg:p-6">
+          <div className="flex min-h-0 flex-1 items-center justify-center bg-transparent p-0 lg:bg-card lg:p-6">
             {open ? (
               <Photo
                 asset={asset}

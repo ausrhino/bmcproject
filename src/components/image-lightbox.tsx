@@ -85,7 +85,7 @@ export function ImageLightbox({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         fullBleed
-        className="h-[100svh] max-w-none p-0 lg:h-auto lg:max-h-[calc(100svh-2rem)] lg:w-[calc(100%-2rem)] lg:max-w-[72rem]"
+        className="h-[100svh] max-w-none bg-transparent p-0 lg:h-auto lg:max-h-[calc(100svh-2rem)] lg:w-[calc(100%-2rem)] lg:max-w-[72rem] lg:bg-background/96"
         onKeyDown={(event) => {
           if (count < 2) return;
           if (event.key === "ArrowLeft") {
@@ -113,7 +113,7 @@ export function ImageLightbox({
           viewer affords.
         */}
         <div className="flex h-full flex-col lg:grid lg:h-auto lg:grid-cols-[minmax(0,1fr)_22rem]">
-          <div className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center bg-overlay lg:flex-none lg:bg-muted lg:p-6">
+          <div className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center bg-transparent lg:flex-none lg:bg-muted lg:p-6">
             {neighbours.map((neighbour) => (
               <Photo
                 key={neighbour.src}

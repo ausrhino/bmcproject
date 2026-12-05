@@ -87,8 +87,17 @@ function DialogContent({
         >
           {children}
           {showCloseButton ? (
-            <DialogPrimitive.Close className={`absolute top-3 right-3 z-10 inline-flex size-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground outline-none sm:top-4 sm:right-4 ${MOTION} hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`}>
-              <XIcon className="size-4" />
+            <DialogPrimitive.Close
+              className={cn(
+                `absolute top-3 right-3 z-10 inline-flex size-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground outline-none sm:top-4 sm:right-4 ${MOTION} hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`,
+                // A full-bleed dialog is a bare photograph, so the control
+                // loses its card-coloured disc on the small screen and reads
+                // as a mark on the image instead.
+                fullBleed &&
+                  "max-lg:border-0 max-lg:bg-transparent max-lg:text-overlay-foreground max-lg:drop-shadow-lg max-lg:hover:bg-transparent max-lg:hover:text-overlay-foreground",
+              )}
+            >
+              <XIcon className="size-5 max-lg:size-6" />
               <span className="sr-only">Close</span>
             </DialogPrimitive.Close>
           ) : null}
