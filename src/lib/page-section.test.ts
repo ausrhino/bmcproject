@@ -183,8 +183,12 @@ test("StatStrip is the one divided figure row, and it keeps the divider option",
   assert.match(strip, /divider\?: "rule" \| "gap"/, "the divider is an option");
   assert.match(strip, /md:divide-x/, "the rule divider is the module's markup");
 
-  for (const file of ["app/careers/page.tsx", "app/contact/page.tsx"]) {
-    assert.match(read(file), /<StatStrip\b/, `${file} renders through the strip`);
+  for (const file of ["app/contact/page.tsx", "app/careers/page.tsx"]) {
+    assert.doesNotMatch(
+      read(file),
+      /<StatStrip\b/,
+      `${file} opens straight on its content, with no figure strip under the hero`,
+    );
     assert.doesNotMatch(
       read(file),
       /md:grid-cols-4 md:divide-x/,

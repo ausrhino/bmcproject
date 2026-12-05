@@ -10,10 +10,8 @@ import { PageHero } from "@/components/page-hero";
 import { PageSection } from "@/components/page-section";
 import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
-import { StatStrip } from "@/components/stat-strip";
 import {
   bsiMarkAlt,
-  contactStats,
   workshopCopy,
   workshopSpecs,
   workshops,
@@ -73,15 +71,6 @@ export default function ContactPage() {
           </ActionLink>
         </div>
       </PageHero>
-
-      {/* Workforce stats */}
-      <PageSection
-        tone="card"
-        spacing="none"
-        sectionClassName="border-b border-border"
-      >
-        <StatStrip stats={[...contactStats]} label="BMC workforce" />
-      </PageSection>
 
       {/* Leadership */}
       <PageSection

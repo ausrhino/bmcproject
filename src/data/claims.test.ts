@@ -7,14 +7,12 @@ import {
   assuranceTiles,
   audits,
   bsiMarkAlt,
-  careersStats,
   certificationCodes,
   certificationList,
   certificationStandardList,
   certifications,
   civil,
   communityTiles,
-  contactStats,
   established,
   headcount,
   hydrostaticTesting,
@@ -353,23 +351,13 @@ test("no source outside the claim set hardcodes a published claim", () => {
   assert.deepEqual(failures, [], `claim literals found outside ${claimSetPath}:\n${failures.join("\n")}`);
 });
 
-test("the contact and careers strips read their figures from the claim set", () => {
+test("the home strip reads its figures from the claim set", () => {
   assert.deepEqual(
-    contactStats.map((item) => [item.value, item.label]),
+    impactStats.map((item) => [item.value, item.label]),
     [
-      [headcount.display, `Local ${headcount.label}`],
-      [String(apprentices.current), "Apprentices today"],
-      [apprentices.intakePerYear, "New apprentices each year"],
-      [yearsDelivering.display, "Years of local delivery"],
-    ],
-  );
-  assert.deepEqual(
-    careersStats.map((item) => [item.value, item.label]),
-    [
-      [headcount.display, `Local ${headcount.label}`],
-      [yearsDelivering.display, yearsDelivering.label],
-      [String(workshopFacts.count), "Morwell workshops"],
-      [monadelphous.peopleDisplay, "Monadelphous network"],
+      [headcount.display, "people employed in the Latrobe Valley"],
+      [String(apprentices.current), "apprentices building local skills"],
+      [monadelphous.peopleDisplay, "people across Monadelphous"],
     ],
   );
 });
@@ -421,7 +409,8 @@ test("the How We Work copy lives in its data module, not the page", () => {
 /**
  * A published figure must reach a page through its stat export. A page that
  * builds a `{ value, label }[]` itself has bypassed `claims.ts`, which is how
- * the contact and careers strips drifted before ticket 231.
+ * the strips drifted before ticket 231. The contact and careers pages no longer
+ * carry a strip, but the rule stands for every page that does.
  */
 test("no page builds its own stat strip from literals", () => {
   const lines = scan({ root: sourceRoot, include: "app/**/page.tsx" });

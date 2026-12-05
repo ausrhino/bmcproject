@@ -307,32 +307,10 @@ export const impactStats = [
 /** The shape of one published figure; `StatStrip` renders these. */
 export type Stat = { value: string; label: string };
 
-/**
- * The contact page's strip, under the hero: local headcount, the apprentice
- * programme today and its yearly intake, then tenure. Every value is read from
- * its claim above, so the strip cannot carry a figure the claim set does not.
- */
-export const contactStats: readonly Stat[] = [
-  { value: headcount.display, label: `Local ${headcount.label}` },
-  { value: String(apprentices.current), label: "Apprentices today" },
-  { value: apprentices.intakePerYear, label: "New apprentices each year" },
-  { value: yearsDelivering.display, label: "Years of local delivery" },
-];
-
-/** The careers page's strip: local headcount, tenure, workshops and the group. */
-export const careersStats: readonly Stat[] = [
-  { value: headcount.display, label: `Local ${headcount.label}` },
-  { value: yearsDelivering.display, label: yearsDelivering.label },
-  { value: String(workshopFacts.count), label: "Morwell workshops" },
-  { value: monadelphous.peopleDisplay, label: "Monadelphous network" },
-];
-
 /** Every stat strip the site publishes, in the order the guard reads them. */
 export const publishedStats: ReadonlyArray<readonly Stat[]> = [
   snapshotStats,
   impactStats,
-  contactStats,
-  careersStats,
 ];
 
 /**

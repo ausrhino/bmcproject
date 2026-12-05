@@ -38,7 +38,15 @@ export function SiteFooter() {
        * each link's 24px tap target clear of its neighbour (WCAG 2.5.8).
        */}
       <Container className="py-5">
-        <div className="grid gap-8 lg:grid-cols-[1.5fr_1.9fr_1fr_1.1fr]">
+        {/*
+         * The capability column carries eight rows in two alphabetical
+         * columns, so it needs the widest share: "Structural, Mechanical &
+         * Piping" and "Testing and Commissioning Services" are a full row each,
+         * and a narrower column would run them into Company. The grid is
+         * min-w-0 with a tighter gap at lg so the fractions resolve under a
+         * laptop's container rather than spilling past the viewport.
+         */}
+        <div className="grid min-w-0 gap-8 lg:grid-cols-[1.3fr_2.4fr_0.9fr_1.1fr] lg:gap-6 xl:gap-8">
           <div className="max-w-sm">
             <Photo
               asset={brandLogos.bmcWhite}
@@ -60,11 +68,11 @@ export function SiteFooter() {
             </ActionLink>
           </div>
 
-          <nav aria-label="Capabilities">
+          <nav aria-label="Capabilities" className="min-w-0">
             <p className="text-xs font-medium text-foreground">
               Capabilities
             </p>
-            <ul className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1.5">
+            <ul className="mt-2 grid min-w-0 grid-cols-2 gap-x-6 gap-y-1.5">
               {capabilitiesMenu().map((page) => (
                 <li key={page.href}>
                   <NavLink
@@ -77,7 +85,7 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Company">
+          <nav aria-label="Company" className="min-w-0">
             <p className="text-xs font-medium text-foreground">
               Company
             </p>
@@ -94,7 +102,7 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-medium text-foreground">
               Contact
             </p>

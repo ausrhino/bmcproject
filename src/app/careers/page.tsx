@@ -5,12 +5,10 @@ import { ActionLink, LinkArrow } from "@/components/ui/link";
 import { PageHero } from "@/components/page-hero";
 import { PageSection } from "@/components/page-section";
 import { SectionHeading } from "@/components/section-heading";
-import { StatStrip } from "@/components/stat-strip";
 import { capabilityHref } from "@/data/capabilities";
 import { careersRolesIntro, roleGroups } from "@/data/careers";
 import {
   apprenticeCopy,
-  careersStats,
   workshopCopy,
 } from "@/data/claims";
 import { contactAction } from "@/data/contact";
@@ -38,15 +36,6 @@ export default function CareersPage() {
         lead="We hire across civil, mechanical, electrical and instrumentation, and we grow our own through apprenticeships. Join a friendly, hands-on team delivering real projects across power, water, oil and gas and renewables, with the stability of a Tier 1 national backing and a culture people stay for."
         image="/assets/images/services/testing-commissioning/bmc-group-tc-technician-service-van.webp"
       />
-
-      {/* Why BMC */}
-      <PageSection
-        tone="card"
-        spacing="none"
-        sectionClassName="border-b border-border"
-      >
-        <StatStrip stats={[...careersStats]} label="BMC at a glance" />
-      </PageSection>
 
       {/* Roles */}
       <PageSection
