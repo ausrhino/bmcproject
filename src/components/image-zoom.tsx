@@ -93,7 +93,7 @@ export function ZoomPhoto({
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
-          className="flex max-h-[94vh] w-[min(96vw,88rem)] flex-col overflow-hidden p-0"
+          className="flex max-w-3xl flex-col overflow-hidden p-0 lg:max-w-[88rem]"
           surface="light"
           aria-describedby={undefined}
         >
@@ -109,7 +109,7 @@ export function ZoomPhoto({
                 sizes={IMAGE_SIZES.lightbox}
                 role={role}
                 eager
-                className="max-h-[82vh] w-auto max-w-full object-contain"
+                className="max-h-[72svh] w-auto max-w-full object-contain"
               />
             ) : null}
           </div>

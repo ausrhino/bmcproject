@@ -103,7 +103,7 @@ export function LeadershipGrid() {
       >
         <DialogContent
           surface="light"
-          className="w-[min(92vw,42rem)] overflow-hidden p-0"
+          className="max-w-2xl overflow-hidden p-0"
           aria-describedby={selected ? "leader-bio" : undefined}
         >
           {selected ? (
