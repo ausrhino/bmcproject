@@ -3,7 +3,6 @@ import { companyAddress } from "@/data/company";
 import { phoneLink } from "@/data/contact";
 import { DEFAULT_LAUNCH_SITE_URL } from "../../scripts/deploy-config.mjs";
 import { qrCode } from "@/lib/qr";
-import { absoluteSiteUrl } from "@/lib/site-config";
 import {
   CONTACT_CARD_INBOX,
   CONTACT_CARD_NAME,
@@ -27,7 +26,14 @@ const QUIET_ZONE = 4;
  * width so it still scans off a handset screen.
  */
 export function ShareContact() {
-  const website = absoluteSiteUrl("/") ?? `${DEFAULT_LAUNCH_SITE_URL}/`;
+  /*
+    The code always names the launch host, never the host it is rendered on.
+    The card is an artefact: it gets pointed at a phone in a meeting and saved,
+    so a code built on the UAT or preview host would save a staging URL that
+    stops existing. `DEFAULT_LAUNCH_SITE_URL` is the one place that host is
+    named, so this cannot drift from the canonical URLs either.
+  */
+  const website = `${DEFAULT_LAUNCH_SITE_URL}/`;
   const vcard = buildVCard(website);
   const code = qrCode(vcard);
   const viewBox = `${-QUIET_ZONE} ${-QUIET_ZONE} ${code.size + QUIET_ZONE * 2} ${code.size + QUIET_ZONE * 2}`;

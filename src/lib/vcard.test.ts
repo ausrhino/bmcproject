@@ -71,4 +71,9 @@ test("the contact section draws the code on a light tile", () => {
   assert.match(source, /role="img"/, "the code is announced, not a decoration");
   assert.match(source, /aria-label="QR code to save these details to your contacts"/, "and it says what scanning it does");
   assert.match(source, /lg:grid-cols-\[minmax\(0,1fr\)_auto\]/, "horizontal at lg, code on the right");
+
+  // The card outlives the build it was printed from, so it names the launch
+  // host rather than whichever host rendered it.
+  assert.match(source, /DEFAULT_LAUNCH_SITE_URL/, "the code names the launch host");
+  assert.doesNotMatch(source, /absoluteSiteUrl/, "not the host this build was pointed at");
 });
