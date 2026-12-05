@@ -3,7 +3,14 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { projectAnchor, projects } from "./projects.ts";
-import { markets, marketsBackdrop, marketsSummary, type MarketName } from "./markets.ts";
+import {
+  marketProof,
+  marketSectors,
+  markets,
+  marketsBackdrop,
+  marketsSummary,
+  type MarketName,
+} from "./markets.ts";
 
 /** Resolve a site-relative asset path against `public/`. */
 const publicFile = (src: string) =>
@@ -94,6 +101,44 @@ test("every project's market is one of the named market keys", () => {
   // the union imported and would fail the build if the types drifted apart.
   const filed: readonly MarketName[] = projects.map((project) => project.market);
   assert.ok(filed.length > 0, "the projects list is populated");
+});
+
+test("each market's proof is its filed projects, capped at three, linked to their cards", () => {
+  for (const market of markets) {
+    const filed = projects.filter((project) => project.market === market.name);
+    const proof = marketProof(market.name);
+
+    assert.ok(proof.length <= 3, `${market.name} links at most three projects`);
+    assert.deepEqual(
+      proof.map((item) => item.title),
+      filed.slice(0, 3).map((project) => project.title),
+      `${market.name} proves itself with the first three projects filed under it`,
+    );
+
+    for (const item of proof) {
+      const project = filed.find((candidate) => candidate.title === item.title);
+      assert.ok(project, `${market.name}'s proof names a filed project`);
+      assert.equal(item.client, project.client);
+      assert.equal(item.href, `/projects/#${projectAnchor(project.title)}`);
+    }
+  }
+});
+
+test("a market with no filed work is proof-less rather than erroring", () => {
+  // Petrochemical is named in the strip before a facility is filed under it, so
+  // its panel shows the line alone; the reducer and the panel both handle an
+  // empty proof list. The derivation itself still answers for any market.
+  assert.ok(Array.isArray(marketProof("Petrochemical")), "a proof-less market answers with a list");
+});
+
+test("marketSectors carries the strip's order with each sector's proof", () => {
+  assert.deepEqual(
+    marketSectors.map((sector) => sector.name),
+    markets.map((market) => market.name),
+  );
+  for (const sector of marketSectors) {
+    assert.deepEqual(sector.proof, marketProof(sector.name), `${sector.name}'s proof is derived, not hand-listed`);
+  }
 });
 
 test("project anchors are unique and URL-safe", () => {

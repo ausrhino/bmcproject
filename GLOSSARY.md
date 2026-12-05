@@ -37,6 +37,7 @@ Call sites do not choose an inbox. They ask `src/data/contact.ts` for a **contac
 
 ## Other terms
 
+- **Markets band** — the seven-sector strip on the home page. `src/data/markets.ts` holds the sectors, the summary and the backdrop, and derives each sector's **proof** (`marketProof`): the first three projects filed under it, linked to their cards, as `marketSectors`. The band's rules — hover **preview**, press **pin**, leave, Escape and the photograph cross-fade — are `marketReducer` in `src/lib/market-selection.ts`, fed events and tested without a browser; `MarketSelector` only dispatches (ADR 0011).
 - **Nav model** — `src/data/nav.ts`. Each page is named once (`label`, `href`, `bar` position, `column` membership) and the orders the site shows are projections: `bar()` for the desktop bar, `capabilitiesMenu()` and `companyMenu()` for the two disclosures, `column()` for the Company column in the footer, the drawer and the 404. `NavLink` renders every row. `desktop-menu.ts` is the state side of the header; the nav model is the content side (ADR 0010).
 - **How We Work** — the five-step delivery story on `/how-we-work`. Steps are labelled with the green-curve motif, never numbers.
 - **Workshops** — the Morwell fabrication and staging facilities. The **service centre** is the Morwell base for fleet and equipment servicing, not a synonym for the workshops.

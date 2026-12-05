@@ -15,7 +15,7 @@ import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
 import { TestimonialCard } from "@/components/testimonial-card";
-import { MarketSelector, type MarketSector } from "@/components/market-selector";
+import { MarketSelector } from "@/components/market-selector";
 import {
   capabilitiesHref,
   capabilityHref,
@@ -30,33 +30,16 @@ import {
   workshopFacts,
   yearsDelivering,
 } from "@/data/claims";
-import { projectAnchor, projects } from "@/data/projects";
 import { brandLogos } from "@/data/brand";
 import { contactAction } from "@/data/contact";
 import { imageAsset } from "@/data/image-assets";
-import { markets, marketsBackdrop, marketsSummary } from "@/data/markets";
+import { marketSectors, marketsBackdrop, marketsSummary } from "@/data/markets";
 import { howWeWork, site, testimonials } from "@/data/site";
 import { IMAGE_SIZES } from "@/lib/images";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { MOTION } from "@/lib/motion";
-
-/** The seven markets with the sector line and up to three projects that prove it. */
-const marketSectors: MarketSector[] = markets.map((market) => ({
-  name: market.name,
-  icon: market.icon,
-  line: market.line,
-  image: market.image,
-  proof: projects
-    .filter((project) => project.market === market.name)
-    .slice(0, 3)
-    .map((project) => ({
-      client: project.client,
-      title: project.title,
-      href: `/projects/#${projectAnchor(project.title)}`,
-    })),
-}));
 
 /**
  * Plant & Equipment Servicing and Access Solutions support the core trades

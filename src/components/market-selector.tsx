@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useId, useState } from "react";
+import { Fragment, useEffect, useId, useReducer } from "react";
 import {
   Building2,
   Droplets,
@@ -16,7 +16,13 @@ import { ActionLink } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { SectionHeading } from "@/components/section-heading";
 import type { ImageAsset } from "@/data/image-assets";
-import type { Market } from "@/data/markets";
+import type { Market, MarketName, MarketSector } from "@/data/markets";
+import {
+  initialMarketState,
+  marketReducer,
+  type MarketEvent,
+  type MarketState,
+} from "@/lib/market-selection";
 import { IMAGE_SIZES } from "@/lib/images";
 import { cn } from "@/lib/utils";
 import { MOTION } from "@/lib/motion";
@@ -29,20 +35,6 @@ const icons: Record<Market["icon"], LucideIcon> = {
   Flame,
   Building2,
   Trees,
-};
-
-export type MarketProof = {
-  client: string;
-  title: string;
-  href: string;
-};
-
-export type MarketSector = {
-  name: string;
-  icon: Market["icon"];
-  line: string;
-  image: ImageAsset;
-  proof: MarketProof[];
 };
 
 /** How long the outgoing photograph sits under the incoming one while it fades in. */
@@ -66,6 +58,10 @@ const FADE_MS = 300;
  * treatment as the impact callout, so every sector image reads as a teal tint.
  * The outgoing photograph stays mounted beneath the incoming one so a preview
  * cross-fades instead of dipping to the teal base; reduced motion skips the fade.
+ *
+ * The rules live in `lib/market-selection.ts`: this component only dispatches
+ * what the visitor did. What the band shows, including the photograph swap
+ * that has to land in one commit to avoid a flash, is the reducer's state.
  */
 export function MarketSelector({
   title,
@@ -78,27 +74,28 @@ export function MarketSelector({
   summary: string;
   backdrop: ImageAsset;
 }) {
-  const [active, setActive] = useState<string | null>(null);
-  const [hovered, setHovered] = useState<string | null>(null);
+  // The reducer reads each sector's photograph from this render. The backdrop
+  // is stable; the key is the sector's name, and the image is what the band
+  // shows and cross-fades between.
+  const sectorImage = new Map<MarketName, ImageAsset>(
+    sectors.map((market) => [market.name, market.image]),
+  );
+  const [state, dispatch] = useReducer(
+    (current: MarketState<MarketName, ImageAsset>, event: MarketEvent<MarketName>) =>
+      marketReducer(current, event, {
+        backdrop,
+        photoFor: (market) => sectorImage.get(market),
+      }),
+    backdrop,
+    initialMarketState<MarketName, ImageAsset>,
+  );
   const panelId = useId();
-  const sector = sectors.find((candidate) => candidate.name === active) ?? null;
-  const preview =
-    sectors.find((candidate) => candidate.name === hovered) ?? null;
-  const image = preview?.image ?? sector?.image ?? backdrop;
-
-  // The photograph currently on top, and the one fading out beneath it. The
-  // comparison runs during render so the outgoing layer is present in the same
-  // commit as the incoming one — reading it after paint would flash the base.
-  const [shown, setShown] = useState(image);
-  const [outgoing, setOutgoing] = useState<ImageAsset | null>(null);
-  if (shown.src !== image.src) {
-    setOutgoing(shown);
-    setShown(image);
-  }
+  const { pinned, shown, outgoing } = state;
+  const sector = sectors.find((candidate) => candidate.name === pinned) ?? null;
 
   useEffect(() => {
     if (!outgoing) return;
-    const timer = setTimeout(() => setOutgoing(null), FADE_MS);
+    const timer = setTimeout(() => dispatch({ type: "settled" }), FADE_MS);
     return () => clearTimeout(timer);
   }, [outgoing]);
 
@@ -117,14 +114,14 @@ export function MarketSelector({
             asset={outgoing}
             alt=""
             sizes={IMAGE_SIZES.hero}
-            className="absolute inset-0 size-full object-cover object-center"
+            className="absolute inset-0 size-full object-cover object-center animate-out fade-out-0 duration-300 ease-in-out motion-reduce:animate-none motion-reduce:opacity-0"
           />
         ) : null}
         {/* The key remounts the photograph so a new preview always restarts the
             fade, even when it replaces one that is still arriving. */}
         <Photo
-          key={image.src}
-          asset={image}
+          key={shown.src}
+          asset={shown}
           alt=""
           sizes={IMAGE_SIZES.hero}
           className="absolute inset-0 size-full object-cover object-center animate-in fade-in-0 duration-300 ease-in-out motion-reduce:animate-none"
@@ -140,17 +137,17 @@ export function MarketSelector({
         <div
           role="group"
           aria-label="Choose a market"
-          onPointerLeave={() => setHovered(null)}
+          onPointerLeave={() => dispatch({ type: "leave" })}
           onKeyDown={(event) => {
             // Escape belongs to the row; handles pressed from the panel's links
             // must not unmount the link under the cursor.
-            if (event.key === "Escape" && active) setActive(null);
+            if (event.key === "Escape" && pinned) dispatch({ type: "escape" });
           }}
           className="mt-10 flex flex-wrap justify-center gap-3"
         >
           {sectors.map((market) => {
             const Icon = icons[market.icon];
-            const isActive = market.name === active;
+            const isActive = market.name === pinned;
 
             return (
               <button
@@ -158,12 +155,18 @@ export function MarketSelector({
                 type="button"
                 aria-pressed={isActive}
                 aria-controls={panelId}
-                onPointerEnter={(event) => {
-                  // Touch fires pointerenter just before the press, so limit the
-                  // preview to pointers that can actually hover.
-                  if (event.pointerType === "mouse") setHovered(market.name);
-                }}
-                onClick={() => setActive(isActive ? null : market.name)}
+                onPointerEnter={(event) =>
+                  // Touch fires pointerenter just before the press, so the
+                  // preview is gated on pointers that can actually hover.
+                  dispatch({
+                    type: "preview",
+                    market: market.name,
+                    hoverable: event.pointerType === "mouse",
+                  })
+                }
+                onClick={() =>
+                  dispatch({ type: "press", market: isActive ? null : market.name })
+                }
                 className={cn(
                   `group flex items-center gap-2.5 rounded-md border px-4 py-2.5 text-sm font-medium outline-none ${MOTION} focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`,
                   isActive

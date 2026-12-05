@@ -1,4 +1,5 @@
 import { imageAsset, type ImageAsset } from "./image-assets.ts";
+import { projectAnchor, projects } from "./projects.ts";
 
 /**
  * The markets band on the home page: the seven sectors named in the client's
@@ -94,3 +95,38 @@ export type Market = (typeof markets)[number];
 
 /** The market names, as a type every module keys against. */
 export type MarketName = Market["name"];
+
+/** A project link under a market's line: the work that proves the sector. */
+export type MarketProof = {
+  client: string;
+  title: string;
+  href: string;
+};
+
+/** How many projects one market's panel links before it stops proving. */
+const PROOF_LIMIT = 3;
+
+/**
+ * The projects filed under `market`, newest first in the projects list, as the
+ * links its panel shows. A sector with no filed work gets an empty list and the
+ * panel leaves the line to stand alone.
+ */
+export function marketProof(market: MarketName): MarketProof[] {
+  return projects
+    .filter((project) => project.market === market)
+    .slice(0, PROOF_LIMIT)
+    .map((project) => ({
+      client: project.client,
+      title: project.title,
+      href: `/projects/#${projectAnchor(project.title)}`,
+    }));
+}
+
+/** One market with the proof its panel shows. */
+export type MarketSector = Market & { proof: MarketProof[] };
+
+/** The seven sectors in the order the band shows them, each with its proof. */
+export const marketSectors: MarketSector[] = markets.map((market) => ({
+  ...market,
+  proof: marketProof(market.name),
+}));
