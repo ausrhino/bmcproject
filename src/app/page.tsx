@@ -245,7 +245,11 @@ export default function Home() {
             lead="Much of BMC's growth has come through repeat work, referrals and long-standing customer relationships, trust built through safe delivery and practical problem solving."
           />
         </div>
-        <LogoMarquee />
+      </PageSection>
+      {/* The logo strip is its own band, so it runs edge to edge like the ink
+          bands; the heading and the testimonials keep the content column. */}
+      <LogoMarquee />
+      <PageSection spacing="teaser">
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {testimonials.map((t) => (
             <TestimonialCard key={t.attribution} {...t} />
@@ -256,9 +260,8 @@ export default function Home() {
       {/* ============ IMPACT CALLOUT ============ */}
       <PageSection
         tone="dark"
-        spacing="none"
-        className="pb-20 pt-14 sm:pb-28 sm:pt-20"
-        sectionClassName="relative"
+        spacing="hero"
+        sectionClassName="relative isolate [overflow-y:clip]"
       >
         {/* The photograph is the band's, not the content column's: it is placed
             against the positioned section and scaled up so it reaches across the
