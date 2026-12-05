@@ -11,7 +11,7 @@ import {
   relatedCapabilities,
 } from "./capabilities.ts";
 import { hvPlant } from "./claims.ts";
-import { contact } from "./contact.ts";
+import { contact, contactAction } from "./contact.ts";
 import { civil, ropeAccess } from "./claims.ts";
 
 const servicesOf = (slug: string) =>
@@ -138,16 +138,53 @@ test("the E&I page makes no 24/7 promise and keeps the emergency response line",
 
 test("the plant and equipment call to action emails the service centre with a subject", () => {
   const plant = capabilities.find((c) => c.slug === "plant-equipment-servicing");
-  assert.ok(plant?.cta);
-  assert.equal(plant.cta.label, "Enquire about plant and equipment servicing");
+  const published = getCapability("plant-equipment-servicing");
+  assert.ok(published?.cta, "the published page carries the derived action");
+
+  assert.deepEqual(published.cta, {
+    ...contactAction("service"),
+    label: "Enquire about plant and equipment servicing",
+  });
   assert.equal(
-    plant.cta.href,
+    published.cta.href,
     `mailto:${contact.email.serviceCentre}?subject=Plant%20and%20equipment%20servicing%20enquiry`,
   );
   assert.equal(
-    `Need ${plant.shortName} support on your site?`,
+    `Need ${plant?.shortName} support on your site?`,
     "Need plant and equipment support on your site?",
   );
+});
+
+test("the call to action is derived, so a new list cannot ship an inbox of its own", () => {
+  const derived = publishedOnly([
+    {
+      ...publishedCapabilities[0],
+      slug: "plant-equipment-servicing",
+      cta: undefined,
+    },
+  ]);
+
+  assert.equal(derived[0].cta?.address, contact.email.serviceCentre);
+  for (const capability of publishedCapabilities) {
+    if (capability.slug !== "plant-equipment-servicing" && capability.slug !== "access-solutions") {
+      assert.equal(capability.cta, undefined, `${capability.slug} opens the contact page`);
+    }
+  }
+});
+
+test("every service call to action names the service it is for", () => {
+  const labels = publishedCapabilities
+    .filter((capability) => capability.cta)
+    .map((capability) => capability.cta?.label);
+
+  assert.deepEqual(labels, [
+    "Enquire about Access servicing",
+    "Enquire about plant and equipment servicing",
+  ]);
+  for (const label of labels) {
+    assert.ok(label, "a service capability carries a label");
+    assert.doesNotMatch(label, /^\w+\s+servicing$/, `${label} names what it is servicing`);
+  }
 });
 
 test("Fabrication lists the workshop service set from the statement", () => {

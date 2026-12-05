@@ -10,7 +10,9 @@ import { contact, emailLink, formatAbn, phoneLink } from "@/data/contact";
 
 import { companyNavigation, site } from "@/data/site";
 
-const estimatingEmail = emailLink(contact.email.estimating);
+// The footer prints the estimating address as a fact of the business, not as a
+// call to action, so it takes the link straight from the contact record.
+const estimatingEmail = emailLink(contact.email.estimating); // contact-details
 
 /**
  * The footer lays the capability list out two columns at a time, and each row

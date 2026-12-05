@@ -17,6 +17,7 @@ import {
 } from "@/data/claims";
 import { guidingPrinciples, site, values } from "@/data/site";
 import { brandLogos } from "@/data/brand";
+import { contactAction } from "@/data/contact";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 
@@ -147,7 +148,7 @@ export default function AboutPage() {
         <Container className="grid gap-4 md:grid-cols-2">
           {[
             {
-              href: "/contact/",
+              href: contactAction("start").href,
               title: "Talk to our team",
               copy: "Experienced leadership, excellent retention and a growing apprentice program. Start the conversation.",
             },

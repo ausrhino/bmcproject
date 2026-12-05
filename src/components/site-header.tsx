@@ -17,6 +17,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { capabilitiesHref, capabilityNavigation } from "@/data/capabilities";
 import { brandLogos } from "@/data/brand";
+import { contactAction } from "@/data/contact";
 import { companyNavigation, navigation } from "@/data/site";
 import {
   closeMenu,
@@ -347,7 +348,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <ActionLink
-            href="/contact/"
+            href={contactAction("start").href}
             variant="primary"
             arrow
             className="px-3 sm:px-5"
@@ -436,7 +437,7 @@ export function SiteHeader() {
                 ))}
                 <Separator className="my-3" />
                 <ActionLink
-                  href="/contact/"
+                  href={contactAction("start").href}
                   variant="primary"
                   arrow
                   onClick={() => setOpen(false)}

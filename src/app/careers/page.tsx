@@ -16,10 +16,14 @@ import {
   workshopFacts,
   yearsDelivering,
 } from "@/data/claims";
+import { contactAction } from "@/data/contact";
 import { contact } from "@/data/contact";
 import { values } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
+
+/** Every application call to action is the one "apply" intent. */
+const apply = contactAction("apply");
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Careers",
@@ -64,7 +68,7 @@ export default function CareersPage() {
               lead={careersRolesIntro}
             />
             <ActionLink
-              href={contact.careersUrl}
+              href={apply.href}
               variant="primary"
               size="lg"
               arrow
@@ -127,7 +131,7 @@ export default function CareersPage() {
               building local skills and capability across the Latrobe Valley.
             </p>
             <div className="flex flex-wrap gap-3">
-              <ActionLink href="/contact/" variant="secondary" arrow>
+              <ActionLink href={contactAction("start").href} variant="secondary" arrow>
                 Contact our team
               </ActionLink>
             </div>
@@ -149,12 +153,7 @@ export default function CareersPage() {
               with excellent staff retention and a genuine learning culture.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ActionLink
-                href={contact.careersUrl}
-                variant="primary"
-                arrow
-                newTab
-              >
+              <ActionLink href={apply.href} variant="primary" arrow newTab>
                 Register your interest
               </ActionLink>
               <ActionLink
@@ -219,7 +218,7 @@ export default function CareersPage() {
             </p>
           </div>
           <ActionLink
-            href={contact.careersUrl}
+            href={apply.href}
             variant="primary"
             size="lg"
             arrow

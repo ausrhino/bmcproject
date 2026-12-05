@@ -4,6 +4,7 @@ import { Container } from "@/components/container";
 import { Photo } from "@/components/photo";
 import { ActionLink, CardTextLink, LinkArrow } from "@/components/ui/link";
 import { capabilityNavigation } from "@/data/capabilities";
+import { contactAction } from "@/data/contact";
 import { imageAsset } from "@/data/image-assets";
 import { companyNavigation, site } from "@/data/site";
 import { IMAGE_SIZES } from "@/lib/images";
@@ -39,7 +40,7 @@ const recoveryLinks = [
   },
   {
     title: "Contact the team",
-    href: "/contact/",
+    href: contactAction("start").href,
     copy: "If the link came from a tender, document or bookmark, we can point you to the right page.",
     icon: Phone,
   },
@@ -87,7 +88,12 @@ export default function NotFound() {
                 <ActionLink href="/" variant="primary" size="lg" arrow>
                   Return home
                 </ActionLink>
-                <ActionLink href="/contact/" variant="secondary" size="lg" arrow>
+                <ActionLink
+                  href={contactAction("start").href}
+                  variant="secondary"
+                  size="lg"
+                  arrow
+                >
                   Speak to the team
                 </ActionLink>
               </div>

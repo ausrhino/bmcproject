@@ -1,7 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
+  capabilityContactIntent,
   contact,
+  contactAction,
+  contactHref,
+  contactIntents,
   emailLink,
   formatAbn,
   formatAuPhone,
@@ -67,4 +74,134 @@ test("an email link shows the bare address and carries any subject in the href",
     href: "mailto:a@example.com?subject=Careers%20at%20BMC",
     label: "a@example.com",
   });
+});
+
+test("a project enquiry opens the contact page", () => {
+  const action = contactAction("start");
+
+  assert.equal(contactHref, "/contact/");
+  assert.equal(action.href, contactHref);
+  assert.equal(action.address, null);
+  assert.equal(action.subject, null);
+});
+
+test("the service intent never reaches the estimating inbox", () => {
+  const action = contactAction("service");
+
+  assert.equal(action.address, contact.email.serviceCentre);
+  assert.notEqual(action.address, contact.email.estimating);
+  assert.ok(
+    action.href.startsWith(`mailto:${contact.email.serviceCentre}?subject=`),
+    "fleet and maintenance traffic is addressed to the service centre",
+  );
+  assert.ok(
+    !action.href.includes(contact.email.estimating),
+    "the service centre href never carries the estimating address",
+  );
+  assert.equal(action.subject, "Plant and equipment servicing enquiry");
+  assert.equal(action.label, contact.email.serviceCentre);
+});
+
+test("the service intent keeps a caller's own subject and encodes it once", () => {
+  const action = contactAction("service", { subject: "Q&A?" });
+
+  assert.equal(action.subject, "Q&A?");
+  assert.equal(action.href, mailtoHref(contact.email.serviceCentre, { subject: "Q&A?" }));
+  assert.equal(
+    new URL(action.href.replace(/^mailto:/, "https://mail.invalid/")).searchParams.get("subject"),
+    "Q&A?",
+  );
+});
+
+test("the apply intent leaves for Monadelphous Careers rather than an inbox", () => {
+  const action = contactAction("apply");
+
+  assert.equal(action.href, contact.careersUrl);
+  assert.equal(action.address, contact.careersUrl);
+  assert.doesNotMatch(action.href, /@/, "an application is a URL, not an inbox");
+  assert.equal(action.subject, null);
+});
+
+test("every intent answers with a label and an href, and only estimating-inbox intents reach it", () => {
+  for (const intent of contactIntents) {
+    const action = contactAction(intent);
+    assert.ok(action.label.trim(), `${intent} has a label`);
+    assert.ok(action.href.trim(), `${intent} has an href`);
+    assert.notEqual(action.address, contact.email.estimating, `${intent} avoids estimating`);
+  }
+  assert.deepEqual(contactIntents, ["start", "service", "apply"]);
+});
+
+test("plant servicing and access send callers to the service centre, everything else to estimating's page", () => {
+  assert.equal(capabilityContactIntent("plant-equipment-servicing"), "service");
+  assert.equal(capabilityContactIntent("access-solutions"), "service");
+  for (const slug of [
+    "fabrication",
+    "civil",
+    "structural-mechanical-piping",
+    "electrical-instrumentation",
+    "high-voltage-plant-services",
+    "testing-commissioning",
+  ]) {
+    assert.equal(capabilityContactIntent(slug), "start", slug);
+  }
+});
+
+/**
+ * The intent module only holds the inbox rule if call sites cannot bypass it.
+ * The contact module may name the route and the inboxes; the dictionary and
+ * this suite may quote the addresses; everything else imports an intent.
+ */
+const srcRoot = fileURLToPath(new URL("../", import.meta.url));
+
+function sourceFiles(directory: string): string[] {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) return sourceFiles(path);
+    return /\.(ts|tsx)$/.test(entry.name) ? [path] : [];
+  });
+}
+
+test("no page or component hard-codes the contact route", () => {
+  const offenders = sourceFiles(srcRoot)
+    .filter((file) => !/[\\/]contact\.ts$/.test(file) && !/\.test\.ts$/.test(file))
+    .flatMap((file) => {
+      const name = relative(srcRoot, file).replace(/\\/g, "/");
+      return readFileSync(file, "utf8")
+        .split(/\r?\n/)
+        .flatMap((line, index) =>
+          // The route's own page declares it as its metadata path; the
+          // navigation label is a page name, not a call to action.
+          /["'`]\/contact\/?["'`]/.test(line) &&
+          !/^\s*path:/.test(line) &&
+          !/title:\s*"Contact Us"/.test(line)
+            ? [`${name}:${index + 1}: ${line.trim()}`]
+            : [],
+        );
+    });
+
+  assert.deepEqual(offenders, [], "call the contactAction intent instead of writing the route");
+});
+
+test("no page or component picks an inbox itself", () => {
+  // The contact page is where the inboxes themselves are presented, and the
+  // privacy page names the address a visitor can write to. Every other
+  // surface has to go through an intent.
+  const presentational = new Set([join("app", "contact", "page.tsx"), join("app", "privacy", "page.tsx")]);
+  const allowed = [/[\\/]contact\.ts$/, /\.test\.ts$/];
+  const offenders = sourceFiles(srcRoot)
+    .filter((file) => !allowed.some((pattern) => pattern.test(file)))
+    .filter((file) => !presentational.has(relative(srcRoot, file)))
+    .flatMap((file) => {
+      const name = relative(srcRoot, file).replace(/\\/g, "/");
+      return readFileSync(file, "utf8")
+        .split(/\r?\n/)
+        .flatMap((line, index) =>
+          /contact\.email\.|mailtoHref\(/.test(line) && !/contact-details/.test(line)
+            ? [`${name}:${index + 1}: ${line.trim()}`]
+            : [],
+        );
+    });
+
+  assert.deepEqual(offenders, [], "the intent chooses the inbox; the call site does not");
 });

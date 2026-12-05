@@ -32,6 +32,7 @@ import {
 } from "@/data/claims";
 import { projectAnchor, projects } from "@/data/projects";
 import { brandLogos } from "@/data/brand";
+import { contactAction } from "@/data/contact";
 import { imageAsset } from "@/data/image-assets";
 import { markets, marketsBackdrop, marketsSummary } from "@/data/markets";
 import { howWeWork, site, testimonials } from "@/data/site";
@@ -101,7 +102,12 @@ export default function Home() {
             strength of a leading national engineering company.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <ActionLink href="/contact/" variant="primary" size="lg" arrow>
+            <ActionLink
+              href={contactAction("start").href}
+              variant="primary"
+              size="lg"
+              arrow
+            >
               Discuss your project
             </ActionLink>
             <ActionLink
@@ -216,7 +222,7 @@ export default function Home() {
               </ActionLink>
 
               {/* Workshop capacity tile */}
-              <ActionLink href="/contact/" variant="card">
+              <ActionLink href={contactAction("start").href} variant="card">
                 <div className={`flex h-full flex-col justify-between gap-6 bg-background p-6 ${MOTION} hover:bg-accent`}>
                   <div>
                     <Warehouse className="size-7 text-highlight" />

@@ -1,6 +1,7 @@
 import { ActionLink } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { Eyebrow } from "@/components/eyebrow";
+import { contactAction } from "@/data/contact";
 import { site } from "@/data/site";
 
 export function CtaBanner({
@@ -26,7 +27,12 @@ export function CtaBanner({
           <p className="mt-2.5 text-muted-foreground">{copy}</p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-3">
-          <ActionLink href="/contact/" variant="primary" size="lg" arrow>
+          <ActionLink
+            href={contactAction("start").href}
+            variant="primary"
+            size="lg"
+            arrow
+          >
             Discuss your project
           </ActionLink>
           <ActionLink

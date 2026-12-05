@@ -6,7 +6,12 @@ import {
   ropeAccess,
   testing,
 } from "./claims.ts";
-import { contact, mailtoHref } from "./contact.ts";
+import {
+  capabilityContactIntent,
+  contactAction,
+  serviceLabel,
+  type ContactAction,
+} from "./contact.ts";
 import { imageAsset, type ImageAsset } from "./image-assets.ts";
 import type { MarketName } from "./markets.ts";
 
@@ -46,7 +51,12 @@ export type Capability = {
   homeImage?: ImageAsset;
   gallery: ImageAsset[];
   markets: MarketName[];
-  cta?: { label: string; href: string };
+  /**
+   * The call to action under the service list. Derived from the capability's
+   * contact intent when the list is published, so a capability page never
+   * chooses an inbox at the call site.
+   */
+  cta?: ContactAction;
 };
 
 /**
@@ -448,12 +458,6 @@ export const capabilities: Capability[] = [
       imageAsset("/assets/images/equipment/bmc-group-equipment-fleet-servicing-workshop.webp", "Plant and equipment servicing workshop"),
     ],
     markets: ["Infrastructure", "Power", "Oil & Gas"],
-    cta: {
-      label: "Enquire about plant and equipment servicing",
-      href: mailtoHref(contact.email.serviceCentre, {
-        subject: "Plant and equipment servicing enquiry",
-      }),
-    },
   },
 ];
 
@@ -475,9 +479,26 @@ export const retiredCapabilities: readonly RetiredCapability[] = [
   { slug: "fleet-servicing", replacedBy: "plant-equipment-servicing" },
 ];
 
-/** The capabilities that are built, linked and listed, in client order. */
+/**
+ * The capabilities that are built, linked and listed, in client order. Each
+ * one carries the call to action its contact intent resolves to; the service
+ * capabilities only get one because that intent writes to the service centre
+ * inbox, where every other capability opens the contact page instead.
+ */
 export function publishedOnly(list: Capability[]): Capability[] {
-  return list.filter((c) => c.published);
+  return list
+    .filter((c) => c.published)
+    .map((c) =>
+      capabilityContactIntent(c.slug) === "service"
+        ? {
+            ...c,
+            cta: {
+              ...contactAction("service"),
+              label: serviceLabel(c.shortName),
+            },
+          }
+        : c,
+    );
 }
 
 export const publishedCapabilities: Capability[] = publishedOnly(capabilities);

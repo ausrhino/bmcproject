@@ -158,6 +158,11 @@ test("the capability card mark is decorative, because the whole card is the link
 });
 
 test("the outcome panel ends in one named link to the contact page", () => {
+  assert.doesNotMatch(
+    read("src/app/capabilities/[slug]/page.tsx"),
+    /href="\/contact\/"/,
+    "the page does not hard-code the contact route",
+  );
   const page = read("src/app/capabilities/[slug]/page.tsx");
   const panel = page.match(/bg-muted[\s\S]*?<\/ActionLink>/)?.[0] ?? "";
 
@@ -165,8 +170,8 @@ test("the outcome panel ends in one named link to the contact page", () => {
   assert.doesNotMatch(panel, /<Photo\b/, "the four-blade mark left the panel");
   assert.match(
     panel,
-    /<ActionLink\s+href="\/contact\/"\s+variant="text"\s+arrow[^>]*>\s*Contact us to get started\s*<\/ActionLink>/,
-    "the call to action is a named text link to /contact/",
+    /<ActionLink\s+href=\{contactAction\("start"\)\.href\}\s+variant="text"\s+arrow[^>]*>\s*Contact us to get started\s*<\/ActionLink>/,
+    "the call to action is a named text link that asks the contact intent for its href",
   );
 });
 

@@ -30,6 +30,9 @@ export const contact = {
   careersUrl: monadelphousUrls.careers,
 };
 
+/** The contact page every site-wide call to action starts from. */
+export const contactHref = "/contact/";
+
 /** `tel:` href for an E.164 number. */
 export function telHref(e164: string): string {
   return `tel:${e164}`;
@@ -66,4 +69,90 @@ export const phoneLink: ContactLink = {
 /** An inbox as a `mailto:` link labelled with the bare address. */
 export function emailLink(address: string, options: { subject?: string } = {}): ContactLink {
   return { href: mailtoHref(address, options), label: address };
+}
+
+/**
+ * What a visitor is asking for when they act on a call to action. The intent,
+ * not the call site, decides where the enquiry goes and what it says.
+ *
+ * - `start` - a new project or scoped work. Opens the contact page, where the
+ *   estimating inbox is one of the addresses presented.
+ * - `service` - work on existing plant and fleet. The service centre inbox, so
+ *   fleet and maintenance traffic never reaches estimating (GLOSSARY.md).
+ * - `apply` - a job application. Monadelphous Careers, because all BMC
+ *   recruitment runs through it; there is no inbox to write to.
+ */
+export type ContactIntent = "start" | "service" | "apply";
+
+/**
+ * What a call to action renders for an intent. The `address` and `subject`
+ * fields are the facts, so the suite can assert them without parsing an href;
+ * `href` and `label`, as everywhere else in this file, are derived from them.
+ */
+export type ContactAction = ContactLink & {
+  /** The default label, for a link that wants one; a call site may write its own. */
+  label: string;
+  /** The inbox written to, or the external address, or null for an in-site page. */
+  address: string | null;
+  /** The mail subject, or null when the action carries none. */
+  subject: string | null;
+};
+
+export const contactIntents: ContactIntent[] = ["start", "service", "apply"];
+
+/** The submitters of the first two service capabilities, in the client's order. */
+const serviceCapabilitySlugs = ["plant-equipment-servicing", "access-solutions"];
+
+const serviceSubject = "Plant and equipment servicing enquiry";
+
+/**
+ * The label for a service capability's call to action. Every service in the
+ * statement runs over plant and equipment (`shortName`), so the label names it
+ * rather than leaving the subject to carry that.
+ */
+export const serviceLabel = (shortName: string) => `Enquire about ${shortName} servicing`;
+
+/**
+ * The action for an intent. Every href, label, inbox and subject comes from
+ * the stored contact facts, so a new call site chooses an intent and cannot
+ * re-derive (or re-invent) an address of its own.
+ */
+export function contactAction(
+  intent: ContactIntent,
+  options: { subject?: string } = {},
+): ContactAction {
+  switch (intent) {
+    case "start":
+      return {
+        href: contactHref,
+        label: "Contact us",
+        address: null,
+        subject: null,
+      };
+    case "service": {
+      const address = contact.email.serviceCentre;
+      const subject = options.subject ?? serviceSubject;
+      return {
+        ...emailLink(address, { subject }),
+        address,
+        subject,
+      };
+    }
+    case "apply":
+      return {
+        href: contact.careersUrl,
+        label: "View current vacancies",
+        address: contact.careersUrl,
+        subject: null,
+      };
+  }
+}
+
+/**
+ * Capability pages whose services are maintenance on plant and equipment send
+ * their callers to the service centre inbox; every other capability opens the
+ * project conversation in estimating.
+ */
+export function capabilityContactIntent(slug: string): ContactIntent {
+  return serviceCapabilitySlugs.includes(slug) ? "service" : "start";
 }

@@ -59,6 +59,19 @@ test("the glossary separates the estimating and service centre inboxes", () => {
   assert.match(glossary, /service centre inbox/i);
 });
 
+test("the glossary and the intent ADR agree on the three contact intents", async () => {
+  const { contactIntents } = await import("../data/contact.ts");
+  const intentDecision = read("docs/adr/0009-contact-intents-live-in-a-module.md");
+
+  assert.deepEqual(contactIntents, ["start", "service", "apply"]);
+  for (const intent of contactIntents) {
+    assert.ok(glossary.includes(`\`${intent}\``), `the glossary names the ${intent} intent`);
+    assert.ok(intentDecision.includes(`\`${intent}\``), `the ADR names the ${intent} intent`);
+  }
+  assert.match(glossary, /contact intent/i);
+  assert.match(intentDecision, /never send fleet or maintenance traffic to the estimating inbox/);
+});
+
 test("the glossary states the legal-name rule for BMC and Monadelphous", () => {
   assert.match(glossary, /BMC Holdings \(Vic\) Pty Ltd/);
   assert.match(glossary, /Monadelphous Group Limited/);

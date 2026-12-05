@@ -15,6 +15,7 @@ import {
   publishedCapabilities,
   relatedCapabilities,
 } from "@/data/capabilities";
+import { contactAction } from "@/data/contact";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -113,7 +114,7 @@ export default async function CapabilityPage({
                 {cap.outcome}
               </p>
               <ActionLink
-                href="/contact/"
+                href={contactAction("start").href}
                 variant="text"
                 arrow
                 className="mt-4"

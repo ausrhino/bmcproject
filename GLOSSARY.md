@@ -33,6 +33,8 @@ Both addresses are placeholders pending client approval — see `.docs/CONTENT-R
 
 Never swap one for the other, and never send fleet or maintenance traffic to the estimating inbox.
 
+Call sites do not choose an inbox. They ask `src/data/contact.ts` for a **contact intent** - `start` (new work, opens the contact page), `service` (existing plant and fleet, addressed to the service centre inbox) or `apply` (Monadelphous Careers) - and take its href and label. A capability page's call to action is derived from its intent, so Plant & Equipment Servicing and Access Solutions go to the service centre and every other capability opens the project conversation. `src/data/contact.test.ts` fails if a page hard-codes `/contact/` or picks an inbox itself (ADR 0009).
+
 ## Other terms
 
 - **How We Work** — the five-step delivery story on `/how-we-work`. Steps are labelled with the green-curve motif, never numbers.
