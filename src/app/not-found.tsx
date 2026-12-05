@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import { FolderKanban, HardHat, Phone } from "lucide-react";
 import { Container } from "@/components/container";
 import { Photo } from "@/components/photo";
-import { ActionLink, LinkArrow, linkVariants } from "@/components/ui/link";
+import { ActionLink, CardTextLink, LinkArrow } from "@/components/ui/link";
 import { capabilityNavigation } from "@/data/capabilities";
 import { imageAsset } from "@/data/image-assets";
 import { companyNavigation, site } from "@/data/site";
 import { IMAGE_SIZES } from "@/lib/images";
 import { mainContentId } from "@/lib/site-config";
-import { cn } from "@/lib/utils";
 
 /**
  * The not-found route inherits the layout's title template but nothing above
@@ -135,15 +134,7 @@ export default function NotFound() {
                         <p className="mt-2 text-sm text-muted-foreground">
                           {copy}
                         </p>
-                        <span
-                          className={cn(
-                            linkVariants({ variant: "text" }),
-                            "mt-4 group-hover:underline",
-                          )}
-                        >
-                          Open page
-                          <LinkArrow />
-                        </span>
+                        <CardTextLink className="mt-4">Open page</CardTextLink>
                       </div>
                     </div>
                   </ActionLink>

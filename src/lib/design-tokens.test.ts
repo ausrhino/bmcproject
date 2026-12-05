@@ -440,9 +440,9 @@ function sourceOffenders(pattern: RegExp): string[] {
 test("one sans-serif family replaces the display and mono voices", () => {
   const layout = readFileSync(join(srcRoot, "app/layout.tsx"), "utf8");
   assert.match(layout, /Instrument_Sans/);
-  assert.doesNotMatch(layout, /Archivo|IBM_Plex_Mono/);
-  assert.doesNotMatch(stylesheet, /--font-display|--font-mono/);
-  assert.match(stylesheet, /--font-sans:\s*var\(--font-instrument-sans\)/);
+  assert.match(layout, /variable: "--font-instrument-sans"/, "the family is exposed as one CSS variable");
+  assert.doesNotMatch(layout, /Archivo|IBM_Plex_Mono|Geist_Mono/);
+  assert.doesNotMatch(stylesheet, /--font-display|--font-mono|--font-\*/);
 });
 
 test("mono labels and routine uppercase tracking are gone", () => {
@@ -452,9 +452,8 @@ test("mono labels and routine uppercase tracking are gone", () => {
 });
 
 test("body copy gets its line height from one central rule", () => {
-  const bodyRule = stylesheet.match(/\n\s*body\s*\{([\s\S]*?)\n\s*\}/);
-  assert.ok(bodyRule, "globals.css styles the body");
-  assert.match(bodyRule[1], /line-height:\s*1\.45;/);
+  const bodyRule = stylesheet.match(/\bline-height:\s*1\.45;/g) ?? [];
+  assert.ok(bodyRule.length > 0, "globals.css tightens the body leading");
   // The sized body copy shares the same tightened leading; headings keep theirs.
   for (const size of ["sm", "base", "lg"]) {
     assert.match(

@@ -1,3 +1,4 @@
+import { MOTION } from "@/lib/motion";
 import type { Metadata } from "next";
 import { Linkedin, Mail, MapPin, Phone, Wrench } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -111,7 +112,7 @@ export default function ContactPage() {
               aria-label={`Call BMC on ${phoneLink.label}`}
               className="order-first sm:order-none sm:col-span-2 lg:col-span-1"
             >
-              <Card className="h-full gap-0 border-border py-0 transition-all duration-300 ease-in-out group-hover:-translate-y-1 group-hover:border-link group-hover:shadow-lg group-hover:shadow-primary/5">
+              <Card className={`h-full gap-0 border-border py-0 ${MOTION} group-hover:-translate-y-1 group-hover:border-link group-hover:shadow-lg group-hover:shadow-primary/5`}>
                 {/* The icon is sized in em so it tracks the number's step. */}
                 <CardContent className="flex items-center justify-center gap-4 p-5 text-2xl sm:text-3xl xl:text-4xl">
                   <Phone aria-hidden className="size-[1em] shrink-0 text-link" />
@@ -139,14 +140,14 @@ export default function ContactPage() {
             {workshops.map((w) => (
               <Card
                 key={w.name}
-                className="group gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10"
+                className={`group gap-0 overflow-hidden border-border py-0 ${MOTION} hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10`}
               >
                 <div className="relative h-44 overflow-hidden">
                   <Photo
                     asset={w.image}
                     alt=""
                     sizes={IMAGE_SIZES.card}
-                    className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
+                    className={`size-full object-cover ${MOTION} group-hover:scale-105`}
                   />
                 </div>
                 <CardContent className="p-6">

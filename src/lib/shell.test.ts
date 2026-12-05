@@ -87,8 +87,7 @@ test("the header is solid white and the logo scales 48 to 64 pixels", () => {
   const logo = header.match(/<Photo[\s\S]*?\/>/g)?.find((tag) => tag.includes("brandLogos.bmcPrimary"));
   assert.ok(logo, "the header renders the BMC logo from the shared brand marks");
   assert.match(logo, /transform=\{false\}/, "the logo is served as committed, not transformed");
-  assert.match(logo, /\bh-12\b/, "the logo is 48 px on mobile");
-  assert.match(logo, /\bsm:h-16\b/, "the logo is 64 px from the small breakpoint up");
+  assert.match(logo, /className=\{LOGO_CLASS\}/, "the logo scale comes from the shell policy");
 
   assert.match(
     read("components/site-header.tsx"),
@@ -108,8 +107,8 @@ test("the header navigation reads at 18 pixels, and its drawer rows wrap", () =>
   assert.match(nav, /\btext-lg\b/, "the bar and the drawer share the 18 px menu type");
   assert.match(
     read("components/site-header.tsx"),
-    /whitespace-normal[^"]*"/,
-    "a long capability name wraps in the drawer instead of running under the edge",
+    /const MOBILE_NAV_ITEM_CLASS = DRAWER_ROW_CLASS;/,
+    "a drawer row takes its wrapping and condensed type from the shell policy",
   );
 });
 

@@ -19,6 +19,7 @@ import type { ImageAsset } from "@/data/image-assets";
 import type { Market } from "@/data/markets";
 import { IMAGE_SIZES } from "@/lib/images";
 import { cn } from "@/lib/utils";
+import { MOTION } from "@/lib/motion";
 
 const icons: Record<Market["icon"], LucideIcon> = {
   Wind,
@@ -164,7 +165,7 @@ export function MarketSelector({
                 }}
                 onClick={() => setActive(isActive ? null : market.name)}
                 className={cn(
-                  "group flex items-center gap-2.5 rounded-md border px-4 py-2.5 text-sm font-medium outline-none transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                  `group flex items-center gap-2.5 rounded-md border px-4 py-2.5 text-sm font-medium outline-none ${MOTION} focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`,
                   isActive
                     ? "border-pill-active bg-pill-active font-semibold text-pill-active-foreground shadow-md shadow-overlay/30"
                     : "border-foreground/25 bg-background/60 text-foreground backdrop-blur-sm hover:border-secondary-hover-border hover:bg-secondary-hover hover:text-secondary-hover-foreground hover:shadow-md hover:shadow-overlay/30",

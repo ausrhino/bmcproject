@@ -1,5 +1,6 @@
 "use client";
 
+import { MOTION } from "@/lib/motion";
 import { useState } from "react";
 import { Expand } from "lucide-react";
 import {
@@ -50,7 +51,7 @@ export function CapabilityGallery({
                   setActiveIndex(index);
                   setOpen(true);
                 }}
-                className="absolute inset-0 z-10 cursor-zoom-in rounded-md outline-none transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                className={`absolute inset-0 z-10 cursor-zoom-in rounded-md outline-none ${MOTION} focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset`}
                 aria-label={`Open image: ${caption}`}
               >
                 <span className="sr-only">{`Open image: ${caption}`}</span>
@@ -59,7 +60,7 @@ export function CapabilityGallery({
                 asset={image}
                 alt={caption}
                 sizes={IMAGE_SIZES.tile}
-                className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
+                className={`size-full object-cover ${MOTION} group-hover:scale-105`}
               />
               <div className="image-caption-scrim pointer-events-none absolute inset-x-0 bottom-0 h-28" />
               <div className="pointer-events-none absolute right-3 top-3 flex items-center gap-2 rounded-full border border-overlay-foreground/25 bg-overlay/85 px-3 py-1.5 text-xs font-medium text-overlay-foreground backdrop-blur-sm">

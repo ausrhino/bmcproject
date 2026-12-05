@@ -1,5 +1,6 @@
 import { Photo } from "@/components/photo";
 import { customerLogos } from "@/data/site";
+import { MOTION } from "@/lib/motion";
 
 export function LogoMarquee() {
   return (
@@ -27,7 +28,7 @@ export function LogoMarquee() {
             asset={logo.image}
             transform={false}
             alt={i < customerLogos.length ? logo.name : ""}
-            className="h-9 w-auto max-w-32 object-contain opacity-60 grayscale transition-all duration-300 ease-in-out hover:opacity-100 hover:grayscale-0"
+            className={`h-9 w-auto max-w-32 object-contain opacity-60 grayscale ${MOTION} hover:opacity-100 hover:grayscale-0`}
           />
         ))}
       </div>

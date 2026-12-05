@@ -159,7 +159,7 @@ test("the capability card mark is decorative, because the whole card is the link
 
 test("the outcome panel ends in one named link to the contact page", () => {
   const page = read("src/app/capabilities/[slug]/page.tsx");
-  const panel = page.match(/bg-muted[\s\S]*?<\/div>\n\s*<\/div>/)?.[0] ?? "";
+  const panel = page.match(/bg-muted[\s\S]*?<\/ActionLink>/)?.[0] ?? "";
 
   assert.ok(panel, "the outcome panel renders on the muted surface");
   assert.doesNotMatch(panel, /<Photo\b/, "the four-blade mark left the panel");

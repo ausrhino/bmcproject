@@ -8,6 +8,7 @@ import { brandMark } from "@/data/brand";
 import type { ImageAsset } from "@/data/image-assets";
 import { IMAGE_SIZES } from "@/lib/images";
 import { cn } from "@/lib/utils";
+import { MOTION } from "@/lib/motion";
 
 /**
  * The opened photograph, shared by the galleries that step through a set.
@@ -164,7 +165,7 @@ function NavButton({
       onClick={onClick}
       aria-label={label}
       className={cn(
-        "absolute top-1/2 z-10 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/85 text-muted-foreground shadow-lg shadow-overlay/20 outline-none backdrop-blur-sm transition-all duration-300 ease-in-out hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        `absolute top-1/2 z-10 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/85 text-muted-foreground shadow-lg shadow-overlay/20 outline-none backdrop-blur-sm ${MOTION} hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`,
         side === "left" ? "left-3" : "right-3",
       )}
     >

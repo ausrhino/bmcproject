@@ -1,5 +1,6 @@
 "use client";
 
+import { MOTION } from "@/lib/motion";
 import { useState } from "react";
 import { Expand } from "lucide-react";
 import {
@@ -55,13 +56,13 @@ export function ZoomPhoto({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="absolute inset-0 z-10 cursor-zoom-in rounded-md outline-none transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+          className={`absolute inset-0 z-10 cursor-zoom-in rounded-md outline-none ${MOTION} focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset`}
         >
           <span className="sr-only">{`Enlarge: ${caption}`}</span>
         </button>
         <span
           aria-hidden
-          className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-2 rounded-full border border-overlay-foreground/25 bg-overlay/85 px-3 py-1.5 text-xs font-medium text-overlay-foreground opacity-0 backdrop-blur-sm transition-all duration-300 ease-in-out group-focus-within:opacity-100 group-hover:opacity-100 motion-reduce:opacity-100"
+          className={`pointer-events-none absolute right-3 top-3 inline-flex items-center gap-2 rounded-full border border-overlay-foreground/25 bg-overlay/85 px-3 py-1.5 text-xs font-medium text-overlay-foreground opacity-0 backdrop-blur-sm ${MOTION} group-focus-within:opacity-100 group-hover:opacity-100 motion-reduce:opacity-100`}
         >
           <Expand className="size-3.5" />
           Enlarge

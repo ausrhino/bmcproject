@@ -1,3 +1,4 @@
+import { MOTION } from "@/lib/motion";
 import type { Metadata } from "next";
 import {
   Award,
@@ -97,7 +98,7 @@ export default function HowWeWorkPage() {
             {safetyPillars.map((p) => (
               <Card
                 key={p.title}
-                className="border-border transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5"
+                className={`border-border ${MOTION} hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5`}
               >
                 <CardContent>
                   <p.icon className="size-7 text-link" />
@@ -182,7 +183,7 @@ export default function HowWeWorkPage() {
             {howWeWork.map((step) => (
               <div
                 key={step.title}
-                className="group bg-card p-6 transition-all duration-300 ease-in-out hover:bg-accent"
+                className={`group bg-card p-6 ${MOTION} hover:bg-accent`}
               >
                 <h3 className="text-base font-semibold tracking-tight">
                   {step.title}

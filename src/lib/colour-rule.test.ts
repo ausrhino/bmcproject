@@ -1,0 +1,125 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { colourVocabulary, tokenNames, type TokenName } from "./tokens.ts";
+
+/**
+ * The colour rule, checked against the palette Tailwind actually resolves.
+ *
+ * The token list in `./tokens.ts` is the vocabulary; the stylesheet's `@theme`
+ * is what the browser gets. This suite holds the two together, then walks the
+ * colour utility families the source writes. A class may name a palette token
+ * (with an opacity modifier), a scale step or keyword such as `border-y` and
+ * `text-balance`, or a percent position. Anything else — a hex literal, a
+ * Tailwind palette utility, a misspelt token like `text-link-foreground` —
+ * fails with the file that wrote it.
+ */
+const srcRoot = fileURLToPath(new URL("../", import.meta.url));
+const projectRoot = fileURLToPath(new URL("../../", import.meta.url));
+const css = readFileSync(join(projectRoot, "src/app/globals.css"), "utf8");
+
+/** Steps and keywords that live in the families below without being colours. */
+const STEPS = new Set(
+  [
+    "px", "full", "none", "auto", "reverse", "inherit", "current", "transparent",
+    "solid", "dashed", "dotted", "double", "hidden", "wrap", "nowrap", "balance",
+    "pretty", "clip", "ellipsis", "center", "start", "end", "left", "right",
+    "xs", "sm", "base", "lg", "xl", "2xl", "3xl", "4xl", "5xl", "6xl", "7xl",
+    "8xl", "9xl", "t", "r", "b", "l", "s", "e", "x", "y", "blueprint",
+    "linear", "radial", "conic", "fancy",
+  ],
+);
+
+/** A side-and-weight step, e.g. `border-l-2`. */
+const STEP_PATTERN = /^[trblxyse]-\d+$/;
+
+/** A whole-family keyword step, e.g. `ring-offset-2`, `bg-linear-to-b`, `shadow-md`. */
+const KEYWORD_STEP_PATTERN =
+  /^(?:offset|inset|linear|radial|conic|gradient)-(?:to-[trbl]{1,2}|x|\d+)$|-(?:to-[trbl]{1,2})$/;
+
+/** A named shadow, which sits in the `shadow-` family but fills with black. */
+const SHADOWS = new Set(["sm", "md", "lg", "xl", "2xl", "xs", "inner"]);
+
+function sourceFiles(directory: string): string[] {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) return sourceFiles(path);
+    return /\.(ts|tsx)$/.test(entry.name) ? [path] : [];
+  });
+}
+
+/** The `--color-*` keys the theme actually declares. */
+function themeColours(): Set<string> {
+  return new Set([...css.matchAll(/--color-([\w-]+):/g)].map((match) => match[1]));
+}
+
+/** The colour classes the source writes, with the files that write them. */
+function colourClassesInSource(): Map<string, string[]> {
+  const families = colourVocabulary().families.map((family) => `${family}-`);
+  const found = new Map<string, string[]>();
+  for (const file of sourceFiles(srcRoot)) {
+    if (/\.test\.ts$/.test(file)) continue;
+    const at = relative(srcRoot, file).replace(/\\/g, "/");
+    for (const match of readFileSync(file, "utf8").matchAll(/(?<![\w-])([[\]\w:/%.#-]+)/g)) {
+      const candidate = match[1];
+      const bare = candidate.slice(candidate.lastIndexOf(":") + 1);
+      if (!/^[a-z]+-[a-z0-9]/.test(bare)) continue;
+      if (!families.some((family) => bare.startsWith(family))) continue;
+      found.set(candidate, [...(found.get(candidate) ?? []), at]);
+    }
+  }
+  return found;
+}
+
+/** True when a class is a colour fill: its suffix is neither a token nor a step. */
+function suffixIsColour(suffix: string, family: string): boolean {
+  if (family === "shadow" && SHADOWS.has(suffix)) return false;
+  return (
+    !STEPS.has(suffix) &&
+    !STEP_PATTERN.test(suffix) &&
+    !KEYWORD_STEP_PATTERN.test(suffix) &&
+    !/^\d+(?:\.\d+)?$/.test(suffix) &&
+    !/^\d+%$/.test(suffix)
+  );
+}
+
+test("the palette is one vocabulary, declared once in the theme", () => {
+  const theme = themeColours();
+  for (const name of tokenNames) {
+    assert.ok(theme.has(name), `globals.css declares --color-${name}`);
+  }
+});
+
+test("the token list covers every colour family that carries a palette name", () => {
+  const vocabulary = colourVocabulary();
+  assert.ok(vocabulary.classNames.includes("text-link"), "the vocabulary names the link colour");
+  for (const family of vocabulary.families) {
+    assert.ok(
+      vocabulary.classNames.includes(`${family}-background`),
+      `${family}-background is part of the vocabulary`,
+    );
+  }
+});
+
+test("no source file writes a colour outside the palette", () => {
+  const outside: string[] = [];
+  for (const [candidate, files] of colourClassesInSource()) {
+    const bare = candidate.slice(candidate.lastIndexOf(":") + 1);
+    const family = colourVocabulary().families.find((name) => bare.startsWith(`${name}-`));
+    if (!family) continue;
+    const suffix = bare.slice(family.length + 1);
+    // `ring-*` shares its family with the ring width, inset and offset steps.
+    if (family === "ring" && /^(?:inset|offset)(?:-|$)/.test(suffix)) continue;
+    const token = suffix.split("/")[0];
+    const modifier = suffix.includes("/") ? suffix.slice(suffix.indexOf("/") + 1) : null;
+    const isToken =
+      (tokenNames as readonly string[]).includes(token) &&
+      (modifier === null || /^\d+$|^\d+\.\d+$/.test(modifier));
+    if (!isToken && suffixIsColour(suffix, family)) {
+      outside.push(`${candidate} (${[...new Set(files)].join(", ")})`);
+    }
+  }
+  assert.deepEqual(outside, [], "every colour class names a palette token");
+});
