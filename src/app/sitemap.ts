@@ -15,13 +15,17 @@ function sitemapRoutes() {
   return collectSitemapRoutes(pageFiles);
 }
 
+/**
+ * The sitemap lists every public route. It carries no `lastModified`: the only
+ * date a static export could stamp is the build's clock, which would tell a
+ * crawler that all nineteen pages changed on every deploy. A real content date
+ * would need a per-page value the data model does not hold, and Google treats
+ * `lastmod` as a hint at best, so an honest absence beats a misleading value.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!allowIndexing) return [];
 
-  const lastModified = new Date();
-
   return sitemapRoutes().map((route) => ({
     url: absoluteSiteUrl(route) ?? route,
-    lastModified,
   }));
 }

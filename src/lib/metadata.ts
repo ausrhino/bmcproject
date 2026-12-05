@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "../data/site.ts";
+import { markdownPath } from "./markdown.ts";
 import { openGraphSocialImage, twitterSocialImage } from "./social-image.ts";
 import { absoluteSiteUrl, allowIndexing, siteUrl } from "./site-config.ts";
 
@@ -32,7 +33,19 @@ export function buildPageMetadata({
   return {
     ...(title ? { title } : {}),
     description,
-    alternates: canonicalUrl ? { canonical: canonicalUrl } : undefined,
+    // The markdown companion of this page, advertised with the link relation
+    // the llmstxt.org proposal names. `alternates.types` emits
+    // `<link rel="alternate" type="text/markdown" href="…">`, which is what an
+    // agent looks for. The file exists only on an indexable build, so the link
+    // does too.
+    alternates: canonicalUrl
+      ? {
+          canonical: canonicalUrl,
+          types: {
+            "text/markdown": absoluteSiteUrl(markdownPath(path)) ?? markdownPath(path),
+          },
+        }
+      : undefined,
     openGraph: {
       type: "website",
       title: pageTitle,

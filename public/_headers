@@ -45,3 +45,18 @@ https://bmc-uat.sentdata.pro/*
 # It exists for /assets/ only, so keep its HTML out of the index.
 https://images.sentdata.pro/*
   X-Robots-Tag: noindex
+
+# The agent map and the page markdown exist only on the launch host. A noindex
+# build writes none of them, but the header is a second, independent signal for
+# a host serving a stale export or a crawler that never sees a body.
+https://bmc-dev.sentdata.pro/llms.txt
+  X-Robots-Tag: noindex
+
+https://bmc-uat.sentdata.pro/llms.txt
+  X-Robots-Tag: noindex
+
+https://bmc-dev.sentdata.pro/*.md
+  X-Robots-Tag: noindex
+
+https://bmc-uat.sentdata.pro/*.md
+  X-Robots-Tag: noindex

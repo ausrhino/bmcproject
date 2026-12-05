@@ -7,6 +7,7 @@ import { ActionLink, CardTextLink } from "@/components/ui/link";
 import { CapabilityGallery } from "@/components/capability-gallery";
 import { CtaBanner } from "@/components/cta-banner";
 import { ImageCard } from "@/components/image-card";
+import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { PageSection } from "@/components/page-section";
 import { SectionHeading } from "@/components/section-heading";
@@ -15,10 +16,12 @@ import {
   getCapability,
   publishedCapabilities,
   relatedCapabilities,
+  serviceLines,
 } from "@/data/capabilities";
 import { contactAction } from "@/data/contact";
 import { buildPageMetadata } from "@/lib/metadata";
-import { mainContentId } from "@/lib/site-config";
+import { allowIndexing, mainContentId, siteUrl } from "@/lib/site-config";
+import { buildCapabilitySchema } from "@/lib/structured-data";
 import { skipTarget } from "@/lib/skip-target";
 import { cn } from "@/lib/utils";
 
@@ -71,8 +74,28 @@ export default async function CapabilityPage({
 
   const related = relatedCapabilities(cap.slug);
 
+  // The page's own Service entity, listing the same lines the page shows. It
+  // names the organisation by @id, so the sitewide graph in the layout stays the
+  // one place the address, phone and certifications are written.
+  const capabilitySchemas = buildCapabilitySchema({
+    allowIndexing,
+    siteUrl,
+    href: capabilityHref(cap.slug),
+    capability: {
+      slug: cap.slug,
+      name: cap.name,
+      shortName: cap.shortName,
+      tagline: cap.tagline,
+      intro: cap.intro,
+      outcome: cap.outcome,
+      marketNames: [...cap.markets],
+      services: serviceLines(cap.menu),
+    },
+  });
+
   return (
     <main {...skipTarget(mainContentId)}>
+      <JsonLd blocks={capabilitySchemas} />
       <PageHero
         title={cap.name}
         lead={cap.tagline}

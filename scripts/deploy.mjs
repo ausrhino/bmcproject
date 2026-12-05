@@ -289,11 +289,24 @@ if (buildDirty === "true") {
 }
 
 process.stdout.write(`\nBuilding the static export for ${mode}.\n\n`);
-runBin("next", ["build"], "next build", {
+const deployEnv = {
   ...process.env,
   ...config.buildEnv,
   BMC_BUILD_DIRTY: buildDirty,
-});
+};
+runBin("next", ["build"], "next build", deployEnv);
+
+// `next build` writes the export; `/llms.txt` is written after it, because the
+// static export cannot omit a route handler's file and a crawler must find no
+// map on a noindex host. npm runs this as `postbuild` for `npm run build`; a
+// deploy skips npm, so it is run here with the same build env.
+const llms = spawnSync(
+  process.execPath,
+  [join(repoRoot, "scripts", "generate-llms-txt.mjs")],
+  { stdio: "inherit", shell: false, cwd: repoRoot, env: deployEnv },
+);
+if (llms.error) fail(`llms.txt could not start: ${llms.error.message}`);
+if (llms.status !== 0) fail(`llms.txt failed with exit code ${llms.status ?? 1}.`);
 
 const account = process.env.CLOUDFLARE_ACCOUNT_ID ? ` in account ${process.env.CLOUDFLARE_ACCOUNT_ID}` : "";
 process.stdout.write(

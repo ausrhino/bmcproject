@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans } from "next/font/google";
+import { JsonLd } from "@/components/json-ld";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { publishedCapabilities } from "@/data/capabilities";
+import { markets } from "@/data/markets";
 import { site } from "@/data/site";
 import { imageBaseUrl } from "@/lib/images";
 import {
@@ -59,7 +62,19 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const siteSchemas = buildSiteSchemas({ allowIndexing, siteUrl, site });
+  // The entity graph reads its sectors and capabilities from the modules that
+  // own them, so a market or capability edit lands in the schema too.
+  const siteSchemas = buildSiteSchemas({
+    allowIndexing,
+    siteUrl,
+    site: {
+      name: site.name,
+      description: site.description,
+      markets: markets.map((market) => market.name),
+      capabilities: publishedCapabilities,
+      monadelphousUrl: site.monadelphousUrl,
+    },
+  });
 
   return (
     <html lang="en">
@@ -75,13 +90,7 @@ export default function RootLayout({
       <body
         className={`${instrumentSans.variable} font-sans antialiased`}
       >
-        {siteSchemas.map((schema) => (
-          <script
-            key={String(schema["@type"])}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-          />
-        ))}
+        <JsonLd blocks={siteSchemas} />
         <a
           href={`#${mainContentId}`}
           className={`sr-only ${MOTION} focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:rounded-md focus-visible:bg-background focus-visible:px-4 focus-visible:py-3 focus-visible:text-sm focus-visible:font-semibold focus-visible:text-foreground focus-visible:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}

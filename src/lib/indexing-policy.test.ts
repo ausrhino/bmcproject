@@ -7,9 +7,10 @@ import {
   IMAGE_HOST,
   resolveLaunchSiteUrl,
 } from "../../scripts/deploy-config.mjs";
+import { companyAddressParts } from "../data/company.ts";
 import { contact } from "../data/contact.ts";
 import { resolveIndexing, resolveIndexingFromEnv } from "./indexing-policy.ts";
-import { buildRobots } from "./robots.ts";
+import { AI_CRAWLERS, buildRobots, robotsHost, robotsSitemap } from "./robots.ts";
 import { readSource } from "./source-scan.ts";
 import { buildSiteSchemas } from "./structured-data.ts";
 
@@ -96,33 +97,88 @@ test("a site URL with trailing slashes is normalised", () => {
 });
 
 test("the release robots file names the host without a scheme or trailing slash", () => {
-  const robots = buildRobots({
+  const siteUrl = new URL("https://bmc.monadel.com.au");
+
+  assert.equal(robotsHost(siteUrl), "bmc.monadel.com.au");
+  assert.doesNotMatch(
+    String(robotsHost(siteUrl)),
+    /^https?:|\/$/,
+    "the Host directive takes a bare hostname, not a URL",
+  );
+  assert.equal(robotsSitemap(siteUrl), "https://bmc.monadel.com.au/sitemap.xml");
+});
+
+test("an indexable robots file allows every crawler, one group each", () => {
+  const groups = buildRobots({
     allowIndexing: true,
     siteUrl: new URL("https://bmc.monadel.com.au"),
   });
 
-  assert.equal(robots.host, "bmc.monadel.com.au");
-  assert.doesNotMatch(
-    String(robots.host),
-    /^https?:|\/$/,
-    "the Host directive takes a bare hostname, not a URL",
+  assert.deepEqual(groups[0], { userAgent: "*", allow: "/" });
+  assert.deepEqual(
+    groups.slice(1).map((group) => group.userAgent),
+    [...AI_CRAWLERS],
+    "one allow group per named AI agent, in the declared order",
   );
-  assert.equal(robots.sitemap, "https://bmc.monadel.com.au/sitemap.xml");
+  for (const group of groups) {
+    assert.equal(group.allow, "/", `${String(group.userAgent)} is allowed the whole site`);
+    assert.equal(group.disallow, undefined, `${String(group.userAgent)} has no disallow`);
+  }
 });
 
-test("a noindex robots file disallows everything and advertises nothing", () => {
-  const robots = buildRobots({
+test("a noindex robots file disallows the wildcard and every named agent", () => {
+  const groups = buildRobots({
     allowIndexing: false,
     siteUrl: new URL("https://bmc.monadel.com.au"),
   });
 
-  assert.deepEqual(robots, { rules: { userAgent: "*", disallow: "/" } });
+  assert.deepEqual(groups[0], { userAgent: "*", disallow: "/" });
+  assert.deepEqual(
+    groups.slice(1).map((group) => group.userAgent),
+    [...AI_CRAWLERS],
+    "every named agent is disallowed by name, so none falls through to a wildcard",
+  );
+  for (const group of groups) {
+    assert.equal(group.disallow, "/", `${String(group.userAgent)} is disallowed`);
+    assert.equal(group.allow, undefined, `${String(group.userAgent)} is allowed nothing`);
+  }
+});
+
+test("the noindex list and the indexable list name the same agents", () => {
+  const indexable = buildRobots({ allowIndexing: true, siteUrl: null });
+  const noindex = buildRobots({ allowIndexing: false, siteUrl: null });
+
+  assert.deepEqual(
+    indexable.map((group) => group.userAgent),
+    noindex.map((group) => group.userAgent),
+    "the two faces are one switch over one agent list",
+  );
+});
+
+test("the retired Anthropic and Claude tokens are not named", () => {
+  const names = new Set<string>(AI_CRAWLERS);
+
+  for (const retired of ["Claude-Web", "anthropic-ai"]) {
+    assert.equal(names.has(retired), false, `${retired} is retired by its vendor`);
+  }
+  for (const current of ["ClaudeBot", "Claude-SearchBot", "Claude-User"]) {
+    assert.equal(names.has(current), true, `${current} is Anthropic's current token`);
+  }
 });
 
 const siteFacts = {
   name: "BMC",
   description: "A description the test supplies, so the field cannot be hardcoded.",
+  markets: ["Power"],
+  capabilities: [{ name: "Fabrication" }],
+  monadelphousUrl: "https://parent.example/",
 };
+
+/** The graph's entities, keyed by `@type`, from the one block a build emits. */
+function siteGraph(blocks: ReturnType<typeof buildSiteSchemas>) {
+  const graph = blocks[0]["@graph"] as Array<Record<string, unknown>>;
+  return Object.fromEntries(graph.map((entity) => [String(entity["@type"]), entity]));
+}
 
 test("site structured data exists only on an indexable build with a site URL", () => {
   assert.deepEqual(
@@ -146,30 +202,52 @@ test("site structured data exists only on an indexable build with a site URL", (
     site: siteFacts,
   });
 
+  assert.equal(blocks.length, 1, "one @graph block, not three independent ones");
   assert.deepEqual(
-    blocks.map((block) => block["@type"]),
-    ["Organization", "WebSite"],
-    "one Organization and one WebSite block",
+    Object.keys(siteGraph(blocks)),
+    ["Organization", "WebSite", "ProfessionalService"],
+    "one Organization, one WebSite and one ProfessionalService entity",
   );
 });
 
 test("structured data reads its facts from the contact and site data", () => {
-  const [organization, website] = buildSiteSchemas({
-    allowIndexing: true,
-    siteUrl: new URL("https://bmc.monadel.com.au"),
-    site: siteFacts,
-  });
+  const graph = siteGraph(
+    buildSiteSchemas({
+      allowIndexing: true,
+      siteUrl: new URL("https://bmc.monadel.com.au"),
+      site: siteFacts,
+    }),
+  );
+  const { Organization: organization, WebSite: website, ProfessionalService: service } = graph;
 
   assert.equal(organization.name, siteFacts.name);
   assert.equal(organization.legalName, contact.legalEntity);
   assert.equal(organization.description, siteFacts.description);
   assert.equal(organization.url, "https://bmc.monadel.com.au/");
   assert.equal(organization.logo, "https://bmc.monadel.com.au/icon.png");
-  assert.deepEqual(organization.sameAs, [contact.linkedin]);
+  assert.equal(organization.telephone, contact.phone);
+  assert.deepEqual(organization.sameAs, [contact.linkedin, siteFacts.monadelphousUrl]);
+
+  assert.deepEqual(organization.address, {
+    "@type": "PostalAddress",
+    streetAddress: companyAddressParts.streetAddress,
+    addressLocality: companyAddressParts.addressLocality,
+    addressRegion: companyAddressParts.addressRegion,
+    postalCode: companyAddressParts.postalCode,
+    addressCountry: companyAddressParts.addressCountry,
+  });
 
   assert.equal(website.name, siteFacts.name);
   assert.equal(website.description, siteFacts.description);
   assert.equal(website.url, "https://bmc.monadel.com.au/");
+  assert.deepEqual(website.publisher, { "@id": organization["@id"] });
+
+  assert.deepEqual(service.parentOrganization, { "@id": organization["@id"] });
+  assert.deepEqual(
+    service.knowsAbout,
+    siteFacts.capabilities.map((capability) => capability.name),
+    "the capabilities the site publishes, not a hand-kept copy",
+  );
 });
 
 test("the schema module duplicates neither the legal name nor the launch host", () => {

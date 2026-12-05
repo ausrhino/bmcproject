@@ -61,6 +61,8 @@ Before publishing, check `.docs/CONTENT-REVIEW.md` — several stats ($10k fabri
 
 The client's 2026 capability statement is transcribed verbatim at `.docs/content/BMC-Capability-Statement-2026.md`, with a page marker on each section and a scope note separating BMC's Morwell capability from Monadelphous Group capability. Check capability wording against it and cite it as "statement p.12".
 
+Anything published to crawlers is generated, never typed. `robots.txt`, `llms.txt`, the `.md` page companions and the JSON-LD graph all read `src/data/`; a phone number, address, ABN or capability name written into a generator is a second copy nothing keeps in step, and `src/lib/ai-discoverability.test.ts` fails it. None of it exists outside an indexable build: dev, UAT and preview get a disallow-all, no map and no markdown files.
+
 ## Agent skills
 
 ### Issue tracker

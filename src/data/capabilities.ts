@@ -528,6 +528,16 @@ export const retiredCapabilities: readonly RetiredCapability[] = [
 ];
 
 /**
+ * Every service line a capability publishes, in the order its page shows them:
+ * the flat list as-is, or each group's lines appended in group order. Structured
+ * data and `llms.txt` both describe the capability line by line, so they read
+ * this rather than each deciding how a grouped menu flattens.
+ */
+export function serviceLines(menu: ServiceMenu): string[] {
+  return menu.kind === "list" ? menu.services : menu.groups.flatMap((group) => group.services);
+}
+
+/**
  * The capabilities that are built, linked and listed, in client order. Each
  * one carries the call to action its contact intent resolves to; the service
  * capabilities only get one because that intent writes to the service centre

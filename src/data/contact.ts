@@ -11,7 +11,22 @@ import { companyAddress, monadelphousUrls } from "./company.ts";
  * Monadelphous targets come from `company.ts`, where they are written once.
  */
 
-export const contact = {
+/**
+ * The shape of the contact facts, so a consumer (structured data, `llms.txt`)
+ * can take them as a parameter and a test can prove it reads nothing else.
+ */
+export type ContactFacts = {
+  phone: string;
+  email: { estimating: string; serviceCentre: string };
+  address: string;
+  linkedin: string;
+  legalEntity: string;
+  abn: string;
+  electricalLicence: string;
+  careersUrl: string;
+};
+
+export const contact: ContactFacts = {
   phone: "+61351356211", // [REVIEW] placeholder — E.164 is the only stored form
   email: {
     estimating: "bmcestimators@monadel.com.au", // [REVIEW] placeholder
@@ -147,6 +162,24 @@ export function contactAction(
       };
   }
 }
+
+/**
+ * The two inboxes, as a published surface may name them: the estimating inbox
+ * carries new project work and the service centre carries work on existing
+ * plant. This is the one module that knows which intent an inbox belongs to, so
+ * a surface that has to *name* an address — the contact page, `llms.txt`, the
+ * `ContactPoint` entries in structured data — reads the facts here instead of
+ * reaching into `contact.email` and deciding for itself what each one is for.
+ */
+export type Inbox = {
+  intent: ContactIntent;
+  address: string;
+};
+
+export const inboxes: ReadonlyArray<Inbox> = [
+  { intent: "start", address: contact.email.estimating },
+  { intent: "service", address: contact.email.serviceCentre },
+];
 
 /**
  * Capability pages whose services are maintenance on plant and equipment send
