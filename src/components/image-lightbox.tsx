@@ -84,7 +84,7 @@ export function ImageLightbox({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className="max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-3xl overflow-y-auto p-0 sm:max-h-[92vh] sm:max-w-4xl"
+        className="max-h-[90dvh] w-[min(100vw-1.5rem,72rem)] overflow-y-auto p-0 sm:max-h-[92vh]"
         onKeyDown={(event) => {
           if (count < 2) return;
           if (event.key === "ArrowLeft") {
