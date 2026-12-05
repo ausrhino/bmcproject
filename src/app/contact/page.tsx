@@ -10,6 +10,7 @@ import { PageHero } from "@/components/page-hero";
 import { PageSection } from "@/components/page-section";
 import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
+import { ShareContact } from "@/components/share-contact";
 import {
   bsiMarkAlt,
   workshopCopy,
@@ -109,6 +110,16 @@ export default function ContactPage() {
       </PageSection>
 
       <CtaBanner action="phone" />
+
+      {/* The contact card, for a client scanning it off the screen */}
+      <PageSection
+        tone="card"
+        spacing="loose"
+        sectionClassName="border-y border-border"
+      >
+        <ShareContact />
+      </PageSection>
+
 
       {/* Workshops */}
       <PageSection
