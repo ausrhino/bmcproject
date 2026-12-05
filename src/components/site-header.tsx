@@ -337,18 +337,17 @@ export function SiteHeader() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-80 overflow-y-auto">
-              <SheetHeader>
-                <SheetTitle className="text-left text-xs font-medium text-link">
-                  Menu
-                </SheetTitle>
-                <SheetDescription className="sr-only">
-                  Site navigation
-                </SheetDescription>
+              {/* The title stays for the dialog's accessible name; it is not
+                  drawn, because a drawer labelled "Menu" tells the visitor
+                  nothing they did not already know. */}
+              <SheetHeader className="sr-only">
+                <SheetTitle>Menu</SheetTitle>
+                <SheetDescription>Site navigation</SheetDescription>
               </SheetHeader>
               <nav
                 id="mobile-navigation"
                 aria-label="Mobile navigation"
-                className="flex flex-col gap-0.5 px-4 pb-8"
+                className="flex flex-col gap-0.5 px-4 pb-8 pt-6"
               >
                 <NavLink
                   href="/"
