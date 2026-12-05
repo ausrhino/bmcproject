@@ -20,8 +20,8 @@ import { contactAction } from "@/data/contact";
 import {
   bar,
   capabilitiesMenu,
-  column,
   companyMenu,
+  drawerMenu,
   type NavListPage,
 } from "@/data/nav";
 import {
@@ -373,7 +373,7 @@ export function SiteHeader() {
                 <p className="px-3 pb-1 pt-2 text-xs font-medium text-muted-foreground">
                   Company
                 </p>
-                {column().map((page) => (
+                {drawerMenu().map((page) => (
                   <NavLink
                     key={page.label}
                     href={page.href}

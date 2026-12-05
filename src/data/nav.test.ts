@@ -9,6 +9,7 @@ import {
   capabilityNavigation,
   column,
   companyMenu,
+  drawerMenu,
   navPages,
 } from "./nav.ts";
 
@@ -130,6 +131,24 @@ test("the drawer shows the privacy page even though the column drops it", () => 
   assert.ok(
     !column().some((page) => page.label === "Privacy Policy"),
     "the footer column does not repeat the privacy link it prints below",
+  );
+});
+
+test("the drawer's Company group is the column plus the privacy page", () => {
+  assert.deepEqual(labels(drawerMenu()), [
+    "Careers",
+    "Community",
+    "Contact Us",
+    "Governance",
+    "How We Work",
+    "Projects",
+    "Who We Are",
+    "Privacy Policy",
+  ]);
+  assert.equal(
+    drawerMenu().at(-1)?.href,
+    "/privacy/",
+    "the privacy link closes the group, above the contact call to action",
   );
 });
 

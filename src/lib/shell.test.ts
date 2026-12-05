@@ -148,8 +148,8 @@ test("the header and footer render the bar and the column from the nav model", (
   assert.match(header, /\{bar\(\)\.map\(/, "the bar is the model's bar projection");
   assert.match(
     header,
-    /\{column\(\)\.map\(/,
-    "the drawer renders the Company column projection",
+    /\{drawerMenu\(\)\.map\(/,
+    "the drawer's Company group renders the drawer projection",
   );
   assert.match(footer, /\{column\(\)\.map\(/, "the footer renders the Company column projection");
   assert.match(

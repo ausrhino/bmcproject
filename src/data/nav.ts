@@ -32,9 +32,11 @@ export type NavPage = {
    */
   bar: "home" | "capabilities" | "before-company" | "company" | "after-company";
   /**
-   * Whether the page joins the Company column in the footer, the drawer and
-   * the 404. `omitted` stays out of it: the footer prints its own privacy link
-   * beside the copyright line, so repeating it in the column would double it.
+   * Whether the page joins the Company column, the 404 and the Company menu in
+   * the drawer and the desktop bar. `omitted` stays out of the footer's column
+   * because the footer prints its own privacy link beside the copyright line,
+   * so repeating it there would double it — but it still tails the Company
+   * menu, so the privacy policy is reachable from the menu itself.
    */
   column: "column" | "omitted";
   /**
@@ -194,6 +196,20 @@ const columnPages: readonly NavListPage[] = byLabel(
 );
 
 /**
+ * The drawer's Company group: the column the footer prints, tailed by the page
+ * the column omits (the privacy policy). The drawer wants both, because a
+ * phone has no second place to put the privacy link, while the footer prints
+ * its own beside the copyright line.
+ */
+const drawerPages: readonly NavListPage[] = [
+  ...columnPages,
+  ...navPages.filter(
+    (page): page is NavListPage =>
+      page.bar === "company" && page.column === "omitted" && isLinkable(page),
+  ),
+];
+
+/**
  * The desktop bar, in reading order: Home, the Capabilities disclosure, the
  * flat pages, then the Company disclosure and anything after it. Each item is
  * a page, or a disclosure the header renders as a menu.
@@ -232,12 +248,26 @@ export function capabilitiesMenu(): readonly NavListPage[] {
   return capabilityNavigation;
 }
 
-/** The pages the Company disclosure opens, in menu order. */
+/**
+ * The pages the Company disclosure opens, in menu order — the company pages a
+ * visitor can reach from the bar, tailed by the privacy policy.
+ */
 export function companyMenu(): readonly NavListPage[] {
   return companyMenuPages;
 }
 
-/** The Company column in the footer, the drawer and the 404. */
+/**
+ * The Company column the footer and the 404 print, alphabetical. The privacy
+ * policy is left out on purpose: the footer prints its own privacy link beside
+ * the copyright line, so listing it here as well would show it twice. The
+ * drawer reads `drawerMenu()`, which tails this column with it, and the desktop
+ * Company disclosure reads `companyMenu()`.
+ */
 export function column(): readonly NavListPage[] {
   return columnPages;
+}
+
+/** The drawer's Company group: the column, plus the privacy policy. */
+export function drawerMenu(): readonly NavListPage[] {
+  return drawerPages;
 }
