@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Linkedin, Mail, MapPin, Phone, Wrench } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { ActionLink } from "@/components/ui/link";
-import { CtaBanner } from "@/components/cta-banner";
 import { ZoomPhoto } from "@/components/image-zoom";
 import { ImageCard } from "@/components/image-card";
 import { LeadershipGrid } from "@/components/leadership-grid";
@@ -109,13 +108,16 @@ export default function ContactPage() {
         <LeadershipGrid />
       </PageSection>
 
-      <CtaBanner action="phone" />
-
-      {/* The contact card, for a client scanning it off the screen */}
+      {/*
+        The dark band is the contact card. It replaces the "Have a project or a
+        problem asset?" call to action, which repeated the hero's pitch and the
+        phone number directly above the workshops: the one thing this page owes
+        a visitor at that point is something to take away.
+      */}
       <PageSection
-        tone="card"
+        tone="dark"
         spacing="loose"
-        sectionClassName="border-y border-border"
+        sectionClassName="border-b border-border"
       >
         <ShareContact />
       </PageSection>

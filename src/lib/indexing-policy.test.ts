@@ -97,21 +97,21 @@ test("a site URL with trailing slashes is normalised", () => {
 });
 
 test("the release robots file names the host without a scheme or trailing slash", () => {
-  const siteUrl = new URL("https://bmc.monadel.com.au");
+  const siteUrl = new URL("https://www.bmc.monadel.com.au");
 
-  assert.equal(robotsHost(siteUrl), "bmc.monadel.com.au");
+  assert.equal(robotsHost(siteUrl), "www.bmc.monadel.com.au");
   assert.doesNotMatch(
     String(robotsHost(siteUrl)),
     /^https?:|\/$/,
     "the Host directive takes a bare hostname, not a URL",
   );
-  assert.equal(robotsSitemap(siteUrl), "https://bmc.monadel.com.au/sitemap.xml");
+  assert.equal(robotsSitemap(siteUrl), "https://www.bmc.monadel.com.au/sitemap.xml");
 });
 
 test("an indexable robots file allows every crawler, one group each", () => {
   const groups = buildRobots({
     allowIndexing: true,
-    siteUrl: new URL("https://bmc.monadel.com.au"),
+    siteUrl: new URL("https://www.bmc.monadel.com.au"),
   });
 
   assert.deepEqual(groups[0], { userAgent: "*", allow: "/" });
@@ -129,7 +129,7 @@ test("an indexable robots file allows every crawler, one group each", () => {
 test("a noindex robots file disallows the wildcard and every named agent", () => {
   const groups = buildRobots({
     allowIndexing: false,
-    siteUrl: new URL("https://bmc.monadel.com.au"),
+    siteUrl: new URL("https://www.bmc.monadel.com.au"),
   });
 
   assert.deepEqual(groups[0], { userAgent: "*", disallow: "/" });
@@ -184,7 +184,7 @@ test("site structured data exists only on an indexable build with a site URL", (
   assert.deepEqual(
     buildSiteSchemas({
       allowIndexing: false,
-      siteUrl: new URL("https://bmc.monadel.com.au"),
+      siteUrl: new URL("https://www.bmc.monadel.com.au"),
       site: siteFacts,
     }),
     [],
@@ -198,7 +198,7 @@ test("site structured data exists only on an indexable build with a site URL", (
 
   const blocks = buildSiteSchemas({
     allowIndexing: true,
-    siteUrl: new URL("https://bmc.monadel.com.au"),
+    siteUrl: new URL("https://www.bmc.monadel.com.au"),
     site: siteFacts,
   });
 
@@ -214,7 +214,7 @@ test("structured data reads its facts from the contact and site data", () => {
   const graph = siteGraph(
     buildSiteSchemas({
       allowIndexing: true,
-      siteUrl: new URL("https://bmc.monadel.com.au"),
+      siteUrl: new URL("https://www.bmc.monadel.com.au"),
       site: siteFacts,
     }),
   );
@@ -223,8 +223,8 @@ test("structured data reads its facts from the contact and site data", () => {
   assert.equal(organization.name, siteFacts.name);
   assert.equal(organization.legalName, contact.legalEntity);
   assert.equal(organization.description, siteFacts.description);
-  assert.equal(organization.url, "https://bmc.monadel.com.au/");
-  assert.equal(organization.logo, "https://bmc.monadel.com.au/icon.png");
+  assert.equal(organization.url, "https://www.bmc.monadel.com.au/");
+  assert.equal(organization.logo, "https://www.bmc.monadel.com.au/icon.png");
   assert.equal(organization.telephone, contact.phone);
   assert.deepEqual(organization.sameAs, [contact.linkedin, siteFacts.monadelphousUrl]);
 
@@ -239,7 +239,7 @@ test("structured data reads its facts from the contact and site data", () => {
 
   assert.equal(website.name, siteFacts.name);
   assert.equal(website.description, siteFacts.description);
-  assert.equal(website.url, "https://bmc.monadel.com.au/");
+  assert.equal(website.url, "https://www.bmc.monadel.com.au/");
   assert.deepEqual(website.publisher, { "@id": organization["@id"] });
 
   assert.deepEqual(service.parentOrganization, { "@id": organization["@id"] });
@@ -253,7 +253,7 @@ test("structured data reads its facts from the contact and site data", () => {
 test("the schema module duplicates neither the legal name nor the launch host", () => {
   const schema = read("src/lib/structured-data.ts");
   assert.doesNotMatch(schema, /BMC Holdings \(Vic\) Pty Ltd/);
-  assert.doesNotMatch(schema, /bmc\.monadel\.com\.au/);
+  assert.doesNotMatch(schema, /www\\.bmc\\.monadel\\.com\\.au/);
 
   const layout = read("src/app/layout.tsx");
   assert.match(
@@ -269,7 +269,7 @@ test("the schema module duplicates neither the legal name nor the launch host", 
 });
 
 test("the launch host is declared once, with an env override", () => {
-  assert.equal(DEFAULT_LAUNCH_SITE_URL, "https://bmc.monadel.com.au");
+  assert.equal(DEFAULT_LAUNCH_SITE_URL, "https://www.bmc.monadel.com.au");
   assert.equal(resolveLaunchSiteUrl({}), DEFAULT_LAUNCH_SITE_URL);
   assert.equal(
     resolveLaunchSiteUrl({ BMC_LAUNCH_SITE_URL: " https://staging.example.com// " }),
@@ -324,7 +324,7 @@ test("every host and account is named in the deploy config, not restated elsewhe
   const config = read("scripts/deploy-config.mjs");
 
   for (const value of [
-    "https://bmc.monadel.com.au",
+    "https://www.bmc.monadel.com.au",
     "https://bmc-dev.sentdata.pro",
     "https://bmc-uat.sentdata.pro",
     "https://images.sentdata.pro",
@@ -345,6 +345,6 @@ test("every host and account is named in the deploy config, not restated elsewhe
 test("the env example teaches the launch host", () => {
   assert.match(
     read(".env.example"),
-    /^NEXT_PUBLIC_SITE_URL=https:\/\/bmc\.monadel\.com\.au$/m,
+    /^NEXT_PUBLIC_SITE_URL=https:\/\/www\.bmc\.monadel\.com\.au$/m,
   );
 });

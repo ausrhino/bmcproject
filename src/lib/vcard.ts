@@ -18,8 +18,14 @@ import { contact, inboxes } from "../data/contact.ts";
  * it directly.
  */
 
-/** The name the saved card carries, e.g. "BMC Estimating". */
-export const CONTACT_CARD_NAME = "BMC Estimating";
+/**
+ * The saved name, split so a phone files it under the surname. A client
+ * scrolling their contacts for BMC finds it under "G", beside other groups
+ * rather than lost among the Bs.
+ */
+export const CONTACT_CARD_GIVEN = "BMC";
+export const CONTACT_CARD_FAMILY = "Group";
+export const CONTACT_CARD_NAME = `${CONTACT_CARD_GIVEN} ${CONTACT_CARD_FAMILY}`;
 
 /**
  * The inbox the card points at: new project work goes to estimating, which is
@@ -66,7 +72,7 @@ export function buildVCard(website: string): string {
   const lines = [
     "BEGIN:VCARD",
     "VERSION:3.0",
-    `N:${escapeText(CONTACT_CARD_NAME)};;;;`,
+    `N:${escapeText(CONTACT_CARD_FAMILY)};${escapeText(CONTACT_CARD_GIVEN)};;;`,
     `FN:${escapeText(CONTACT_CARD_NAME)}`,
     `ORG:${escapeText(CONTACT_CARD_ORG)}`,
     `TEL;TYPE=WORK,VOICE:${dialable(contact.phone)}`,

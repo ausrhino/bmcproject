@@ -61,7 +61,7 @@ export function ShareContact() {
           <svg
             viewBox={viewBox}
             role="img"
-            aria-label={`QR code that saves ${CONTACT_CARD_NAME} to your contacts`}
+            aria-label="QR code to save these details to your contacts"
             className="size-full"
             shapeRendering="crispEdges"
           >
@@ -76,7 +76,7 @@ export function ShareContact() {
           </svg>
         </div>
         <figcaption className="mt-3 text-center text-xs font-medium text-muted-foreground lg:text-left">
-          Scan to save BMC to your contacts
+          Save to your contacts
         </figcaption>
       </figure>
     </div>

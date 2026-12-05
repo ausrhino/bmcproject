@@ -6,7 +6,7 @@
  *
  * That only works on a hostname in a Cloudflare zone we control, which is why
  * release builds point at the image host rather than composing same-origin
- * paths: the launch page is served from `bmc.monadel.com.au`, whose DNS lives
+ * paths: the launch page is served from `www.bmc.monadel.com.au`, whose DNS lives
  * in Monadelphous' Netregistry estate, so `/cdn-cgi/image/...` does not exist
  * on that origin. The preview host is in our zone, so it can use relative URLs.
  *

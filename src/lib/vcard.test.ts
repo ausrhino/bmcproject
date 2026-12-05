@@ -7,7 +7,7 @@ import { contact } from "../data/contact.ts";
 import { buildVCard, CONTACT_CARD_INBOX, CONTACT_CARD_NAME } from "./vcard.ts";
 import { qrCode } from "./qr.ts";
 
-const website = "https://bmc.monadel.com.au/";
+const website = "https://www.bmc.monadel.com.au/";
 const card = buildVCard(website);
 const line = (prefix: string) =>
   card.split("\r\n").find((entry) => entry.startsWith(prefix)) ?? "";
@@ -65,6 +65,6 @@ test("the contact section draws the code on a light tile", () => {
   assert.match(source, /bg-panel p-4/, "the code sits on a white tile with its own margin");
   assert.match(source, /QUIET_ZONE/, "the quiet zone is a named measurement");
   assert.match(source, /role="img"/, "the code is announced, not a decoration");
-  assert.match(source, /aria-label=\{`QR code that saves/, "and it says what scanning it does");
+  assert.match(source, /aria-label="QR code to save these details to your contacts"/, "and it says what scanning it does");
   assert.match(source, /lg:grid-cols-\[minmax\(0,1fr\)_auto\]/, "horizontal at lg, code on the right");
 });
