@@ -159,6 +159,16 @@ test("the header and footer render the bar and the column from the nav model", (
   );
   assert.match(footer, /grid-cols-2/, "the capability list is laid out to hold eight entries");
 
+  // A phone keeps the brand and the contact block; the two site-map lists are
+  // desktop-only, because the drawer already carries every one of those links.
+  for (const label of ["Capabilities", "Company"]) {
+    assert.match(
+      footer,
+      new RegExp(`<nav aria-label="${label}" className="hidden min-w-0 lg:block">`),
+      `the ${label} site-map list is hidden on a phone`,
+    );
+  }
+
   assert.doesNotMatch(
     read("data/site.ts"),
     /export const (?:navigation|companyNavigation)/,

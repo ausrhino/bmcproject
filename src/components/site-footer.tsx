@@ -68,7 +68,13 @@ export function SiteFooter() {
             </ActionLink>
           </div>
 
-          <nav aria-label="Capabilities" className="min-w-0">
+          {/*
+            A phone gets the brand, the description and the contact block; the
+            site map — the eight capabilities and the company pages — is a
+            desktop convenience that turns the footer into a long scroll on a
+            handset, and the drawer already carries every one of those links.
+          */}
+          <nav aria-label="Capabilities" className="hidden min-w-0 lg:block">
             <p className="text-xs font-medium text-foreground">
               Capabilities
             </p>
@@ -85,7 +91,7 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Company" className="min-w-0">
+          <nav aria-label="Company" className="hidden min-w-0 lg:block">
             <p className="text-xs font-medium text-foreground">
               Company
             </p>
