@@ -170,11 +170,13 @@ test("no page or component hard-codes the contact route", () => {
       return readFileSync(file, "utf8")
         .split(/\r?\n/)
         .flatMap((line, index) =>
-          // The route's own page declares it as its metadata path; the
-          // navigation label is a page name, not a call to action.
+          // The route's own page declares it as its metadata path; the nav
+          // model names the page as a label (marked `nav-label`), not as a call
+          // to action.
           /["'`]\/contact\/?["'`]/.test(line) &&
           !/^\s*path:/.test(line) &&
-          !/title:\s*"Contact Us"/.test(line)
+          !/title:\s*"Contact Us"/.test(line) &&
+          !/nav-label/.test(line)
             ? [`${name}:${index + 1}: ${line.trim()}`]
             : [],
         );

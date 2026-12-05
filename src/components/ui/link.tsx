@@ -174,3 +174,8 @@ function CardTextLink({
 
 export { ActionLink, CardTextLink, LinkArrow, linkVariants };
 export type { ActionLinkProps };
+
+// A navigation row reads the current route, which is a client hook, so the row
+// lives in its own client module and is re-exported here where call sites
+// already look for the one link treatment.
+export { NavLink } from "@/components/nav-link";

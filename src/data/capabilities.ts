@@ -522,26 +522,6 @@ export function capabilityHref(slug: string): string {
   return `/capabilities/${slug}/`;
 }
 
-export type CapabilityNavigationItem = {
-  title: string;
-  href: string;
-  description: string;
-};
-
-/**
- * The capability menu list, alphabetical by name so the bar, the mobile sheet
- * and the footer column read the same way. The capabilities landing page keeps
- * the editorial order in `publishedCapabilities`.
- */
-export const capabilityNavigation: CapabilityNavigationItem[] =
-  publishedCapabilities
-    .map((c) => ({
-      title: c.name,
-      href: capabilityHref(c.slug),
-      description: c.navDescription,
-    }))
-    .sort((a, b) => a.title.localeCompare(b.title));
-
 /**
  * The next three published capabilities after `slug` in list order, wrapping
  * around at the end and never including `slug` itself.

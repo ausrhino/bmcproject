@@ -47,48 +47,6 @@ export const site = {
   capabilityStatement: capabilityStatementUrl,
 };
 
-export const navigation = {
-  /** Alphabetical by title, like the capability menu. */
-  company: [
-    { title: "Who We Are", href: "/about/", description: "Our story, principles and values" },
-    { title: "Contact Us", href: "/contact/", description: "Talk to the team that delivers" },
-    { title: "How We Work", href: "/how-we-work/", description: "Safety, quality and delivery systems" },
-    { title: "Community", href: "/community/", description: "Investing back into Gippsland" },
-    { title: "Governance", href: "/governance/", description: "Corporate governance and integrity" },
-  ].sort((a, b) => a.title.localeCompare(b.title)),
-  /**
-   * Flat bar links that sit to the left of the Company menu, in bar order. The
-   * desktop bar reads Home, Capabilities, Projects, Careers, Company.
-   */
-  beforeCompany: [
-    { title: "Projects", href: "/projects/" },
-    { title: "Careers", href: "/careers/" },
-  ] as ReadonlyArray<{ title: string; href: string }>,
-  /** Flat bar links that sit to the right of the Company menu. */
-  afterCompany: [] as ReadonlyArray<{ title: string; href: string }>,
-  /**
-   * Policy pages, shown at the end of the Company menu in the bar and the
-   * mobile sheet. They stay out of `companyNavigation` because the footer
-   * already carries its own privacy link beside the copyright line.
-   */
-  policies: [{ title: "Privacy Policy", href: "/privacy/" }],
-};
-
-/** The Company column in the mobile sheet, footer and 404 list, in reading order. */
-export const companyNavigation: ReadonlyArray<{
-  title: string;
-  href: string;
-  description?: string;
-}> = [
-  ...navigation.company,
-  // Projects and Careers are flattened in alphabetically here, not bar order:
-  // the footer column and the mobile sheet stay sorted even though the desktop
-  // bar reads Projects, Careers.
-  ...[...navigation.beforeCompany, ...navigation.afterCompany].sort((a, b) =>
-    a.title.localeCompare(b.title),
-  ),
-];
-
 export const values = [
   {
     name: "Safety & Wellbeing",

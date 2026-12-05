@@ -72,6 +72,23 @@ test("the glossary and the intent ADR agree on the three contact intents", async
   assert.match(intentDecision, /never send fleet or maintenance traffic to the estimating inbox/);
 });
 
+test("the glossary and the nav ADR agree on the one model and one row", () => {
+  const navDecision = read("docs/adr/0010-one-nav-model-one-nav-row.md");
+
+  assert.match(glossary, /src\/data\/nav\.ts/);
+  assert.match(glossary, /NavLink/);
+  assert.match(glossary, /ADR 0010/);
+
+  for (const projection of ["bar()", "capabilitiesMenu()", "companyMenu()", "column()"]) {
+    assert.ok(
+      navDecision.includes(projection),
+      `the nav ADR names ${projection}`,
+    );
+  }
+  assert.match(navDecision, /desktop-menu\.ts.*untouched|`desktop-menu\.ts` is untouched/);
+  assert.match(navDecision, /state side/);
+});
+
 test("the glossary states the legal-name rule for BMC and Monadelphous", () => {
   assert.match(glossary, /BMC Holdings \(Vic\) Pty Ltd/);
   assert.match(glossary, /Monadelphous Group Limited/);

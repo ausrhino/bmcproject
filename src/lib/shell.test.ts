@@ -112,87 +112,100 @@ test("the header navigation reads at 18 pixels, and its drawer rows wrap", () =>
   );
 });
 
-test("the capabilities item in the bar opens the capabilities page", () => {
+test("the header and footer render the bar and the column from the nav model", () => {
+  const header = read("components/site-header.tsx");
+  const footer = read("components/site-footer.tsx");
+
+  for (const [file, source] of [
+    ["components/site-header.tsx", header],
+    ["components/site-footer.tsx", footer],
+  ]) {
+    assert.match(
+      source,
+      /from "@\/data\/nav"/,
+      `${file} reads the one nav model`,
+    );
+    assert.match(source, /<NavLink\b/, `${file} renders the shared navigation row`);
+    assert.doesNotMatch(
+      source,
+      /capabilityNavigation|companyNavigation|navigation\.(company|policies|beforeCompany|afterCompany)/,
+      `${file} assembles no list of its own`,
+    );
+  }
+
+  assert.match(header, /\{bar\(\)\.map\(/, "the bar is the model's bar projection");
+  assert.match(
+    header,
+    /\{column\(\)\.map\(/,
+    "the drawer renders the Company column projection",
+  );
+  assert.match(footer, /\{column\(\)\.map\(/, "the footer renders the Company column projection");
+  assert.match(
+    footer,
+    /\{capabilitiesMenu\(\)\.map\(/,
+    "the footer renders the capability menu from the model",
+  );
+  assert.match(footer, /grid-cols-2/, "the capability list is laid out to hold eight entries");
+
+  assert.doesNotMatch(
+    read("data/site.ts"),
+    /export const (?:navigation|companyNavigation)/,
+    "data/site.ts no longer holds a navigation list the model should own",
+  );
+});
+
+test("one NavLink serves the bar, the drawer and the footer", () => {
+  const link = read("components/ui/link.tsx");
+  const row = read("components/nav-link.tsx");
+  assert.match(
+    link,
+    /export \{ NavLink \} from "@\/components\/nav-link"/,
+    "the row is reached through the one link treatment",
+  );
+  assert.match(row, /^"use client";/, "the row reads the route, so it is a client module");
+  assert.match(row, /<ActionLink\b/, "the row is a navigation link, not a hand-built one");
+  assert.match(row, /variant="nav"/);
+  assert.match(
+    row,
+    /aria-current=\{pathname === href \? "page" : undefined\}/,
+    "the row marks the current page itself",
+  );
+
+  const header = read("components/site-header.tsx");
+  assert.doesNotMatch(header, /function BarLink\(/, "the header no longer keeps its own bar row");
+  assert.doesNotMatch(
+    header,
+    /variant="nav"[\s\S]{0,120}aria-current=\{pathname === item\.href/,
+    "the drawer no longer writes the current-page rule itself",
+  );
+});
+
+test("the capabilities trigger still opens the capabilities page", () => {
   const header = read("components/site-header.tsx");
   assert.match(
     header,
-    /import \{[^}]*capabilitiesHref[^}]*\} from "@\/data\/capabilities"/,
-    "the bar reuses the landing page's own URL",
+    /<DesktopMenu[\s\S]{0,200}?menuKey=\{item\.menu\}[\s\S]{0,200}?href=\{item\.page\.href\}/,
+    "the trigger takes its route from the bar's capabilities page",
   );
   assert.match(
     header,
-    /menuKey="capabilities"[\s\S]{0,120}href=\{capabilitiesHref\}/,
-    "the capabilities trigger navigates instead of only toggling its panel",
-  );
-  assert.match(
-    header,
-    /href=\{href\}[\s\S]{0,160}aria-expanded=\{isOpen\}/,
+    /href=\{href\}[^<>]{0,160}aria-expanded=\{isOpen\}/,
     "a linked trigger still announces the panel it opens",
   );
 });
 
-test("the footer holds the whole capability list and the company column", () => {
-  const footer = read("components/site-footer.tsx");
-  assert.match(footer, /capabilityNavigation/, "the footer reads the one capability list");
-  assert.match(footer, /grid-cols-2/, "the capability list is laid out to hold eight entries");
-  assert.match(
-    footer,
-    /companyNavigation\.map/,
-    "the company column renders the shared list instead of its own links",
-  );
-
-  const site = read("data/site.ts");
-  assert.match(
-    site,
-    /title: "Governance", href: "\/governance\/"/,
-    "governance sits in the shared company list, so the bar, sheet and footer agree",
-  );
-
-  assert.match(
-    footer,
-    /item\.title === "Fabrication"[\s\S]{0,160}item\.title === "Plant & Equipment Servicing"/,
-    "the footer swaps those two entries so its two-line rows pair up",
-  );
-});
-
 test("the company menu reads alphabetically", () => {
-  const site = read("data/site.ts");
-  const block = site.match(
-    /company:\s*\[([\s\S]*?)\]\.sort\(\(a, b\) => a\.title\.localeCompare\(b\.title\)\)/,
-  );
-  assert.ok(
-    block,
-    "data/site.ts sorts the company list by title, so the bar, sheet and footer agree",
-  );
-
-  const titles = [...block[1].matchAll(/title: "([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(titles.slice().sort(), [
-    "Community",
-    "Contact Us",
-    "Governance",
-    "How We Work",
-    "Who We Are",
-  ]);
-});
-
-test("the company menu carries the privacy policy, but the footer column does not repeat it", () => {
-  const header = read("components/site-header.tsx");
+  const nav = read("data/nav.ts");
   assert.match(
-    header,
-    /navigation\.policies\.map/,
-    "the bar and the mobile sheet render the policy links",
+    nav,
+    /function byLabel/,
+    "the model sorts its lists by the label it shows, in one place",
   );
-
-  const site = read("data/site.ts");
+  assert.match(nav, /a\.label\.localeCompare\(b\.label\)/);
   assert.match(
-    site,
-    /policies:\s*\[\{ title: "Privacy Policy", href: "\/privacy\/" \}\]/,
-    "the privacy page is stored once with the other menu content",
-  );
-  assert.doesNotMatch(
-    site.match(/company:\s*\[([\s\S]*?)\]\.sort/)?.[1] ?? "",
-    /privacy/i,
-    "the footer column keeps its own privacy link beside the copyright line",
+    nav,
+    /\n  label: string;/,
+    "a page carries its label, so a list never renames it at a call site",
   );
 });
 

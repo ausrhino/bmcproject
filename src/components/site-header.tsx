@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { Photo } from "@/components/photo";
 import { Button } from "@/components/ui/button";
-import { ActionLink, linkVariants } from "@/components/ui/link";
+import { ActionLink, NavLink, linkVariants } from "@/components/ui/link";
 import {
   Sheet,
   SheetContent,
@@ -15,10 +15,15 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
-import { capabilitiesHref, capabilityNavigation } from "@/data/capabilities";
 import { brandLogos } from "@/data/brand";
 import { contactAction } from "@/data/contact";
-import { companyNavigation, navigation } from "@/data/site";
+import {
+  bar,
+  capabilitiesMenu,
+  column,
+  companyMenu,
+  type NavListPage,
+} from "@/data/nav";
 import {
   closeMenu,
   openMenu,
@@ -28,11 +33,6 @@ import {
 } from "@/lib/desktop-menu";
 import { DRAWER_ROW_CLASS, LOGO_CLASS } from "@/lib/shell-policy";
 import { cn } from "@/lib/utils";
-
-type NavItem = {
-  title: string;
-  href: string;
-};
 
 type DesktopMenuKey = "capabilities" | "company";
 
@@ -55,7 +55,7 @@ const MENU_CLOSE_DELAY_MS = 120;
  */
 const MOBILE_NAV_ITEM_CLASS = DRAWER_ROW_CLASS;
 
-function DropdownListItem({ title, href }: NavItem) {
+function DropdownListItem({ label, href }: NavListPage) {
   return (
     <li>
       <ActionLink
@@ -64,25 +64,10 @@ function DropdownListItem({ title, href }: NavItem) {
         className="select-none rounded-md p-3 hover:bg-accent"
       >
         <p className="text-base font-semibold leading-tight group-hover:text-link">
-          {title}
+          {label}
         </p>
       </ActionLink>
     </li>
-  );
-}
-
-/** A plain link in the desktop bar, outside the two dropdowns. */
-function BarLink({ title, href }: NavItem) {
-  const pathname = usePathname();
-
-  return (
-    <ActionLink
-      href={href}
-      variant="nav"
-      aria-current={pathname === href ? "page" : undefined}
-    >
-      {title}
-    </ActionLink>
   );
 }
 
@@ -307,43 +292,34 @@ export function SiteHeader() {
         </ActionLink>
 
         <nav aria-label="Primary" className="hidden lg:flex lg:flex-nowrap lg:items-center lg:gap-1">
-          <BarLink title="Home" href="/" />
-
-          <DesktopMenu
-            menuKey="capabilities"
-            label="Capabilities"
-            href={capabilitiesHref}
-            panelWidthClass="w-[480px]"
-            menuState={menuState}
-            setMenuState={setMenuState}
-          >
-            {capabilityNavigation.map((item) => (
-              <DropdownListItem key={item.href} {...item} />
-            ))}
-          </DesktopMenu>
-
-          {navigation.beforeCompany.map((item) => (
-            <BarLink key={item.href} {...item} />
-          ))}
-
-          <DesktopMenu
-            menuKey="company"
-            label="Company"
-            panelWidthClass="w-[440px]"
-            menuState={menuState}
-            setMenuState={setMenuState}
-          >
-            {navigation.company.map((item) => (
-              <DropdownListItem key={item.href} {...item} />
-            ))}
-            {navigation.policies.map((item) => (
-              <DropdownListItem key={item.href} {...item} />
-            ))}
-          </DesktopMenu>
-
-          {navigation.afterCompany.map((item) => (
-            <BarLink key={item.href} {...item} />
-          ))}
+          {bar().map((item) =>
+            item.kind === "menu" ? (
+              <DesktopMenu
+                key={item.menu}
+                menuKey={item.menu}
+                label={item.page.label}
+                href={item.page.href}
+                panelWidthClass={
+                  item.menu === "capabilities" ? "w-[480px]" : "w-[440px]"
+                }
+                menuState={menuState}
+                setMenuState={setMenuState}
+              >
+                {(item.menu === "capabilities"
+                  ? capabilitiesMenu()
+                  : companyMenu()
+                ).map((page) => (
+                  <DropdownListItem key={page.label} {...page} />
+                ))}
+              </DesktopMenu>
+            ) : (
+              <NavLink
+                key={item.page.label}
+                href={item.page.href}
+                label={item.page.label}
+              />
+            )
+          )}
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
@@ -382,58 +358,37 @@ export function SiteHeader() {
                 aria-label="Mobile navigation"
                 className="flex flex-col gap-0.5 px-4 pb-8"
               >
-                <ActionLink
+                <NavLink
                   href="/"
+                  label="Home"
                   onClick={() => setOpen(false)}
-                  variant="nav"
-                  aria-current={pathname === "/" ? "page" : undefined}
                   className={MOBILE_NAV_ITEM_CLASS}
-                >
-                  Home
-                </ActionLink>
+                />
                 <Separator className="my-2 lg:hidden" />
                 <p className="px-3 pb-1 pt-2 text-xs font-medium text-muted-foreground">
                   Capabilities
                 </p>
-                {capabilityNavigation.map((item) => (
-                  <ActionLink
-                    key={item.href}
-                    href={item.href}
+                {capabilitiesMenu().map((page) => (
+                  <NavLink
+                    key={page.label}
+                    href={page.href}
+                    label={page.label}
                     onClick={() => setOpen(false)}
-                    variant="nav"
-                    aria-current={pathname === item.href ? "page" : undefined}
                     className={MOBILE_NAV_ITEM_CLASS}
-                  >
-                    {item.title}
-                  </ActionLink>
+                  />
                 ))}
                 <Separator className="my-3" />
-                <p className="px-3 pb-1 text-xs font-medium text-muted-foreground">
+                <p className="px-3 pb-1 pt-2 text-xs font-medium text-muted-foreground">
                   Company
                 </p>
-                {companyNavigation.map((item) => (
-                  <ActionLink
-                    key={item.href}
-                    href={item.href}
+                {column().map((page) => (
+                  <NavLink
+                    key={page.label}
+                    href={page.href}
+                    label={page.label}
                     onClick={() => setOpen(false)}
-                    variant="nav"
-                    aria-current={pathname === item.href ? "page" : undefined}
                     className={MOBILE_NAV_ITEM_CLASS}
-                  >
-                    {item.title}
-                  </ActionLink>
-                ))}
-                {navigation.policies.map((item) => (
-                  <ActionLink
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    variant="nav"
-                    aria-current={pathname === item.href ? "page" : undefined}
-                    className={MOBILE_NAV_ITEM_CLASS}
-                  >
-                    {item.title}
-                  </ActionLink>
+                  />
                 ))}
                 <Separator className="my-3" />
                 <ActionLink

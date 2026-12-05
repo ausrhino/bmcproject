@@ -4,12 +4,12 @@ import {
   capabilities,
   capabilitiesHref,
   capabilityHref,
-  capabilityNavigation,
   getCapability,
   publishedCapabilities,
   publishedOnly,
   relatedCapabilities,
 } from "./capabilities.ts";
+import { capabilityNavigation } from "./nav.ts";
 import { hvPlant } from "./claims.ts";
 import { contact, contactAction } from "./contact.ts";
 import { civil, ropeAccess } from "./claims.ts";
@@ -326,7 +326,7 @@ test("the re-aligned mechanical, civil and access pages carry no retired claim",
 });
 
 test("capability navigation lists the published capabilities alphabetically", () => {
-  const titles = capabilityNavigation.map((item) => item.title);
+  const titles = capabilityNavigation.map((item) => item.label);
   assert.deepEqual(titles, [
     "Access Solutions",
     "Civil",
@@ -347,9 +347,9 @@ test("capability navigation lists the published capabilities alphabetically", ()
   // order in `publishedCapabilities`.
   for (const item of capabilityNavigation) {
     const capability = publishedCapabilities.find(
-      (c) => capabilityHref(c.slug) === item.href,
+      (c) => item.href === capabilityHref(c.slug),
     );
-    assert.ok(capability, `${item.title} points at a published capability`);
+    assert.ok(capability, `${item.label} points at a published capability`);
     assert.equal(item.description, capability.navDescription);
   }
 
@@ -357,7 +357,8 @@ test("capability navigation lists the published capabilities alphabetically", ()
     item.href.includes("electrical-instrumentation"),
   );
   assert.ok(electrical, "E&I is in the navigation");
-  assert.doesNotMatch(electrical.description, /24\/7/);
+  assert.doesNotMatch(electrical.description ?? "", /24\/7/);
+  assert.equal(electrical.label, "Electrical & Instrumentation");
 });
 
 test("each published capability shows the next three published capabilities, wrapping", () => {

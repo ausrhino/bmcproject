@@ -3,10 +3,10 @@ import { FolderKanban, HardHat, Phone } from "lucide-react";
 import { Container } from "@/components/container";
 import { Photo } from "@/components/photo";
 import { ActionLink, CardTextLink, LinkArrow } from "@/components/ui/link";
-import { capabilityNavigation } from "@/data/capabilities";
 import { contactAction } from "@/data/contact";
 import { imageAsset } from "@/data/image-assets";
-import { companyNavigation, site } from "@/data/site";
+import { capabilityNavigation, column } from "@/data/nav";
+import { site } from "@/data/site";
 import { IMAGE_SIZES } from "@/lib/images";
 import { mainContentId } from "@/lib/site-config";
 
@@ -25,10 +25,12 @@ export const metadata: Metadata = {
     "This page is not on BMC's site. Use the recovery links to reach our capabilities, recent projects or contact details.",
 };
 
+const [firstCapability] = capabilityNavigation;
+
 const recoveryLinks = [
   {
     title: "Explore capabilities",
-    href: capabilityNavigation[0]?.href ?? "/",
+    href: firstCapability?.href ?? "/",
     copy: "Find mechanical, civil, electrical and workshop delivery services.",
     icon: HardHat,
   },
@@ -45,16 +47,6 @@ const recoveryLinks = [
     icon: Phone,
   },
 ];
-
-const commonDestinations: Array<{
-  title: string;
-  href: string;
-  description?: string;
-}> = companyNavigation.map((item) => ({
-  title: item.title,
-  href: item.href,
-  description: item.description,
-}));
 
 export default function NotFound() {
   return (
@@ -163,16 +155,16 @@ export default function NotFound() {
               </h2>
             </div>
             <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
-              {commonDestinations.map((item) => (
+              {column().map((item) => (
                 <ActionLink
-                  key={item.href}
+                  key={item.label}
                   href={item.href}
                   variant="card"
                   className="flex items-center justify-between rounded-none bg-background px-5 py-4 hover:bg-accent"
                 >
                   <div>
                     <p className="text-base font-semibold tracking-tight">
-                      {item.title}
+                      {item.label}
                     </p>
                     {item.description ? (
                       <p className="mt-1 text-sm text-muted-foreground">

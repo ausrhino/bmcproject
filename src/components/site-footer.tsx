@@ -1,38 +1,17 @@
 import { Linkedin } from "lucide-react";
 import { Container } from "@/components/container";
 import { Photo } from "@/components/photo";
-import { ActionLink } from "@/components/ui/link";
+import { ActionLink, NavLink } from "@/components/ui/link";
 import { Separator } from "@/components/ui/separator";
 import { bsiMarkAlt } from "@/data/claims";
 import { brandLogos } from "@/data/brand";
-import { capabilityNavigation } from "@/data/capabilities";
 import { contact, emailLink, formatAbn, phoneLink } from "@/data/contact";
-
-import { companyNavigation, site } from "@/data/site";
+import { capabilitiesMenu, column } from "@/data/nav";
+import { site } from "@/data/site";
 
 // The footer prints the estimating address as a fact of the business, not as a
 // call to action, so it takes the link straight from the contact record.
 const estimatingEmail = emailLink(contact.email.estimating); // contact-details
-
-/**
- * The footer lays the capability list out two columns at a time, and each row
- * takes the height of its tallest entry. Fabrication and Plant & Equipment
- * Servicing trade places so the two-line entries sit opposite each other and
- * the rows below them start level; the list stays alphabetical in the bar, the
- * dropdown and the mobile sheet, so this order is footer-only.
- */
-function footerCapabilities() {
-  const list = [...capabilityNavigation];
-  const fabrication = list.findIndex((item) => item.title === "Fabrication");
-  const plant = list.findIndex(
-    (item) => item.title === "Plant & Equipment Servicing"
-  );
-  if (fabrication === -1 || plant === -1) return list;
-  [list[fabrication], list[plant]] = [list[plant], list[fabrication]];
-  return list;
-}
-
-const footerCapabilityList = footerCapabilities();
 
 /**
  * The copyright year is fixed at build time on purpose.
@@ -86,11 +65,13 @@ export function SiteFooter() {
               Capabilities
             </p>
             <ul className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1.5">
-              {footerCapabilityList.map((item) => (
-                <li key={item.href}>
-                  <ActionLink href={item.href} variant="quiet">
-                    {item.title}
-                  </ActionLink>
+              {capabilitiesMenu().map((page) => (
+                <li key={page.href}>
+                  <NavLink
+                    href={page.href ?? "/"}
+                    label={page.label}
+                    className="h-auto text-sm font-normal"
+                  />
                 </li>
               ))}
             </ul>
@@ -101,11 +82,13 @@ export function SiteFooter() {
               Company
             </p>
             <ul className="mt-2 space-y-1.5">
-              {companyNavigation.map((item) => (
-                <li key={item.href}>
-                  <ActionLink href={item.href} variant="quiet">
-                    {item.title}
-                  </ActionLink>
+              {column().map((page) => (
+                <li key={page.href}>
+                  <NavLink
+                    href={page.href ?? "/"}
+                    label={page.label}
+                    className="h-auto text-sm font-normal"
+                  />
                 </li>
               ))}
             </ul>
