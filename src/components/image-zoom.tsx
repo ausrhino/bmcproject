@@ -11,8 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { ActionLink } from "@/components/ui/link";
 import { Photo } from "@/components/photo";
-import type { ImageAsset } from "@/data/image-assets";
-import { IMAGE_SIZES, imageOptions, renditionUrl } from "@/lib/images";
+import { IMAGE_SIZES, imageOptions, renditionUrl, type ImageAsset } from "@/lib/images";
 
 /**
  * A single diagram that opens enlarged, so the map's small labels can be read
@@ -96,7 +95,7 @@ export function ZoomPhoto({
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-4 pr-16 text-sm text-muted-foreground">
               {caption}
               <ActionLink
-                href={renditionUrl(asset.src, "original", imageOptions)}
+                href={renditionUrl(asset, "original", imageOptions)}
                 variant="tertiary"
                 newTab
               >

@@ -15,7 +15,6 @@ import { Photo } from "@/components/photo";
 import { ActionLink } from "@/components/ui/link";
 import { Container } from "@/components/container";
 import { SectionHeading } from "@/components/section-heading";
-import type { ImageAsset } from "@/data/image-assets";
 import type { Market, MarketName, MarketSector } from "@/data/markets";
 import {
   initialMarketState,
@@ -23,7 +22,7 @@ import {
   type MarketEvent,
   type MarketState,
 } from "@/lib/market-selection";
-import { IMAGE_SIZES } from "@/lib/images";
+import { IMAGE_SIZES, type ImageAsset } from "@/lib/images";
 import { MARKET_PANEL_CLASS, MARKET_PANEL_LINK_CLASS } from "@/lib/market-panel";
 import { cn } from "@/lib/utils";
 import { MOTION } from "@/lib/motion";

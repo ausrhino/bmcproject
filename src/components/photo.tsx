@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type SyntheticEvent } from "react";
-import type { ImageAsset } from "@/data/image-assets";
 import {
   IMAGE_SIZES,
+  fallbackUrl,
   imageOptions,
   imageSrcSet,
   renditionUrl,
+  shouldRetry,
   widestCandidate,
+  type ImageAsset,
   type ImageSizes,
   type RenditionRole,
 } from "@/lib/images";
@@ -98,8 +100,8 @@ export function Photo({
   style?: CSSProperties;
 }) {
   const options = { ...imageOptions, transforms: transform && imageOptions.transforms };
-  const srcSet = imageSrcSet(asset.src, options);
-  const widest = widestCandidate(asset.src, options);
+  const srcSet = imageSrcSet(asset, options);
+  const widest = widestCandidate(asset, options);
 
   const imageRef = useRef<HTMLImageElement>(null);
 
@@ -128,16 +130,18 @@ export function Photo({
    * Swap in the committed file, with the ladder dropped so the browser cannot
    * re-pick the rendition that just failed. `onerror=redirect` sends most edge
    * failures to the source already; this covers the cold PoPs it does not.
-   * A media-gated photograph never retries: its `src` is `NO_PHOTO` on purpose,
-   * so a "failure" is the query not matching, and drawing the hero would undo
-   * the point of gating it.
+   *
+   * Whether this photograph retries at all is `shouldRetry` in
+   * `src/lib/images.ts`, and which URL it falls back to is `fallbackUrl` there:
+   * the component only moves the element, so the rules can be tested by calling
+   * them rather than by reading this file.
    */
   function retry(image: HTMLImageElement) {
-    if (retried.current || media) return;
+    if (!shouldRetry({ retried: retried.current, media, srcSet })) return;
     retried.current = true;
     image.removeAttribute("srcset");
     image.removeAttribute("sizes");
-    image.src = widest.url;
+    image.src = fallbackUrl(asset, options).url;
   }
 
   /**
@@ -156,7 +160,7 @@ export function Photo({
    * committed file is all there is.
    */
   const enlargedSrc =
-    role === "enlarged" && srcSet ? renditionUrl(asset.src, role, options) : undefined;
+    role === "enlarged" && srcSet ? renditionUrl(asset, role, options) : undefined;
 
   /**
    * The prefetch hint warms the same rendition the `<img>` would paint, so the

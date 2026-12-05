@@ -5,10 +5,20 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Photo } from "@/components/photo";
 import { brandMark } from "@/data/brand";
-import type { ImageAsset } from "@/data/image-assets";
-import { IMAGE_SIZES } from "@/lib/images";
+import { IMAGE_SIZES, type ImageAsset } from "@/lib/images";
 import { cn } from "@/lib/utils";
 import { MOTION } from "@/lib/motion";
+
+/**
+ * The props the opened photograph is rendered with. `lightbox-preload.test.ts`
+ * reads this record by name: the test tree has no JSX loader, so the props a
+ * `Photo` receives are asserted as values rather than by slicing this file.
+ */
+export const LIGHTBOX_PHOTO_PROPS = {
+  sizes: IMAGE_SIZES.lightbox,
+  role: "lightbox",
+  eager: true,
+} as const;
 
 /**
  * The opened photograph, shared by the galleries that step through a set.
@@ -102,9 +112,7 @@ export function ImageLightbox({
                 <Photo
                   asset={image}
                   alt={alt}
-                  sizes={IMAGE_SIZES.lightbox}
-                  role="lightbox"
-                  eager
+                  {...LIGHTBOX_PHOTO_PROPS}
                   className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain"
                 />
                 {mark ? (

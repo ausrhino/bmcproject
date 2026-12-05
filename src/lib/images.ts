@@ -20,7 +20,14 @@
  * `NEXT_PUBLIC_DOWNLOADS_BASE_URL`. Empty means same origin.
  *
  * These are pure functions so the contract can be tested without a browser or a
- * network: see `src/lib/images.test.ts`.
+ * network: see `src/lib/images.test.ts`, with the recovery rules in
+ * `photo-recovery.test.ts`.
+ *
+ * This module also owns `ImageAsset`, the source plus its intrinsic size, so a
+ * rendered photograph is described one way from the content layer to the edge.
+ * The ladder takes the asset (a bare `src` is accepted and looked up), and the
+ * retry-once rules a failed photograph follows are exported here too. To answer
+ * what a `<Photo>` will emit, read this file and `photo.tsx`.
  */
 
 import { DEPLOY_MODES } from "../../scripts/deploy-config.mjs";
@@ -119,17 +126,56 @@ export function imageTransformsEnabled(rawFlag?: string): boolean {
   return rawFlag !== "off";
 }
 
-/** True for SVG artwork, which is served as committed. */
-export function isVectorImage(src: string): boolean {
-  return imageEntry(src).vector === true;
-}
-
+/**
+ * The one manifest lookup. Its failure is the site's single "no entry" error:
+ * `imageAsset` and every ladder function reach the manifest through here.
+ */
 export function imageEntry(src: string) {
   const entry = imageManifest[src];
   if (!entry) {
-    throw new Error(`No manifest entry for ${src}. Run \`npm run images:manifest\`.`);
+    throw new Error(
+      `No manifest entry for ${src}. Run \`npm run images:manifest\` after adding the file.`,
+    );
   }
   return entry;
+}
+
+/**
+ * A source together with its intrinsic size, which is what stops the page
+ * moving while the image arrives. Content modules build one with
+ * `imageAsset(path)`; the size is never repeated at the call site, because it
+ * comes from the generated manifest and `npm test` catches a copy that drifted.
+ *
+ * This is the handle the whole ladder takes: `Photo` passes the asset, not its
+ * `src`, so a rendered photograph cannot be described one way and sized another.
+ */
+export type ImageAsset = {
+  src: string;
+  width: number;
+  height: number;
+  alt?: string;
+};
+
+export function imageAsset(src: string, alt?: string): ImageAsset {
+  const entry = imageEntry(src);
+  return { src, width: entry.width, height: entry.height, alt };
+}
+
+/**
+ * Anything the ladder can render: an `ImageAsset`, or the bare `src` a caller
+ * has without a manifest entry in hand. Both resolve to one asset, so no
+ * function below repeats a lookup or composes a URL from a string it trusts.
+ */
+export type ImageSource = ImageAsset | string;
+
+/** The asset for a handle, looking the size up when only a `src` was passed. */
+export function asImageAsset(source: ImageSource, alt?: string): ImageAsset {
+  return typeof source === "string" ? imageAsset(source, alt) : source;
+}
+
+/** True for SVG artwork, which is served as committed. */
+export function isVectorImage(source: ImageSource): boolean {
+  return imageEntry(asImageAsset(source).src).vector === true;
 }
 
 /** The committed file, addressable on whichever host serves the images. */
@@ -141,6 +187,9 @@ export function sourceUrl(src: string, rawBaseUrl?: string): string {
  * One transformed URL. `onerror=redirect` sends the browser to the original
  * when a transform cannot run (a quota trip, a corrupt source), so a visitor
  * never meets a broken photograph.
+ *
+ * Its width is a pixel count, so it keeps taking a string: this is the rung
+ * composer, which `imageCandidates` calls once it holds the asset.
  */
 export function imageUrl(src: string, width: number, options: ImageOptions = {}): string {
   const { baseUrl, transforms = true } = options;
@@ -165,10 +214,11 @@ export function imageUrl(src: string, width: number, options: ImageOptions = {})
  * Call sites ask for a role and never name a width.
  */
 export function renditionUrl(
-  src: string,
+  source: ImageSource,
   role: RenditionRole,
   options: ImageOptions = {},
 ): string {
+  const src = asImageAsset(source).src;
   const width = RENDITION_ROLE_WIDTHS[role];
   return width === null ? sourceUrl(src, options.baseUrl) : imageUrl(src, width, options);
 }
@@ -183,7 +233,11 @@ export type ImageCandidate = {
  * Every rendition the browser may choose, ascending. The committed source is
  * the last one, because the edge cannot beat it above 1280.
  */
-export function imageCandidates(src: string, options: ImageOptions = {}): ImageCandidate[] {
+export function imageCandidates(
+  source: ImageSource,
+  options: ImageOptions = {},
+): ImageCandidate[] {
+  const { src } = asImageAsset(source);
   const { width, vector } = imageEntry(src);
   const { transforms = true } = options;
 
@@ -203,17 +257,58 @@ export function imageCandidates(src: string, options: ImageOptions = {}): ImageC
 }
 
 /** A `srcset` for the candidates, or an empty string when transforms are off. */
-export function imageSrcSet(src: string, options: ImageOptions = {}): string {
-  if (options.transforms === false || isVectorImage(src)) return "";
-  return imageCandidates(src, options)
+export function imageSrcSet(source: ImageSource, options: ImageOptions = {}): string {
+  if (options.transforms === false || isVectorImage(source)) return "";
+  return imageCandidates(source, options)
     .map((candidate) => `${candidate.url} ${candidate.width}w`)
     .join(", ");
 }
 
 /** The widest rendition, used as the `<img src>` fallback. */
-export function widestCandidate(src: string, options: ImageOptions = {}): ImageCandidate {
-  const candidates = imageCandidates(src, options);
+export function widestCandidate(source: ImageSource, options: ImageOptions = {}): ImageCandidate {
+  const candidates = imageCandidates(source, options);
   return candidates[candidates.length - 1];
+}
+
+/** What a rendered photograph knows about its own recovery. */
+export type RetryState = {
+  /** Set once the committed file has been swapped in; a failure never re-arms it. */
+  retried: boolean;
+  /** Set for a media-gated photograph, whose `src` is the placeholder on purpose. */
+  media?: string;
+  /** The ladder the `<img>` emitted, empty when it has none. */
+  srcSet: string;
+};
+
+/**
+ * Whether a failed photograph gets its one retry.
+ *
+ * A browser does not retry an image, so a failed edge rendition would leave its
+ * broken placeholder on the page. `Photo` swaps in the committed file once.
+ * It bails in three cases, and each is a rule of the ladder rather than of the
+ * component, so it is proven here with inputs:
+ *
+ * - the retry already happened, because a loop would hammer the edge for a
+ *   photograph that will never arrive;
+ * - the photograph is media-gated, because its `src` is the placeholder and a
+ *   "failure" is the query not matching, not an image that never landed;
+ * - it has no ladder, so there is nothing to fall back from.
+ */
+export function shouldRetry({ retried, media, srcSet }: RetryState): boolean {
+  return !retried && !media && srcSet !== "";
+}
+
+/**
+ * The URL a failed photograph falls back to: the committed file, labelled with
+ * its intrinsic width so the browser swaps without re-picking a rendition.
+ * Callers drop `srcset` and `sizes` alongside it, or the browser would just
+ * choose the rendition that failed.
+ */
+export function fallbackUrl(
+  source: ImageSource,
+  options: ImageOptions = {},
+): ImageCandidate {
+  return { ...widestCandidate(source, options), width: asImageAsset(source).width };
 }
 
 /**

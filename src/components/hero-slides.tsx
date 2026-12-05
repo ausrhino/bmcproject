@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Photo } from "@/components/photo";
-import { imageAsset, type ImageAsset } from "@/data/image-assets";
-import { HERO_PHOTO_MEDIA, IMAGE_SIZES } from "@/lib/images";
+import { HERO_PHOTO_MEDIA, IMAGE_SIZES, imageAsset, type ImageAsset } from "@/lib/images";
 import { cn } from "@/lib/utils";
 
 /**

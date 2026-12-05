@@ -1,33 +1,45 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { readSource } from "./source-scan.ts";
+import { exportedRecord, readSource } from "./source-scan.ts";
+import { IMAGE_SIZES } from "./images.ts";
 
 const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
 const read = (path: string) => readSource(projectRoot, path) ?? "";
 
-/** The `<link>` a `prefetch` Photo emits, so the assertions read the element. */
-function prefetchHint(photo: string): string {
-  const start = photo.indexOf("if (prefetch)");
-  assert.ok(start > 0, "Photo has a prefetch branch");
-  const block = photo.slice(start);
-  return block.slice(0, block.indexOf("/>"));
-}
-
 /**
- * The lightbox renders through `Photo`, so these are source contracts rather
- * than a render: the app has no DOM test harness, and the behaviour that
- * regressed (a lazy enlarged image and no neighbour warm-up) is visible as an
- * absent prop.
+ * The lightbox renders through `Photo`, so these are prop contracts rather than
+ * a render: the app has no DOM test harness. The props the opened photograph
+ * receives are `LIGHTBOX_PHOTO_PROPS`, exported from `image-lightbox.tsx` and
+ * read by name through the shared scanner, so reformatting the component
+ * cannot move a result and the test no longer slices the file.
  */
 
-test("the enlarged lightbox photograph loads eagerly", () => {
-  const lightbox = read("src/components/image-lightbox.tsx");
-  const shown = lightbox.slice(lightbox.indexOf("asset={image}"));
-  const block = shown.slice(0, shown.indexOf("/>"));
+const shown = exportedRecord(read("src/components/image-lightbox.tsx"), "LIGHTBOX_PHOTO_PROPS");
 
-  assert.match(block, /\beager\b/, "the image the visitor just asked for must not be lazy");
-  assert.doesNotMatch(block, /\bpriority\b/, "the lightbox is not the page LCP, so it is not preloaded");
+test("the enlarged lightbox photograph loads eagerly", () => {
+  assert.ok(shown, "image-lightbox.tsx exports LIGHTBOX_PHOTO_PROPS");
+
+  assert.equal(shown.eager, "true", "the image the visitor just asked for must not be lazy");
+  assert.equal(shown.priority, undefined, "the lightbox is not the page LCP, so it is not preloaded");
+  assert.equal(shown.role, "lightbox", "the opened copy asks for the lightbox role");
+  // The record parser keeps a member's first token, so a dotted preset reads as
+  // its object; the component test below pins that it is the lightbox preset.
+  assert.equal(shown.sizes, "IMAGE_SIZES", "it is sized from a reviewed preset");
+});
+
+test("the opened photograph is rendered from those props", () => {
+  const lightbox = read("src/components/image-lightbox.tsx");
+  assert.match(
+    lightbox,
+    /<Photo\s+asset=\{image\}[\s\S]*?\{\.\.\.LIGHTBOX_PHOTO_PROPS\}/,
+    "a literal prop block can drift from the record the test reads",
+  );
+  assert.match(
+    lightbox,
+    /sizes:\s*IMAGE_SIZES\.lightbox,/,
+    "the record asks for the lightbox preset, not a hand-typed width",
+  );
 });
 
 test("the lightbox warms the photographs either side of the one on show", () => {
@@ -39,22 +51,19 @@ test("the lightbox warms the photographs either side of the one on show", () => 
   assert.match(lightbox, /open && count > 1/, "nothing is prefetched while the dialog is closed");
 });
 
-test("neighbour prefetching never paints an image or reaches the accessibility tree", () => {
-  const hint = prefetchHint(read("src/components/photo.tsx"));
+test("a prefetch emits a low-priority image hint and nothing that paints", () => {
+  const photo = read("src/components/photo.tsx");
+  const start = photo.indexOf("if (prefetch)");
+  assert.ok(start > 0, "Photo has a prefetch branch");
+  const hint = photo.slice(start, photo.indexOf("/>", start));
 
-  assert.match(hint, /<link/, "the hint is a link, not an img");
+  assert.match(hint, /rel="prefetch"/, "the hint is a prefetch, not a paint");
+  assert.match(hint, /as="image"/, "of an image");
   assert.doesNotMatch(hint, /<img/, "no element is rendered for a prefetched photograph");
   assert.doesNotMatch(hint, /alt=/, "a prefetch carries no text for a screen reader");
   assert.match(hint, /fetchPriority="low"/, "a prefetch must not compete with the visible image");
-});
-
-test("a prefetched rendition mirrors the one the image would paint", () => {
-  const hint = prefetchHint(read("src/components/photo.tsx"));
-
-  // Same ladder and same sizes as the <img>, so the browser resolves one rung
-  // rather than fetching the prefetch and the paint separately.
-  assert.match(hint, /imageSrcSet=\{srcSet \|\| undefined\}/);
-  assert.match(hint, /imageSizes=\{srcSet \? sizes : undefined\}/);
+  assert.match(hint, /imageSrcSet=\{srcSet \|\| undefined\}/, "the hint mirrors the image's ladder");
+  assert.match(hint, /imageSizes=\{srcSet \? sizes : undefined\}/, "and its sizes, so the browser resolves one rung");
 });
 
 test("both galleries hand the lightbox their full image set", () => {
@@ -71,4 +80,9 @@ test("the carousel set is in the order the index counts", () => {
     /projects\.map\(\(project\) => project\.image\)/,
     "project images are taken in project order, so position ± 1 is the visible neighbour",
   );
+});
+
+/** The presets a gallery can ask for must exist, since the record names one by key. */
+test("the lightbox preset is one of the documented sizes", () => {
+  assert.equal(typeof IMAGE_SIZES.lightbox, "string");
 });

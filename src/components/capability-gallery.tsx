@@ -11,8 +11,7 @@ import {
 import { ImageLightbox } from "@/components/image-lightbox";
 import { Photo } from "@/components/photo";
 import { brandMark } from "@/data/brand";
-import type { ImageAsset } from "@/data/image-assets";
-import { IMAGE_SIZES } from "@/lib/images";
+import { IMAGE_SIZES, type ImageAsset } from "@/lib/images";
 
 export function CapabilityGallery({
   images,

@@ -1,28 +1,9 @@
 /**
- * Every photograph and logo the site renders carries its intrinsic size, which
- * is what stops the page moving while images arrive. The size is not repeated
- * at the call site: it comes from the generated manifest, so a source can only
- * be described one way and `npm test` catches the copy that drifted.
+ * Kept as the import path the `src/data/*` content modules already use, so the
+ * ~100 `imageAsset()` call sites did not move when the definition did.
  *
- * Build the asset with `imageAsset(path)`; the alt text, where the image carries
- * meaning, is the second argument.
+ * The asset, its manifest lookup and the image ladder now live together in
+ * `src/lib/images.ts`, so there is one manifest lookup, one error string, and
+ * one module that answers what a photograph will emit.
  */
-
-import { imageManifest } from "./image-manifest.ts";
-
-export type ImageAsset = {
-  src: string;
-  width: number;
-  height: number;
-  alt?: string;
-};
-
-export function imageAsset(src: string, alt?: string): ImageAsset {
-  const entry = imageManifest[src];
-  if (!entry) {
-    throw new Error(
-      `No manifest entry for ${src}. Run \`npm run images:manifest\` after adding the file.`,
-    );
-  }
-  return { src, width: entry.width, height: entry.height, alt };
-}
+export { imageAsset, type ImageAsset } from "../lib/images.ts";
