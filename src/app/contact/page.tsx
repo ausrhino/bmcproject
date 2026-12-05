@@ -108,7 +108,7 @@ export default function ContactPage() {
         <LeadershipGrid />
       </PageSection>
 
-      <CtaBanner />
+      <CtaBanner action="phone" />
 
       {/* Workshops */}
       <PageSection
