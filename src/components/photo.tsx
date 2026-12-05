@@ -1,12 +1,15 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef, type CSSProperties, type SyntheticEvent } from "react";
 import type { ImageAsset } from "@/data/image-assets";
 import {
   IMAGE_SIZES,
   imageOptions,
   imageSrcSet,
-  imageUrl,
+  renditionUrl,
   widestCandidate,
   type ImageSizes,
+  type RenditionRole,
 } from "@/lib/images";
 
 /**
@@ -21,18 +24,17 @@ import {
 const NO_PHOTO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E";
 
 /**
- * The width an enlarged diagram is asked for. Above the committed source, on
- * purpose: see `Photo`'s `enlarged` note.
- */
-const ENLARGED_WIDTH = 2560;
-
-/**
  * The only place the site renders a photograph.
  *
  * It emits a width ladder (`srcset` + `sizes`) for Cloudflare to pick from, and
  * the intrinsic dimensions the browser needs to reserve the aspect ratio before
  * the bytes land. `priority` is for the one image that is likely to be the LCP
  * element: it loads eagerly at high fetch priority, and everything else waits.
+ *
+ * `role` says what the photograph is for (`thumbnail` by default); it is the
+ * role vocabulary in `src/lib/images.ts` that turns into a rendition, so no call
+ * site composes a URL or a width. `lightbox` and `enlarged` are the opened
+ * copies; see `RenditionRole`.
  *
  * Logos pass `transform={false}`: they are small, often vector, and a transform
  * would only add a quota entry for no visible gain.
@@ -45,9 +47,11 @@ const ENLARGED_WIDTH = 2560;
  * carries its own media-scoped preload hint instead.
  *
  * A transformed rendition that never lands leaves a browser's broken-image
- * placeholder, because a browser does not retry an image. Every `<img>` here
- * carries its committed file as `data-fallback-src`, and the single
- * `PhotoFailureRecovery` mounted in the layout swaps it in on a failure.
+ * placeholder, because a browser does not retry an image. `Photo` handles its
+ * own retry: it holds a ref to the `<img>`, and the first `error` swaps in the
+ * committed file with the ladder dropped, once. That happens on the element
+ * itself, so a `Photo` needs no sibling listener or document sweep — the same
+ * component owns the image and its recovery.
  *
  * `src/lib/images.test.ts` fails the suite if a raw `<img>` appears anywhere
  * else in `src/`, so a new image cannot quietly skip this contract.
@@ -55,12 +59,12 @@ const ENLARGED_WIDTH = 2560;
 export function Photo({
   asset,
   sizes = IMAGE_SIZES.card,
+  role = "thumbnail",
   priority = false,
   eager = false,
   prefetch = false,
   transform = true,
   media,
-  enlarged = false,
   alt,
   className,
   style,
@@ -68,6 +72,8 @@ export function Photo({
   asset: ImageAsset;
   /** How wide the image renders; drives which rendition the browser downloads. */
   sizes?: ImageSizes | string;
+  /** What the photograph is for; see `RenditionRole`. */
+  role?: RenditionRole;
   /** True only for the image above the fold that the page is waiting on: eager,
    * high fetch priority, and preloaded by React. */
   priority?: boolean;
@@ -86,14 +92,6 @@ export function Photo({
   transform?: boolean;
   /** Show the photograph only where this query matches; see the component note. */
   media?: string;
-  /**
-   * For a diagram opened full screen, where the committed file is too small to
-   * read. The edge is asked for a rendition wider than the source, which the
-   * ladder deliberately never does for photography: `fit=scale-down` means a
-   * host that will not upscale returns the source unchanged, so this is a hint
-   * rather than a promise. The committed file stays the fallback.
-   */
-  enlarged?: boolean;
   /** Overrides the manifest's alt text; an empty string marks the image decorative. */
   alt?: string;
   className?: string;
@@ -102,6 +100,45 @@ export function Photo({
   const options = { ...imageOptions, transforms: transform && imageOptions.transforms };
   const srcSet = imageSrcSet(asset.src, options);
   const widest = widestCandidate(asset.src, options);
+
+  const imageRef = useRef<HTMLImageElement>(null);
+
+  /**
+   * Images already retried, so a second failure is left alone. A loop would
+   * hammer the edge for a photograph that will never arrive. It starts at
+   * `srcSet === ""`, because a photograph with no ladder has nothing to fall
+   * back from.
+   */
+  const retried = useRef(srcSet === "");
+
+  /**
+   * Catch a failure that fired during the SSR HTML, before this component
+   * hydrated and could hear its `error`: an image does not queue the event for a
+   * listener attached later, so it is recognised afterwards by `complete` being
+   * true with no intrinsic width. That counts as the first failure.
+   */
+  useEffect(() => {
+    const image = imageRef.current;
+    if (image && !retried.current && image.complete && image.naturalWidth === 0) {
+      retry(image);
+    }
+  }, []);
+
+  /**
+   * Swap in the committed file, with the ladder dropped so the browser cannot
+   * re-pick the rendition that just failed. `onerror=redirect` sends most edge
+   * failures to the source already; this covers the cold PoPs it does not.
+   * A media-gated photograph never retries: its `src` is `NO_PHOTO` on purpose,
+   * so a "failure" is the query not matching, and drawing the hero would undo
+   * the point of gating it.
+   */
+  function retry(image: HTMLImageElement) {
+    if (retried.current || media) return;
+    retried.current = true;
+    image.removeAttribute("srcset");
+    image.removeAttribute("sizes");
+    image.src = widest.url;
+  }
 
   /**
    * The renditions on offer. Transforms are off under `next dev`, where there is
@@ -112,14 +149,14 @@ export function Photo({
   const ladder = srcSet || widest.url;
 
   /**
-   * The enlarged rendition, before any `<img>` is built. A single edge width is
-   * asked for by name, so the ladder is bypassed rather than widened: the
-   * browser must not choose a smaller rung for a diagram the visitor opened to
-   * read. Off under `next dev` or with transforms disabled, where the committed
-   * file is all there is.
+   * The enlarged rendition, before any `<img>` is built. A role asks for a
+   * single edge width by name, so the ladder is bypassed rather than widened:
+   * the browser must not choose a smaller rung for a diagram the visitor opened
+   * to read. Off under `next dev` or with transforms disabled, where the
+   * committed file is all there is.
    */
   const enlargedSrc =
-    enlarged && srcSet ? imageUrl(asset.src, ENLARGED_WIDTH, options) : undefined;
+    role === "enlarged" && srcSet ? renditionUrl(asset.src, role, options) : undefined;
 
   /**
    * The prefetch hint warms the same rendition the `<img>` would paint, so the
@@ -141,8 +178,11 @@ export function Photo({
     );
   }
 
+  const onError = (event: SyntheticEvent<HTMLImageElement>) => retry(event.currentTarget);
+
   const image = (
     <img
+      ref={imageRef}
       src={media ? NO_PHOTO : enlargedSrc ?? widest.url}
       srcSet={media || enlargedSrc ? undefined : srcSet || undefined}
       sizes={!srcSet || media ? undefined : sizes}
@@ -152,15 +192,7 @@ export function Photo({
       loading={priority || eager ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
       decoding="async"
-      /**
-       * The committed file, for `PhotoFailureRecovery` to fall back to if the
-       * transformed rendition never lands. Never set for a media-gated
-       * photograph: its `src` is `NO_PHOTO` because the query does not match, so
-       * falling back would draw a hero the phone is deliberately not showing.
-       * A source narrower than the first rung has no ladder, so needs no
-       * fallback either.
-       */
-      data-fallback-src={srcSet && !media ? widest.url : undefined}
+      onError={onError}
       className={className}
       style={style}
     />

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans } from "next/font/google";
-import { PhotoFailureRecovery } from "@/components/photo-failure-recovery";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/data/site";
@@ -92,10 +91,6 @@ export default function RootLayout({
         <SiteHeader />
         {children}
         <SiteFooter />
-        {/* One instance for the whole page: a photograph whose transformed
-            rendition fails falls back to its committed file rather than sitting
-            on the browser's broken-image placeholder. See `photo.tsx`. */}
-        <PhotoFailureRecovery />
       </body>
     </html>
   );

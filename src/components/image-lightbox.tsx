@@ -103,6 +103,7 @@ export function ImageLightbox({
                   asset={image}
                   alt={alt}
                   sizes={IMAGE_SIZES.lightbox}
+                  role="lightbox"
                   eager
                   className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain"
                 />

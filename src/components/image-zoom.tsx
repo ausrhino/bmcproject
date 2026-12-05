@@ -12,7 +12,7 @@ import {
 import { ActionLink } from "@/components/ui/link";
 import { Photo } from "@/components/photo";
 import type { ImageAsset } from "@/data/image-assets";
-import { IMAGE_SIZES, imageOptions, imageUrl, sourceUrl } from "@/lib/images";
+import { IMAGE_SIZES, imageOptions, renditionUrl } from "@/lib/images";
 
 /**
  * A single diagram that opens enlarged, so the map's small labels can be read
@@ -24,11 +24,12 @@ import { IMAGE_SIZES, imageOptions, imageUrl, sourceUrl } from "@/lib/images";
  * a jump. "Open original" is the plain escape hatch: the committed file in a new
  * tab, where the browser's own zoom applies.
  *
- * The opened copy is asked for at 2560 rather than through `Photo`'s ladder,
- * which stops at the source width. A 1200px diagram in an 88rem dialog is the
- * one place the committed file is too small to read, so it takes an upscaled
+ * The opened copy asks for the `enlarged` role rather than the ladder, which
+ * stops at the source width. A 1200px diagram in an 88rem dialog is the one
+ * place the committed file is too small to read, so it takes an upscaled
  * rendition from the same edge transform (`fit=scale-down`, so nothing smaller
- * ever grows on a host that will not upscale).
+ * ever grows on a host that will not upscale). The width lives in
+ * `RENDITION_ROLE_WIDTHS`, not here; "Open original" is the `original` role.
  *
  * The dialog sits on the light `surface` with a white stage, because a diagram
  * arrives printed on white: black labels on the dark gallery surface are
@@ -85,8 +86,8 @@ export function ZoomPhoto({
                 asset={asset}
                 alt={caption}
                 sizes={IMAGE_SIZES.lightbox}
+                role="enlarged"
                 eager
-                enlarged
                 className="max-h-[82vh] w-auto max-w-full object-contain"
               />
             ) : null}
@@ -95,7 +96,7 @@ export function ZoomPhoto({
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-4 pr-16 text-sm text-muted-foreground">
               {caption}
               <ActionLink
-                href={sourceUrl(asset.src, imageOptions.baseUrl)}
+                href={renditionUrl(asset.src, "original", imageOptions)}
                 variant="tertiary"
                 newTab
               >

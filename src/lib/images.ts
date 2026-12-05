@@ -48,6 +48,43 @@ export const IMAGE_QUALITY = 75;
  * and the repository carries detail no browser can display. */
 export const MAX_SOURCE_EDGE = 1920;
 
+/**
+ * What a rendered photograph is for. This is the contract between a call site
+ * and the rendition it asks the edge for, so no call site composes a URL or
+ * names a width itself: `Photo` maps the role to `RENDITION_ROLE_WIDTHS`, and
+ * that is the only place a role turns into pixels.
+ *
+ * - `thumbnail` — a card, tile or figure at its `sizes` ladder, the default.
+ * - `lightbox` — the opened copy in a gallery dialog, most of the viewport.
+ * - `enlarged` — a diagram opened full screen, asked for wider than the
+ *   committed source so its small labels can be read (see `Photo`).
+ * - `original` — the committed file, untransformed: the "Open original" link
+ *   and anything served as authored.
+ */
+export type RenditionRole = "thumbnail" | "lightbox" | "enlarged" | "original";
+
+/** Every role, in the order they are documented. */
+export const RENDITION_ROLES: readonly RenditionRole[] = [
+  "thumbnail",
+  "lightbox",
+  "enlarged",
+  "original",
+];
+
+/**
+ * The one edge width each role may ask for. `null` means the committed file is
+ * served as-is: the ladder and the original need no transform. `enlarged` is
+ * deliberately above `MAX_SOURCE_EDGE`, and outside `IMAGE_LADDER`, because
+ * `fit=scale-down` returns the source unchanged on a host that will not
+ * upscale — a hint, not a promise.
+ */
+export const RENDITION_ROLE_WIDTHS: Readonly<Record<RenditionRole, number | null>> = {
+  thumbnail: null,
+  lightbox: null,
+  enlarged: 2560,
+  original: null,
+};
+
 export type ImageOptions = {
   /** Overrides `NEXT_PUBLIC_IMAGE_BASE_URL`; empty for a same-origin path. */
   baseUrl?: string;
@@ -118,6 +155,21 @@ export function imageUrl(src: string, width: number, options: ImageOptions = {})
     "format=auto",
   ].join(",");
   return `${resolveImageBaseUrl(baseUrl)}/cdn-cgi/image/${parameters}${src}`;
+}
+
+/**
+ * The URL for one role's rendition. `thumbnail` and `lightbox` are the ladder,
+ * so they resolve to the widest committed candidate; only `enlarged` asks the
+ * edge for a width of its own, and `original` is the committed file untouched.
+ * Call sites ask for a role and never name a width.
+ */
+export function renditionUrl(
+  src: string,
+  role: RenditionRole,
+  options: ImageOptions = {},
+): string {
+  const width = RENDITION_ROLE_WIDTHS[role];
+  return width === null ? sourceUrl(src, options.baseUrl) : imageUrl(src, width, options);
 }
 
 export type ImageCandidate = {
