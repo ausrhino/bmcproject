@@ -93,15 +93,17 @@ export function ZoomPhoto({
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
-          className="flex max-w-3xl flex-col overflow-hidden p-0 lg:max-w-[88rem]"
+          fullBleed
+          className="flex h-[100svh] max-w-none flex-col overflow-hidden p-0 lg:h-auto lg:w-[calc(100%-2rem)] lg:max-w-[88rem]"
           surface="light"
           aria-describedby={undefined}
         >
           <DialogTitle className="sr-only">{caption}</DialogTitle>
-          {/* The diagram is drawn on white, so the stage is white too: its black
-              labels cannot be read on the dark gallery surface, or on the faint
-              teal page colour. */}
-          <div className="flex min-h-0 flex-1 items-center justify-center bg-card p-3 sm:p-6">
+          {/* Below `lg` the diagram is the whole dialog: the stage fills the
+              screen and the caption bar is hidden, so the drawing gets every
+              pixel a phone has. The caption and "Open original" belong to the
+              desktop card, where there is room for them beside the artwork. */}
+          <div className="flex min-h-0 flex-1 items-center justify-center bg-card p-0 lg:p-6">
             {open ? (
               <Photo
                 asset={asset}
@@ -109,12 +111,12 @@ export function ZoomPhoto({
                 sizes={IMAGE_SIZES.lightbox}
                 role={role}
                 eager
-                className="max-h-[72svh] w-auto max-w-full object-contain"
+                className="h-full w-full object-contain lg:h-auto lg:max-h-[72svh] lg:w-auto lg:max-w-full"
               />
             ) : null}
           </div>
           <DialogDescription asChild>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-4 pr-16 text-sm text-muted-foreground">
+            <div className="hidden flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-4 pr-16 text-sm text-muted-foreground lg:flex">
               {caption}
               <ActionLink
                 href={renditionUrl(asset, "original", imageOptions)}

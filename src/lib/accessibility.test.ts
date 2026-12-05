@@ -352,3 +352,47 @@ test("the lightbox navigation is named and announced", () => {
     "a single image keeps a quiet lightbox with no controls",
   );
 });
+
+test("a phone opens the photograph alone, with no card around it", () => {
+  const lightbox = read("src/components/image-lightbox.tsx");
+  const zoom = read("src/components/image-zoom.tsx");
+
+  for (const [name, source] of [
+    ["the lightbox", lightbox],
+    ["the enlarged diagram", zoom],
+  ] as const) {
+    assert.match(
+      source,
+      /fullBleed/,
+      `${name} fills the phone viewport instead of sitting in a card`,
+    );
+    assert.match(
+      source,
+      /h-full w-full object-contain/,
+      `${name} hands the photograph the whole screen below lg`,
+    );
+  }
+
+  // The card furniture is hidden on a phone rather than squeezed into it: the
+  // sidebar, the counter, the arrows and the caption bar are all desktop-only.
+  assert.match(
+    lightbox,
+    /className="hidden min-w-0[^"]*lg:block/,
+    "the lightbox sidebar waits for a desktop",
+  );
+  assert.match(
+    lightbox,
+    /absolute top-1\/2 z-10 hidden[^"]*lg:inline-flex/,
+    "the lightbox arrows wait for a desktop",
+  );
+  assert.match(
+    lightbox,
+    /hidden -translate-x-1\/2[^"]*lg:inline-flex/,
+    "the lightbox counter waits for a desktop",
+  );
+  assert.match(
+    zoom,
+    /className="hidden flex-wrap[^"]*lg:flex/,
+    "the caption bar waits for a desktop",
+  );
+});

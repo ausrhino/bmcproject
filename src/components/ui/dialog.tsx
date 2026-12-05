@@ -44,6 +44,7 @@ function DialogContent({
   children,
   showCloseButton = true,
   surface = "dark",
+  fullBleed = false,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
@@ -53,6 +54,14 @@ function DialogContent({
    * white page such as a leadership bio.
    */
   surface?: "dark" | "light";
+  /**
+   * Drops the gutter and the card's radius so the content can reach the edges
+   * of the viewport. A full-bleed dialog sizes itself; the caller supplies its
+   * own `w-`/`h-` and restores the card treatment at `lg` where it wants one.
+   * The phone photograph viewers use it, because a photograph pinned inside a
+   * 24 px gutter on a 412 px screen has 364 px to live in.
+   */
+  fullBleed?: boolean;
 }) {
   return (
     <DialogPortal>
@@ -64,11 +73,12 @@ function DialogContent({
           animation ends. A flex parent centres by layout instead, which the
           animation cannot touch, and its padding is the card's gutter on a
           phone — no `vw` arithmetic needed. */}
-      <div className="fixed inset-0 z-50 grid place-items-center p-3 sm:p-5">
+      <div className={cn("fixed inset-0 z-50 grid place-items-center", fullBleed ? "p-0" : "p-3 sm:p-5")}>
         <DialogPrimitive.Content
           data-slot="dialog-content"
           className={cn(
             "relative max-h-[calc(100svh-1.5rem)] w-full overflow-hidden rounded-2xl border text-foreground shadow-2xl shadow-overlay/40 duration-300 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:max-h-[calc(100svh-2.5rem)]",
+            fullBleed && "max-h-none rounded-none border-0 shadow-none sm:max-h-none",
             surface === "dark" && "dark border-border bg-background/96",
             surface === "light" && "border-border bg-card text-card-foreground",
             className

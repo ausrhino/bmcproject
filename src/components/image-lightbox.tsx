@@ -84,7 +84,8 @@ export function ImageLightbox({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className="max-w-3xl overflow-y-auto p-0 lg:max-w-[72rem]"
+        fullBleed
+        className="h-[100svh] max-w-none p-0 lg:h-auto lg:max-h-[calc(100svh-2rem)] lg:w-[calc(100%-2rem)] lg:max-w-[72rem]"
         onKeyDown={(event) => {
           if (count < 2) return;
           if (event.key === "ArrowLeft") {
@@ -97,52 +98,48 @@ export function ImageLightbox({
           }
         }}
       >
-        <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_22rem]">
-          {/*
-            The stage scrolls, the photograph does not shrink to fit it.
+        {/*
+          One photograph, two presentations.
 
-            A gallery mixes landscape and portrait frames — one civil set holds
-            an 887x1920 file, over twice as tall as it is wide. Constraining
-            such a photograph by height alone leaves a narrow sliver floating in
-            a wide pane, so instead the photo takes the full pane width at its
-            own aspect ratio and the pane scrolls when that is taller than the
-            cap. A landscape frame still comes in under the cap, so it fills the
-            pane with no scrollbar and no dead space.
-          */}
-          <div className="relative min-w-0 bg-muted">
-            <div className="flex max-h-[55svh] items-start justify-center overflow-y-auto overscroll-contain p-3 sm:max-h-[72svh] sm:p-6">
-              {neighbours.map((neighbour) => (
-                <Photo
-                  key={neighbour.src}
-                  asset={neighbour}
-                  sizes={IMAGE_SIZES.lightbox}
-                  prefetch
-                />
-              ))}
-              {image ? (
-                <Photo
-                  asset={image}
-                  alt={alt}
-                  {...LIGHTBOX_PHOTO_PROPS}
-                  className="h-auto w-full rounded-xl"
-                />
-              ) : null}
-            </div>
-            {/*
-              The mark and the counter stay on the pane rather than on the
-              photograph: they are furniture of the stage, so scrolling a tall
-              frame must not carry them out of reach.
-            */}
+          A phone gets the photograph and nothing else: full screen, contained,
+          no card, no caption, no counter and no controls. The card the desktop
+          shows is a landscape stage with a sidebar under it, and squeezing that
+          into a 412 px screen is what left the photograph a sliver between a
+          padded stage and a caption block. Below `lg` all of that furniture is
+          hidden rather than shrunk.
+
+          The gallery still steps on a desktop; on a phone the visitor closes
+          the photograph and picks another tile, which is what a full-screen
+          viewer affords.
+        */}
+        <div className="flex h-full flex-col lg:grid lg:h-auto lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <div className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center bg-overlay lg:flex-none lg:bg-muted lg:p-6">
+            {neighbours.map((neighbour) => (
+              <Photo
+                key={neighbour.src}
+                asset={neighbour}
+                sizes={IMAGE_SIZES.lightbox}
+                prefetch
+              />
+            ))}
+            {image ? (
+              <Photo
+                asset={image}
+                alt={alt}
+                {...LIGHTBOX_PHOTO_PROPS}
+                className="h-full w-full object-contain lg:h-auto lg:max-h-[72svh] lg:w-auto lg:max-w-full"
+              />
+            ) : null}
             {mark ? (
               <Photo
                 asset={brandMark}
                 alt=""
                 transform={false}
-                className="pointer-events-none absolute right-4 top-4 h-10 w-auto drop-shadow-lg"
+                className="pointer-events-none absolute right-4 top-4 hidden h-10 w-auto drop-shadow-lg lg:block"
               />
             ) : null}
             {count > 1 ? (
-              <span className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full border border-border bg-card/85 px-3 py-1 text-xs font-medium tabular-nums text-card-foreground backdrop-blur-sm">
+              <span className="pointer-events-none absolute bottom-3 left-1/2 z-10 hidden -translate-x-1/2 rounded-full border border-border bg-card/85 px-3 py-1 text-xs font-medium tabular-nums text-card-foreground backdrop-blur-sm lg:inline-flex">
                 {`${position + 1} / ${count}`}
               </span>
             ) : null}
@@ -161,7 +158,7 @@ export function ImageLightbox({
               </>
             ) : null}
           </div>
-          <div className="min-w-0 border-t border-border bg-card/50 p-5 sm:p-6 lg:border-t-0 lg:border-l">
+          <div className="hidden min-w-0 border-t border-border bg-card/50 p-5 sm:p-6 lg:block lg:border-t-0 lg:border-l">
             {children}
           </div>
         </div>
@@ -190,7 +187,7 @@ function NavButton({
       onClick={onClick}
       aria-label={label}
       className={cn(
-        `absolute top-1/2 z-10 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/85 text-muted-foreground shadow-lg shadow-overlay/20 outline-none backdrop-blur-sm ${MOTION} hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`,
+        `absolute top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/85 text-muted-foreground shadow-lg shadow-overlay/20 outline-none backdrop-blur-sm lg:inline-flex ${MOTION} hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`,
         side === "left" ? "left-2 sm:left-3" : "right-2 sm:right-3",
       )}
     >
