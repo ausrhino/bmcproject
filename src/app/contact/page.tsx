@@ -118,14 +118,18 @@ export default function ContactPage() {
       >
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {workshops.map((w) => (
-            <ImageCard key={w.name} shadow="xl" className="gap-0 overflow-hidden py-0">
+            <ImageCard
+              key={w.name}
+              shadow="xl"
+              className="flex h-full flex-col gap-0 overflow-hidden py-0"
+            >
               <ZoomPhoto
                 asset={w.image}
                 caption={`${w.name}, ${w.address}`}
                 role="lightbox"
-                thumbnailClassName={`h-44 w-full object-cover ${MOTION} group-hover:scale-105`}
+                thumbnailClassName={`h-44 w-full object-cover object-center ${MOTION} group-hover:scale-105`}
               />
-              <CardContent className="p-6">
+              <CardContent className="flex-1 p-6">
                 <h3 className="text-lg font-semibold leading-snug tracking-tight">
                   {w.name}
                 </h3>

@@ -44,6 +44,11 @@ import { IMAGE_SIZES, imageOptions, renditionUrl, type ImageAsset } from "@/lib/
  * arrives printed on white: black labels on the dark gallery surface are
  * unreadable, which is exactly what this dialog exists to fix. A photograph on
  * that white stage reads as a white mat, consistent with the galleries.
+ *
+ * The stage clips to the card's radius. Without `overflow-hidden` the white
+ * stage is painted over the rounded corners, which square off the dialog while
+ * the photograph still looks inset. The primitive never carried a radius for
+ * its children to inherit, so the clip belongs on the content itself.
  */
 export function ZoomPhoto({
   asset,
@@ -88,7 +93,7 @@ export function ZoomPhoto({
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
-          className="flex max-h-[94vh] w-[min(96vw,88rem)] flex-col p-0"
+          className="flex max-h-[94vh] w-[min(96vw,88rem)] flex-col overflow-hidden p-0"
           surface="light"
           aria-describedby={undefined}
         >

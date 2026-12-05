@@ -79,9 +79,24 @@ test("the workshop photographs on the contact page open enlarged", () => {
   assert.match(card[0], /role="lightbox"/, "a photograph asks for the lightbox role, not the map's upscale");
   assert.match(card[0], /thumbnailClassName=\{/, "the card keeps its own framing of the thumbnail");
 
+  // The photo band is a fixed height, so a card that does not stretch would stop
+  // where its own copy ends - the first with a hardstand stat, or the one with
+  // the longer heading - and the three photos would no longer line up.
+  const shell = contact.match(/<ImageCard[^>]*?>/);
+  assert.match(shell?.[0] ?? "", /\bh-full\b/, "the cards stretch to the grid row, so the photos align");
+  assert.match(card[0], /\bh-44\b/, "the photo band is one fixed height across the three");
+
   const zoom = read("src/components/image-zoom.tsx");
   assert.match(zoom, /thumbnailClassName = "/, "the zoom has a default framing, so the map call site needs no change");
   assert.match(zoom, /className=\{thumbnailClassName\}/, "the framing reaches the thumbnail");
+});
+
+test("the zoomed dialog clips its stage to the card's radius", () => {
+  const zoom = read("src/components/image-zoom.tsx");
+  const content = zoom.match(/<DialogContent[\s\S]*?className="([^"]*)"/);
+  assert.ok(content, "the zoom opens a dialog");
+  assert.match(content[1], /\boverflow-hidden\b/, "the white stage must not paint over the rounded corners");
+  assert.match(content[1], /\bp-0\b/, "the stage carries its own padding");
 });
 
 test("both galleries hand the lightbox their full image set", () => {
