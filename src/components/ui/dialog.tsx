@@ -57,24 +57,33 @@ function DialogContent({
   return (
     <DialogPortal>
       <DialogOverlay />
-      <DialogPrimitive.Content
-        data-slot="dialog-content"
-        className={cn(
-          "fixed top-1/2 left-1/2 z-50 w-[min(96vw,72rem)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border text-foreground shadow-2xl shadow-overlay/40 duration-300 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
-          surface === "dark" && "dark border-border bg-background/96",
-          surface === "light" && "border-border bg-card text-card-foreground",
-          className
-        )}
-        {...props}
-      >
-        {children}
-        {showCloseButton ? (
-          <DialogPrimitive.Close className={`absolute top-3 right-3 z-10 inline-flex size-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground outline-none sm:top-4 sm:right-4 ${MOTION} hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`}>
-            <XIcon className="size-4" />
-            <span className="sr-only">Close</span>
-          </DialogPrimitive.Close>
-        ) : null}
-      </DialogPrimitive.Content>
+      {/* The centring lives on this wrapper, not on the content. The content
+          animates `transform` (zoom-in-95), and an animation on `transform`
+          beats any `-translate-*` utility sitting on the same element, so a
+          translated content drifts half its width to the right the moment the
+          animation ends. A flex parent centres by layout instead, which the
+          animation cannot touch, and its padding is the card's gutter on a
+          phone — no `vw` arithmetic needed. */}
+      <div className="fixed inset-0 z-50 grid place-items-center p-3 sm:p-5">
+        <DialogPrimitive.Content
+          data-slot="dialog-content"
+          className={cn(
+            "relative max-h-[calc(100svh-1.5rem)] w-full overflow-hidden rounded-2xl border text-foreground shadow-2xl shadow-overlay/40 duration-300 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:max-h-[calc(100svh-2.5rem)]",
+            surface === "dark" && "dark border-border bg-background/96",
+            surface === "light" && "border-border bg-card text-card-foreground",
+            className
+          )}
+          {...props}
+        >
+          {children}
+          {showCloseButton ? (
+            <DialogPrimitive.Close className={`absolute top-3 right-3 z-10 inline-flex size-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground outline-none sm:top-4 sm:right-4 ${MOTION} hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`}>
+              <XIcon className="size-4" />
+              <span className="sr-only">Close</span>
+            </DialogPrimitive.Close>
+          ) : null}
+        </DialogPrimitive.Content>
+      </div>
     </DialogPortal>
   )
 }
