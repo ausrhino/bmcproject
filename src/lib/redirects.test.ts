@@ -44,13 +44,9 @@ test("every retired capability slug redirects permanently, with and without the 
   }
 });
 
-test("the capability statement redirect survives the rename", () => {
+test("the capability statement is not redirected off the site", () => {
   assert.ok(
-    hasRule(
-      "/downloads/BMC-Capability-Statement-2026.pdf",
-      "https://downloads.sentdata.pro/BMC-Combined-Capability-Statement-2026.pdf",
-      "301",
-    ),
-    "public/_redirects keeps the capability statement 301 to the downloads host",
+    !rules.some(([from]) => from === "/downloads/BMC-Capability-Statement-2026.pdf"),
+    "public/_redirects leaves the statement path to the real file in public/downloads",
   );
 });

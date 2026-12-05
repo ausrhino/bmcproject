@@ -3,7 +3,8 @@
 BMC's combined capability statement, transcribed verbatim so capability copy can be checked against the client's own document without opening a 27 MB PDF. Cite a section by its page marker, as in "statement p.12".
 
 - Source: `.data/BMC-Combined-Capability-Statement-2026.pdf` — 25 pages, 27,724,050 bytes, PDF created 29 April 2026.
-- Download: <https://downloads.sentdata.pro/BMC-Combined-Capability-Statement-2026.pdf>
+- Published copy: `public/downloads/BMC-Capability-Statement-2026.pdf` — reduced to 11,300,164 bytes on 5 December 2026 (#247). Same document, re-compressed; page markers below still refer to the original pagination.
+- Download: <https://bmc.monadel.com.au/downloads/BMC-Capability-Statement-2026.pdf>
 - Transcribed: 28 November 2026.
 
 The body keeps the statement's wording, including its typos; see the transcription notes at the end. Page markers follow the printed page numbers, and a page carrying more than one section carries a marker for each.

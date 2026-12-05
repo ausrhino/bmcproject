@@ -78,6 +78,15 @@ Reconciliation, recorded after the upload:
 site's `/downloads/BMC-Capability-Statement-2026.pdf` route still answers `301` to this
 host, so old links keep working through the redirect rather than the object.
 
+### Retired for the capability statement (5 December 2026)
+
+The client supplied a reduced copy of the statement, 11,300,164 bytes, which fits inside
+Pages' 25 MiB per-file limit. It ships with the site at `public/downloads/` (#247), the
+`public/_redirects` 301 is gone, and nothing in `src/` reads the downloads host or
+`NEXT_PUBLIC_DOWNLOADS_BASE_URL` any more. The bucket, the object and the custom domain are
+left in place but unused; absolute links already sent to `downloads.sentdata.pro` keep
+serving the previous 27,724,050-byte object for as long as both stay up.
+
 ## Credentials
 
 Deploys authenticate with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. In Gitea

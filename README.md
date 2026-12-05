@@ -146,7 +146,7 @@ The export is published to **Cloudflare Pages** with wrangler. Deploys run from 
 
 In Gitea Actions the `CLOUDFLARE_API_TOKEN` repository secret must carry Pages:Edit, and the runner must be registered on the Gitea host. The workflow pushes the release tag with its built-in `GITEA_TOKEN`, which needs `contents: write`; a repository switched to restricted token permissions clamps that silently, so check the setting if a tag push fails with 403. On a workstation, `wrangler login` is enough and no token is needed.
 
-The capability statement is served from the `bmc-downloads` R2 bucket at `downloads.sentdata.pro`, not from the Pages export: the combined statement is 26.4 MiB, over Pages' 25 MiB per-file limit. `public/_redirects` 301s the old `/downloads/` path to the R2 object so existing links keep working.
+The capability statement ships inside the static export at `/downloads/BMC-Capability-Statement-2026.pdf` (`public/downloads/`). The reduced copy is 10.8 MiB, inside Pages' 25 MiB per-file limit; `src/lib/downloads.test.ts` fails the build if a replacement file is missing or over that limit. The R2 `bmc-downloads` bucket and `downloads.sentdata.pro` are no longer used by the site.
 
 ## Images
 
@@ -177,4 +177,4 @@ The full rules and their reasoning are in [`CLAUDE.md`](CLAUDE.md) and [`docs/ad
 - [`GLOSSARY.md`](GLOSSARY.md) - the vocabulary the site publishes, and where each term's data lives
 - [`docs/adr/`](docs/adr/) - the fourteen architecture decisions, from the branch model to the page section module
 - [`.docs/`](.docs/README.md) - supplied source material, the 2026 capability statement and `CONTENT-REVIEW.md`
-- [The capability statement](https://downloads.sentdata.pro/BMC-Combined-Capability-Statement-2026.pdf) - the client-facing PDF, served from R2
+- [The capability statement](/downloads/BMC-Capability-Statement-2026.pdf) - the client-facing PDF, shipped with the site

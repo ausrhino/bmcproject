@@ -1,35 +1,32 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { existsSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
-  DEFAULT_DOWNLOADS_BASE_URL,
   capabilityStatementFile,
+  downloadsDirectory,
   resolveCapabilityStatementUrl,
-  resolveDownloadsBaseUrl,
 } from "./downloads.ts";
 
-test("the capability statement defaults to the R2 downloads host", () => {
+const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
+
+/** Cloudflare Pages rejects a single asset over 25 MiB (26,214,400 bytes). */
+const PAGES_MAX_FILE_BYTES = 25 * 1024 * 1024;
+
+test("the capability statement is served from the site, not another host", () => {
   assert.equal(
     resolveCapabilityStatementUrl(),
-    `${DEFAULT_DOWNLOADS_BASE_URL}/${capabilityStatementFile}`,
+    `/downloads/${capabilityStatementFile}`,
   );
 });
 
-test("a base URL override is trimmed to a single separator", () => {
-  assert.equal(resolveDownloadsBaseUrl("https://example.com/files//"), "https://example.com/files");
-  assert.equal(
-    resolveCapabilityStatementUrl("https://example.com/files/"),
-    `https://example.com/files/${capabilityStatementFile}`,
+test("the capability statement file ships in the export", () => {
+  const path = join(projectRoot, downloadsDirectory, capabilityStatementFile);
+
+  assert.ok(existsSync(path), `${downloadsDirectory}/${capabilityStatementFile} is committed`);
+  assert.ok(
+    statSync(path).size <= PAGES_MAX_FILE_BYTES,
+    `${capabilityStatementFile} must stay under Pages' 25 MiB per-file limit`,
   );
-});
-
-test("a blank override falls back to the default host", () => {
-  assert.equal(resolveDownloadsBaseUrl("   "), DEFAULT_DOWNLOADS_BASE_URL);
-  assert.equal(resolveDownloadsBaseUrl(undefined), DEFAULT_DOWNLOADS_BASE_URL);
-});
-
-test("the resolved capability statement URL is absolute and https", () => {
-  const url = new URL(resolveCapabilityStatementUrl());
-  assert.equal(url.protocol, "https:");
-  assert.equal(url.host, "downloads.sentdata.pro");
-  assert.equal(url.pathname, `/${capabilityStatementFile}`);
 });

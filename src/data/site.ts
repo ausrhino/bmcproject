@@ -17,12 +17,8 @@ import { resolveCapabilityStatementUrl } from "../lib/downloads.ts";
  * pending client approval — see .docs/CONTENT-REVIEW.md before publishing.
  */
 
-// Served from the R2 downloads host: the file is larger than the Pages
-// per-file limit. `NEXT_PUBLIC_DOWNLOADS_BASE_URL` overrides the host, and the
-// literal access here is what lets Next inline it into the static export.
-const capabilityStatementUrl = resolveCapabilityStatementUrl(
-  process.env.NEXT_PUBLIC_DOWNLOADS_BASE_URL,
-);
+// Served from the site's own export, under `public/downloads/`.
+const capabilityStatementUrl = resolveCapabilityStatementUrl();
 
 export const site = {
   /** Short brand name, e.g. title suffixes and body copy. */
