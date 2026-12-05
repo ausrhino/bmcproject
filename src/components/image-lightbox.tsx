@@ -98,39 +98,53 @@ export function ImageLightbox({
         }}
       >
         <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_22rem]">
-          <div className="relative flex min-w-0 items-center justify-center overflow-hidden bg-muted p-3 sm:p-6">
-            {neighbours.map((neighbour) => (
+          {/*
+            The stage scrolls, the photograph does not shrink to fit it.
+
+            A gallery mixes landscape and portrait frames — one civil set holds
+            an 887x1920 file, over twice as tall as it is wide. Constraining
+            such a photograph by height alone leaves a narrow sliver floating in
+            a wide pane, so instead the photo takes the full pane width at its
+            own aspect ratio and the pane scrolls when that is taller than the
+            cap. A landscape frame still comes in under the cap, so it fills the
+            pane with no scrollbar and no dead space.
+          */}
+          <div className="relative min-w-0 bg-muted">
+            <div className="flex max-h-[55svh] items-start justify-center overflow-y-auto overscroll-contain p-3 sm:max-h-[72svh] sm:p-6">
+              {neighbours.map((neighbour) => (
+                <Photo
+                  key={neighbour.src}
+                  asset={neighbour}
+                  sizes={IMAGE_SIZES.lightbox}
+                  prefetch
+                />
+              ))}
+              {image ? (
+                <Photo
+                  asset={image}
+                  alt={alt}
+                  {...LIGHTBOX_PHOTO_PROPS}
+                  className="h-auto w-full rounded-xl"
+                />
+              ) : null}
+            </div>
+            {/*
+              The mark and the counter stay on the pane rather than on the
+              photograph: they are furniture of the stage, so scrolling a tall
+              frame must not carry them out of reach.
+            */}
+            {mark ? (
               <Photo
-                key={neighbour.src}
-                asset={neighbour}
-                sizes={IMAGE_SIZES.lightbox}
-                prefetch
+                asset={brandMark}
+                alt=""
+                transform={false}
+                className="pointer-events-none absolute right-4 top-4 h-10 w-auto drop-shadow-lg"
               />
-            ))}
-            {image ? (
-              <div className="relative flex w-full justify-center">
-                <div className="relative">
-                  <Photo
-                    asset={image}
-                    alt={alt}
-                    {...LIGHTBOX_PHOTO_PROPS}
-                    className="max-h-[55dvh] w-auto max-w-full rounded-xl object-contain sm:max-h-[72vh]"
-                  />
-                  {mark ? (
-                    <Photo
-                      asset={brandMark}
-                      alt=""
-                      transform={false}
-                      className="pointer-events-none absolute right-4 top-4 h-10 w-auto drop-shadow-lg"
-                    />
-                  ) : null}
-                  {count > 1 ? (
-                    <span className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full border border-border bg-card/85 px-3 py-1 text-xs font-medium tabular-nums text-card-foreground backdrop-blur-sm">
-                      {`${position + 1} / ${count}`}
-                    </span>
-                  ) : null}
-                </div>
-              </div>
+            ) : null}
+            {count > 1 ? (
+              <span className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full border border-border bg-card/85 px-3 py-1 text-xs font-medium tabular-nums text-card-foreground backdrop-blur-sm">
+                {`${position + 1} / ${count}`}
+              </span>
             ) : null}
             {count > 1 ? (
               <>
