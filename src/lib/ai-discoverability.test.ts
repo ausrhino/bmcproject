@@ -24,7 +24,7 @@ import { buildCapabilitySchema, buildSiteSchemas } from "./structured-data.ts";
 const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
 const read = (path: string) => readSource(projectRoot, path) ?? "";
 
-const siteUrl = new URL("https://www.bmc.monadel.com.au");
+const siteUrl = new URL("https://bmc.monadel.com.au");
 
 /** The facts both generators take, read from the modules that own them. */
 const siteFacts = {
@@ -62,7 +62,7 @@ test("llms.txt opens on the site name and a summary, as the proposal orders it",
     "the Base URL line the v2.1 format asks for",
   );
   assert.ok(
-    lines.indexOf("Base URL: https://www.bmc.monadel.com.au/") >
+    lines.indexOf("Base URL: https://bmc.monadel.com.au/") >
       lines.findIndex((line) => line.startsWith("> ")),
     "the Base URL sits in the top section, after the summary",
   );
@@ -80,7 +80,7 @@ test("llms.txt lists every published capability, in client order", () => {
 
   for (const capability of publishedCapabilities) {
     // The file list points at the markdown companion, as v2.1 asks.
-    const href = `https://www.bmc.monadel.com.au${markdownPath(capabilityHref(capability.slug))}`;
+    const href = `https://bmc.monadel.com.au${markdownPath(capabilityHref(capability.slug))}`;
     assert.ok(llmsText.includes(`](${href})`), `${capability.name} links to ${href}`);
   }
 });
@@ -167,7 +167,7 @@ test("a capability page's Service lists the lines the page lists", () => {
     "the OfferCatalog is the service list, in order",
   );
   assert.deepEqual(entity.provider, {
-    "@id": "https://www.bmc.monadel.com.au/#organization",
+    "@id": "https://bmc.monadel.com.au/#organization",
   });
 });
 
@@ -204,7 +204,7 @@ test("the generator modules duplicate no contact fact", () => {
     assert.ok(!source.includes(contact.abn), `${file} does not retype the ABN`);
     assert.ok(!source.includes(contact.email.estimating), `${file} does not retype an inbox`);
     assert.ok(!source.includes(contact.email.serviceCentre), `${file} does not retype an inbox`);
-    assert.ok(!source.includes("www.bmc.monadel.com.au"), `${file} does not name the launch host`);
+    assert.ok(!source.includes("bmc.monadel.com.au"), `${file} does not name the launch host`);
   }
 });
 
@@ -288,7 +288,7 @@ test("every page gets a markdown companion at its own path", () => {
     assert.ok(text, `${page.kind} has a companion`);
     assert.match(text, /^# \S/, `${page.kind} opens on an H1`);
     assert.ok(
-      text.includes(`HTML version: https://www.bmc.monadel.com.au${markdownRoute(page)}`),
+      text.includes(`HTML version: https://bmc.monadel.com.au${markdownRoute(page)}`),
       `${page.kind} links back to the page at its own route`,
     );
   }

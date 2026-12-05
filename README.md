@@ -140,7 +140,7 @@ The export is published to **Cloudflare Pages** with wrangler. Deploys run from 
 | --- | --- | --- | --- |
 | `bmc-dev` | `dev` | `bmc-dev.sentdata.pro` | Internal preview. Noindex. |
 | `bmc-uat` | `uat` | `bmc-uat.sentdata.pro` | Client acceptance. Noindex. |
-| `bmc-prod` | `main` | `www.bmc.monadel.com.au` (pending DNS) | The launch project. Currently behind Cloudflare Access, noindex until launch. |
+| `bmc-prod` | `main` | `bmc.monadel.com.au` (pending DNS) | The launch project. Currently behind Cloudflare Access, noindex until launch. |
 
 `scripts/deploy-config.mjs` is the one place deploy targets are named: the hosts, the image host, the Cloudflare account and the mode-to-branch map. `scripts/deploy.mjs`, the workflow, `src/lib/images.ts` and the tests all read it (ADR 0012).
 

@@ -37,7 +37,7 @@ export function ShareContact() {
       <div>
         <SectionHeading
           title="Save our details"
-          lead="Point a phone camera at the code and BMC's contact card saves straight to their contacts — number, email and address, no typing."
+          lead="Point a phone camera at the code and BMC's contact card saves straight to their contacts: number, email and address, no typing."
         />
         <p className="mt-5 text-sm text-muted-foreground">
           {phoneLink.label}
@@ -49,13 +49,16 @@ export function ShareContact() {
         <p className="mt-1 text-sm text-muted-foreground">{companyAddress}</p>
       </div>
 
-      <figure className="mx-auto w-full max-w-[20rem] lg:mx-0 lg:w-72">
+      <div className="mx-auto w-full max-w-[20rem] lg:mx-0 lg:w-72">
         {/*
           The tile is a light island inside the band, using the `--panel` set
           (ADR 0006) rather than `bg-card`: inside `.dark`, `bg-card` is the
           dark surface, which would draw the code light-on-dark. Inverted codes
           are unreliable — some cameras refuse them outright — so the tile is
           explicitly light and the modules explicitly dark, whatever the band.
+
+          No caption sits under the code. The heading and lead already say what
+          it is for, and a label there only repeated them.
         */}
         <div className="rounded-lg bg-panel p-4 text-panel-foreground shadow-lg shadow-overlay/20">
           <svg
@@ -75,10 +78,7 @@ export function ShareContact() {
             <path d={code.path} className="fill-current" />
           </svg>
         </div>
-        <figcaption className="mt-3 text-center text-xs font-medium text-muted-foreground lg:text-left">
-          Save to your contacts
-        </figcaption>
-      </figure>
+      </div>
     </div>
   );
 }

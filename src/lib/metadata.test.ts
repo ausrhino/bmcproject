@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
  * the source grep this replaces could pass while every page emitted the wrong
  * address.
  */
-process.env.NEXT_PUBLIC_SITE_URL = "https://www.bmc.monadel.com.au";
+process.env.NEXT_PUBLIC_SITE_URL = "https://bmc.monadel.com.au";
 delete process.env.NEXT_PUBLIC_ALLOW_INDEXING;
 
 const { buildPageMetadata, canonicalPath } = await import("./metadata.ts");
@@ -30,6 +30,6 @@ test("buildPageMetadata emits the page's own canonical and absolute social URL",
   });
 
   assert.equal(metadata.alternates?.canonical, "/about/");
-  assert.equal(metadata.openGraph?.url, "https://www.bmc.monadel.com.au/about/");
+  assert.equal(metadata.openGraph?.url, "https://bmc.monadel.com.au/about/");
   assert.equal(metadata.robots, undefined, "an indexable page carries no robots meta");
 });

@@ -42,8 +42,15 @@ if (!startInbox) {
 
 export const CONTACT_CARD_INBOX = startInbox;
 
-/** The company line the saved card carries, written once in `company.ts`. */
-export const CONTACT_CARD_ORG = brandLine;
+/**
+ * The company line the saved card carries, written once in `company.ts`.
+ *
+ * The comma `brandLine` carries is dropped. A comma inside a vCard value has to
+ * be backslash-escaped, and not every phone camera unescapes it on import — the
+ * saved contact then reads "BMC\, a Monadelphous business" with the backslash
+ * showing. Removing the comma avoids the escape entirely.
+ */
+export const CONTACT_CARD_ORG = brandLine.replace(/\s*,\s*/g, " ");
 
 /**
  * Escape a vCard text value. Commas and semicolons separate values, and a

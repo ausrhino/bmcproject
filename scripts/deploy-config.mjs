@@ -25,7 +25,7 @@ function origin(value, fallback) {
 }
 
 /** The launch domain decided on #123, served from Monadelphous' DNS. */
-export const DEFAULT_LAUNCH_SITE_URL = "https://www.bmc.monadel.com.au";
+export const DEFAULT_LAUNCH_SITE_URL = "https://bmc.monadel.com.au";
 
 /** The client preview host, in the sentdata.pro zone. */
 export const DEV_SITE_URL = "https://bmc-dev.sentdata.pro";

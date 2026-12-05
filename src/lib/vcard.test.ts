@@ -7,7 +7,7 @@ import { contact } from "../data/contact.ts";
 import { buildVCard, CONTACT_CARD_INBOX, CONTACT_CARD_NAME } from "./vcard.ts";
 import { qrCode } from "./qr.ts";
 
-const website = "https://www.bmc.monadel.com.au/";
+const website = "https://bmc.monadel.com.au/";
 const card = buildVCard(website);
 const line = (prefix: string) =>
   card.split("\r\n").find((entry) => entry.startsWith(prefix)) ?? "";
@@ -38,8 +38,12 @@ test("the card carries the same facts the site publishes", () => {
   assert.match(line("ADR;"), new RegExp(companyAddressParts.postalCode), "the postcode");
 });
 
-test("a comma in a value is escaped, not read as a separator", () => {
-  assert.match(line("ORG:"), /\\,/, "the company line carries an escaped comma");
+test("the saved card shows no escape sequences a phone might print", () => {
+  // A comma would have to be escaped as `\,`, and not every camera unescapes on
+  // import, leaving the backslash visible in the saved contact.
+  assert.doesNotMatch(line("ORG:"), /\\/, "the company line carries no backslash");
+  assert.doesNotMatch(line("ORG:"), /,/, "and no comma that would need one");
+  assert.match(line("ORG:"), /BMC a Monadelphous business/, "the words survive intact");
 });
 
 test("the QR encodes the card, not a URL", () => {
