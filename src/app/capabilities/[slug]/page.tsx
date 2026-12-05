@@ -129,9 +129,9 @@ export default async function CapabilityPage({
               <h3 className="text-base font-semibold tracking-tight text-foreground">
                 Services include
               </h3>
-              {cap.serviceGroups?.length ? (
+              {cap.menu.kind === "groups" ? (
                 <div className="mt-5 space-y-6">
-                  {cap.serviceGroups.map((group) => (
+                  {cap.menu.groups.map((group) => (
                     <div key={group.title}>
                       <h4 className="text-sm font-semibold tracking-tight text-foreground">
                         {group.title}
@@ -145,7 +145,7 @@ export default async function CapabilityPage({
                 </div>
               ) : (
                 <ServiceLines
-                  services={cap.services ?? []}
+                  services={cap.menu.services}
                   className="mt-5"
                 />
               )}

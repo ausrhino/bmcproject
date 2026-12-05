@@ -42,19 +42,16 @@ import { cn } from "@/lib/utils";
 import { MOTION } from "@/lib/motion";
 
 /**
- * Plant & Equipment Servicing and Access Solutions support the core trades
- * rather than standing beside them, so they take a compact tile in the band
- * under the grid instead of a photograph card each. Order still follows the
- * client's list.
+ * The home grid reads each capability's `featured` placement: the core trades
+ * take a photograph card and the supporting services a compact tile in the
+ * band under the grid. Order still follows the client's list.
  */
-const supportingCapabilitySlugs = ["access-solutions", "plant-equipment-servicing"];
-
 const coreCapabilities = publishedCapabilities.filter(
-  (capability) => !supportingCapabilitySlugs.includes(capability.slug),
+  (capability) => capability.featured === "core",
 );
 
-const supportingCapabilities = publishedCapabilities.filter((capability) =>
-  supportingCapabilitySlugs.includes(capability.slug),
+const supportingCapabilities = publishedCapabilities.filter(
+  (capability) => capability.featured === "supporting",
 );
 
 export const metadata: Metadata = buildPageMetadata({

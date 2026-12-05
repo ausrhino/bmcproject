@@ -51,3 +51,26 @@ test("the page renders the sectors the data module derives", () => {
   assert.doesNotMatch(page, /project\.market === market\.name/, "it no longer filters projects itself");
   assert.doesNotMatch(page, /href: `\/projects\/#/, "nor composes proof links itself");
 });
+
+test("the home grid reads each capability's featured band, not a slug list of its own", () => {
+  assert.match(
+    page,
+    /import \{[^}]*publishedCapabilities[^}]*\} from "@\/data\/capabilities"/,
+    "the grid reads the published capabilities",
+  );
+  assert.match(
+    page,
+    /capability\.featured === "core"/,
+    "the core band filters on the data's placement",
+  );
+  assert.match(
+    page,
+    /capability\.featured === "supporting"/,
+    "the supporting band filters on the data's placement",
+  );
+  assert.doesNotMatch(
+    page,
+    /Slugs\s*=\s*\[/,
+    "a page-local list of capability slugs would put publishing back in two places",
+  );
+});
