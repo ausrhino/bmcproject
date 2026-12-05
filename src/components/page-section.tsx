@@ -124,8 +124,11 @@ export function PageSection({
       {...sectionProps}
       className={cn(
         // Horizontal only: a vertical clip would capture the band as the scroll
-        // port for a card's `scroll-mt` anchor and swallow its margin.
-        "overflow-x-hidden",
+        // port for a card's `scroll-mt` anchor and swallow its margin. The
+        // section also has to stay taller than its absolutely positioned
+        // content, so a band that carries a full-bleed photograph takes its
+        // padding here through `spacing`, not on the content column.
+        "isolate overflow-x-hidden",
         sectionVariants({ tone, spacing: pad }),
         sectionClassName,
       )}

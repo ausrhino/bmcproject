@@ -72,6 +72,44 @@ test("no route page opens a bare section any more", () => {
   }
 });
 
+test("a band's vertical padding is never typed on the content column", () => {
+  // `className` lands on the inner `Container`, so a section padding typed there
+  // makes the section only as tall as its content column. Anything absolutely
+  // positioned inside the band then overflows the section, and the section's
+  // `overflow-x-hidden` clips that overflow vertically too: the band becomes its
+  // own scroll port, with a scrollbar inside the page. The home impact callout
+  // shipped like that. A band's padding belongs to the `<PageSection>` tag
+  // (`spacing`) or its `sectionClassName`, never `className`.
+  const verticalPadding =
+    /(?:^|\s)(?:p[xy]?|pe|ps|pt|pr|pb|pl)-(?:\d+(?:\.\d+)?|\[[^\]]+\])(?:\s|$)/;
+
+  const offenders: string[] = [];
+  for (const file of pages) {
+    // Each opening tag is read whole, so the prop is taken from the tag it
+    // belongs to rather than matched across the file.
+    for (const tag of read(file).match(/<PageSection\b[^>]*>/g) ?? []) {
+      const className = tag.match(/\bclassName="([^"]*)"/)?.[1] ?? "";
+      if (verticalPadding.test(className)) {
+        offenders.push(`${file}: className="${className}"`);
+      }
+    }
+  }
+
+  assert.deepEqual(offenders, [], "a band's padding belongs to the section, not the column");
+});
+
+test("PageSection keeps its band out of the scroll chain", () => {
+  // The class string is asserted whole. A production build strips the JSX, so a
+  // guard on the rendered class would pass vacuously against `""`. The source
+  // copy is what the build is read from, and the double-quoted pairing pins the
+  // class itself rather than a comment mentioning it.
+  assert.match(
+    read("components/page-section.tsx"),
+    /"isolate overflow-x-hidden"/,
+    "the band isolates its own stacking and clips sideways only",
+  );
+});
+
 test("PageSection keeps the one heading/action row", () => {
   const source = read("components/page-section.tsx");
 
