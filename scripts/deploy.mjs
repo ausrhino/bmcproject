@@ -5,10 +5,8 @@ import { fileURLToPath } from "node:url";
 import {
   CLOUDFLARE_ACCOUNT_ID,
   DEPLOY_MODES,
-  DEV_SITE_URL,
   IMAGE_HOST,
   RETIRED_ACCOUNT_IDS,
-  UAT_SITE_URL,
   resolveLaunchSiteUrl,
 } from "./deploy-config.mjs";
 
@@ -31,103 +29,82 @@ import {
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const requireFromRoot = createRequire(join(repoRoot, "package.json"));
 
-// Hosts, the account and each mode's project and branch are named once in
-// scripts/deploy-config.mjs. The project names and the warm bases keep an
-// environment override for a renamed project or a staging host.
+// Hosts, the account and every mode's project, branch, warm host and build env
+// are named once in scripts/deploy-config.mjs. What is left here is what varies
+// by machine: a renamed Pages project or branch, a staging host, and the mode's
+// closing line, which names the project actually deployed to.
 const MAIN_PROJECT = process.env.CLOUDFLARE_PAGES_PROJECT ?? DEPLOY_MODES.production.project;
 const DEV_PROJECT = process.env.CLOUDFLARE_PAGES_DEV_PROJECT ?? DEPLOY_MODES.dev.project;
 const UAT_PROJECT = process.env.CLOUDFLARE_PAGES_UAT_PROJECT ?? DEPLOY_MODES.uat.project;
 const PRODUCTION_BRANCH = process.env.CLOUDFLARE_PAGES_PRODUCTION_BRANCH ?? DEPLOY_MODES.production.branch;
+
 // Every mode below that bakes a public site URL sets it explicitly, so a stray
 // value in the operator's or CI's environment cannot become the canonical host.
+// The launch URL is the one the config resolved; only a staging deploy overrides
+// it, and it lands on production and main, which both bake it.
 const LAUNCH_SITE_URL = resolveLaunchSiteUrl();
-const DEV_PREVIEW_URL = process.env.BMC_DEV_SITE_URL ?? DEV_SITE_URL;
-const UAT_PREVIEW_URL = process.env.BMC_UAT_SITE_URL ?? UAT_SITE_URL;
+const DEV_PREVIEW_URL = process.env.BMC_DEV_SITE_URL ?? DEPLOY_MODES.dev.buildEnv.NEXT_PUBLIC_SITE_URL;
+const UAT_PREVIEW_URL = process.env.BMC_UAT_SITE_URL ?? DEPLOY_MODES.uat.buildEnv.NEXT_PUBLIC_SITE_URL;
 
-// The preview host is in the image zone, so its URLs can stay relative; the
-// launch domain is not (Monadelphous' DNS is on Netregistry), so main,
-// production and branch previews point at the image host, a custom domain on
-// the same Pages project.
-const WARM_IMAGE_HOST = process.env.BMC_IMAGE_HOST ?? IMAGE_HOST;
+// The warm host follows the same overrides as the build it warms: a staging
+// launch URL is warmed on itself, a renamed project on the image host it
+// points at. An empty warm base (a preview) stays empty.
+const WARM_IMAGE_HOST = process.env.BMC_IMAGE_HOST ?? DEPLOY_MODES.production.warmBase;
 
-// Indexing is baked into the static export at build time, so the build runs
-// here with the mode's env. Cloudflare Pages env vars never reach it.
-//   production: BMC_RELEASE=true, which fails the build if NEXT_PUBLIC_SITE_URL
-//               is missing or NEXT_PUBLIC_ALLOW_INDEXING=false.
-//   main:       the launch domain is not live yet, so the production deployment
-//               stays noindexed. BMC_RELEASE is left unset because a release
-//               build refuses noindex on purpose.
-//   dev:        noindex client preview.
-//   uat:        noindex client acceptance; the build is what the client signs off.
-//   preview:    noindex preview; public/_headers adds X-Robots-Tag as well.
-const MODES = {
+/**
+ * The workstation overrides layered on a mode entry: the renamed project or
+ * branch, the staging hosts, and the closing line, which names the project
+ * actually deployed to. The declarative fields — `warmBase` and `buildEnv` —
+ * come from the config untouched.
+ */
+const MODE_OVERRIDES = {
   production: {
     project: MAIN_PROJECT,
-    // Where the warm step asks the edge to render. The release page lives on
-    // Monadelphous' DNS, where /cdn-cgi/image/ does not exist, so its
-    // photographs are warmed through the image host it actually points at.
-    warmBase: WARM_IMAGE_HOST,
     buildEnv: {
-      BMC_RELEASE: "true",
+      ...DEPLOY_MODES.production.buildEnv,
       NEXT_PUBLIC_SITE_URL: LAUNCH_SITE_URL,
-      NEXT_PUBLIC_IMAGE_BASE_URL: IMAGE_HOST,
     },
+    warmBase: WARM_IMAGE_HOST,
     branch: () => PRODUCTION_BRANCH,
     done: () => `Production deploy complete for project "${MAIN_PROJECT}".`,
   },
   main: {
     project: MAIN_PROJECT,
-    warmBase: WARM_IMAGE_HOST,
     buildEnv: {
-      BMC_RELEASE: "",
+      ...DEPLOY_MODES.main.buildEnv,
       NEXT_PUBLIC_SITE_URL: LAUNCH_SITE_URL,
-      NEXT_PUBLIC_ALLOW_INDEXING: "false",
-      NEXT_PUBLIC_IMAGE_BASE_URL: IMAGE_HOST,
     },
+    warmBase: WARM_IMAGE_HOST,
     branch: () => PRODUCTION_BRANCH,
     done: () =>
       `Main deploy complete for project "${MAIN_PROJECT}". It is noindex until the launch domain is live; see README "Indexing".`,
   },
   dev: {
     project: DEV_PROJECT,
-    warmBase: DEV_PREVIEW_URL,
-    // No image base: bmc-dev.sentdata.pro is in the same zone as the image
-    // host, so relative /cdn-cgi/image/ URLs work there.
     buildEnv: {
-      BMC_RELEASE: "",
+      ...DEPLOY_MODES.dev.buildEnv,
       NEXT_PUBLIC_SITE_URL: DEV_PREVIEW_URL,
-      NEXT_PUBLIC_ALLOW_INDEXING: "false",
     },
+    warmBase: DEPLOY_MODES.dev.warmBase,
     branch: () => DEPLOY_MODES.dev.branch,
     done: () =>
       `Dev deploy complete for project "${DEV_PROJECT}". The client preview is noindexed by public/_headers.`,
   },
   uat: {
     project: UAT_PROJECT,
-    warmBase: UAT_PREVIEW_URL,
-    // No image base: bmc-uat.sentdata.pro is in the same zone as the image
-    // host, so relative /cdn-cgi/image/ URLs work there.
     buildEnv: {
-      BMC_RELEASE: "",
+      ...DEPLOY_MODES.uat.buildEnv,
       NEXT_PUBLIC_SITE_URL: UAT_PREVIEW_URL,
-      NEXT_PUBLIC_ALLOW_INDEXING: "false",
     },
+    warmBase: DEPLOY_MODES.uat.warmBase,
     branch: () => DEPLOY_MODES.uat.branch,
     done: () =>
       `UAT deploy complete for project "${UAT_PROJECT}". The client acceptance build is noindexed by public/_headers.`,
   },
   preview: {
     project: MAIN_PROJECT,
-    // A preview deployment gets its own <hash>.bmc-prod.pages.dev host, which
-    // wrangler prints rather than returns here, so there is no host to warm
-    // without parsing its output. Skipping is honest: the preview is noindexed
-    // and short-lived.
-    warmBase: "",
-    buildEnv: {
-      BMC_RELEASE: "",
-      NEXT_PUBLIC_ALLOW_INDEXING: "false",
-      NEXT_PUBLIC_IMAGE_BASE_URL: IMAGE_HOST,
-    },
+    buildEnv: DEPLOY_MODES.preview.buildEnv,
+    warmBase: DEPLOY_MODES.preview.warmBase,
     branch: () => process.argv[3] ?? git(["branch", "--show-current"]),
     done: (branch) =>
       `Preview deploy complete for branch "${branch}". The URL is printed above; previews are noindexed by public/_headers.`,
@@ -135,8 +112,9 @@ const MODES = {
 };
 
 const mode = process.argv[2] ?? "preview";
-const config = Object.hasOwn(MODES, mode) ? MODES[mode] : null;
-if (!config) fail(`Unknown mode "${mode}". Use "production", "main", "uat", "dev" or "preview".`);
+const deployMode = Object.hasOwn(DEPLOY_MODES, mode) ? DEPLOY_MODES[mode] : null;
+if (!deployMode) fail(`Unknown mode "${mode}". Use "production", "main", "uat", "dev" or "preview".`);
+const config = { ...deployMode, ...MODE_OVERRIDES[mode] };
 
 function fail(message) {
   process.stderr.write(`\n${message}\n\n`);

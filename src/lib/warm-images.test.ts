@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { imageManifest } from "../data/image-manifest.ts";
 import { imageCandidates, IMAGE_LADDER, isVectorImage } from "./images.ts";
 import { readSource } from "./source-scan.ts";
+import { IMAGE_HOST, DEPLOY_MODES } from "../../scripts/deploy-config.mjs";
 import { warmUrls } from "../../scripts/warm-images.mjs";
 
 const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
@@ -86,8 +87,20 @@ test("a warm failure does not fail a deployment that already shipped", () => {
 });
 
 test("each deploy mode warms the host it published to", () => {
-  const source = read("scripts/deploy.mjs");
-  for (const mode of ["production", "main", "dev", "uat", "preview"]) {
-    assert.match(source, new RegExp(`${mode}: \\{[\\s\\S]{0,400}?warmBase:`), `${mode} declares a warmBase`);
+  // A mode's warm host is declared once, in the config, and deploy.mjs reads it
+  // rather than restating a table of its own.
+  const expected = {
+    production: IMAGE_HOST,
+    main: IMAGE_HOST,
+    // The preview hosts are in the image zone, so they warm themselves.
+    dev: "https://bmc-dev.sentdata.pro",
+    uat: "https://bmc-uat.sentdata.pro",
+    // A preview's host is printed by wrangler, not returned, so there is none.
+    preview: "",
+  };
+
+  for (const [mode, warmBase] of Object.entries(expected)) {
+    assert.ok(mode in DEPLOY_MODES, `${mode} is declared in DEPLOY_MODES`);
+    assert.equal(DEPLOY_MODES[mode].warmBase, warmBase, `${mode} warms ${warmBase || "nothing"}`);
   }
 });

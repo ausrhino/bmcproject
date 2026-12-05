@@ -352,7 +352,7 @@ The warm step closes that gap. `scripts/warm-images.mjs` requests every rung of 
 npm run images:warm -- --base https://bmc-dev.sentdata.pro
 ```
 
-`scripts/deploy.mjs` runs it automatically after the wrangler publish, against the host just deployed (`warmBase` in `MODES`). It runs after the publish on purpose: warming before it would cache renditions for the previous export. A warm failure is reported but never fails the deploy, because the site is already live and a cold transform falls back to the committed file. `preview` mode skips it, since wrangler prints the deployment host rather than returning it.
+`scripts/deploy.mjs` runs it automatically after the wrangler publish, against the host just deployed (`warmBase` in `DEPLOY_MODES`). It runs after the publish on purpose: warming before it would cache renditions for the previous export. A warm failure is reported but never fails the deploy, because the site is already live and a cold transform falls back to the committed file. `preview` mode skips it, since wrangler prints the deployment host rather than returning it.
 
 Requests carry Firefox's image `Accept` header. Cloudflare negotiates the format from it and caches the result, so an `Accept: */*` warm would store the JPEG rendition nobody requests while leaving the AVIF that visitors do receive still cold.
 

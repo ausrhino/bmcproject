@@ -2,7 +2,7 @@
 
 - Status: accepted
 - Date: 2026-12-05
-- Tickets: #217
+- Tickets: #217, #229
 
 ## Context
 
@@ -21,12 +21,16 @@ fail a test that had nothing to do with what changed.
 1. **One config module.** `scripts/deploy-config.mjs` replaces
    `scripts/site-hosts.mjs` and holds the launch, dev and UAT hosts, the image
    host, the Cloudflare account ID, the retired account IDs and
-   `DEPLOY_MODES` — each mode's Pages project, its branch and the origin it
-   bakes. Every public value has a resolver that keeps its environment override
-   (`BMC_LAUNCH_SITE_URL`, `NEXT_PUBLIC_IMAGE_BASE_URL`).
+   `DEPLOY_MODES` — each mode's Pages project, its branch, the origin it bakes,
+   the host it warms and the env it builds with. Every public value has a
+   resolver that keeps its environment override (`BMC_LAUNCH_SITE_URL`,
+   `NEXT_PUBLIC_IMAGE_BASE_URL`).
 2. **The script reads it.** `scripts/deploy.mjs` imports the module and keeps
-   only what genuinely varies by machine: the project-name and warm-host
-   overrides layered on top of the mode map.
+   only what genuinely varies by machine: the project, branch and host
+   overrides layered on top of the mode entry, and the mode's closing line,
+   which has to name the project actually deployed to. It declares no mode table
+   of its own — a guard in `indexing-policy.test.ts` fails if it names a warm
+   host or a `BMC_RELEASE` flag again.
 3. **The workflow stops restating it.** `.gitea/workflows/deploy.yml` sets only
    `CLOUDFLARE_API_TOKEN`. `deploy.mjs` refuses a `CLOUDFLARE_ACCOUNT_ID` that
    is the retired one or that disagrees with the config, and sets the configured
@@ -52,3 +56,8 @@ fail a test that had nothing to do with what changed.
   the guard catch a mismatched token and account together.
 - The mode map is the single description of a deploy, so a new mode is an entry
   in `DEPLOY_MODES` plus a case in the workflow, not a new constant in each file.
+- **Adding a mode** is those two edits and nothing else: add the entry to
+  `DEPLOY_MODES` (project, branch, `siteUrl`, `warmBase`, `buildEnv`), add it to
+  `MODE_OVERRIDES` in `deploy.mjs` only if it needs a project-name override or
+  its own closing line, and add the `case` to `.gitea/workflows/deploy.yml`.
+  The entry's declarative fields are what `deploy.mjs` builds and warms with.
