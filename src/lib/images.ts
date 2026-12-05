@@ -23,13 +23,14 @@
  * network: see `src/lib/images.test.ts`.
  */
 
+import { DEPLOY_MODES } from "../../scripts/deploy-config.mjs";
 import { imageManifest } from "../data/image-manifest.ts";
 
 /** Release builds serve transformed images from here; empty means same origin. */
 export const DEFAULT_IMAGE_BASE_URL = "";
 
-/** The host release builds point at. */
-export const RELEASE_IMAGE_BASE_URL = "https://images.sentdata.pro";
+/** The host release builds point at, named once in scripts/deploy-config.mjs. */
+export const RELEASE_IMAGE_BASE_URL = DEPLOY_MODES.production.siteUrl ?? "";
 
 /**
  * The transform rungs. 480 for phones, 768 for tablets and dense phone screens,

@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildImageManifest } from "../../scripts/generate-image-manifest.mjs";
+import { IMAGE_HOST } from "../../scripts/deploy-config.mjs";
 import { imageManifest } from "../data/image-manifest.ts";
 import {
   IMAGE_LADDER,
@@ -42,15 +43,12 @@ test("an empty base keeps transform URLs same-origin", () => {
 });
 
 test("a configured base is trimmed and made absolute", () => {
-  assert.equal(resolveImageBaseUrl("https://images.sentdata.pro//"), "https://images.sentdata.pro");
-  assert.match(
-    imageUrl(photo, 768, { baseUrl: "https://images.sentdata.pro" }),
-    /^https:\/\/images\.sentdata\.pro\/cdn-cgi\/image\//,
+  assert.equal(resolveImageBaseUrl(`${IMAGE_HOST}//`), IMAGE_HOST);
+  assert.ok(
+    imageUrl(photo, 768, { baseUrl: IMAGE_HOST }).startsWith(`${IMAGE_HOST}/cdn-cgi/image/`),
+    "a transform URL sits on the configured host",
   );
-  assert.equal(
-    sourceUrl(photo, "https://images.sentdata.pro"),
-    `https://images.sentdata.pro${photo}`,
-  );
+  assert.equal(sourceUrl(photo, IMAGE_HOST), `${IMAGE_HOST}${photo}`);
 });
 
 test("the transform URL carries the width, format, quality and the fallback", () => {

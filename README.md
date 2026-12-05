@@ -287,13 +287,14 @@ The site is a static export published to **Cloudflare Pages**. The review enviro
 
 A deploy authenticates to Cloudflare in one of two ways:
 
-- **On a workstation**, `wrangler login` is enough. The stored session already carries the account, so with neither variable set `scripts/deploy.mjs` notes the fallback and lets wrangler publish.
-- **In Gitea Actions there is no login**, so both variables are required and a missing one fails before the build runs:
+- **On a workstation**, `wrangler login` is enough. The stored session already carries the account, so with neither variable set `scripts/deploy.mjs` notes the fallback and lets wrangler publish. When a token is set without an account, the deploy uses the account named in `scripts/deploy-config.mjs`.
+- **In Gitea Actions there is no login**, so the token is required and a missing one fails before the build runs. The account ID comes from `scripts/deploy-config.mjs`, not from a workflow variable:
 
-  - `CLOUDFLARE_ACCOUNT_ID` - `bf9b89ccc40e8c076e8056916c3339e7`
   - `CLOUDFLARE_API_TOKEN` - a Cloudflare API token carrying the Pages:Edit permission
 
-Setting only one of the two fails on either path, since a half-configured deploy is a mistake rather than a fallback. Both are trimmed before use, so a secret pasted with a trailing newline no longer produces an unparsable `Authorization` header and a misleading `6003/6111` from Cloudflare.
+Setting a token without an account is fine on either path; setting an account that is not `bf9b89ccc40e8c076e8056916c3339e7` (the one `scripts/deploy-config.mjs` names) fails, because a valid token pointed at the wrong account still reports a healthy-looking deployment. Both values are trimmed before use, so a secret pasted with a trailing newline no longer produces an unparsable `Authorization` header and a misleading `6003/6111` from Cloudflare.
+
+`scripts/deploy-config.mjs` is the one place the deploy targets are named: the launch, dev and UAT hosts, the image host, the Cloudflare account and the mode-to-branch map. `scripts/deploy.mjs`, the workflow and `src/lib/images.ts` read it, and the tests import it rather than matching a copy in another file.
 
 `CLOUDFLARE_PAGES_PROJECT` overrides the main project name (`bmc-prod`), `CLOUDFLARE_PAGES_UAT_PROJECT` overrides the UAT project (`bmc-uat`), `CLOUDFLARE_PAGES_DEV_PROJECT` overrides the preview project (`bmc-dev`), and `CLOUDFLARE_PAGES_PRODUCTION_BRANCH` overrides `main`.
 
@@ -306,7 +307,7 @@ npm run deploy:main    # main build, noindex, the bmc-prod project (pre-launch o
 npm run deploy         # release build (indexable), the manual production retry
 ```
 
-`deploy:dev`, `deploy:uat` and `deploy:main` set their own canonical URL and force `NEXT_PUBLIC_ALLOW_INDEXING=false`, so none can be indexed by accident. `npm run deploy` keeps the release guard: it refuses a noindex build and refuses anything but a clean `main` level with `origin/main`. The production and `main` modes take the launch domain from `scripts/site-hosts.mjs` (`BMC_LAUNCH_SITE_URL` overrides it), not from whatever `NEXT_PUBLIC_SITE_URL` the shell happens to carry. `deploy:main` predates the release workflow: it publishes a noindex build to the same project, so it is for the pre-launch state only.
+`deploy:dev`, `deploy:uat` and `deploy:main` set their own canonical URL and force `NEXT_PUBLIC_ALLOW_INDEXING=false`, so none can be indexed by accident. `npm run deploy` keeps the release guard: it refuses a noindex build and refuses anything but a clean `main` level with `origin/main`. The production and `main` modes take the launch domain from `scripts/deploy-config.mjs` (`BMC_LAUNCH_SITE_URL` overrides it), not from whatever `NEXT_PUBLIC_SITE_URL` the shell happens to carry. `deploy:main` predates the release workflow: it publishes a noindex build to the same project, so it is for the pre-launch state only.
 
 ### Preview
 

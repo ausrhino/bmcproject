@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { DEFAULT_LAUNCH_SITE_URL, resolveLaunchSiteUrl } from "../../scripts/site-hosts.mjs";
+import { DEFAULT_LAUNCH_SITE_URL, DEPLOY_MODES, resolveLaunchSiteUrl } from "../../scripts/deploy-config.mjs";
 import { contact } from "../data/contact.ts";
 import { resolveIndexing, resolveIndexingFromEnv } from "./indexing-policy.ts";
 import { buildRobots } from "./robots.ts";
@@ -194,30 +194,35 @@ test("the launch host is declared once, with an env override", () => {
   );
 });
 
-test("every deploy mode that bakes a public site URL names the launch host", () => {
-  const deploy = read("scripts/deploy.mjs");
+test("the deploy modes map onto the hosts and projects the site uses", () => {
+  assert.equal(DEPLOY_MODES.production.branch, "main");
+  assert.equal(DEPLOY_MODES.main.project, "bmc-prod");
+  assert.equal(DEPLOY_MODES.dev.siteUrl, "https://bmc-dev.sentdata.pro");
+  assert.equal(DEPLOY_MODES.uat.project, "bmc-uat");
+  assert.equal(DEPLOY_MODES.uat.siteUrl, "https://bmc-uat.sentdata.pro");
+  assert.equal(DEPLOY_MODES.preview.branch, null, "a preview takes its branch from the command line");
+});
 
-  assert.doesNotMatch(deploy, /bmc-main|BMC_MAIN_SITE_URL/, "the dead host is gone");
-  assert.match(
-    deploy,
-    /import \{ resolveLaunchSiteUrl \} from "\.\/site-hosts\.mjs"/,
-    "the script reads the one launch-host constant",
-  );
+test("every host and account is named in the deploy config, not restated elsewhere", () => {
+  const config = read("scripts/deploy-config.mjs");
 
-  const modeBlock = (name: string) => {
-    const match = deploy.match(new RegExp(`${name}: \\{[\\s\\S]*?\\n  \\},`));
-    assert.ok(match, `${name} mode exists`);
-    return match[0];
-  };
+  for (const value of [
+    "https://bmc.monadel.com.au",
+    "https://bmc-dev.sentdata.pro",
+    "https://bmc-uat.sentdata.pro",
+    "https://images.sentdata.pro",
+    "bf9b89ccc40e8c076e8056916c3339e7",
+  ]) {
+    assert.ok(config.includes(value), `the deploy config names ${value}`);
+    assert.ok(
+      !read(".gitea/workflows/deploy.yml").includes(value),
+      `the workflow does not restate ${value}`,
+    );
+    assert.ok(!read("scripts/deploy.mjs").includes(value), `deploy.mjs does not restate ${value}`);
+  }
 
-  assert.match(modeBlock("production"), /NEXT_PUBLIC_SITE_URL: LAUNCH_SITE_URL/);
-  assert.match(modeBlock("main"), /NEXT_PUBLIC_SITE_URL: LAUNCH_SITE_URL/);
-  assert.match(modeBlock("dev"), /NEXT_PUBLIC_SITE_URL: DEV_SITE_URL/);
-  assert.doesNotMatch(
-    modeBlock("preview"),
-    /NEXT_PUBLIC_SITE_URL/,
-    "a preview has no public origin to bake",
-  );
+  assert.match(config, /\(env = process\.env\)/, "the config still takes an environment");
+  assert.doesNotMatch(read("src/lib/images.ts"), /sentdata\.pro/, "images.ts imports the image host");
 });
 
 test("the env example teaches the launch host", () => {

@@ -2,7 +2,15 @@ import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { resolveLaunchSiteUrl } from "./site-hosts.mjs";
+import {
+  CLOUDFLARE_ACCOUNT_ID,
+  DEPLOY_MODES,
+  DEV_SITE_URL,
+  IMAGE_HOST,
+  RETIRED_ACCOUNT_IDS,
+  UAT_SITE_URL,
+  resolveLaunchSiteUrl,
+} from "./deploy-config.mjs";
 
 /**
  * Build the static export for a mode, then publish `out/` to the matching
@@ -23,25 +31,24 @@ import { resolveLaunchSiteUrl } from "./site-hosts.mjs";
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const requireFromRoot = createRequire(join(repoRoot, "package.json"));
 
-const MAIN_PROJECT = process.env.CLOUDFLARE_PAGES_PROJECT ?? "bmc-prod";
-const DEV_PROJECT = process.env.CLOUDFLARE_PAGES_DEV_PROJECT ?? "bmc-dev";
-const UAT_PROJECT = process.env.CLOUDFLARE_PAGES_UAT_PROJECT ?? "bmc-uat";
-const PRODUCTION_BRANCH = process.env.CLOUDFLARE_PAGES_PRODUCTION_BRANCH ?? "main";
-const DEV_BRANCH = "dev";
-const UAT_BRANCH = "uat";
-// The launch domain, named once in scripts/site-hosts.mjs. Every mode below
-// that bakes a public site URL sets it explicitly, so a stray value in the
-// operator's or CI's environment cannot become the canonical host.
+// Hosts, the account and each mode's project and branch are named once in
+// scripts/deploy-config.mjs. The project names and the warm bases keep an
+// environment override for a renamed project or a staging host.
+const MAIN_PROJECT = process.env.CLOUDFLARE_PAGES_PROJECT ?? DEPLOY_MODES.production.project;
+const DEV_PROJECT = process.env.CLOUDFLARE_PAGES_DEV_PROJECT ?? DEPLOY_MODES.dev.project;
+const UAT_PROJECT = process.env.CLOUDFLARE_PAGES_UAT_PROJECT ?? DEPLOY_MODES.uat.project;
+const PRODUCTION_BRANCH = process.env.CLOUDFLARE_PAGES_PRODUCTION_BRANCH ?? DEPLOY_MODES.production.branch;
+// Every mode below that bakes a public site URL sets it explicitly, so a stray
+// value in the operator's or CI's environment cannot become the canonical host.
 const LAUNCH_SITE_URL = resolveLaunchSiteUrl();
-const DEV_SITE_URL = process.env.BMC_DEV_SITE_URL ?? "https://bmc-dev.sentdata.pro";
-const UAT_SITE_URL = process.env.BMC_UAT_SITE_URL ?? "https://bmc-uat.sentdata.pro";
+const DEV_PREVIEW_URL = process.env.BMC_DEV_SITE_URL ?? DEV_SITE_URL;
+const UAT_PREVIEW_URL = process.env.BMC_UAT_SITE_URL ?? UAT_SITE_URL;
 
-// Photographs are resized at the Cloudflare edge, which only answers on a
-// hostname in a zone we control. The preview host is in that zone, so its URLs
-// can stay relative; the launch domain is not (Monadelphous' DNS is on
-// Netregistry), so main, production and branch previews point at the image
-// host, a custom domain on the same Pages project.
-const IMAGE_HOST = process.env.BMC_IMAGE_HOST ?? "https://images.sentdata.pro";
+// The preview host is in the image zone, so its URLs can stay relative; the
+// launch domain is not (Monadelphous' DNS is on Netregistry), so main,
+// production and branch previews point at the image host, a custom domain on
+// the same Pages project.
+const WARM_IMAGE_HOST = process.env.BMC_IMAGE_HOST ?? IMAGE_HOST;
 
 // Indexing is baked into the static export at build time, so the build runs
 // here with the mode's env. Cloudflare Pages env vars never reach it.
@@ -59,7 +66,7 @@ const MODES = {
     // Where the warm step asks the edge to render. The release page lives on
     // Monadelphous' DNS, where /cdn-cgi/image/ does not exist, so its
     // photographs are warmed through the image host it actually points at.
-    warmBase: IMAGE_HOST,
+    warmBase: WARM_IMAGE_HOST,
     buildEnv: {
       BMC_RELEASE: "true",
       NEXT_PUBLIC_SITE_URL: LAUNCH_SITE_URL,
@@ -70,7 +77,7 @@ const MODES = {
   },
   main: {
     project: MAIN_PROJECT,
-    warmBase: IMAGE_HOST,
+    warmBase: WARM_IMAGE_HOST,
     buildEnv: {
       BMC_RELEASE: "",
       NEXT_PUBLIC_SITE_URL: LAUNCH_SITE_URL,
@@ -83,29 +90,29 @@ const MODES = {
   },
   dev: {
     project: DEV_PROJECT,
-    warmBase: DEV_SITE_URL,
+    warmBase: DEV_PREVIEW_URL,
     // No image base: bmc-dev.sentdata.pro is in the same zone as the image
     // host, so relative /cdn-cgi/image/ URLs work there.
     buildEnv: {
       BMC_RELEASE: "",
-      NEXT_PUBLIC_SITE_URL: DEV_SITE_URL,
+      NEXT_PUBLIC_SITE_URL: DEV_PREVIEW_URL,
       NEXT_PUBLIC_ALLOW_INDEXING: "false",
     },
-    branch: () => DEV_BRANCH,
+    branch: () => DEPLOY_MODES.dev.branch,
     done: () =>
       `Dev deploy complete for project "${DEV_PROJECT}". The client preview is noindexed by public/_headers.`,
   },
   uat: {
     project: UAT_PROJECT,
-    warmBase: UAT_SITE_URL,
+    warmBase: UAT_PREVIEW_URL,
     // No image base: bmc-uat.sentdata.pro is in the same zone as the image
     // host, so relative /cdn-cgi/image/ URLs work there.
     buildEnv: {
       BMC_RELEASE: "",
-      NEXT_PUBLIC_SITE_URL: UAT_SITE_URL,
+      NEXT_PUBLIC_SITE_URL: UAT_PREVIEW_URL,
       NEXT_PUBLIC_ALLOW_INDEXING: "false",
     },
-    branch: () => UAT_BRANCH,
+    branch: () => DEPLOY_MODES.uat.branch,
     done: () =>
       `UAT deploy complete for project "${UAT_PROJECT}". The client acceptance build is noindexed by public/_headers.`,
   },
@@ -206,14 +213,6 @@ if (mode === "production") {
 // far away from the real cause, so normalise them before wrangler sees them.
 const CREDENTIAL_KEYS = ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"];
 
-// The account this repo used to deploy to. A stale CLOUDFLARE_ACCOUNT_ID is the
-// one credential mistake that still looks healthy: the token is valid, the build
-// succeeds and wrangler reports a deployment, just not in the account anyone is
-// watching. Refusing the retired ID is the only check that catches a stale token
-// and a stale ID together, so it is named here rather than left to fail inside
-// wrangler with a misleading message.
-const RETIRED_ACCOUNT_IDS = ["480eb51ece6047bbcd829dd5b60e8d8d"];
-
 for (const key of CREDENTIAL_KEYS) {
   if (process.env[key]) process.env[key] = process.env[key].trim();
 }
@@ -232,10 +231,10 @@ if (missing.length === CREDENTIAL_KEYS.length && !process.env.CI) {
 } else if (missing.length) {
   fail(
     `Missing ${missing.join(" and ")}.\n` +
-      "Set both, or neither on a workstation that has run `wrangler login`.\n" +
-      "Create a Cloudflare API token with the Pages:Edit permission, then export it alongside your account ID:\n\n" +
-      "  CLOUDFLARE_API_TOKEN=<token>\n" +
-      "  CLOUDFLARE_ACCOUNT_ID=bf9b89ccc40e8c076e8056916c3339e7\n",
+      "In CI the CLOUDFLARE_API_TOKEN secret is required; on a workstation, run `wrangler login` instead.\n" +
+      "Create a Cloudflare API token with the Pages:Edit permission, then export it:\n\n" +
+      "  CLOUDFLARE_API_TOKEN=<token>\n\n" +
+      `The account (${CLOUDFLARE_ACCOUNT_ID}) is named in scripts/deploy-config.mjs; CLOUDFLARE_ACCOUNT_ID only needs setting if it disagrees.\n`,
   );
 }
 
@@ -243,9 +242,21 @@ if (process.env.CLOUDFLARE_ACCOUNT_ID && RETIRED_ACCOUNT_IDS.includes(process.en
   fail(
     `CLOUDFLARE_ACCOUNT_ID points at the retired account ${process.env.CLOUDFLARE_ACCOUNT_ID}.\n` +
       "The bmc-prod and bmc-dev Pages projects live in the account that replaced it.\n" +
-      "Update the value, and the one in .gitea/workflows/deploy.yml, before deploying.",
+      `Set it to ${CLOUDFLARE_ACCOUNT_ID}, or unset it on a workstation, before deploying.`,
   );
 }
+
+// A token that names an account other than the one the config names is the same
+// mistake as a retired ID, one step less obvious, so refuse it too. With no
+// account in the environment, the deploy uses the configured one rather than
+// whatever account a workstation's wrangler login happens to belong to.
+if (process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_ACCOUNT_ID !== CLOUDFLARE_ACCOUNT_ID) {
+  fail(
+    `CLOUDFLARE_ACCOUNT_ID is ${process.env.CLOUDFLARE_ACCOUNT_ID}, but this repo deploys to ${CLOUDFLARE_ACCOUNT_ID}.\n` +
+      "Update or unset the variable; scripts/deploy-config.mjs names the account.",
+  );
+}
+if (process.env.CLOUDFLARE_API_TOKEN) process.env.CLOUDFLARE_ACCOUNT_ID = CLOUDFLARE_ACCOUNT_ID;
 
 const branch = config.branch();
 if (!branch) fail("Could not determine a branch. Pass one explicitly: node scripts/deploy.mjs preview <branch>.");

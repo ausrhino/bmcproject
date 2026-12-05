@@ -82,8 +82,9 @@ host, so old links keep working through the redirect rather than the object.
 
 Deploys authenticate with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. In Gitea
 Actions the token is a repository secret scoped to the current account with Pages:Edit
-only; the account ID is set in `.gitea/workflows/deploy.yml`.
+only; the account ID is named in `scripts/deploy-config.mjs`, and with no account in the
+environment the deploy uses that one.
 
-`scripts/deploy.mjs` refuses the retired account ID by name. A stale token and a stale
-account ID together pass every other check, and the guard is the only thing that catches
-that pair.
+`scripts/deploy.mjs` refuses the retired account ID by name, and refuses any account that
+disagrees with the configured one. A stale token and a stale account ID together pass every
+other check, and the guard is the only thing that catches that pair.
