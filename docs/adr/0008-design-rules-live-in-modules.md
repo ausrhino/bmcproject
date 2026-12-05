@@ -2,7 +2,7 @@
 
 - Status: accepted
 - Date: 2026-12-05
-- Tickets: #211, #227
+- Tickets: #211, #227, #228
 
 ## Context
 
@@ -21,11 +21,13 @@ literal pinned by regex, and a tidy-up that preserved behaviour failed the build
    type size, the drawer row and the sticky-header clearance. Components import
    them; a second `transition-all duration-…` beside the import fails
    `src/lib/design-rules.test.ts`.
-2. **The colour rule is checked against the palette.** `src/lib/tokens.ts` names
-   the palette, and `src/lib/colour-rule.test.ts` reads the stylesheet's
-   `@theme`, then classifies every colour class the source writes. A hex literal,
-   a Tailwind palette utility or a misspelt token fails with the file that wrote
-   it. Contrast maths in `design-tokens.test.ts` stays.
+2. **The colour rule is checked against the palette.** The palette and its
+   classifier live in `src/lib/palette.ts`: `paletteSections()` reads the
+   stylesheet's `:root`, `.dark` and `@theme` once, `resolveColourClass()` says
+   whether a class names a token, a step or a literal, and `contrast()` carries
+   the WCAG maths. `src/lib/colour-rule.test.ts` walks every colour class the
+   source writes and hands each to the module, so a hex literal, a Tailwind
+   palette utility or a misspelt token fails with the file that wrote it.
 3. **The wildcard theme keys are gone.** Tailwind v4 turns every `@theme` key
    into an arbitrary-value surface, so `bg-[#ff0000]` compiles no matter what the
    palette says. The `--font-*` and `--text-*` wildcard keys were removed so any
@@ -47,9 +49,10 @@ literal pinned by regex, and a tidy-up that preserved behaviour failed the build
 - Behaviour-preserving edits to a card or the header do not fail the build
   because a class string moved.
 - A misspelt colour token is caught at test time instead of rendering nothing.
-- The colour guard is a parser over source text; its step and keyword lists in
-  `colour-rule.test.ts` need review whenever Tailwind adds a utility that shares
-  a family name. It was proven to catch a hex literal, a palette utility and a
+- The colour guard is a parser over source text; its step and keyword lists are
+  data in `src/lib/palette.ts` (`STEPS`, `STEP_PATTERN`, `STEPS_IN_FAMILY`,
+  `SHADOWS`) and need review whenever Tailwind adds a utility that shares a
+  family name. It was proven to catch a hex literal, a palette utility and a
   misspelt token, and to pass clean source. That proof found a real hole: the
   scanner's pre-filter required a letter or digit after the family dash, so
   `text-[#ff0000]` never reached the classifier and scanned clean. The filter
@@ -70,3 +73,12 @@ literal pinned by regex, and a tidy-up that preserved behaviour failed the build
   `exportedRecord`). The eight hand-rolled tree walks and the image guard's
   ninth are gone, and each guard's doc comment says what it still checks at
   source level and why.
+- #228 promoted the classifier out of the test. `src/lib/palette.ts` answers
+  "does this class name the palette" and "does this pair pass AA", so the
+  exception lists are data in a module rather than a private helper in a suite,
+  and the note above about reviewing them is now a review of that module. The
+  palette is declared once, as `--palette-*` in `globals.css`; `palette.ts`
+  resolves it and `design-tokens.test.ts` holds it to the hexes ADR 0003 and
+  0005 name in a single pinning test. Changing a surface token needs no edit in
+  a test file; changing the agreed palette is one edit plus the decision that
+  goes with it.

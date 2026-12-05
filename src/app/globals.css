@@ -29,6 +29,15 @@
 
   --radius: 0.3rem;
 
+  /* The agreed brand palette, named once: `src/lib/palette.ts` resolves these
+     for every colour guard, so no test keeps a second copy. The action fills
+     below resolve to them. */
+  --palette-teal: #00788a;
+  --palette-green: #77a02e;
+  --palette-moss: #a9c398;
+  --palette-ink: #231f20;
+  --palette-white: #ffffff;
+
   --background: #f7f9f8;
   --foreground: #122b30;
 

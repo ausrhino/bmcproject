@@ -2,83 +2,56 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { offenders, readSource, scan } from "./source-scan.ts";
+import { contrast, luminance, over, paletteSections } from "./palette.ts";
 
 /**
  * Guards the design system at its public interface: the tokens in the global
  * stylesheet. Contrast is calculated here rather than eyeballed, so a palette
  * change that quietly drops below WCAG 2.2 AA fails the build.
+ *
+ * The stylesheet is read and the maths done by `src/lib/palette.ts`; this suite
+ * only states what the pairings have to measure. The approved palette is
+ * resolved from the stylesheet's `--palette-*` variables there, and the one
+ * test that pins those variables to the hexes ADR 0003 and ADR 0005 name is the
+ * only place they are restated. So a token cannot drift off the agreed palette,
+ * and changing the palette means one edit, where it is declared.
  */
-const stylesheet = readSource(fileURLToPath(new URL("..", import.meta.url)), "app/globals.css") ?? "";
+const { stylesheet, palette, light, dark } = paletteSections();
 
-function tokenBlock(selector: string): Map<string, string> {
-  const match = stylesheet.match(
-    new RegExp(`${selector.replace(".", "\\.")}\\s*\\{([\\s\\S]*?)\\n\\}`),
-  );
-  assert.ok(match, `globals.css declares ${selector}`);
-  return new Map(
-    [...match[1].matchAll(/--([\w-]+):\s*([^;]+);/g)].map((entry) => [
-      entry[1],
-      entry[2].trim(),
-    ]),
-  );
-}
-
-const light = tokenBlock(":root");
-const dark = tokenBlock(".dark");
-
-type Rgb = [number, number, number];
-
-function rgb(value: string): Rgb {
-  const hex = value.replace("#", "");
-  assert.equal(hex.length, 6, `${value} is a six-digit hex colour`);
-  return [0, 2, 4].map((offset) => Number.parseInt(hex.slice(offset, offset + 2), 16)) as Rgb;
-}
-
-function luminance(value: string): number {
-  const channels = rgb(value).map((channel) => {
-    const unit = channel / 255;
-    return unit <= 0.04045 ? unit / 12.92 : ((unit + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
-}
-
-function contrast(foreground: string, background: string): number {
-  const a = luminance(foreground);
-  const b = luminance(background);
-  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-}
-
-/** Composite a colour over another at the given alpha, as CSS does. */
-function over(foreground: string, background: string, alpha: number): string {
-  const front = rgb(foreground);
-  const back = rgb(background);
-  return `#${front
-    .map((channel, index) =>
-      Math.round(channel * alpha + back[index] * (1 - alpha))
-        .toString(16)
-        .padStart(2, "0"),
-    )
-    .join("")}`;
-}
-
-function token(set: Map<string, string>, name: string): string {
+function token(set: ReadonlyMap<string, string>, name: string): string {
   const value = set.get(name);
   assert.ok(value, `token --${name} exists`);
   return value;
 }
 
+test("the agreed palette is the documented brand palette", () => {
+  // Teal is the action on white (ADR 0003); the statement green and moss are
+  // ADR 0005's, and their labels take the ink and the white.
+  assert.deepEqual(palette, {
+    teal: "#00788a",
+    green: "#77a02e",
+    moss: "#a9c398",
+    ink: "#231f20",
+    white: "#ffffff",
+  });
+});
+
 test("the page is a faint teal-grey and cards sit on white", () => {
-  assert.equal(token(light, "background"), "#f7f9f8");
-  assert.equal(token(light, "card"), "#ffffff");
+  assert.equal(token(light, "card"), palette.white);
   assert.ok(
     luminance(token(light, "card")) > 0.85,
     "the card surface is light, not a second page tint",
   );
+  assert.ok(
+    luminance(token(light, "background")) > 0.85,
+    "the page is a faint tint of the card, not a second dark surface",
+  );
 });
 
 test("the light surface's action is brand teal and takes a white label", () => {
-  assert.equal(token(light, "primary"), "#00788a");
-  assert.equal(token(light, "highlight"), "#00788a");
+  assert.equal(token(light, "primary"), palette.teal);
+  assert.equal(token(light, "highlight"), palette.teal);
+  assert.equal(token(light, "primary-foreground"), palette.white);
   assert.ok(
     contrast(token(light, "primary-foreground"), token(light, "primary")) >= 4.5,
     "solid teal carries at least 4.5:1 for its white label",
@@ -108,8 +81,8 @@ test("the contrast-safe teal clears AA on every light surface", () => {
  * means the ratio cannot drift unnoticed, and every other pairing still has to
  * clear 4.5:1.
  */
-const greenHover = "#77a02e";
-const greenHoverLabel = "#ffffff";
+const greenHover = palette.green;
+const greenHoverLabel = palette.white;
 const greenHoverRatio = 3.06;
 
 test("button hover fills carry a readable label", () => {
@@ -185,18 +158,18 @@ test("button hover fills carry a readable label", () => {
 });
 
 test("the dark band's action is white, turning green on interaction", () => {
-  assert.equal(token(dark, "primary"), "#ffffff", "the band's action is white");
+  assert.equal(token(dark, "primary"), palette.white, "the band's action is white");
   assert.equal(
     token(dark, "primary-foreground"),
-    "#231f20",
+    palette.ink,
     "the white fill carries the palette ink",
   );
   assert.equal(
     token(dark, "primary-hover"),
-    "#77a02e",
+    palette.green,
     "the action turns the statement green on hover and press",
   );
-  assert.equal(token(dark, "primary-hover-foreground"), "#ffffff");
+  assert.equal(token(dark, "primary-hover-foreground"), palette.white);
 
   const rest = contrast(token(dark, "primary-foreground"), token(dark, "primary"));
   assert.ok(
@@ -207,7 +180,7 @@ test("the dark band's action is white, turning green on interaction", () => {
   // A fill only reads as a control when it separates from what is behind it.
   // The photograph bands run at 30% over the deep teal, so that is the worst
   // surface the button can land on.
-  const washed = over("#ffffff", token(dark, "background"), 0.3);
+  const washed = over(palette.white, token(dark, "background"), 0.3);
   for (const surface of [token(dark, "background"), token(dark, "card"), washed]) {
     const edge = contrast(token(dark, "primary"), surface);
     assert.ok(
@@ -221,9 +194,9 @@ test("the pressed market pill keeps moss of its own", () => {
   // The band's action is white since #155, so the selected pill can no longer
   // borrow it: moss is the thing being pointed at, not the thing to press.
   const fill = token(dark, "pill-active");
-  assert.equal(fill, "#a9c398");
-  assert.equal(token(dark, "pill-active-foreground"), "#231f20");
-  assert.equal(token(light, "pill-active"), "#a9c398");
+  assert.equal(fill, palette.moss);
+  assert.equal(token(dark, "pill-active-foreground"), palette.ink);
+  assert.equal(token(light, "pill-active"), palette.moss);
 
   const label = contrast(token(dark, "pill-active-foreground"), fill);
   assert.ok(
@@ -231,7 +204,7 @@ test("the pressed market pill keeps moss of its own", () => {
     `the ink label on the pill is ${label.toFixed(2)}:1, expected at least 4.5:1`,
   );
 
-  const washed = over("#ffffff", token(dark, "background"), 0.3);
+  const washed = over(palette.white, token(dark, "background"), 0.3);
   for (const surface of [token(dark, "background"), token(dark, "card"), washed]) {
     const edge = contrast(fill, surface);
     assert.ok(
@@ -266,9 +239,9 @@ test("the capability outcome panel is a quiet muted note, not a colour block", (
 
 test("the markets panel is a light island inside the dark band", () => {
   const panel = token(light, "panel");
-  assert.equal(panel, "#f7f9f8", "the card is the page's own off-white");
-  assert.equal(token(light, "panel-foreground"), "#122b30");
-  assert.equal(token(light, "panel-muted-foreground"), "#4f6469");
+  assert.equal(panel, token(light, "background"), "the card is the page's own off-white");
+  assert.equal(token(light, "panel-foreground"), token(light, "foreground"));
+  assert.equal(token(light, "panel-muted-foreground"), token(light, "muted-foreground"));
   assert.equal(token(light, "panel-link"), "#5c7c24");
 
   for (const copy of ["panel-foreground", "panel-muted-foreground", "panel-link"]) {
@@ -310,7 +283,7 @@ test("text set over card imagery is white on a scrim that clears AA", () => {
 
   // The scrim is 88% overlay over whatever the photograph shows; even against
   // a blown-out white image the caption still clears 4.5:1.
-  const worstCase = over(token(light, "overlay"), "#ffffff", 0.88);
+  const worstCase = over(token(light, "overlay"), palette.white, 0.88);
   const worstRatio = contrast(token(light, "overlay-foreground"), worstCase);
   assert.ok(
     worstRatio >= 4.5,
@@ -320,7 +293,7 @@ test("text set over card imagery is white on a scrim that clears AA", () => {
 
 test("dark sections keep near-white body copy above AA, even over a 30% image", () => {
   const background = token(dark, "background");
-  const worstCase = over("#ffffff", background, 0.3);
+  const worstCase = over(palette.white, background, 0.3);
 
   for (const surface of [background, token(dark, "card"), worstCase]) {
     for (const copy of ["foreground", "muted-foreground"]) {
@@ -347,9 +320,15 @@ const srcRoot = fileURLToPath(new URL("..", import.meta.url));
  */
 const tokenConsumers = new Set(["app/layout.tsx", "app/manifest.ts"]);
 
-// This guard states the approved values as independent expectations, so it is
-// the one source file allowed to spell them out.
+// The colour rule's guard states the agreed palette as independent literals in
+// its one pinning test, so it is the file allowed to spell them out.
 const guardFile = "lib/design-tokens.test.ts";
+
+// The palette module owns the maths, so it is the one source file that may call
+// a colour function: `rgb()`, `rgba()`, `hsl()` are how channels are read, not
+// how a component paints. It also declares the agreed hexes, read back and
+// pinned by the guard above.
+const paletteModule = "lib/palette.ts";
 
 // The colour rule's own suite names a literal as a rejection fixture: to prove
 // the scanner catches a hex colour, it has to contain one. It is a test double,
@@ -405,7 +384,8 @@ test("no source file introduces a colour literal", () => {
           file !== guardFile && file !== colourGuardFile && file !== scannerFixture,
       )
       // Metadata may repeat a token value, but still may not use utilities or
-      // functions outside the stylesheet.
+      // functions outside the stylesheet. The palette module may call them.
+      .filter(({ file }) => !(name === "colour function" && file === paletteModule))
       .filter(({ file, where }) => !(name === "hex" && tokenConsumers.has(file)))
       .map(({ where }) => where);
     assert.deepEqual(found, [], `${name} in ${found.length} place(s)`);

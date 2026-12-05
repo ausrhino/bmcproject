@@ -43,7 +43,7 @@ The action colour is chosen by surface, and the interaction colour is one colour
 | `#77a02e` recent-work link on the dark band | 5.29:1 | superseded, ADR 0006 |
 | `#77a02e` recent-work link on a washed photograph | 2.55:1 | superseded, ADR 0006 |
 
-The exception is the one deliberate break from the WCAG 2.2 AA target this repository sets. The client saw the interaction and chose white over the near-black label that would have measured 5.32:1. `src/lib/design-tokens.test.ts` pins 3.06 for the three green states so the number cannot drift, and still requires 4.5:1 for every other pairing in the system.
+The exception is the one deliberate break from the WCAG 2.2 AA target this repository sets. The client saw the interaction and chose white over the near-black label that would have measured 5.32:1. `src/lib/palette.ts` records the palette and `src/lib/design-tokens.test.ts` pins 3.06 for the three green states so the number cannot drift, and still requires 4.5:1 for every other pairing in the system.
 
 The dark outline's 1.98:1 boundary only arises where a photograph is washed toward white behind the button, and the fill still carries white text; the practical effect is that the hovered outline softens into a bright image rather than disappearing.
 
