@@ -11,7 +11,9 @@ import {
 } from "@/components/ui/dialog";
 import { ActionLink } from "@/components/ui/link";
 import { Photo } from "@/components/photo";
+import { PhotoFullscreen } from "@/components/photo-fullscreen";
 import { IMAGE_SIZES, imageOptions, renditionUrl, type ImageAsset } from "@/lib/images";
+import { useIsDesktop } from "@/lib/viewport";
 
 /**
  * A figure that opens enlarged: the one-off stand-alone image, rather than
@@ -65,6 +67,7 @@ export function ZoomPhoto({
   thumbnailClassName?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const isDesktop = useIsDesktop();
 
   return (
     <>
@@ -91,44 +94,48 @@ export function ZoomPhoto({
         </span>
       </figure>
 
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent
-          fullBleed
-          className="flex h-[100svh] max-w-none flex-col overflow-hidden bg-transparent p-0 lg:h-auto lg:w-[calc(100%-2rem)] lg:max-w-[88rem] lg:bg-card"
-          surface="light"
-          aria-describedby={undefined}
-        >
-          <DialogTitle className="sr-only">{caption}</DialogTitle>
-          {/* Below `lg` the diagram is the whole dialog: the stage fills the
-              screen and the caption bar is hidden, so the drawing gets every
-              pixel a phone has. The caption and "Open original" belong to the
-              desktop card, where there is room for them beside the artwork. */}
-          <div className="flex min-h-0 flex-1 items-center justify-center bg-transparent p-0 lg:bg-card lg:p-6">
-            {open ? (
-              <Photo
-                asset={asset}
-                alt={caption}
-                sizes={IMAGE_SIZES.lightbox}
-                role={role}
-                eager
-                className="h-full w-full object-contain lg:h-auto lg:max-h-[72svh] lg:w-auto lg:max-w-full"
-              />
-            ) : null}
-          </div>
-          <DialogDescription asChild>
-            <div className="hidden flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-4 pr-16 text-sm text-muted-foreground lg:flex">
-              {caption}
-              <ActionLink
-                href={renditionUrl(asset, "original", imageOptions)}
-                variant="tertiary"
-                newTab
-              >
-                Open original
-              </ActionLink>
+      {isDesktop ? (
+        <Dialog open={open} onOpenChange={setOpen}>
+          <DialogContent
+            className="flex max-w-3xl flex-col overflow-hidden p-0 lg:max-w-[88rem]"
+            surface="light"
+            aria-describedby={undefined}
+          >
+            <DialogTitle className="sr-only">{caption}</DialogTitle>
+            <div className="flex min-h-0 flex-1 items-center justify-center bg-card p-6">
+              {open ? (
+                <Photo
+                  asset={asset}
+                  alt={caption}
+                  sizes={IMAGE_SIZES.lightbox}
+                  role={role}
+                  eager
+                  className="max-h-[72svh] w-auto max-w-full object-contain"
+                />
+              ) : null}
             </div>
-          </DialogDescription>
-        </DialogContent>
-      </Dialog>
+            <DialogDescription asChild>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-4 pr-16 text-sm text-muted-foreground">
+                {caption}
+                <ActionLink
+                  href={renditionUrl(asset, "original", imageOptions)}
+                  variant="tertiary"
+                  newTab
+                >
+                  Open original
+                </ActionLink>
+              </div>
+            </DialogDescription>
+          </DialogContent>
+        </Dialog>
+      ) : open ? (
+        <PhotoFullscreen
+          image={asset}
+          alt={caption}
+          role={role}
+          onClose={() => setOpen(false)}
+        />
+      ) : null}
     </>
   );
 }

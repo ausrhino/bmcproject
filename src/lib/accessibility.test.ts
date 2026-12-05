@@ -354,45 +354,39 @@ test("the lightbox navigation is named and announced", () => {
 });
 
 test("a phone opens the photograph alone, with no card around it", () => {
+  const fullscreen = read("src/components/photo-fullscreen.tsx");
   const lightbox = read("src/components/image-lightbox.tsx");
   const zoom = read("src/components/image-zoom.tsx");
 
+  // The phone viewer is deliberately not a dialog: no surface, no radius, no
+  // maximum height and no percentage chain to resolve against the wrong parent.
+  assert.doesNotMatch(fullscreen, /<Dialog\b/, "the phone viewer is not a card");
+  assert.match(fullscreen, /inset: 0/, "it covers the viewport exactly");
+  assert.match(
+    fullscreen,
+    /objectFit: "contain"/,
+    "the whole photograph fits the screen, uncropped",
+  );
+  assert.match(
+    fullscreen,
+    /aria-label=\{alt\}/,
+    "the photograph is still named for a screen reader",
+  );
+
+  // Both viewers choose it below `lg` and keep the card above it.
   for (const [name, source] of [
     ["the lightbox", lightbox],
-    ["the enlarged diagram", zoom],
+    ["the enlarge dialog", zoom],
   ] as const) {
     assert.match(
       source,
-      /fullBleed/,
-      `${name} fills the phone viewport instead of sitting in a card`,
+      /useIsDesktop\(\)/,
+      `${name} asks the viewport which presentation to show`,
     );
     assert.match(
       source,
-      /h-full w-full object-contain/,
-      `${name} hands the photograph the whole screen below lg`,
+      /<PhotoFullscreen/,
+      `${name} hands a phone the bare photograph`,
     );
   }
-
-  // The card furniture is hidden on a phone rather than squeezed into it: the
-  // sidebar, the counter, the arrows and the caption bar are all desktop-only.
-  assert.match(
-    lightbox,
-    /className="hidden min-w-0[^"]*lg:block/,
-    "the lightbox sidebar waits for a desktop",
-  );
-  assert.match(
-    lightbox,
-    /absolute top-1\/2 z-10 hidden[^"]*lg:inline-flex/,
-    "the lightbox arrows wait for a desktop",
-  );
-  assert.match(
-    lightbox,
-    /hidden -translate-x-1\/2[^"]*lg:inline-flex/,
-    "the lightbox counter waits for a desktop",
-  );
-  assert.match(
-    zoom,
-    /className="hidden flex-wrap[^"]*lg:flex/,
-    "the caption bar waits for a desktop",
-  );
 });

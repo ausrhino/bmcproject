@@ -4,10 +4,12 @@ import type { ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Photo } from "@/components/photo";
+import { PhotoFullscreen } from "@/components/photo-fullscreen";
 import { brandMark } from "@/data/brand";
 import { IMAGE_SIZES, type ImageAsset } from "@/lib/images";
 import { cn } from "@/lib/utils";
 import { MOTION } from "@/lib/motion";
+import { useIsDesktop } from "@/lib/viewport";
 
 /**
  * The props the opened photograph is rendered with. `lightbox-preload.test.ts`
@@ -64,6 +66,7 @@ export function ImageLightbox({
   /** The sidebar: heading, caption and any further detail for this image. */
   children: ReactNode;
 }) {
+  const isDesktop = useIsDesktop();
   const step = (delta: number) =>
     onIndexChange((position + delta + count) % count);
 
@@ -81,11 +84,25 @@ export function ImageLightbox({
         )
       : [];
 
+  /**
+   * Below `lg` the viewer is the photograph and nothing else, so it is a
+   * different component rather than the same card with its furniture hidden.
+   * See `PhotoFullscreen` for why a dialog is the wrong container there.
+   */
+  if (!isDesktop) {
+    return open && image ? (
+      <PhotoFullscreen
+        image={image}
+        alt={alt}
+        onClose={() => onOpenChange(false)}
+      />
+    ) : null;
+  }
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        fullBleed
-        className="h-[100svh] max-w-none bg-transparent p-0 lg:h-auto lg:max-h-[calc(100svh-2rem)] lg:w-[calc(100%-2rem)] lg:max-w-[72rem] lg:bg-background/96"
+        className="max-w-3xl p-0 lg:max-w-[72rem]"
         onKeyDown={(event) => {
           if (count < 2) return;
           if (event.key === "ArrowLeft") {
@@ -99,21 +116,11 @@ export function ImageLightbox({
         }}
       >
         {/*
-          One photograph, two presentations.
-
-          A phone gets the photograph and nothing else: full screen, contained,
-          no card, no caption, no counter and no controls. The card the desktop
-          shows is a landscape stage with a sidebar under it, and squeezing that
-          into a 412 px screen is what left the photograph a sliver between a
-          padded stage and a caption block. Below `lg` all of that furniture is
-          hidden rather than shrunk.
-
-          The gallery still steps on a desktop; on a phone the visitor closes
-          the photograph and picks another tile, which is what a full-screen
-          viewer affords.
+          The desktop card: a stage holding the photograph, a sidebar carrying
+          the caller's copy, and the controls that step through the set.
         */}
-        <div className="flex h-full flex-col lg:grid lg:h-auto lg:grid-cols-[minmax(0,1fr)_22rem]">
-          <div className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center bg-transparent lg:flex-none lg:bg-muted lg:p-6">
+        <div className="grid grid-cols-[minmax(0,1fr)_22rem]">
+          <div className="relative flex min-w-0 items-center justify-center bg-muted p-6">
             {neighbours.map((neighbour) => (
               <Photo
                 key={neighbour.src}
@@ -127,7 +134,7 @@ export function ImageLightbox({
                 asset={image}
                 alt={alt}
                 {...LIGHTBOX_PHOTO_PROPS}
-                className="h-full w-full object-contain lg:h-auto lg:max-h-[72svh] lg:w-auto lg:max-w-full"
+                className="max-h-[72svh] w-auto max-w-full rounded-xl object-contain"
               />
             ) : null}
             {mark ? (
@@ -135,11 +142,11 @@ export function ImageLightbox({
                 asset={brandMark}
                 alt=""
                 transform={false}
-                className="pointer-events-none absolute right-4 top-4 hidden h-10 w-auto drop-shadow-lg lg:block"
+                className="pointer-events-none absolute right-4 top-4 h-10 w-auto drop-shadow-lg"
               />
             ) : null}
             {count > 1 ? (
-              <span className="pointer-events-none absolute bottom-3 left-1/2 z-10 hidden -translate-x-1/2 rounded-full border border-border bg-card/85 px-3 py-1 text-xs font-medium tabular-nums text-card-foreground backdrop-blur-sm lg:inline-flex">
+              <span className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full border border-border bg-card/85 px-3 py-1 text-xs font-medium tabular-nums text-card-foreground backdrop-blur-sm">
                 {`${position + 1} / ${count}`}
               </span>
             ) : null}
@@ -158,7 +165,7 @@ export function ImageLightbox({
               </>
             ) : null}
           </div>
-          <div className="hidden min-w-0 border-t border-border bg-card/50 p-5 sm:p-6 lg:block lg:border-t-0 lg:border-l">
+          <div className="min-w-0 border-l border-border bg-card/50 p-6">
             {children}
           </div>
         </div>
@@ -187,7 +194,7 @@ function NavButton({
       onClick={onClick}
       aria-label={label}
       className={cn(
-        `absolute top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/85 text-muted-foreground shadow-lg shadow-overlay/20 outline-none backdrop-blur-sm lg:inline-flex ${MOTION} hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`,
+        `absolute top-1/2 z-10 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/85 text-muted-foreground shadow-lg shadow-overlay/20 outline-none backdrop-blur-sm ${MOTION} hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`,
         side === "left" ? "left-2 sm:left-3" : "right-2 sm:right-3",
       )}
     >
