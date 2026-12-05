@@ -1,4 +1,3 @@
-import { MOTION } from "@/lib/motion";
 import type { Metadata } from "next";
 import {
   HeartHandshake,
@@ -8,9 +7,10 @@ import {
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { ActionLink } from "@/components/ui/link";
-import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
+import { ImageCard } from "@/components/image-card";
 import { PageHero } from "@/components/page-hero";
+import { PageSection } from "@/components/page-section";
 import { SectionHeading } from "@/components/section-heading";
 import { apprentices } from "@/data/claims";
 import { monadelphousUrls } from "@/data/company";
@@ -35,113 +35,110 @@ export default function CommunityPage() {
       />
 
       {/* Sponsorships */}
-      <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">
-        <Container className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <SectionHeading
-              title="Backing grassroots Gippsland"
-              lead="We support the clubs and organisations where our people and their families spend their weekends."
-            />
-            <ul className="mt-8 space-y-3">
-              {communitySponsorship.map((club) => (
-                <li
-                  key={club}
-                  className="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3 text-sm font-medium"
+      <PageSection spacing="lead" className="grid gap-12 lg:grid-cols-2">
+        <div>
+          <SectionHeading
+            title="Backing grassroots Gippsland"
+            lead="We support the clubs and organisations where our people and their families spend their weekends."
+          />
+          <ul className="mt-8 space-y-3">
+            {communitySponsorship.map((club) => (
+              <li
+                key={club}
+                className="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3 text-sm font-medium"
+              >
+                <Trophy className="size-4 shrink-0 text-link" />
+                {club}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <SectionHeading
+            title="Building future local skills"
+            lead="Our diversity, inclusion and workforce goals are supported through long-term relationships with local organisations."
+          />
+          <ul className="mt-8 space-y-3">
+            {communityRelationships.map((org) => (
+              <li
+                key={org}
+                className="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3 text-sm font-medium"
+              >
+                <Users className="size-4 shrink-0 text-link" />
+                {org}
+              </li>
+            ))}
+          </ul>
+          <Card className="mt-6 border-border bg-secondary text-secondary-foreground">
+            <CardContent className="flex items-start gap-4">
+              <HeartHandshake className="mt-0.5 size-6 shrink-0" />
+              <p className="text-sm">
+                We deliver our initiatives through partnerships, in-kind
+                support, volunteering, grassroots sponsorships and donations,
+                as outlined in the{" "}
+                <ActionLink
+                  href={monadelphousUrls.communityEngagementPolicy}
+                  variant="inline"
+                  arrow
+                  newTab
+                  fileType="PDF"
                 >
-                  <Trophy className="size-4 shrink-0 text-link" />
-                  {club}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <SectionHeading
-              title="Building future local skills"
-              lead="Our diversity, inclusion and workforce goals are supported through long-term relationships with local organisations."
-            />
-            <ul className="mt-8 space-y-3">
-              {communityRelationships.map((org) => (
-                <li
-                  key={org}
-                  className="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3 text-sm font-medium"
-                >
-                  <Users className="size-4 shrink-0 text-link" />
-                  {org}
-                </li>
-              ))}
-            </ul>
-            <Card className="mt-6 border-border bg-secondary text-secondary-foreground">
-              <CardContent className="flex items-start gap-4">
-                <HeartHandshake className="mt-0.5 size-6 shrink-0" />
-                <p className="text-sm">
-                  We deliver our initiatives through partnerships, in-kind
-                  support, volunteering, grassroots sponsorships and donations,
-                  as outlined in the{" "}
-                  <ActionLink
-                    href={monadelphousUrls.communityEngagementPolicy}
-                    variant="inline"
-                    arrow
-                    newTab
-                    fileType="PDF"
-                  >
-                    Monadelphous Community Engagement Policy
-                  </ActionLink>
-                  .
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </Container>
-      </section>
+                  Monadelphous Community Engagement Policy
+                </ActionLink>
+                .
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </PageSection>
 
       {/* Sustainability / D&I */}
-      <section className="border-y border-border bg-card py-16 sm:py-24">
-        <Container>
-          <SectionHeading
-            title="Sustainable, inclusive, local"
-            align="center"
-          />
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {[
-              {
-                icon: Leaf,
-                title: "Sustainability",
-                copy: "Locally focused community engagement, operationally driven environmental initiatives, and improvements in how we handle energy, water, resources and waste.",
-              },
-              {
-                icon: Users,
-                title: "Diversity & inclusion",
-                copy: "Equal opportunity for all people. Our workforce embraces diverse cultures, backgrounds and skillsets, supported by Indigenous Engagement, Gender Diversity and Apprenticeship programs.",
-              },
-              {
-                icon: HeartHandshake,
-                title: "Local investment",
-                copy: `${apprentices.current} apprentices across the business and ${apprentices.intakePerYear} taken on each year, building future skills for the Latrobe Valley and Morwell area.`,
-              },
-            ].map((item) => (
-              <Card
-                key={item.title}
-                className={`border-border ${MOTION} hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5`}
-              >
-                <CardContent>
-                  <item.icon className="size-7 text-link" />
-                  <h3 className="mt-4 text-lg font-semibold tracking-tight">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm text-muted-foreground">
-                    {item.copy}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-            <ActionLink href="/careers/" variant="primary" arrow>
-              Join the team
-            </ActionLink>
-          </div>
-        </Container>
-      </section>
+      <PageSection
+        tone="card"
+        spacing="standard"
+        sectionClassName="border-y border-border"
+      >
+        <SectionHeading
+          title="Sustainable, inclusive, local"
+          align="center"
+        />
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
+          {[
+            {
+              icon: Leaf,
+              title: "Sustainability",
+              copy: "Locally focused community engagement, operationally driven environmental initiatives, and improvements in how we handle energy, water, resources and waste.",
+            },
+            {
+              icon: Users,
+              title: "Diversity & inclusion",
+              copy: "Equal opportunity for all people. Our workforce embraces diverse cultures, backgrounds and skillsets, supported by Indigenous Engagement, Gender Diversity and Apprenticeship programs.",
+            },
+            {
+              icon: HeartHandshake,
+              title: "Local investment",
+              copy: `${apprentices.current} apprentices across the business and ${apprentices.intakePerYear} taken on each year, building future skills for the Latrobe Valley and Morwell area.`,
+            },
+          ].map((item) => (
+            <ImageCard key={item.title} shadow="sm">
+              <CardContent>
+                <item.icon className="size-7 text-link" />
+                <h3 className="mt-4 text-lg font-semibold tracking-tight">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-sm text-muted-foreground">
+                  {item.copy}
+                </p>
+              </CardContent>
+            </ImageCard>
+          ))}
+        </div>
+        <div className="mt-10 text-center">
+          <ActionLink href="/careers/" variant="primary" arrow>
+            Join the team
+          </ActionLink>
+        </div>
+      </PageSection>
 
       <CtaBanner />
     </main>

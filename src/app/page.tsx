@@ -10,7 +10,10 @@ import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
 import { Eyebrow } from "@/components/eyebrow";
 import { HeroSlides } from "@/components/hero-slides";
+import { HowWeWorkSteps } from "@/components/how-we-work-steps";
+import { ImageCard } from "@/components/image-card";
 import { LogoMarquee } from "@/components/logo-marquee";
+import { PageSection } from "@/components/page-section";
 import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
@@ -34,7 +37,7 @@ import { brandLogos } from "@/data/brand";
 import { contactAction } from "@/data/contact";
 import { imageAsset } from "@/data/image-assets";
 import { marketSectors, marketsBackdrop, marketsSummary } from "@/data/markets";
-import { howWeWork, site, testimonials } from "@/data/site";
+import { site, testimonials } from "@/data/site";
 import { IMAGE_SIZES } from "@/lib/images";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
@@ -63,7 +66,7 @@ export default function Home() {
   return (
     <main id={mainContentId} tabIndex={-1}>
       {/* ============ HERO ============ */}
-      <section className="dark relative overflow-hidden bg-background text-foreground">
+      <PageSection tone="dark" spacing="none" sectionClassName="relative">
         <HeroSlides />
         <div
           aria-hidden
@@ -118,117 +121,112 @@ export default function Home() {
             </div>
           </div>
         </Container>
-      </section>
+      </PageSection>
 
       {/* ============ BENTO GRID — WHAT WE DO ============ */}
-      <section
-        className="pb-20 pt-14 sm:pb-28 sm:pt-16"
+      <PageSection
         id="what-we-do"
+        spacing="hero"
+        heading="A true turnkey partner, from the ground up"
+        lead="Fabrication, civil, structural, mechanical, electrical, high voltage plant and testing and commissioning, with rope access and plant and equipment servicing behind the core trades."
+        action={
+          <ActionLink
+            href={site.capabilityStatement}
+            variant="secondary"
+            arrow
+            newTab
+            fileType="PDF"
+          >
+            Capability statement
+          </ActionLink>
+        }
       >
-        <Container>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading
-              title="A true turnkey partner, from the ground up"
-              lead="Fabrication, civil, structural, mechanical, electrical, high voltage plant and testing and commissioning, with rope access and plant and equipment servicing behind the core trades."
-            />
-            <ActionLink
-              href={site.capabilityStatement}
-              variant="secondary"
-              arrow
-              newTab
-              fileType="PDF"
-            >
-              Capability statement
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {coreCapabilities.map((cap) => (
+            <CapabilityCard key={cap.slug} capability={cap} />
+          ))}
+        </div>
+
+      {/* Supporting services — compact tiles so the six core trades carry the photography */}
+        <div className="dark mt-4 overflow-hidden rounded-xl border border-border bg-background text-foreground">
+          <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
+            {supportingCapabilities.map((cap) => {
+              const tileImage = cap.homeImage ?? cap.heroImage;
+
+              return (
+                <ActionLink
+                  key={cap.slug}
+                  href={capabilityHref(cap.slug)}
+                  variant="card"
+                >
+                  <div className={`flex h-full flex-col gap-4 bg-background p-6 ${MOTION} hover:bg-accent`}>
+                    <div>
+                      <h3 className="text-lg font-semibold tracking-tight">
+                        {cap.name}
+                      </h3>
+                      <p className="mt-2 text-sm text-muted-foreground">
+                        {cap.tagline}
+                      </p>
+                    </div>
+                    <div className="relative min-h-32 flex-1 overflow-hidden rounded-xl sm:min-h-24">
+                      <Photo
+                        asset={tileImage}
+                        alt=""
+                        sizes={IMAGE_SIZES.card}
+                        className={`size-full object-cover ${MOTION} group-hover:scale-105`}
+                      />
+                    </div>
+                    <CardTextLink>View capability</CardTextLink>
+                  </div>
+                </ActionLink>
+              );
+            })}
+
+            {/* Safety culture tile */}
+            <ActionLink href="/how-we-work/" variant="card">
+              <div className={`flex h-full flex-col justify-between gap-6 bg-background p-6 ${MOTION} hover:bg-accent`}>
+                <div>
+                  <ShieldCheck className="size-7 text-highlight" />
+                  <h3 className="mt-4 text-lg font-semibold tracking-tight">
+                    The Safe Way is the Only Way
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Our unwavering focus on safe work practices protects our
+                    people, our partners, our customers and the communities we
+                    work in.
+                  </p>
+                </div>
+                <CardTextLink>How we work</CardTextLink>
+              </div>
+            </ActionLink>
+
+            {/* Workshop capacity tile */}
+            <ActionLink href={contactAction("start").href} variant="card">
+              <div className={`flex h-full flex-col justify-between gap-6 bg-background p-6 ${MOTION} hover:bg-accent`}>
+                <div>
+                  <Warehouse className="size-7 text-highlight" />
+                  <h3 className="mt-4 text-lg font-semibold tracking-tight">
+                    {workshopCopy.heading}
+                  </h3>
+                  <div className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+                    <Stat
+                      value={workshopFacts.undercoverArea}
+                      label="Workshop floor"
+                      size="sm"
+                    />
+                    <Stat
+                      value={workshopFacts.hardstandArea}
+                      label="Hardstand & laydown"
+                      size="sm"
+                    />
+                  </div>
+                </div>
+                <CardTextLink>Contact the team</CardTextLink>
+              </div>
             </ActionLink>
           </div>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {coreCapabilities.map((cap) => (
-              <CapabilityCard key={cap.slug} capability={cap} />
-            ))}
-          </div>
-
-          {/* Supporting services — compact tiles so the six core trades carry the photography */}
-          <div className="dark mt-4 overflow-hidden rounded-xl border border-border bg-background text-foreground">
-            <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
-              {supportingCapabilities.map((cap) => {
-                const tileImage = cap.homeImage ?? cap.heroImage;
-
-                return (
-                  <ActionLink
-                    key={cap.slug}
-                    href={capabilityHref(cap.slug)}
-                    variant="card"
-                  >
-                    <div className={`flex h-full flex-col gap-4 bg-background p-6 ${MOTION} hover:bg-accent`}>
-                      <div>
-                        <h3 className="text-lg font-semibold tracking-tight">
-                          {cap.name}
-                        </h3>
-                        <p className="mt-2 text-sm text-muted-foreground">
-                          {cap.tagline}
-                        </p>
-                      </div>
-                      <div className="relative min-h-32 flex-1 overflow-hidden rounded-xl sm:min-h-24">
-                        <Photo
-                          asset={tileImage}
-                          alt=""
-                          sizes={IMAGE_SIZES.card}
-                          className={`size-full object-cover ${MOTION} group-hover:scale-105`}
-                        />
-                      </div>
-                      <CardTextLink>View capability</CardTextLink>
-                    </div>
-                  </ActionLink>
-                );
-              })}
-
-              {/* Safety culture tile */}
-              <ActionLink href="/how-we-work/" variant="card">
-                <div className={`flex h-full flex-col justify-between gap-6 bg-background p-6 ${MOTION} hover:bg-accent`}>
-                  <div>
-                    <ShieldCheck className="size-7 text-highlight" />
-                    <h3 className="mt-4 text-lg font-semibold tracking-tight">
-                      The Safe Way is the Only Way
-                    </h3>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      Our unwavering focus on safe work practices protects our
-                      people, our partners, our customers and the communities we
-                      work in.
-                    </p>
-                  </div>
-                  <CardTextLink>How we work</CardTextLink>
-                </div>
-              </ActionLink>
-
-              {/* Workshop capacity tile */}
-              <ActionLink href={contactAction("start").href} variant="card">
-                <div className={`flex h-full flex-col justify-between gap-6 bg-background p-6 ${MOTION} hover:bg-accent`}>
-                  <div>
-                    <Warehouse className="size-7 text-highlight" />
-                    <h3 className="mt-4 text-lg font-semibold tracking-tight">
-                      {workshopCopy.heading}
-                    </h3>
-                    <div className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
-                      <Stat
-                        value={workshopFacts.undercoverArea}
-                        label="Workshop floor"
-                        size="sm"
-                      />
-                      <Stat
-                        value={workshopFacts.hardstandArea}
-                        label="Hardstand & laydown"
-                        size="sm"
-                      />
-                    </div>
-                  </div>
-                  <CardTextLink>Contact the team</CardTextLink>
-                </div>
-              </ActionLink>
-            </div>
-          </div>
-        </Container>
-      </section>
+        </div>
+      </PageSection>
 
       {/* ============ MARKETS ============ */}
       <MarketSelector
@@ -239,25 +237,27 @@ export default function Home() {
       />
 
       {/* ============ SOCIAL PROOF ============ */}
-      <section className="pt-6 pb-16 sm:pt-10 sm:pb-20">
-        <Container className="pb-12">
+      <PageSection spacing="teaser">
+        <div className="pb-12">
           <SectionHeading
             title="A trusted delivery partner"
             lead="Much of BMC's growth has come through repeat work, referrals and long-standing customer relationships, trust built through safe delivery and practical problem solving."
           />
-        </Container>
+        </div>
         <LogoMarquee />
-        <Container className="mt-12">
-          <div className="grid gap-4 md:grid-cols-3">
-            {testimonials.map((t) => (
-              <TestimonialCard key={t.attribution} {...t} />
-            ))}
-          </div>
-        </Container>
-      </section>
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
+          {testimonials.map((t) => (
+            <TestimonialCard key={t.attribution} {...t} />
+          ))}
+        </div>
+      </PageSection>
 
       {/* ============ IMPACT CALLOUT ============ */}
-      <section className="dark relative overflow-hidden bg-background pb-20 pt-14 text-foreground sm:pb-28 sm:pt-20">
+      <PageSection
+        tone="dark"
+        spacing="none"
+        className="relative pb-20 pt-14 sm:pb-28 sm:pt-20"
+      >
         <Photo
           asset={imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-egp-valve-skids.webp")}
           alt=""
@@ -292,7 +292,7 @@ export default function Home() {
                 </ActionLink>
               </div>
             </div>
-            <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border">
+            <div className="relative grid gap-px overflow-hidden rounded-lg border border-border bg-border">
               {impactStats.map((s) => (
                 <div key={s.label} className="bg-card px-6 py-5 sm:px-7">
                   <Stat value={s.value} label={s.label} size="lg" layout="row" />
@@ -301,52 +301,34 @@ export default function Home() {
             </div>
           </div>
         </Container>
-      </section>
+      </PageSection>
 
       {/* ============ HOW WE WORK ============ */}
-      <section className="pb-14 pt-10 sm:pb-20 sm:pt-14">
-        <Container>
-          <SectionHeading
-            title="Outcomes, not just capabilities"
-            lead="Customers work with BMC to reduce risk, meet timelines and keep critical assets operating. Here's how work moves from first conversation to safe delivery."
-          />
-          <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
-            {howWeWork.map((step) => (
-              <div
-                key={step.title}
-                className={`group bg-card p-6 ${MOTION} hover:bg-accent`}
-              >
-                <h3 className="text-base font-semibold tracking-tight">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {step.copy}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <PageSection
+        spacing="aside"
+        heading="Outcomes, not just capabilities"
+        lead="Customers work with BMC to reduce risk, meet timelines and keep critical assets operating. Here's how work moves from first conversation to safe delivery."
+      >
+        <HowWeWorkSteps />
+      </PageSection>
 
       <CtaBanner />
 
       {/* ============ COMMUNITY TEASER ============ */}
-      <section className="border-b border-border py-16 sm:py-20">
-        <Container>
-          <ActionLink
-            href="/community/"
-            variant="card"
-            className={`overflow-hidden rounded-xl border border-border bg-card ${MOTION} hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10`}
-          >
+      <PageSection spacing="loose" sectionClassName="border-b border-border">
+        <ActionLink href="/community/" variant="card">
+          <ImageCard hover="group" shadow="xl" accent className="overflow-hidden">
             <div className="grid md:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.2fr)]">
               <div className="relative min-h-64 overflow-hidden md:min-h-80">
+              {/* The photo fills the card's own top-left corner at every
+                    breakpoint; the smaller rounded corner belongs to the card. */}
                 <Photo
                   asset={imageAsset(
                     "/assets/images/general/bmc-group-team-group-photo.webp",
                     "BMC team gathered together",
                   )}
                   sizes={IMAGE_SIZES.half}
-                  className={`absolute inset-0 size-full object-cover ${MOTION} group-hover:scale-105`}
+                  className={`absolute inset-0 size-full rounded-[0.6875rem] object-cover md:rounded-l-xl md:rounded-tr-[0.6875rem] ${MOTION} group-hover:scale-105`}
                 />
                 <div
                   aria-hidden
@@ -368,9 +350,9 @@ export default function Home() {
                 <CardTextLink className="mt-7">Our community</CardTextLink>
               </div>
             </div>
-          </ActionLink>
-        </Container>
-      </section>
+          </ImageCard>
+        </ActionLink>
+      </PageSection>
     </main>
   );
 }

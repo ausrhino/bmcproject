@@ -1,5 +1,6 @@
+import { ImageCard } from "@/components/image-card";
 import { Photo } from "@/components/photo";
-import { Card, CardContent } from "@/components/ui/card";
+import { CardContent } from "@/components/ui/card";
 import { ActionLink, CardTextLink } from "@/components/ui/link";
 import { capabilityHref, type Capability } from "@/data/capabilities";
 import { brandMark } from "@/data/brand";
@@ -15,7 +16,11 @@ import { MOTION } from "@/lib/motion";
 export function CapabilityCard({ capability }: { capability: Capability }) {
   return (
     <ActionLink href={capabilityHref(capability.slug)} variant="card">
-      <Card className={`flex h-full min-h-[360px] flex-col gap-0 overflow-hidden border-border py-0 ${MOTION} hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10`}>
+      <ImageCard
+        hover="group"
+        shadow="xl"
+        className="flex h-full min-h-[360px] flex-col gap-0 overflow-hidden py-0"
+      >
         <div className="relative h-48 shrink-0 overflow-hidden">
           <Photo
             asset={capability.heroImage}
@@ -47,7 +52,7 @@ export function CapabilityCard({ capability }: { capability: Capability }) {
             />
           </div>
         </CardContent>
-      </Card>
+      </ImageCard>
     </ActionLink>
   );
 }

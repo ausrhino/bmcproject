@@ -1,4 +1,3 @@
-import { MOTION } from "@/lib/motion";
 import type { Metadata } from "next";
 import {
   Award,
@@ -10,10 +9,12 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Container } from "@/components/container";
+import { CardContent } from "@/components/ui/card";
 import { CtaBanner } from "@/components/cta-banner";
+import { HowWeWorkSteps } from "@/components/how-we-work-steps";
+import { ImageCard } from "@/components/image-card";
 import { PageHero } from "@/components/page-hero";
+import { PageSection } from "@/components/page-section";
 import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
 import {
@@ -24,7 +25,6 @@ import {
   qualityNarrative,
   safetyNarrative,
 } from "@/data/claims";
-import { howWeWork } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 
@@ -86,116 +86,101 @@ export default function HowWeWorkPage() {
       />
 
       {/* Health, safety and environment */}
-      <section className="border-t border-border bg-card py-16 sm:py-24">
-        <Container>
-          <SectionHeading title="Health, safety and environment" />
-          <div className="mt-6 space-y-4 text-base text-muted-foreground sm:text-lg">
-            {safetyNarrative.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {safetyPillars.map((p) => (
-              <Card
-                key={p.title}
-                className={`border-border ${MOTION} hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5`}
-              >
-                <CardContent>
-                  <p.icon className="size-7 text-link" />
-                  <h3 className="mt-4 text-base font-semibold tracking-tight">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {p.copy}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Assurance figures — the divider between HSE and quality */}
-      <div className="dark bg-background bg-blueprint py-12 text-foreground sm:py-16">
-        <Container>
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {assuranceTiles.map((tile) => (
-              <div key={tile.value}>
-                <Stat value={tile.value} label={tile.label} size="lg" />
-              </div>
-            ))}
-          </div>
-        </Container>
-      </div>
-
-      {/* Quality and welding */}
-      <section className="bg-card py-16 sm:py-24">
-        <Container>
-          <SectionHeading title="Quality and welding" />
-          <div className="mt-6 space-y-4 text-base text-muted-foreground sm:text-lg">
-            {qualityNarrative.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-          <ul className="mt-10 grid gap-x-12 gap-y-6 sm:grid-cols-2">
-            {qualityBullets.map((item) => (
-              <li key={item.copy} className="flex items-start gap-4">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-secondary">
-                  <item.icon className="size-5 text-secondary-foreground" />
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  {item.copy}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      {/* Continuous improvement */}
-      <section className="dark bg-background bg-blueprint py-16 text-foreground sm:py-20">
-        <Container className="flex flex-col items-start gap-8 md:flex-row md:items-center">
-          <div className="flex size-14 shrink-0 items-center justify-center rounded-md border border-border bg-card">
-            <RefreshCcw className="size-6 text-highlight" />
-          </div>
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              A learning culture, applied
-            </h2>
-            <p className="mt-3 text-muted-foreground">
-              Lessons learned from every project feed back into our business
-              processes, tools, safety outcomes and project delivery. Together
-              they form an integrated system of principles, operating practices
-              and innovative approaches that engage all employees.
-            </p>
-          </div>
-        </Container>
-      </section>
-
-      {/* Delivery process */}
-      <section className="bg-card py-16 sm:py-24">
-        <Container>
-          <SectionHeading
-            title="From first conversation to safe handover"
-            lead="Where required, BMC works within customer systems and reporting requirements, for smoother coordination across project controls, safety, maintenance, quality and delivery."
-          />
-          <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
-            {howWeWork.map((step) => (
-              <div
-                key={step.title}
-                className={`group bg-card p-6 ${MOTION} hover:bg-accent`}
-              >
-                <h3 className="text-base font-semibold tracking-tight">
-                  {step.title}
+      <PageSection
+        tone="card"
+        spacing="standard"
+        sectionClassName="border-t border-border"
+      >
+        <SectionHeading title="Health, safety and environment" />
+        <div className="mt-6 space-y-4 text-base text-muted-foreground sm:text-lg">
+          {safetyNarrative.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {safetyPillars.map((p) => (
+            <ImageCard key={p.title} shadow="sm">
+              <CardContent>
+                <p.icon className="size-7 text-link" />
+                <h3 className="mt-4 text-base font-semibold tracking-tight">
+                  {p.title}
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  {step.copy}
+                  {p.copy}
                 </p>
+              </CardContent>
+            </ImageCard>
+          ))}
+        </div>
+      </PageSection>
+
+      {/* Assurance figures — the divider between HSE and quality */}
+      <PageSection
+        tone="dark"
+        spacing="compact"
+        className="sm:py-4"
+      >
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {assuranceTiles.map((tile) => (
+            <div key={tile.value}>
+              <Stat value={tile.value} label={tile.label} size="lg" />
+            </div>
+          ))}
+        </div>
+      </PageSection>
+
+      {/* Quality and welding */}
+      <PageSection tone="card" spacing="standard">
+        <SectionHeading title="Quality and welding" />
+        <div className="mt-6 space-y-4 text-base text-muted-foreground sm:text-lg">
+          {qualityNarrative.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        <ul className="mt-10 grid gap-x-12 gap-y-6 sm:grid-cols-2">
+          {qualityBullets.map((item) => (
+            <li key={item.copy} className="flex items-start gap-4">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-secondary">
+                <item.icon className="size-5 text-secondary-foreground" />
               </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+              <p className="text-sm text-muted-foreground">
+                {item.copy}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </PageSection>
+
+      {/* Continuous improvement */}
+      <PageSection
+        tone="dark"
+        spacing="loose"
+        className="flex flex-col items-start gap-8 md:flex-row md:items-center"
+      >
+        <div className="flex size-14 shrink-0 items-center justify-center rounded-md border border-border bg-card">
+          <RefreshCcw className="size-6 text-highlight" />
+        </div>
+        <div className="max-w-2xl">
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            A learning culture, applied
+          </h2>
+          <p className="mt-3 text-muted-foreground">
+            Lessons learned from every project feed back into our business
+            processes, tools, safety outcomes and project delivery. Together
+            they form an integrated system of principles, operating practices
+            and innovative approaches that engage all employees.
+          </p>
+        </div>
+      </PageSection>
+
+      {/* Delivery process */}
+      <PageSection
+        tone="card"
+        heading="From first conversation to safe handover"
+        lead="Where required, BMC works within customer systems and reporting requirements, for smoother coordination across project controls, safety, maintenance, quality and delivery."
+      >
+        <HowWeWorkSteps />
+      </PageSection>
 
       <CtaBanner />
     </main>

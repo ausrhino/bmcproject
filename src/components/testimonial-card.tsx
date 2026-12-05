@@ -1,5 +1,5 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { MOTION } from "@/lib/motion";
+import { ImageCard } from "@/components/image-card";
+import { CardContent } from "@/components/ui/card";
 
 export function TestimonialCard({
   quote,
@@ -11,7 +11,7 @@ export function TestimonialCard({
   context: string;
 }) {
   return (
-    <Card className={`group h-full border-border bg-card shadow-lg shadow-overlay/20 ${MOTION} hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10`}>
+    <ImageCard shadow="testimonial" className="group h-full bg-card">
       <CardContent className="flex h-full flex-col justify-between gap-6">
         <p className="text-base text-card-foreground">
           <span
@@ -32,6 +32,6 @@ export function TestimonialCard({
           </p>
         </footer>
       </CardContent>
-    </Card>
+    </ImageCard>
   );
 }

@@ -4,12 +4,13 @@ import { MOTION } from "@/lib/motion";
 import { useState } from "react";
 import { Expand, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
+import { CardContent } from "@/components/ui/card";
 import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { ImageCard } from "@/components/image-card";
 import { ImageLightbox } from "@/components/image-lightbox";
 import { Photo } from "@/components/photo";
 import { brandMark } from "@/data/brand";
@@ -38,10 +39,11 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
           const label = `${project.client}: ${project.title}`;
 
           return (
-            <Card
+            <ImageCard
               key={`${project.client}-${project.title}`}
               id={projectAnchor(project.title)}
-              className={`group gap-0 overflow-hidden border-border py-0 ${MOTION} hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10`}
+              shadow="sm"
+              className="group gap-0 overflow-hidden py-0"
             >
               <div className="relative h-44 overflow-hidden">
                 <button
@@ -92,7 +94,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                   </p>
                 </div>
               </CardContent>
-            </Card>
+            </ImageCard>
           );
         })}
       </div>

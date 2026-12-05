@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Linkedin } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { CardContent } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -10,11 +10,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { ActionLink, linkVariants } from "@/components/ui/link";
+import { ImageCard } from "@/components/image-card";
 import { LinkedInLink } from "@/components/linkedin-link";
 import { PersonAvatar } from "@/components/person-avatar";
 import { people, type Person } from "@/data/people";
 import { cn } from "@/lib/utils";
-import { MOTION } from "@/lib/motion";
 
 /**
  * The contact page's leadership grid. The seven cards sit in the three-column
@@ -35,10 +35,12 @@ export function LeadershipGrid() {
     <>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {people.map((person) => (
-          <Card
+          <ImageCard
             key={person.slug}
             id={person.slug}
-            className={`group relative h-full scroll-mt-28 gap-0 border-border py-0 ${MOTION} hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5 focus-within:border-link`}
+            focus
+            shadow="sm"
+            className="group relative h-full scroll-mt-28 gap-0 py-0"
           >
             {/* The whole card selects the person. This cover sits above the
                 card's own content so every point inside the card reaches it,
@@ -89,7 +91,7 @@ export function LeadershipGrid() {
                 </button>
               </div>
             </CardContent>
-          </Card>
+          </ImageCard>
         ))}
       </div>
 

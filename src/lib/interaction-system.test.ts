@@ -290,7 +290,7 @@ test("the teal hover cue only sits on something the visitor can activate", () =>
   // controls looked clickable and did nothing. Anything wearing the link's
   // hover cue now has to be a control or the card a control wraps.
   const cue = "hover:border-link";
-  const allowed = new Set(["ActionLink", "Card", "a", "button"]);
+  const allowed = new Set(["ActionLink", "Card", "ImageCard", "a", "button"]);
   const offenders: string[] = [];
 
   for (const file of sourceFiles(srcRoot).filter((path) => !/\.test\.ts$/.test(path))) {

@@ -49,7 +49,7 @@ Premium static marketing website for BMC (a Monadelphous business) — a Morwell
 ## Layout
 
 - `src/app/` — routes (landing, capabilities landing plus the 8 capability pages, about, people, how-we-work, projects, community, careers, contact, privacy, governance)
-- `src/components/` — shared components; `src/components/ui/` — shadcn primitives
+- `src/components/` — shared components; `src/components/ui/` — shadcn primitives. Page bodies compose from `page-section.tsx` (`PageSection`), `image-card.tsx` (`ImageCard`), `how-we-work-steps.tsx` and `stat-strip.tsx`; see ADR 0014. No route page opens its own `<section>` or types a section's padding.
 - `src/data/` — page content data (capabilities, projects, people, testimonials)
 - `public/assets/` — brand logos, customer logos, photography (WebP preferred)
 - `.docs/` — source content, brand guideline, asset review, CONTENT-REVIEW.md (approval-needed items)

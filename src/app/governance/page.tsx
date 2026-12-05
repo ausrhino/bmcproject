@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/container";
 import { ActionLink } from "@/components/ui/link";
 import { PageHero } from "@/components/page-hero";
+import { PageSection } from "@/components/page-section";
 import { contact } from "@/data/contact";
 import { monadelphousUrls } from "@/data/company";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -27,9 +27,8 @@ export default function GovernancePage() {
     <main id={mainContentId} tabIndex={-1}>
       <PageHero title="Corporate governance" />
 
-      <section className="pb-16 pt-14 sm:pb-24 sm:pt-16">
-        <Container>
-          <div>
+      <PageSection spacing="lead">
+        <div>
             <p className="text-base text-muted-foreground">
               As a wholly owned subsidiary of Monadelphous Group Limited,{" "}
               {contact.legalEntity} ("BMC") has a corporate governance
@@ -78,9 +77,8 @@ export default function GovernancePage() {
               </ActionLink>{" "}
               for further information.
             </p>
-          </div>
-        </Container>
-      </section>
+        </div>
+      </PageSection>
     </main>
   );
 }
