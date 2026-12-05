@@ -49,7 +49,11 @@ literal pinned by regex, and a tidy-up that preserved behaviour failed the build
 - A misspelt colour token is caught at test time instead of rendering nothing.
 - The colour guard is a parser over source text; its step and keyword lists in
   `colour-rule.test.ts` need review whenever Tailwind adds a utility that shares
-  a family name (it was proven to catch a hex literal, a palette utility and a
-  misspelt token, and to pass clean source).
+  a family name. It was proven to catch a hex literal, a palette utility and a
+  misspelt token, and to pass clean source. That proof found a real hole: the
+  scanner's pre-filter required a letter or digit after the family dash, so
+  `text-[#ff0000]` never reached the classifier and scanned clean. The filter
+  now admits any suffix, and a fixture test pins the three offending shapes so
+  the scanner cannot regress silently.
 - Adding a font or text theme key now needs a deliberate decision, because the
   wildcard keys no longer exist.

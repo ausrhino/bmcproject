@@ -363,6 +363,11 @@ const tokenConsumers = new Set(["app/layout.tsx", "app/manifest.ts"]);
 // the one source file allowed to spell them out.
 const guardFile = "lib/design-tokens.test.ts";
 
+// The colour rule's own suite names a literal as a rejection fixture: to prove
+// the scanner catches a hex colour, it has to contain one. It is a test double,
+// never rendered.
+const colourGuardFile = "lib/colour-rule.test.ts";
+
 const colourLiteral = new RegExp("#[0-9a-fA-F]{3,8}\\b", "g");
 const colourFunction = new RegExp("\\b(?:rgb|rgba|hsl|hsla)\\(", "g");
 const transparentLiteral = new RegExp("\\b(?:white|black)/", "g");
@@ -398,7 +403,7 @@ test("no source file introduces a colour literal", () => {
   for (const [name, pattern] of patterns) {
     const found = offenders(pattern).filter((offender) => {
       const file = offender.split(":")[0].replace(/\\/g, "/");
-      if (file === guardFile) return false;
+      if (file === guardFile || file === colourGuardFile) return false;
       // Metadata may repeat a token value, but still may not use utilities or
       // functions outside the stylesheet.
       return !(name === "hex" && tokenConsumers.has(file));

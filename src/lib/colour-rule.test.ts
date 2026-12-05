@@ -65,7 +65,7 @@ function colourClassesInSource(): Map<string, string[]> {
     for (const match of readFileSync(file, "utf8").matchAll(/(?<![\w-])([[\]\w:/%.#-]+)/g)) {
       const candidate = match[1];
       const bare = candidate.slice(candidate.lastIndexOf(":") + 1);
-      if (!/^[a-z]+-[a-z0-9]/.test(bare)) continue;
+      if (!/^[a-z]+-./.test(bare)) continue;
       if (!families.some((family) => bare.startsWith(family))) continue;
       found.set(candidate, [...(found.get(candidate) ?? []), at]);
     }
@@ -83,6 +83,36 @@ function suffixIsColour(suffix: string, family: string): boolean {
     !/^\d+(?:\.\d+)?$/.test(suffix) &&
     !/^\d+%$/.test(suffix)
   );
+}
+
+/**
+ * True when a class fills a colour family with something that is not a palette
+ * token: a hex literal, a Tailwind palette utility, a misspelt token.
+ */
+function isOutsidePalette(candidate: string): boolean {
+  const bare = candidate.slice(candidate.lastIndexOf(":") + 1);
+  const family = colourVocabulary().families.find((name) => bare.startsWith(`${name}-`));
+  if (!family) return false;
+  const suffix = bare.slice(family.length + 1);
+  // `ring-*` shares its family with the ring width, inset and offset steps.
+  if (family === "ring" && /^(?:inset|offset)(?:-|$)/.test(suffix)) return false;
+  const token = suffix.split("/")[0];
+  const modifier = suffix.includes("/") ? suffix.slice(suffix.indexOf("/") + 1) : null;
+  const isToken =
+    (tokenNames as readonly string[]).includes(token) &&
+    (modifier === null || /^\d+$|^\d+\.\d+$/.test(modifier));
+  return !isToken && suffixIsColour(suffix, family);
+}
+
+/** The colour candidates in a piece of source that fall outside the palette. */
+function findOutsideColours(source: string): Set<string> {
+  const found = new Set<string>();
+  for (const match of source.matchAll(/(?<![\w-])([[\]\w:/%.#-]+)/g)) {
+    // The pre-filter only rejects a candidate that cannot be a family utility;
+    // whatever follows the dash may be a token, a step, or a literal to reject.
+    if (/^[a-z]+-./.test(match[1]) && isOutsidePalette(match[1])) found.add(match[1]);
+  }
+  return found;
 }
 
 test("the palette is one vocabulary, declared once in the theme", () => {
@@ -106,20 +136,30 @@ test("the token list covers every colour family that carries a palette name", ()
 test("no source file writes a colour outside the palette", () => {
   const outside: string[] = [];
   for (const [candidate, files] of colourClassesInSource()) {
-    const bare = candidate.slice(candidate.lastIndexOf(":") + 1);
-    const family = colourVocabulary().families.find((name) => bare.startsWith(`${name}-`));
-    if (!family) continue;
-    const suffix = bare.slice(family.length + 1);
-    // `ring-*` shares its family with the ring width, inset and offset steps.
-    if (family === "ring" && /^(?:inset|offset)(?:-|$)/.test(suffix)) continue;
-    const token = suffix.split("/")[0];
-    const modifier = suffix.includes("/") ? suffix.slice(suffix.indexOf("/") + 1) : null;
-    const isToken =
-      (tokenNames as readonly string[]).includes(token) &&
-      (modifier === null || /^\d+$|^\d+\.\d+$/.test(modifier));
-    if (!isToken && suffixIsColour(suffix, family)) {
+    if (isOutsidePalette(candidate)) {
       outside.push(`${candidate} (${[...new Set(files)].join(", ")})`);
     }
   }
   assert.deepEqual(outside, [], "every colour class names a palette token");
+});
+
+test("the scanner reaches a colour candidate whatever follows the dash", () => {
+  // The scanner and classifier share one path, so a regression in either shows
+  // up here before it lets a literal through. A hex literal is the case that
+  // once slipped past a stricter pre-filter: it must still be seen and rejected.
+  const cases: Array<[source: string, candidate: string, outside: boolean]> = [
+    ['className="text-[#ff0000]"', "text-[#ff0000]", true],
+    ['className="text-blue-500"', "text-blue-500", true],
+    ['className="text-link-foreground"', "text-link-foreground", true],
+    ['className="text-link"', "text-link", false],
+    ['className="border-y"', "border-y", false],
+  ];
+  for (const [source, candidate, outside] of cases) {
+    const found = findOutsideColours(source);
+    assert.equal(
+      found.has(candidate),
+      outside,
+      `${candidate} is ${outside ? "a colour outside the palette" : "part of the vocabulary"}`,
+    );
+  }
 });
