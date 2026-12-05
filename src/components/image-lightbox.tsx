@@ -84,7 +84,7 @@ export function ImageLightbox({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className="max-h-[92vh] overflow-y-auto p-0"
+        className="max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-3xl overflow-y-auto p-0 sm:max-h-[92vh] sm:max-w-4xl"
         onKeyDown={(event) => {
           if (count < 2) return;
           if (event.key === "ArrowLeft") {
@@ -98,7 +98,7 @@ export function ImageLightbox({
         }}
       >
         <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_22rem]">
-          <div className="relative flex min-h-[20rem] items-center justify-center bg-muted p-4 sm:p-6">
+          <div className="relative flex min-w-0 items-center justify-center overflow-hidden bg-muted p-3 sm:p-6">
             {neighbours.map((neighbour) => (
               <Photo
                 key={neighbour.src}
@@ -108,26 +108,28 @@ export function ImageLightbox({
               />
             ))}
             {image ? (
-              <div className="relative">
-                <Photo
-                  asset={image}
-                  alt={alt}
-                  {...LIGHTBOX_PHOTO_PROPS}
-                  className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain"
-                />
-                {mark ? (
+              <div className="relative flex w-full justify-center">
+                <div className="relative">
                   <Photo
-                    asset={brandMark}
-                    alt=""
-                    transform={false}
-                    className="pointer-events-none absolute right-4 top-4 h-10 w-auto drop-shadow-lg"
+                    asset={image}
+                    alt={alt}
+                    {...LIGHTBOX_PHOTO_PROPS}
+                    className="max-h-[55dvh] w-auto max-w-full rounded-xl object-contain sm:max-h-[72vh]"
                   />
-                ) : null}
-                {count > 1 ? (
-                  <span className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full border border-border bg-card/85 px-3 py-1 text-xs font-medium tabular-nums text-card-foreground backdrop-blur-sm">
-                    {`${position + 1} / ${count}`}
-                  </span>
-                ) : null}
+                  {mark ? (
+                    <Photo
+                      asset={brandMark}
+                      alt=""
+                      transform={false}
+                      className="pointer-events-none absolute right-4 top-4 h-10 w-auto drop-shadow-lg"
+                    />
+                  ) : null}
+                  {count > 1 ? (
+                    <span className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full border border-border bg-card/85 px-3 py-1 text-xs font-medium tabular-nums text-card-foreground backdrop-blur-sm">
+                      {`${position + 1} / ${count}`}
+                    </span>
+                  ) : null}
+                </div>
               </div>
             ) : null}
             {count > 1 ? (
@@ -145,7 +147,7 @@ export function ImageLightbox({
               </>
             ) : null}
           </div>
-          <div className="border-t border-border bg-card/50 p-6 lg:border-t-0 lg:border-l">
+          <div className="min-w-0 border-t border-border bg-card/50 p-5 sm:p-6 lg:border-t-0 lg:border-l">
             {children}
           </div>
         </div>
@@ -175,7 +177,7 @@ function NavButton({
       aria-label={label}
       className={cn(
         `absolute top-1/2 z-10 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/85 text-muted-foreground shadow-lg shadow-overlay/20 outline-none backdrop-blur-sm ${MOTION} hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`,
-        side === "left" ? "left-3" : "right-3",
+        side === "left" ? "left-2 sm:left-3" : "right-2 sm:right-3",
       )}
     >
       <Icon className="size-5" />
