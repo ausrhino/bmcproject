@@ -168,12 +168,6 @@ export function SiteFooter() {
 
         <p className="mt-2 text-xs text-muted-foreground">
           © {COPYRIGHT_YEAR} {site.fullName}. All rights reserved.
-          <span aria-hidden className="mx-2">
-            ·
-          </span>
-          <ActionLink href="/privacy/" variant="quiet">
-            Privacy Policy
-          </ActionLink>
         </p>
       </Container>
     </footer>

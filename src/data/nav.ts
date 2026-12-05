@@ -32,11 +32,10 @@ export type NavPage = {
    */
   bar: "home" | "capabilities" | "before-company" | "company" | "after-company";
   /**
-   * Whether the page joins the Company column, the 404 and the Company menu in
-   * the drawer and the desktop bar. `omitted` stays out of the footer's column
-   * because the footer prints its own privacy link beside the copyright line,
-   * so repeating it there would double it — but it still tails the Company
-   * menu, so the privacy policy is reachable from the menu itself.
+   * Whether the page joins the Company column the footer and the 404 print.
+   * `omitted` stays out of that column, but is not lost: the desktop Company
+   * disclosure and the drawer's Company group both tail themselves with the
+   * omitted pages, which is where the privacy policy is reached from.
    */
   column: "column" | "omitted";
   /**
@@ -170,9 +169,9 @@ function barPages(where: NavPage["bar"]): NavListPage[] {
 }
 
 /**
- * The bar's Company disclosure: the company pages and the two flat pages,
- * alphabetical, tailed by the page kept out of the footer column (the privacy
- * policy). The trigger with no route is not one of the menu's entries.
+ * The bar's Company disclosure: the company pages, alphabetical, tailed by the
+ * pages kept out of the footer column (the privacy policy). The trigger with no
+ * route is not one of the menu's entries.
  */
 const companyMenuPages: readonly NavListPage[] = [
   ...byLabel(
@@ -258,10 +257,9 @@ export function companyMenu(): readonly NavListPage[] {
 
 /**
  * The Company column the footer and the 404 print, alphabetical. The privacy
- * policy is left out on purpose: the footer prints its own privacy link beside
- * the copyright line, so listing it here as well would show it twice. The
- * drawer reads `drawerMenu()`, which tails this column with it, and the desktop
- * Company disclosure reads `companyMenu()`.
+ * policy is left out on purpose: it is not a company page a visitor browses to,
+ * and the drawer's Company group and the desktop Company disclosure both carry
+ * it, so nothing is orphaned by leaving it out here.
  */
 export function column(): readonly NavListPage[] {
   return columnPages;
