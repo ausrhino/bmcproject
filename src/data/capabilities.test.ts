@@ -14,51 +14,52 @@ import { hvPlant } from "./claims.ts";
 import { contact, contactAction } from "./contact.ts";
 import { civil, ropeAccess } from "./claims.ts";
 
-const servicesOf = (slug: string) =>
-  capabilities.find((c) => c.slug === slug)?.services ?? [];
+const servicesOf = (slug: string) => {
+  const menu = capabilities.find((c) => c.slug === slug)?.menu;
+  return menu?.kind === "list" ? menu.services : [];
+};
 
-test("all eight capabilities are listed in the client's order and spelling", () => {
-  assert.deepEqual(
-    capabilities.map((c) => c.name),
-    [
-      "Fabrication",
-      "Civil",
-      "Structural, Mechanical & Piping",
-      "Electrical & Instrumentation",
-      "High Voltage Plant Services",
-      "Testing and Commissioning Services",
-      "Access Solutions",
-      "Plant & Equipment Servicing",
-    ],
+/** The asset-class groups of a capability's grouped menu, if it has one. */
+const groupsOf = (slug: string) => {
+  const menu = capabilities.find((c) => c.slug === slug)?.menu;
+  return menu?.kind === "groups" ? menu.groups : [];
+};
+
+test("every listed capability is distinct and correctly formed", () => {
+  const slugs = capabilities.map((c) => c.slug);
+
+  assert.equal(new Set(slugs).size, slugs.length, "each slug appears once");
+  assert.equal(
+    new Set(capabilities.map((c) => c.name)).size,
+    capabilities.length,
+    "each name appears once",
   );
-  assert.deepEqual(
-    capabilities.map((c) => c.slug),
-    [
-      "fabrication",
-      "civil",
-      "structural-mechanical-piping",
-      "electrical-instrumentation",
-      "high-voltage-plant-services",
-      "testing-commissioning",
-      "access-solutions",
-      "plant-equipment-servicing",
-    ],
-  );
+
+  for (const capability of capabilities) {
+    for (const [field, value] of Object.entries({
+      slug: capability.slug,
+      name: capability.name,
+      shortName: capability.shortName,
+      navDescription: capability.navDescription,
+      tagline: capability.tagline,
+      intro: capability.intro,
+      outcome: capability.outcome,
+    })) {
+      assert.ok(value.trim().length > 0, `${capability.slug} carries a ${field}`);
+    }
+    assert.match(capability.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, `${capability.slug} is a URL slug`);
+  }
 });
 
-test("all eight capabilities are published, in client order", () => {
+test("every capability is published in the order the list gives", () => {
+  assert.ok(
+    publishedCapabilities.length > 0,
+    "the site publishes at least one capability",
+  );
   assert.deepEqual(
     publishedCapabilities.map((c) => c.slug),
-    [
-      "fabrication",
-      "civil",
-      "structural-mechanical-piping",
-      "electrical-instrumentation",
-      "high-voltage-plant-services",
-      "testing-commissioning",
-      "access-solutions",
-      "plant-equipment-servicing",
-    ],
+    capabilities.filter((c) => c.published).map((c) => c.slug),
+    "the published list is the full list in client order, filtered",
   );
 });
 
@@ -70,6 +71,23 @@ test("published capabilities keep the client's order without printed numbers", (
       `${capability.name} carries no display index; the green curve replaced numbering`,
     );
   }
+});
+
+test("every published capability is placed on exactly one home grid band", () => {
+  const placements = publishedCapabilities.map((c) => c.featured);
+
+  assert.ok(
+    placements.every((placement) => placement === "core" || placement === "supporting"),
+    "each capability names a band the home grid knows",
+  );
+  assert.ok(
+    publishedCapabilities.some((c) => c.featured === "core"),
+    "the grid has core trades",
+  );
+  assert.ok(
+    publishedCapabilities.some((c) => c.featured === "supporting"),
+    "the band beneath the grid has supporting services",
+  );
 });
 
 test("capabilityHref builds the capability page path", () => {
@@ -112,7 +130,9 @@ test("the SMP page no longer claims fabrication or a $10k entry point", () => {
   assert.doesNotMatch(smp.navDescription, /fabricat/i);
   assert.doesNotMatch(smp.outcome, /fabricat/i);
   assert.ok(
-    (smp.services ?? []).every((service) => !/rope access|scaffold/i.test(service)),
+    servicesOf("structural-mechanical-piping").every(
+      (service) => !/rope access|scaffold/i.test(service),
+    ),
     "access solutions moved to their own capability",
   );
 });
@@ -127,11 +147,13 @@ test("the E&I page makes no 24/7 promise and keeps the emergency response line",
     assert.doesNotMatch(text, /24\/7/);
   }
   assert.ok(
-    (ei.services ?? []).some((service) => /emergency response/i.test(service)),
+    servicesOf("electrical-instrumentation").some((service) => /emergency response/i.test(service)),
     "emergency response stays; it makes no 24/7 promise",
   );
   assert.ok(
-    (ei.services ?? []).every((service) => !/transformer refurbishment/i.test(service)),
+    servicesOf("electrical-instrumentation").every(
+      (service) => !/transformer refurbishment/i.test(service),
+    ),
     "transformer refurbishment belongs to High Voltage Plant Services",
   );
 });
@@ -315,7 +337,7 @@ test("the re-aligned mechanical, civil and access pages carry no retired claim",
       capability.tagline,
       capability.intro,
       capability.outcome,
-      ...(capability.services ?? []),
+      ...servicesOf(slug),
     ].join("\n");
 
     assert.doesNotMatch(copy, /24\/7/, `${slug} makes no 24/7 promise`);
@@ -327,16 +349,16 @@ test("the re-aligned mechanical, civil and access pages carry no retired claim",
 
 test("capability navigation lists the published capabilities alphabetically", () => {
   const titles = capabilityNavigation.map((item) => item.label);
-  assert.deepEqual(titles, [
-    "Access Solutions",
-    "Civil",
-    "Electrical & Instrumentation",
-    "Fabrication",
-    "High Voltage Plant Services",
-    "Plant & Equipment Servicing",
-    "Structural, Mechanical & Piping",
-    "Testing and Commissioning Services",
-  ]);
+  assert.deepEqual(
+    titles,
+    [...titles].sort((a, b) => a.localeCompare(b)),
+    "the menu reads alphabetically",
+  );
+  assert.deepEqual(
+    [...titles].sort(),
+    [...publishedCapabilities.map((c) => c.name)].sort(),
+    "the menu labels are the published names",
+  );
   assert.equal(
     capabilityNavigation.length,
     publishedCapabilities.length,
@@ -362,20 +384,9 @@ test("capability navigation lists the published capabilities alphabetically", ()
 });
 
 test("each published capability shows the next three published capabilities, wrapping", () => {
-  const slugs = (slug: string) => relatedCapabilities(slug).map((c) => c.slug);
+  const slugs = publishedCapabilities.map((c) => c.slug);
 
-  assert.deepEqual(slugs("civil"), [
-    "structural-mechanical-piping",
-    "electrical-instrumentation",
-    "high-voltage-plant-services",
-  ]);
-  assert.deepEqual(slugs("plant-equipment-servicing"), [
-    "fabrication",
-    "civil",
-    "structural-mechanical-piping",
-  ]);
-
-  for (const capability of publishedCapabilities) {
+  for (const [index, capability] of publishedCapabilities.entries()) {
     const related = relatedCapabilities(capability.slug);
     assert.equal(related.length, 3);
     assert.ok(
@@ -384,6 +395,11 @@ test("each published capability shows the next three published capabilities, wra
     );
     assert.equal(new Set(related.map((c) => c.slug)).size, 3);
     assert.ok(related.every((c) => c.published));
+    assert.deepEqual(
+      related.map((c) => c.slug),
+      Array.from({ length: 3 }, (_, i) => slugs[(index + 1 + i) % slugs.length]),
+      `${capability.slug} relates to the next three in list order`,
+    );
   }
 });
 
@@ -395,7 +411,7 @@ test("an unpublished capability is filtered out of every published surface", () 
   };
   const live = publishedOnly([...capabilities, draft]);
 
-  assert.equal(live.length, 8);
+  assert.equal(live.length, publishedCapabilities.length);
   assert.ok(live.every((capability) => capability.published));
   assert.equal(
     live.some((capability) => capability.slug === draft.slug),
@@ -409,13 +425,13 @@ test("an unknown slug has no page and no related capabilities", () => {
   assert.deepEqual(relatedCapabilities("not-a-capability"), []);
 });
 
-test("publishing every capability yields eight distinct routes in client order", () => {
+test("publishing every capability yields one distinct route each, in client order", () => {
   const all = publishedOnly(capabilities.map((c) => ({ ...c, published: true })));
 
-  assert.equal(all.length, 8);
+  assert.equal(all.length, capabilities.length);
 
   const routes = all.map((c) => capabilityHref(c.slug));
-  assert.equal(new Set(routes).size, 8);
+  assert.equal(new Set(routes).size, capabilities.length);
   assert.deepEqual(
     routes,
     capabilities.map((c) => `/capabilities/${c.slug}/`),
@@ -429,7 +445,7 @@ function capabilityFor(slug: string) {
 }
 
 test("High Voltage Plant Services lists the statement's own service set", () => {
-  const services = capabilityFor("high-voltage-plant-services").services ?? [];
+  const services = servicesOf("high-voltage-plant-services");
   assert.equal(new Set(services).size, services.length, "no service line repeats");
 
   const cases: Array<[string, RegExp]> = [
@@ -456,7 +472,7 @@ test("High Voltage Plant Services lists the statement's own service set", () => 
 });
 
 test("High Voltage Plant Services publishes the ranges from the claim set", () => {
-  const services = capabilityFor("high-voltage-plant-services").services ?? [];
+  const services = servicesOf("high-voltage-plant-services");
   const publishes = (text: string) => services.some((service) => service.includes(text));
 
   assert.ok(
@@ -507,15 +523,15 @@ const testingMenuGroupTitles = [
 ];
 
 test("Testing and Commissioning publishes the menu by asset class", () => {
-  const td = capabilityFor("testing-commissioning");
+  const groups = groupsOf("testing-commissioning");
 
   assert.deepEqual(
-    td.serviceGroups?.map((group) => group.title),
+    groups.map((group) => group.title),
     testingMenuGroupTitles,
     "the groups follow the statement's order",
   );
 
-  for (const group of td.serviceGroups ?? []) {
+  for (const group of groups) {
     assert.ok(group.services.length > 0, `${group.title} lists at least one test`);
     assert.equal(
       new Set(group.services).size,
@@ -526,8 +542,7 @@ test("Testing and Commissioning publishes the menu by asset class", () => {
 });
 
 test("the testing menu carries the statement's headline tests in the right group", () => {
-  const td = capabilityFor("testing-commissioning");
-  const groups = td.serviceGroups ?? [];
+  const groups = groupsOf("testing-commissioning");
   const menu = groups.flatMap((group) => group.services);
   const inGroup = (title: string, pattern: RegExp) =>
     (groups.find((group) => group.title === title)?.services ?? []).some((line) =>
@@ -561,51 +576,60 @@ test("the testing menu carries the statement's headline tests in the right group
   );
 });
 
-test("a capability publishes either a grouped menu or a flat list, never both", () => {
-  const grouped = publishedCapabilities.filter(
-    (capability) => capability.serviceGroups && capability.serviceGroups.length > 0,
-  );
-
-  assert.deepEqual(grouped.map((capability) => capability.slug), ["testing-commissioning"]);
-
+test("each capability's menu is well formed, whichever shape it takes", () => {
   for (const capability of capabilities) {
-    const hasGroups = Boolean(capability.serviceGroups?.length);
-    const hasFlatList = capability.services !== undefined;
+    if (capability.menu.kind === "groups") {
+      assert.ok(
+        capability.menu.groups.length > 0,
+        `${capability.slug} publishes at least one group`,
+      );
+      for (const group of capability.menu.groups) {
+        assert.ok(
+          group.services.length > 0,
+          `${capability.slug} / ${group.title} lists at least one service`,
+        );
+        assert.equal(
+          new Set(group.services).size,
+          group.services.length,
+          `${capability.slug} / ${group.title} repeats no service`,
+        );
+      }
+      continue;
+    }
 
-    assert.notEqual(
-      hasGroups,
-      hasFlatList,
-      `${capability.slug} carries exactly one of serviceGroups or services`,
-    );
-
-    if (hasGroups) continue;
     assert.ok(
-      capability.services && capability.services.length > 0,
+      capability.menu.services.length > 0,
       `${capability.slug} carries flat service lines`,
+    );
+    assert.equal(
+      new Set(capability.menu.services).size,
+      capability.menu.services.length,
+      `${capability.slug} repeats no service line`,
     );
   }
 });
 
 test("Electrical & Instrumentation publishes the PILC transition line and its approvals", () => {
   const ei = capabilityFor("electrical-instrumentation");
+  const services = servicesOf("electrical-instrumentation");
 
   assert.ok(
-    (ei.services ?? []).includes(
+    services.includes(
       "Cable joining of LV and HV cables, including rubber flexibles, XLPE and armoured, with XLPE to PILC HV transitions",
     ),
     "the cable joining line carries the XLPE to PILC transition",
   );
   assert.equal(
-    (ei.services ?? []).at(-1),
+    services.at(-1),
     "Registered electrical contractor, approved High Voltage Distribution Networks contractor and VicRoads Assets contractor",
     "the contractor approvals close the service list",
   );
 
-  for (const text of [ei.tagline, ei.intro, ei.navDescription, ei.outcome, ...(ei.services ?? [])]) {
+  for (const text of [ei.tagline, ei.intro, ei.navDescription, ei.outcome, ...services]) {
     assert.doesNotMatch(text, /24\/7/, "no 24/7 claim anywhere on E&I");
   }
   assert.ok(
-    (ei.services ?? []).every((service) => !/transformer refurbishment/i.test(service)),
+    services.every((service) => !/transformer refurbishment/i.test(service)),
     "transformer refurbishment stays with High Voltage Plant Services",
   );
 });

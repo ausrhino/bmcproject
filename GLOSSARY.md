@@ -17,6 +17,8 @@ The eight capability names the site publishes. Seven are the client's own wordin
 
 The full name is the label in navigation, page titles and metadata. A short form is for tables and tight spaces only. "Capability" means one of these eight; "published capability" means one with a page built today, so navigation and the sitemap never link an unpublished one.
 
+Each entry in `src/data/capabilities.ts` carries `published`, a `featured` band for the home grid (`core` takes a photograph card; `supporting` takes a compact tile in the band beneath) and one `menu`, either the flat `list` or the grouped `groups` shape. Publishing a capability is that one edit; the route, navigation, footer, sitemap, related cards and home grid all follow (ADR 0013).
+
 The client's own wording for these capabilities is transcribed from the 2026 capability statement at `.docs/content/BMC-Capability-Statement-2026.md`, with a page marker on each section and a scope note separating BMC's Morwell work from Monadelphous Group capability. Cite it as "statement p.12" when checking copy.
 
 ## Names
