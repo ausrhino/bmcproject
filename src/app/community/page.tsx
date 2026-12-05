@@ -17,6 +17,7 @@ import { monadelphousUrls } from "@/data/company";
 import { communityRelationships, communitySponsorship } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
+import { skipTarget } from "@/lib/skip-target";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Community",
@@ -27,7 +28,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function CommunityPage() {
   return (
-    <main id={mainContentId} tabIndex={-1}>
+    <main {...skipTarget(mainContentId)}>
       <PageHero
         title="Part of the community, not just located in it"
         lead="Through local employment, apprenticeships, sporting club sponsorships and support for youth and community organisations, BMC continues to invest in the region where its people live and work."

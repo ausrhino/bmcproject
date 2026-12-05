@@ -19,6 +19,7 @@ import {
 import { contactAction } from "@/data/contact";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
+import { skipTarget } from "@/lib/skip-target";
 import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -71,7 +72,7 @@ export default async function CapabilityPage({
   const related = relatedCapabilities(cap.slug);
 
   return (
-    <main id={mainContentId} tabIndex={-1}>
+    <main {...skipTarget(mainContentId)}>
       <PageHero
         title={cap.name}
         lead={cap.tagline}

@@ -1,18 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
-import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { offenders, readSource, scan } from "./source-scan.ts";
 
 /**
  * Guards the design system at its public interface: the tokens in the global
  * stylesheet. Contrast is calculated here rather than eyeballed, so a palette
  * change that quietly drops below WCAG 2.2 AA fails the build.
  */
-const stylesheet = readFileSync(
-  new URL("../app/globals.css", import.meta.url),
-  "utf8",
-);
+const stylesheet = readSource(fileURLToPath(new URL("..", import.meta.url)), "app/globals.css") ?? "";
 
 function tokenBlock(selector: string): Map<string, string> {
   const match = stylesheet.match(
@@ -344,14 +340,6 @@ test("dark sections keep near-white body copy above AA, even over a 30% image", 
 
 const srcRoot = fileURLToPath(new URL("..", import.meta.url));
 
-function sourceFiles(directory: string): string[] {
-  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(directory, entry.name);
-    if (entry.isDirectory()) return sourceFiles(path);
-    return /\.(ts|tsx)$/.test(entry.name) ? [path] : [];
-  });
-}
-
 /**
  * Browser metadata has to hand the platform a literal value. Those two files
  * may only repeat a colour already declared in globals.css; every other source
@@ -368,6 +356,10 @@ const guardFile = "lib/design-tokens.test.ts";
 // never rendered.
 const colourGuardFile = "lib/colour-rule.test.ts";
 
+// The scanner's own fixture pins the shapes of a literal it must reject, the
+// same way the colour guard's does.
+const scannerFixture = "lib/source-scan.test.ts";
+
 const colourLiteral = new RegExp("#[0-9a-fA-F]{3,8}\\b", "g");
 const colourFunction = new RegExp("\\b(?:rgb|rgba|hsl|hsla)\\(", "g");
 const transparentLiteral = new RegExp("\\b(?:white|black)/", "g");
@@ -380,16 +372,22 @@ const tokenValues = new Set(
   [...light.values(), ...dark.values()].map((value) => value.toLowerCase()),
 );
 
-function offenders(pattern: RegExp): string[] {
-  return sourceFiles(srcRoot).flatMap((file) =>
-    readFileSync(file, "utf8")
-      .split(/\r?\n/)
-      .flatMap((line, index) =>
-        [...line.matchAll(pattern)].map(
-          (match) => `${relative(srcRoot, file)}:${index + 1}: ${match[0]}`,
-        ),
-      ),
-  );
+/** Every source line outside the two test files, through the one scanner. */
+const sourceLines = scan({
+  root: srcRoot,
+  include: "**/*.{ts,tsx}",
+  exclude: ["**/*.test.ts", "**/*.test.tsx"],
+});
+
+/** Every match of a global pattern on each source line, as `file:line: match`. */
+function matches(pattern: RegExp): Array<{ file: string; where: string }> {
+  return sourceLines.flatMap((line) => {
+    const stateless = new RegExp(pattern.source, pattern.flags.replace(/[gy]/g, "") + "g");
+    return [...line.text.matchAll(stateless)].map((match) => ({
+      file: line.file,
+      where: `${line.file}:${line.line}: ${match[0]}`,
+    }));
+  });
 }
 
 test("no source file introduces a colour literal", () => {
@@ -401,20 +399,22 @@ test("no source file introduces a colour literal", () => {
   ];
 
   for (const [name, pattern] of patterns) {
-    const found = offenders(pattern).filter((offender) => {
-      const file = offender.split(":")[0].replace(/\\/g, "/");
-      if (file === guardFile || file === colourGuardFile) return false;
+    const found = matches(pattern)
+      .filter(
+        ({ file }) =>
+          file !== guardFile && file !== colourGuardFile && file !== scannerFixture,
+      )
       // Metadata may repeat a token value, but still may not use utilities or
       // functions outside the stylesheet.
-      return !(name === "hex" && tokenConsumers.has(file));
-    });
+      .filter(({ file, where }) => !(name === "hex" && tokenConsumers.has(file)))
+      .map(({ where }) => where);
     assert.deepEqual(found, [], `${name} in ${found.length} place(s)`);
   }
 });
 
 test("browser metadata reuses token values instead of inventing colours", () => {
   for (const consumer of tokenConsumers) {
-    const source = readFileSync(join(srcRoot, consumer), "utf8");
+    const source = readSource(srcRoot, consumer) ?? "";
     const literals = [...source.matchAll(colourLiteral)].map((match) =>
       match[0].toLowerCase(),
     );
@@ -428,22 +428,8 @@ test("browser metadata reuses token values instead of inventing colours", () => 
   }
 });
 
-function sourceOffenders(pattern: RegExp): string[] {
-  return sourceFiles(srcRoot)
-    .filter((file) => !/\.test\.ts$/.test(file))
-    .flatMap((file) =>
-      readFileSync(file, "utf8")
-        .split(/\r?\n/)
-        .flatMap((line, index) =>
-          pattern.test(line)
-            ? [`${relative(srcRoot, file)}:${index + 1}: ${line.trim()}`]
-            : [],
-        ),
-    );
-}
-
 test("one sans-serif family replaces the display and mono voices", () => {
-  const layout = readFileSync(join(srcRoot, "app/layout.tsx"), "utf8");
+  const layout = readSource(srcRoot, "app/layout.tsx") ?? "";
   assert.match(layout, /Instrument_Sans/);
   assert.match(layout, /variable: "--font-instrument-sans"/, "the family is exposed as one CSS variable");
   assert.doesNotMatch(layout, /Archivo|IBM_Plex_Mono|Geist_Mono/);
@@ -451,9 +437,14 @@ test("one sans-serif family replaces the display and mono voices", () => {
 });
 
 test("mono labels and routine uppercase tracking are gone", () => {
-  assert.deepEqual(sourceOffenders(/font-display|font-mono/), []);
-  assert.deepEqual(sourceOffenders(/uppercase/), []);
-  assert.deepEqual(sourceOffenders(/tracking-\[|tracking-wide|tracking-wider|tracking-widest/), []);
+  assert.deepEqual(offenders(sourceLines, /font-display|font-mono/).map((line) => line.where), []);
+  assert.deepEqual(offenders(sourceLines, /uppercase/).map((line) => line.where), []);
+  assert.deepEqual(
+    offenders(sourceLines, /tracking-\[|tracking-wide|tracking-wider|tracking-widest/).map(
+      (line) => line.where,
+    ),
+    [],
+  );
 });
 
 test("body copy gets its line height from one central rule", () => {
@@ -467,7 +458,7 @@ test("body copy gets its line height from one central rule", () => {
       `text-${size} shares the tightened body leading`,
     );
   }
-  assert.deepEqual(sourceOffenders(/leading-relaxed/), []);
+  assert.deepEqual(offenders(sourceLines, /leading-relaxed/).map((line) => line.where), []);
 });
 
 test("dark utilities follow the .dark wrapper, not the operating system", () => {

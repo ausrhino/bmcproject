@@ -1,11 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
-import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildImageManifest } from "../../scripts/generate-image-manifest.mjs";
 import { IMAGE_HOST } from "../../scripts/deploy-config.mjs";
 import { imageManifest } from "../data/image-manifest.ts";
+import { offenders, readSource, scan } from "./source-scan.ts";
 import {
   IMAGE_LADDER,
   IMAGE_QUALITY,
@@ -20,20 +19,10 @@ import {
   widestCandidate,
 } from "./images.ts";
 
-const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
+const srcRoot = fileURLToPath(new URL("..", import.meta.url));
 const photo = "/assets/images/general/bmc-group-team-on-industrial-site.webp";
 const small =
   "/assets/images/services/high-voltage-plant-services/bmc-group-hv-plant-energyaustralia-bushing-replacement.webp";
-
-function walk(dir: string, filter: (name: string) => boolean): string[] {
-  const out: string[] = [];
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const full = join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...walk(full, filter));
-    else if (filter(entry.name)) out.push(full);
-  }
-  return out;
-}
 
 test("an empty base keeps transform URLs same-origin", () => {
   assert.equal(resolveImageBaseUrl(undefined), "");
@@ -150,12 +139,10 @@ test("the checked-in manifest matches the files on disk", async () => {
 });
 
 test("every image the components reference has a manifest entry", () => {
-  const files = walk(join(projectRoot, "src"), (name) => name.endsWith(".ts") || name.endsWith(".tsx"));
   const referenced = new Set<string>();
 
-  for (const file of files) {
-    const source = readFileSync(file, "utf8");
-    for (const match of source.matchAll(/"(\/assets\/[^"]+\.(?:webp|png|jpe?g|avif|svg))"/g)) {
+  for (const line of scan({ root: srcRoot, include: "**/*.{ts,tsx}" })) {
+    for (const match of line.text.matchAll(/"(\/assets\/[^"]+\.(?:webp|png|jpe?g|avif|svg))"/g)) {
       referenced.add(match[1]);
     }
   }
@@ -167,32 +154,33 @@ test("every image the components reference has a manifest entry", () => {
 });
 
 test("no page renders a raw img outside the primitive", () => {
-  const files = walk(join(projectRoot, "src"), (name) => name.endsWith(".tsx"));
-  const offenders = files
-    .filter((file) => !file.endsWith(join("components", "photo.tsx")))
-    .filter((file) => /<img\b/.test(readFileSync(file, "utf8")))
-    .map((file) => relative(projectRoot, file));
+  const rawImages = offenders(
+    scan({ root: srcRoot, include: "**/*.tsx" }),
+    /<img\b/,
+    ["components/photo.tsx"],
+  );
 
   assert.deepEqual(
-    offenders,
+    rawImages.map((line) => line.where),
     [],
     "render images through the Photo component so srcset and intrinsic size cannot be skipped",
   );
 });
 
 test("no page paints an asset URL as a CSS background", () => {
-  const files = walk(join(projectRoot, "src"), (name) => name.endsWith(".tsx") || name.endsWith(".css"));
-  const offenders = files
-    .filter((file) => !file.endsWith(join("src", "app", "globals.css")))
-    .filter((file) => {
-      const source = readFileSync(file, "utf8");
-      return /background(-image)?\s*:\s*[^;]*url\(\s*["']?\/assets\//.test(source) ||
-        /backgroundImage\s*:\s*[^,}]*url\([^)]*\/assets\//.test(source);
-    })
-    .map((file) => relative(projectRoot, file));
+  const painted = [
+    offenders(
+      scan({ root: srcRoot, include: "**/*.tsx" }),
+      /background(-image)?\s*:\s*[^;]*url\(\s*["']?\/assets\//,
+    ),
+    offenders(
+      scan({ root: srcRoot, include: "**/*.tsx" }),
+      /backgroundImage\s*:\s*[^,}]*url\([^)]*\/assets\//,
+    ),
+  ].flat();
 
   assert.deepEqual(
-    offenders,
+    painted.map((line) => line.where),
     [],
     "a background image bypasses srcset and intrinsic size; render it through the Photo component",
   );

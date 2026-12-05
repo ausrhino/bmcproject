@@ -41,6 +41,7 @@ import { site, testimonials } from "@/data/site";
 import { IMAGE_SIZES } from "@/lib/images";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
+import { skipTarget } from "@/lib/skip-target";
 import { cn } from "@/lib/utils";
 import { MOTION } from "@/lib/motion";
 
@@ -64,7 +65,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function Home() {
   return (
-    <main id={mainContentId} tabIndex={-1}>
+    <main {...skipTarget(mainContentId)}>
       {/* ============ HERO ============ */}
       <PageSection tone="dark" spacing="none" sectionClassName="relative">
         <HeroSlides />
@@ -256,13 +257,18 @@ export default function Home() {
       <PageSection
         tone="dark"
         spacing="none"
-        className="relative pb-20 pt-14 sm:pb-28 sm:pt-20"
+        className="pb-20 pt-14 sm:pb-28 sm:pt-20"
+        sectionClassName="relative"
       >
+        {/* The photograph is the band's, not the content column's: it is placed
+            against the positioned section and scaled up so it reaches across the
+            full width, rather than sitting as a card inside the column with the
+            grid showing around it. */}
         <Photo
           asset={imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-egp-valve-skids.webp")}
           alt=""
           sizes={IMAGE_SIZES.hero}
-          className="absolute inset-0 size-full object-cover object-center opacity-30"
+          className="absolute inset-0 size-full scale-125 object-cover object-center opacity-30"
         />
         <Container className="relative">
           <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:items-center">

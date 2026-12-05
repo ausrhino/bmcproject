@@ -1,8 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { collectRoutes } from "./routes.ts";
+import { readSource } from "./source-scan.ts";
 import { monadelphousUrls } from "../data/company.ts";
 
 /**
@@ -11,10 +12,8 @@ import { monadelphousUrls } from "../data/company.ts";
  * must not drift are the confirmed legal name and the Monadelphous targets,
  * which the page reads from `company.ts`.
  */
-const page = readFileSync(
-  new URL("../app/governance/page.tsx", import.meta.url),
-  "utf8",
-);
+const srcRoot = fileURLToPath(new URL("../", import.meta.url));
+const page = readSource(srcRoot, "app/governance/page.tsx") ?? "";
 
 const actionLinks = [
   ...page.matchAll(/<ActionLink\b[\s\S]*?<\/ActionLink>/g),

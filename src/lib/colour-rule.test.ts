@@ -1,9 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
-import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { colourVocabulary, tokenNames, type TokenName } from "./tokens.ts";
+import { readSource, scan } from "./source-scan.ts";
 
 /**
  * The colour rule, checked against the palette Tailwind actually resolves.
@@ -15,10 +14,14 @@ import { colourVocabulary, tokenNames, type TokenName } from "./tokens.ts";
  * `text-balance`, or a percent position. Anything else — a hex literal, a
  * Tailwind palette utility, a misspelt token like `text-link-foreground` —
  * fails with the file that wrote it.
+ *
+ * The walk genuinely has no runtime interface: a class string can carry any
+ * colour in any file without a module being involved, so every non-test script
+ * line is read once through `source-scan.ts` and classified here.
  */
 const srcRoot = fileURLToPath(new URL("../", import.meta.url));
 const projectRoot = fileURLToPath(new URL("../../", import.meta.url));
-const css = readFileSync(join(projectRoot, "src/app/globals.css"), "utf8");
+const css = readSource(projectRoot, "src/app/globals.css") ?? "";
 
 /** Steps and keywords that live in the families below without being colours. */
 const STEPS = new Set(
@@ -42,13 +45,13 @@ const KEYWORD_STEP_PATTERN =
 /** A named shadow, which sits in the `shadow-` family but fills with black. */
 const SHADOWS = new Set(["sm", "md", "lg", "xl", "2xl", "xs", "inner"]);
 
-function sourceFiles(directory: string): string[] {
-  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(directory, entry.name);
-    if (entry.isDirectory()) return sourceFiles(path);
-    return /\.(ts|tsx)$/.test(entry.name) ? [path] : [];
-  });
-}
+/**
+ * The `bg-*` keywords that are textures rather than colours. `bg-blueprint` and
+ * `bg-dotgrid` paint a background image over whatever fill sits under them, so
+ * they name no colour; `bg-image` is tailwind-merge's group name for them in
+ * `lib/utils.ts`, not a class at all.
+ */
+const BACKGROUND_TEXTURES = new Set(["blueprint", "dotgrid", "image"]);
 
 /** The `--color-*` keys the theme actually declares. */
 function themeColours(): Set<string> {
@@ -59,15 +62,17 @@ function themeColours(): Set<string> {
 function colourClassesInSource(): Map<string, string[]> {
   const families = colourVocabulary().families.map((family) => `${family}-`);
   const found = new Map<string, string[]>();
-  for (const file of sourceFiles(srcRoot)) {
-    if (/\.test\.ts$/.test(file)) continue;
-    const at = relative(srcRoot, file).replace(/\\/g, "/");
-    for (const match of readFileSync(file, "utf8").matchAll(/(?<![\w-])([[\]\w:/%.#-]+)/g)) {
+  for (const line of scan({
+    root: srcRoot,
+    include: "**/*.ts",
+    exclude: ["**/*.test.ts"],
+  })) {
+    for (const match of line.text.matchAll(/(?<![\w-])([[\]\w:/%.#-]+)/g)) {
       const candidate = match[1];
-      const bare = candidate.slice(candidate.lastIndexOf(":") + 1);
-      if (!/^[a-z]+-./.test(bare)) continue;
-      if (!families.some((family) => bare.startsWith(family))) continue;
-      found.set(candidate, [...(found.get(candidate) ?? []), at]);
+      const name = candidate.slice(candidate.lastIndexOf(":") + 1);
+      if (!/^[a-z]+-./.test(name)) continue;
+      if (!families.some((family) => name.startsWith(family))) continue;
+      found.set(candidate, [...(found.get(candidate) ?? []), line.file]);
     }
   }
   return found;
@@ -96,6 +101,8 @@ function isOutsidePalette(candidate: string): boolean {
   const suffix = bare.slice(family.length + 1);
   // `ring-*` shares its family with the ring width, inset and offset steps.
   if (family === "ring" && /^(?:inset|offset)(?:-|$)/.test(suffix)) return false;
+  // `bg-*` shares its family with the band textures, which name no colour.
+  if (family === "bg" && BACKGROUND_TEXTURES.has(suffix)) return false;
   const token = suffix.split("/")[0];
   const modifier = suffix.includes("/") ? suffix.slice(suffix.indexOf("/") + 1) : null;
   const isToken =

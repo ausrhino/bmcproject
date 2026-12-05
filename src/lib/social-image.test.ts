@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readSource } from "./source-scan.ts";
 import { socialImage } from "./social-image.ts";
 
 /**
@@ -13,7 +14,6 @@ import { socialImage } from "./social-image.ts";
  */
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const publicDir = join(root, "public");
-const srcDir = join(root, "src");
 
 function jpegDimensions(image: Buffer) {
   assert.equal(image[0], 0xff, "the card is a JPEG");
@@ -75,7 +75,7 @@ test("the card alt text names BMC and describes what is shown", () => {
 });
 
 test("the page metadata is the one surface that points at the share card", () => {
-  const metadata = readFileSync(join(srcDir, "lib/metadata.ts"), "utf8");
+  const metadata = readSource(root, "src/lib/metadata.ts") ?? "";
   assert.match(
     metadata,
     /openGraphSocialImage\(\)/,
@@ -87,7 +87,7 @@ test("the page metadata is the one surface that points at the share card", () =>
     "the page metadata declares the Twitter card through the shared helper",
   );
 
-  const layout = readFileSync(join(srcDir, "app/layout.tsx"), "utf8");
+  const layout = readSource(root, "src/app/layout.tsx") ?? "";
   assert.doesNotMatch(
     layout,
     /openGraphSocialImage|twitterSocialImage/,

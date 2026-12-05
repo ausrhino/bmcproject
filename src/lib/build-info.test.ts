@@ -12,9 +12,10 @@ import {
   resolveBuildInfoFromEnv,
   tsconfigMatchesBuild,
 } from "./build-info.ts";
+import { readSource } from "./source-scan.ts";
 
 const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
-const read = (path: string) => readFileSync(`${projectRoot}/${path}`, "utf8");
+const read = (path: string) => readSource(projectRoot, path) ?? "";
 
 test("a clean build names the version and the short commit", () => {
   const info = resolveBuildInfo(

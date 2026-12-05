@@ -1,10 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { readSource } from "./source-scan.ts";
 import { capabilities } from "../data/capabilities.ts";
 import { contact } from "../data/contact.ts";
 
-const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
+const read = (path: string) => readSource(projectRoot, path) ?? "";
 
 const glossary = read("GLOSSARY.md");
 const agentRules = read("CLAUDE.md");

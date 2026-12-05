@@ -27,6 +27,7 @@ import {
 } from "@/data/claims";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
+import { skipTarget } from "@/lib/skip-target";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "How We Work",
@@ -78,7 +79,7 @@ const qualityBullets = [
 
 export default function HowWeWorkPage() {
   return (
-    <main id={mainContentId} tabIndex={-1}>
+    <main {...skipTarget(mainContentId)}>
       <PageHero
         title="The Safe Way is the Only Way"
         lead="No business objective comes before health and safety. Our unwavering focus on safe work practices protects our people, our partners, our customers and the communities we work in, because people must be kept safe."

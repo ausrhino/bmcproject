@@ -9,6 +9,7 @@ import { yearsDelivering } from "@/data/claims";
 import { projects } from "@/data/projects";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
+import { skipTarget } from "@/lib/skip-target";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Our Experience",
@@ -19,7 +20,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function ProjectsPage() {
   return (
-    <main id={mainContentId} tabIndex={-1}>
+    <main {...skipTarget(mainContentId)}>
       <PageHero
         title="A track record measured in decades, not deliverables"
         lead={`Having delivered exceptional results for more than ${yearsDelivering.count} years, BMC has earned a reputation for delivering technically complex projects to the highest safety and quality standards.`}

@@ -2,7 +2,7 @@
 
 - Status: accepted
 - Date: 2026-12-05
-- Tickets: #211
+- Tickets: #211, #227
 
 ## Context
 
@@ -57,3 +57,16 @@ literal pinned by regex, and a tidy-up that preserved behaviour failed the build
   the scanner cannot regress silently.
 - Adding a font or text theme key now needs a deliberate decision, because the
   wildcard keys no longer exist.
+- #227 extended the same seam one layer further. The variant tables a suite
+  asserts are exported records now (`buttonVariantClasses` in
+  `components/ui/button.tsx`, `linkVariantClasses` in `link.tsx`, the market
+  pill's `PILL_CLASS` in `market-selector.tsx`, the panel's classes in
+  `lib/market-panel.ts`), and a page's `<main>` takes its skip target from
+  `skipTarget(mainContentId)` in `lib/skip-target.ts`, so reformatting a
+  component no longer moves a test result. Every guard still checking source —
+  the 404 target's markup, the one arrow glyph, the opaque header, the static
+  figures, the one transition, the colour and naming rules — now reads through
+  one scanner, `src/lib/source-scan.ts` (`scan`, `offenders`, `readSource`,
+  `exportedRecord`). The eight hand-rolled tree walks and the image guard's
+  ninth are gone, and each guard's doc comment says what it still checks at
+  source level and why.

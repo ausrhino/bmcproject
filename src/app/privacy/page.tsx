@@ -7,6 +7,7 @@ import { site } from "@/data/site";
 import { formatBuildStamp, resolveBuildInfoFromEnv } from "@/lib/build-info";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
+import { skipTarget } from "@/lib/skip-target";
 
 const estimatingEmail = emailLink(contact.email.estimating);
 
@@ -76,7 +77,7 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <main id={mainContentId} tabIndex={-1}>
+    <main {...skipTarget(mainContentId)}>
       <PageHero
         title="Privacy Policy"
         lead="How BMC collects, uses and protects personal information in accordance with the Privacy Act 1988 (Cth) and the Australian Privacy Principles."

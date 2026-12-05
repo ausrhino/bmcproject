@@ -12,6 +12,7 @@ import {
 import { site } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
+import { skipTarget } from "@/lib/skip-target";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Capabilities",
@@ -21,7 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function CapabilitiesPage() {
   return (
-    <main id={mainContentId} tabIndex={-1}>
+    <main {...skipTarget(mainContentId)}>
       <PageHero
         title="Capabilities"
         lead={capabilitiesPage.intro}

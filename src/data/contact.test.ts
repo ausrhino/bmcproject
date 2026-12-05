@@ -1,8 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
-import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { scan } from "../lib/source-scan.ts";
 import {
   capabilityContactIntent,
   contact,
@@ -151,59 +150,60 @@ test("plant servicing and access send callers to the service centre, everything 
  * The intent module only holds the inbox rule if call sites cannot bypass it.
  * The contact module may name the route and the inboxes; the dictionary and
  * this suite may quote the addresses; everything else imports an intent.
+ *
+ * The bypass is a copy-string or route literal no module can see, so every
+ * script line is scanned once through `source-scan.ts`.
  */
 const srcRoot = fileURLToPath(new URL("../", import.meta.url));
 
-function sourceFiles(directory: string): string[] {
-  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(directory, entry.name);
-    if (entry.isDirectory()) return sourceFiles(path);
-    return /\.(ts|tsx)$/.test(entry.name) ? [path] : [];
-  });
-}
-
 test("no page or component hard-codes the contact route", () => {
-  const offenders = sourceFiles(srcRoot)
-    .filter((file) => !/[\\/]contact\.ts$/.test(file) && !/\.test\.ts$/.test(file))
-    .flatMap((file) => {
-      const name = relative(srcRoot, file).replace(/\\/g, "/");
-      return readFileSync(file, "utf8")
-        .split(/\r?\n/)
-        .flatMap((line, index) =>
-          // The route's own page declares it as its metadata path; the nav
-          // model names the page as a label (marked `nav-label`), not as a call
-          // to action.
-          /["'`]\/contact\/?["'`]/.test(line) &&
-          !/^\s*path:/.test(line) &&
-          !/title:\s*"Contact Us"/.test(line) &&
-          !/nav-label/.test(line)
-            ? [`${name}:${index + 1}: ${line.trim()}`]
-            : [],
-        );
-    });
+  const sourceLines = scan({
+    root: srcRoot,
+    include: "**/*.ts",
+    exclude: ["**/contact.ts", "**/*.test.ts"],
+  });
 
-  assert.deepEqual(offenders, [], "call the contactAction intent instead of writing the route");
+  // The route's own page declares it as its metadata path; the nav model
+  // names the page as a label (marked `nav-label`), not as a call to action.
+  const route = /["'`]\/contact\/?["'`]/;
+  const offenders = sourceLines.filter((line) => {
+    const text = line.text;
+    return (
+      route.test(text) &&
+      !/^\s*path:/.test(text) &&
+      !/title:\s*"Contact Us"/.test(text) &&
+      !/nav-label/.test(text)
+    );
+  });
+
+  assert.deepEqual(
+    offenders.map((line) => line.where),
+    [],
+    "call the contactAction intent instead of writing the route",
+  );
 });
 
 test("no page or component picks an inbox itself", () => {
   // The contact page is where the inboxes themselves are presented, and the
   // privacy page names the address a visitor can write to. Every other
   // surface has to go through an intent.
-  const presentational = new Set([join("app", "contact", "page.tsx"), join("app", "privacy", "page.tsx")]);
-  const allowed = [/[\\/]contact\.ts$/, /\.test\.ts$/];
-  const offenders = sourceFiles(srcRoot)
-    .filter((file) => !allowed.some((pattern) => pattern.test(file)))
-    .filter((file) => !presentational.has(relative(srcRoot, file)))
-    .flatMap((file) => {
-      const name = relative(srcRoot, file).replace(/\\/g, "/");
-      return readFileSync(file, "utf8")
-        .split(/\r?\n/)
-        .flatMap((line, index) =>
-          /contact\.email\.|mailtoHref\(/.test(line) && !/contact-details/.test(line)
-            ? [`${name}:${index + 1}: ${line.trim()}`]
-            : [],
-        );
-    });
+  const presentational = new Set(["app/contact/page.tsx", "app/privacy/page.tsx"]);
+  const sourceLines = scan({
+    root: srcRoot,
+    include: "**/*.ts",
+    exclude: ["**/contact.ts", "**/*.test.ts"],
+  });
 
-  assert.deepEqual(offenders, [], "the intent chooses the inbox; the call site does not");
+  const offenders = sourceLines.filter(
+    (line) =>
+      !presentational.has(line.file) &&
+      /contact\.email\.|mailtoHref\(/.test(line.text) &&
+      !/contact-details/.test(line.text),
+  );
+
+  assert.deepEqual(
+    offenders.map((line) => line.where),
+    [],
+    "the intent chooses the inbox; the call site does not",
+  );
 });

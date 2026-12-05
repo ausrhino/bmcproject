@@ -1,45 +1,53 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
+import { MOBILE_NAV_ITEM_CLASS } from "./shell-policy.ts";
+import { exportedRecord, offenders, readSource, scan } from "./source-scan.ts";
 
 /**
- * Guards the shared page frame: the header, the footer, the green curve that
- * replaced panel numbering, the static figures and the 404's skip target.
+ * Guards the shared page frame: the header, the footer, the retired numbering,
+ * the static figures and the skip target every page opens with.
  *
- * These are the parts a visitor meets on every route, so they are asserted at
- * the source that renders them rather than per page.
+ * What still checks at source level, and why:
+ *
+ * - The header's rendering (the opaque surface, the logo's `Photo` tag, the
+ *   single-row bar) is markup, not a value a module can hand the test: no
+ *   runtime interface says "the header has no backdrop-blur".
+ * - The link variant's type size is asserted against the exported
+ *   `linkVariantClasses` record in `components/ui/link.tsx`, read by name and
+ *   parsed here, so the table's layout is free.
+ * - The footer's copy is read from `data/site.ts` rather than from this suite,
+ *   because `node --test` cannot load that module with `@/` aliases; the tag
+ *   that renders the copy is markup.
+ * - The static figures are proven by the retired component's absence and by
+ *   the absence of an `animate:` flag anywhere in source.
+ * - The skip target is asserted against the attribute object each `<main>` is
+ *   spread with, parsed from TSX, so attribute order and formatting are free.
+ *
+ * Everything that walks the tree goes through `source-scan.ts`.
  */
 const srcRoot = fileURLToPath(new URL("..", import.meta.url));
-const read = (file: string) => readFileSync(join(srcRoot, file), "utf8");
-const stylesheet = read("app/globals.css").replace(/\/\*[\s\S]*?\*\//g, "");
 
-function sourceFiles(directory: string): string[] {
-  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(directory, entry.name);
-    if (entry.isDirectory()) return sourceFiles(path);
-    return /\.(ts|tsx)$/.test(entry.name) ? [path] : [];
-  });
+const read = (file: string) => readSource(srcRoot, file) ?? "";
+
+const sourceLines = scan({
+  root: srcRoot,
+  include: "**/*.{ts,tsx}",
+  exclude: ["**/*.test.ts", "**/*.test.tsx"],
+});
+
+/** A variant table exported from a component, read by name. */
+function variantsFrom(file: string, name: string): Record<string, string> {
+  const record = exportedRecord(read(file), name);
+  assert.ok(record, `${file} exports ${name}`);
+  return record;
 }
 
-const sourceLines = sourceFiles(srcRoot)
-  .filter((file) => !/\.test\.ts$/.test(file))
-  .flatMap((file) =>
-    readFileSync(file, "utf8")
-      .split(/\r?\n/)
-      .map((line, index) => ({
-        file: relative(srcRoot, file).replace(/\\/g, "/"),
-        text: `${relative(srcRoot, file).replace(/\\/g, "/")}:${index + 1}: ${line.trim()}`,
-      })),
-  );
-
-function offenders(pattern: RegExp, allowed: string[] = []): string[] {
-  return sourceLines
-    .filter(({ file, text }) => pattern.test(text) && !allowed.includes(file))
-    .map(({ text }) => text);
-}
+const linkVariantClasses = () =>
+  variantsFrom("components/ui/link.tsx", "linkVariantClasses");
 
 test("numbering is retired and the curve ornament has gone with it", () => {
   assert.doesNotMatch(
@@ -48,7 +56,7 @@ test("numbering is retired and the curve ornament has gone with it", () => {
     "the section label no longer leads with an ornament",
   );
   assert.deepEqual(
-    offenders(/\bCurveMotif\b|curve-motif/),
+    offenders(sourceLines, /\bCurveMotif\b|curve-motif/).map((line) => line.where),
     [],
     "nothing references the retired curve ornament",
   );
@@ -62,12 +70,12 @@ test("numbering is retired and the curve ornament has gone with it", () => {
   }
 
   assert.deepEqual(
-    offenders(/\bindex=\{/),
+    offenders(sourceLines, /\bindex=\{/).map((line) => line.where),
     [],
     "no page passes a numbering index to a heading",
   );
   assert.deepEqual(
-    offenders(/\bstep\s*:/),
+    offenders(sourceLines, /\bstep\s*:/).map((line) => line.where),
     [],
     "How We Work steps carry no printed number, in the data or the pages",
   );
@@ -95,20 +103,24 @@ test("the header is solid white and the logo scales 48 to 64 pixels", () => {
     "the desktop bar keeps its single row at lg",
   );
   assert.match(
-    stylesheet,
+    read("app/globals.css"),
     /scroll-padding-top:\s*6\.5rem;/,
     "in-page anchors clear the taller sticky header",
   );
 });
 
 test("the header navigation reads at 18 pixels, and its drawer rows wrap", () => {
-  const nav = read("components/ui/link.tsx").match(/nav:\s*"[^"]*"/)?.[0];
-  assert.ok(nav, "the nav variant is the one link treatment the header uses");
+  const nav = linkVariantClasses().nav;
   assert.match(nav, /\btext-lg\b/, "the bar and the drawer share the 18 px menu type");
+  assert.equal(
+    MOBILE_NAV_ITEM_CLASS,
+    "h-auto w-full justify-start whitespace-normal py-1 text-left text-base",
+    "a drawer row wraps and steps down from the bar's type",
+  );
   assert.match(
     read("components/site-header.tsx"),
-    /const MOBILE_NAV_ITEM_CLASS = DRAWER_ROW_CLASS;/,
-    "a drawer row takes its wrapping and condensed type from the shell policy",
+    /import \{[^}]*\bMOBILE_NAV_ITEM_CLASS\b[^}]*\} from "@\/lib\/shell-policy"/,
+    "the drawer row takes its wrapping and condensed type from the shell policy",
   );
 });
 
@@ -260,9 +272,13 @@ test("the count-up animation is gone and figures are static", () => {
     false,
     "the count-up component is deleted, not orphaned",
   );
-  assert.deepEqual(offenders(/AnimatedStat|animated-stat/), [], "nothing still renders the count-up");
   assert.deepEqual(
-    offenders(/\banimate\b\s*:/, []),
+    offenders(sourceLines, /AnimatedStat|animated-stat/).map((line) => line.where),
+    [],
+    "nothing still renders the count-up",
+  );
+  assert.deepEqual(
+    offenders(sourceLines, /\banimate\b\s*:/).map((line) => line.where),
     [],
     "the stat strips carry values, not animation flags",
   );
@@ -301,10 +317,9 @@ test("the release build preconnects to the image host, and only when it is set",
 test("the 404 carries the skip-link target", () => {
   const source = read("app/not-found.tsx");
   assert.match(source, /mainContentId/, "the 404 imports the shared target id");
-  assert.match(
-    source,
-    /<main id=\{mainContentId\} tabIndex=\{-1\}>/,
-    "the 404 main is the skip target and can receive focus",
+  assert.ok(
+    mainCarriesSkipTarget("app/not-found.tsx"),
+    "the 404 main spreads the skip target and can receive focus",
   );
 });
 
@@ -337,7 +352,7 @@ test("the 404 has its own metadata and never claims a canonical", () => {
   assert.doesNotMatch(
     notFound,
     /robots\s*:/,
-    "Next emits the not-found noindex itself; a second declaration duplicates it",
+    "Next emits the not-found no-index itself; a second declaration duplicates it",
   );
   assert.doesNotMatch(
     notFound,
@@ -352,11 +367,17 @@ test("the 404 has its own metadata and never claims a canonical", () => {
   );
 });
 
-/** Finds whether an element in a TSX file carries a given string `id` attribute. */
-function hasMainWithId(file: string): boolean {
+/**
+ * True when the first `<main>` in a TSX file is spread with the shared skip
+ * target. The assertion is about the attribute object, so moving the spread to
+ * the end of the tag, reordering it or only spreading it from `skipTarget()` is
+ * a change no test sees.
+ */
+function mainCarriesSkipTarget(file: string): boolean {
+  const text = read(file);
   const source = ts.createSourceFile(
     file,
-    readFileSync(file, "utf8"),
+    text,
     ts.ScriptTarget.Latest,
     true,
     ts.ScriptKind.TSX,
@@ -367,9 +388,11 @@ function hasMainWithId(file: string): boolean {
     if (ts.isJsxOpeningElement(node) && node.tagName.getText(source) === "main") {
       found = node.attributes.properties.some(
         (property) =>
-          ts.isJsxAttribute(property) &&
-          property.name.getText(source) === "id" &&
-          property.initializer?.getText(source) === "{mainContentId}",
+          ts.isJsxSpreadAttribute(property) &&
+          ts.isCallExpression(property.expression) &&
+          property.expression.expression.getText(source) === "skipTarget" &&
+          property.expression.arguments.map((argument) => argument.getText(source)).join(",") ===
+            "mainContentId",
       );
     }
     ts.forEachChild(node, visit);
@@ -379,13 +402,18 @@ function hasMainWithId(file: string): boolean {
 }
 
 test("every page-level main is the skip target the layout names", () => {
-  const pages = sourceFiles(join(srcRoot, "app")).filter((file) => file.endsWith("page.tsx"));
-  assert.ok(pages.length >= 8);
-  for (const page of pages) {
+  const pages = scan({ root: join(srcRoot, "app"), include: "**/page.tsx" });
+  const files = new Set(pages.map((line) => line.file));
+  assert.ok(files.size >= 8, "the page set is discovered from src/app");
+
+  for (const file of files) {
     assert.ok(
-      hasMainWithId(page),
-      `${relative(srcRoot, page)} opens with the skip-link target`,
+      mainCarriesSkipTarget(`app/${file}`),
+      `${file} spreads the skip target onto its main`,
     );
   }
-  assert.ok(hasMainWithId(join(srcRoot, "app/not-found.tsx")));
+  assert.ok(
+    mainCarriesSkipTarget("app/not-found.tsx"),
+    "the 404 main spreads the skip target too",
+  );
 });

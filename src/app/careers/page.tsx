@@ -21,6 +21,7 @@ import { contact } from "@/data/contact";
 import { values } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
+import { skipTarget } from "@/lib/skip-target";
 
 /** Every application call to action is the one "apply" intent. */
 const apply = contactAction("apply");
@@ -42,7 +43,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function CareersPage() {
   return (
-    <main id={mainContentId} tabIndex={-1}>
+    <main {...skipTarget(mainContentId)}>
       <PageHero
         title="Do work that keeps Victoria running"
         lead="We hire across civil, mechanical, electrical and instrumentation, and we grow our own through apprenticeships. Join a friendly, hands-on team delivering real projects across power, water, oil and gas and renewables, with the stability of a Tier 1 national backing and a culture people stay for."

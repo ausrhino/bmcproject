@@ -1,67 +1,83 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { exportedRecord, offenders, readSource, scan } from "./source-scan.ts";
 
 /**
- * Guards the one-system rule for links and buttons at its public interface.
+ * Guards the one-system rule for links and buttons.
  *
- * The ticket is easy to regress: a page can quietly hand-roll a button, add a
- * second arrow glyph, or open a tab without telling a screen reader. These
- * assertions keep the treatments in the primitives and make every page consume
- * them.
+ * The rules about the tiers are asserted against the variant record the button
+ * primitive exports (`buttonVariantClasses`), read by name and parsed, so
+ * reordering or re-indenting `button.tsx` moves nothing. The market pill's
+ * hover is asserted against `PILL_CLASS.hover` in `components/market-selector.tsx`,
+ * the constant the pill is rendered with, and the panel against
+ * `lib/market-panel.ts`.
+ *
+ * What still checks at source level, and why:
+ *
+ * - The link variant's nav cue is the same: `linkVariantClasses.nav` in
+ *   `components/ui/link.tsx`, read by name.
+ *
+ * - "One arrow glyph": the rule is about a character appearing in a file, which
+ *   no export carries; the glyph has to live in `components/ui/link.tsx` alone.
+ * - "No page writes its own `<a>`, `<Link>`, `target="_blank"` or an ad-hoc
+ *   hover": these are properties of markup a page can hand-write without any
+ *   module seeing it, so the scanner reads every non-test source line.
+ * - "The interactive primitives use the documented transition": `MOTION` is
+ *   a module (the unit suite imports it), but that a primitive *applies* it is
+ *   visible only in the binding, which is a source fact.
+ * - The pointer cursor on buttons is a base-layer CSS rule in `globals.css`.
  */
 const srcRoot = fileURLToPath(new URL("..", import.meta.url));
 
 const linkPrimitive = "components/ui/link.tsx";
 const buttonPrimitive = "components/ui/button.tsx";
+const marketSelector = "components/market-selector.tsx";
 const skipLink = "app/layout.tsx";
 
-function sourceFiles(directory: string): string[] {
-  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(directory, entry.name);
-    if (entry.isDirectory()) return sourceFiles(path);
-    return /\.(ts|tsx)$/.test(entry.name) ? [path] : [];
-  });
+const sourceLines = scan({
+  root: srcRoot,
+  include: "**/*.{ts,tsx}",
+  exclude: ["**/*.test.ts", "**/*.test.tsx"],
+});
+
+const read = (file: string) => readSource(srcRoot, file) ?? "";
+
+/** An exported record from a component, read by name and parsed. */
+function record(file: string, name: string): Record<string, string> {
+  const parsed = exportedRecord(read(file), name);
+  assert.ok(parsed, `${file} exports ${name}`);
+  return parsed;
 }
 
-type SourceLine = { file: string; line: string; text: string };
+/** One variant's classes, e.g. `buttonVariantClasses.secondary`. */
+function variant(file: string, recordName: string, key: string): string {
+  const classes = record(file, recordName)[key];
+  assert.ok(classes, `${recordName}.${key} is declared`);
+  return classes;
+}
 
-const sourceLines: SourceLine[] = sourceFiles(srcRoot)
-  .filter((file) => !/\.test\.ts$/.test(file))
-  .flatMap((file) =>
-    readFileSync(file, "utf8")
-      .split(/\r?\n/)
-      .map((line, index) => {
-        const filePath = relative(srcRoot, file).replace(/\\/g, "/");
-        return {
-          file: filePath,
-          line,
-          text: `${filePath}:${index + 1}: ${line.trim()}`,
-        };
-      }),
-  );
-
-function offenders(pattern: RegExp, allowed: string[] = []): string[] {
-  return sourceLines
-    .filter(({ file, line }) => pattern.test(line) && !allowed.includes(file))
-    .map(({ text }) => text);
+/** A `const NAME = "…"` string, read by name. */
+function stringConstant(source: string, name: string): string {
+  const value = new RegExp(`\\b${name}\\s*=\\s*["']([^"']+)["']`).exec(source)?.[1];
+  assert.ok(value, `${name} is declared as a string`);
+  return value;
 }
 
 test("content links are rendered by the one link primitive", () => {
   assert.deepEqual(
-    offenders(/<a[\s>]/, [linkPrimitive, skipLink]),
+    offenders(sourceLines, /<a[\s>]/, [linkPrimitive, skipLink]).map((line) => line.where),
     [],
     "no page or component writes its own <a>; the skip link is the one exception",
   );
   assert.deepEqual(
-    offenders(/from "next\/link"/, [linkPrimitive]),
+    offenders(sourceLines, /from "next\/link"/, [linkPrimitive]).map((line) => line.where),
     [],
     "only the link primitive imports next/link",
   );
   assert.deepEqual(
-    offenders(/<Link[\s>]/, [linkPrimitive]),
+    offenders(sourceLines, /<Link[\s>]/, [linkPrimitive]).map((line) => line.where),
     [],
     "no page imports the Next.js Link directly; use ActionLink",
   );
@@ -71,7 +87,7 @@ test("there is one arrow glyph, defined once", () => {
   const arrowGlyphs =
     /[\u00AB\u00BB\u2039\u203A\u2190-\u21FF\u2794-\u27BF\u2B00-\u2BFF]/;
   assert.deepEqual(
-    offenders(arrowGlyphs, [linkPrimitive]),
+    offenders(sourceLines, arrowGlyphs, [linkPrimitive]).map((line) => line.where),
     [],
     "the only arrow glyph lives in the link primitive",
   );
@@ -81,7 +97,7 @@ test("there is one arrow glyph, defined once", () => {
   const arrowIcons =
     /(?<!")\bArrow(?:UpRight|DownRight|UpLeft|DownLeft|Right|Left|Up|Down)\b(?!")/;
   assert.deepEqual(
-    offenders(arrowIcons),
+    offenders(sourceLines, arrowIcons).map((line) => line.where),
     [],
     "arrow icons are replaced by the one glyph and its screen-reader hint",
   );
@@ -98,36 +114,36 @@ test("no page reintroduces an ad-hoc button or CTA override", () => {
   ];
 
   for (const [description, pattern, allowed] of treatments) {
-    assert.deepEqual(offenders(pattern, allowed), [], description);
+    assert.deepEqual(
+      offenders(sourceLines, pattern, allowed).map((line) => line.where),
+      [],
+      description,
+    );
   }
 });
 
 test("the three button tiers live only in the button primitive", () => {
   assert.deepEqual(
-    offenders(/bg-primary text-primary-foreground hover:bg-primary-hover/, [
+    offenders(sourceLines, /bg-primary text-primary-foreground hover:bg-primary-hover/, [
       buttonPrimitive,
-    ]),
+    ]).map((line) => line.where),
     [],
     "solid teal button styling is defined once",
   );
   assert.deepEqual(
-    offenders(/(?<!group-)hover:underline|underline-offset-4/, [
+    offenders(sourceLines, /(?<!group-)hover:underline|underline-offset-4/, [
       buttonPrimitive,
       linkPrimitive,
-    ]),
+    ]).map((line) => line.where),
     [],
     "the tertiary and text-link treatment is defined in the primitives only",
   );
 });
 
 test("every button tier declares a hover state", () => {
-  const source = readFileSync(join(srcRoot, buttonPrimitive), "utf8");
-  const block = source.match(/variant:\s*\{([\s\S]*?)\n\s*\},/);
-  assert.ok(block, "the button primitive declares its variants as a map");
-
-  const declared = [...block[1].matchAll(/(\w+):\s*"([^"]*)"/g)];
-  assert.ok(declared.length >= 3, "primary, secondary and tertiary exist");
-  for (const [, tier, classes] of declared) {
+  const tiers = record(buttonPrimitive, "buttonVariantClasses");
+  assert.ok(Object.keys(tiers).length >= 3, "primary, secondary and tertiary exist");
+  for (const [tier, classes] of Object.entries(tiers)) {
     assert.match(classes, /hover:/, `${tier} declares a hover state`);
   }
 });
@@ -136,7 +152,9 @@ test("button hover is a token step, never an opacity shim", () => {
   // Badges are metadata, not one of the three tiers, so their link hover stays
   // out of the rule until they are mapped onto a tier.
   assert.deepEqual(
-    offenders(/hover:bg-(?:primary|secondary|link)\/\d+/, ["components/ui/badge.tsx"]),
+    offenders(sourceLines, /hover:bg-(?:primary|secondary|link)\/\d+/, [
+      "components/ui/badge.tsx",
+    ]).map((line) => line.where),
     [],
     "hover fills read a token instead of compositing the rest colour",
   );
@@ -145,8 +163,7 @@ test("button hover is a token step, never an opacity shim", () => {
 test("an outline that fills on hover restates its border and label", () => {
   // Once the outline fills with a colour, the teal cue underneath it would sit
   // on green at low contrast, so the fill has to bring its own label and edge.
-  const source = readFileSync(join(srcRoot, buttonPrimitive), "utf8");
-  const secondary = source.match(/secondary:\s*"([^"]*)"/)?.[1] ?? "";
+  const secondary = variant(buttonPrimitive, "buttonVariantClasses", "secondary");
 
   assert.match(secondary, /hover:bg-secondary-hover/, "the outline fills on hover");
   assert.match(
@@ -162,22 +179,15 @@ test("an outline that fills on hover restates its border and label", () => {
 });
 
 test("the filled tiers carry a semibold label and the quiet tier does not", () => {
-  const source = readFileSync(join(srcRoot, buttonPrimitive), "utf8");
-  const block = source.match(/variant:\s*\{([\s\S]*?)\n\s*\},/);
-  assert.ok(block, "the button primitive declares its variants as a map");
-
-  const declared = new Map(
-    [...block[1].matchAll(/(\w+):\s*"([^"]*)"/g)].map(([, tier, classes]) => [
-      tier,
-      classes,
-    ]),
-  );
-
   for (const tier of ["primary", "secondary"]) {
-    assert.match(declared.get(tier) ?? "", /font-semibold/, `${tier} is semibold`);
+    assert.match(
+      variant(buttonPrimitive, "buttonVariantClasses", tier),
+      /font-semibold/,
+      `${tier} is semibold`,
+    );
   }
   assert.doesNotMatch(
-    declared.get("tertiary") ?? "",
+    variant(buttonPrimitive, "buttonVariantClasses", "tertiary"),
     /font-semibold/,
     "tertiary reads as copy, so it keeps the body weight",
   );
@@ -185,12 +195,12 @@ test("the filled tiers carry a semibold label and the quiet tier does not", () =
 
 test("new-tab links carry screen-reader text instead of a second arrow", () => {
   assert.deepEqual(
-    offenders(/target="_blank"/, [linkPrimitive]),
+    offenders(sourceLines, /target="_blank"/, [linkPrimitive]).map((line) => line.where),
     [],
     "ActionLink owns target=_blank and its 'opens in new tab' hint",
   );
   assert.deepEqual(
-    offenders(/rel="noopener/, [linkPrimitive]),
+    offenders(sourceLines, /rel="noopener/, [linkPrimitive]).map((line) => line.where),
     [],
     "ActionLink owns the new-tab rel attribute",
   );
@@ -200,17 +210,18 @@ test("the market pills hover like the secondary tier", () => {
   // The pills used to hover to a translucent wash with a cyan label, which was
   // the last surface wearing its own interaction colour. They now read the same
   // tokens as the outline, so one hover language covers the whole site.
-  const source = readFileSync(
-    join(srcRoot, "components/market-selector.tsx"),
-    "utf8",
-  );
+  const { hover } = record(marketSelector, "PILL_CLASS") as Record<string, string> & {
+    hover?: string;
+  };
+  assert.ok(hover, "the pill declares its hover treatment as a constant");
+  assert.match(hover, /hover:bg-secondary-hover/);
+  assert.match(hover, /hover:text-secondary-hover-foreground/);
+  assert.match(hover, /hover:border-secondary-hover-border/);
 
-  assert.match(source, /hover:bg-secondary-hover/);
-  assert.match(source, /hover:text-secondary-hover-foreground/);
-  assert.match(source, /hover:border-secondary-hover-border/);
-  assert.doesNotMatch(
-    source,
-    /hover:bg-background\/70/,
+  const pill = record(marketSelector, "PILL_CLASS");
+  assert.equal(
+    Object.values(pill).some((classes) => classes.includes("hover:bg-background/70")),
+    false,
     "the translucent hover wash is retired",
   );
 });
@@ -218,41 +229,34 @@ test("the market pills hover like the secondary tier", () => {
 test("the markets panel is a light card with its own link colour", () => {
   // The card sits inside .dark but must stay light, so it may only use the
   // panel tokens; anything borrowed from the band would invert with it.
-  const source = readFileSync(
-    join(srcRoot, "components/market-selector.tsx"),
-    "utf8",
-  );
+  const panel = stringConstant(read("lib/market-panel.ts"), "MARKET_PANEL_CLASS");
+  const link = stringConstant(read("lib/market-panel.ts"), "MARKET_PANEL_LINK_CLASS");
 
-  assert.match(source, /bg-panel/, "the panel carries its own light surface");
-  assert.match(source, /text-panel-link/, "the links use the panel's green");
+  assert.ok(panel, "the panel carries its own light surface");
+  assert.match(panel, /bg-panel/, "the panel carries its own light surface");
+  assert.match(link, /text-panel-link/, "the links use the panel's green");
   assert.match(
-    source,
+    panel,
     /rounded-\[0\.75rem\]/,
     "the card keeps the 12px corner rather than a theme radius step",
   );
   assert.doesNotMatch(
-    source,
+    `${panel} ${link}`,
     /text-link-project/,
     "the retired band link token cannot come back",
+  );
+  assert.deepEqual(
+    offenders(sourceLines, /text-link-project/, ["lib/market-panel.ts"]).map((line) => line.where),
+    [],
+    "no surface borrows the retired band link token",
   );
 });
 
 test("the filled tiers declare a press state as well as a hover", () => {
   // "Clicked" has to be a defined state, not whatever the hover happens to be.
-  const source = readFileSync(join(srcRoot, buttonPrimitive), "utf8");
-  const block = source.match(/variant:\s*\{([\s\S]*?)\n\s*\},/);
-  assert.ok(block, "the button primitive declares its variants as a map");
-
-  const declared = new Map(
-    [...block[1].matchAll(/(\w+):\s*"([^"]*)"/g)].map(([, tier, classes]) => [
-      tier,
-      classes,
-    ]),
-  );
-
   for (const tier of ["primary", "secondary"]) {
     assert.match(
-      declared.get(tier) ?? "",
+      variant(buttonPrimitive, "buttonVariantClasses", tier),
       /active:bg-/,
       `${tier} defines its press fill`,
     );
@@ -260,13 +264,14 @@ test("the filled tiers declare a press state as well as a hover", () => {
 });
 
 test("navigation links carry the teal interactive cue", () => {
-  const linkSource = readFileSync(join(srcRoot, linkPrimitive), "utf8");
-  assert.match(linkSource, /hover:text-link/);
-  assert.match(linkSource, /aria-\[current=page\]:text-link/);
+  const nav = variant(linkPrimitive, "linkVariantClasses", "nav");
+  const text = variant(linkPrimitive, "linkVariantClasses", "text");
+  assert.match(`${text} ${nav}`, /hover:text-link/);
+  assert.match(nav, /aria-\[current=page\]:text-link/);
 
   for (const file of ["components/site-header.tsx", "components/site-footer.tsx"]) {
     assert.match(
-      readFileSync(join(srcRoot, file), "utf8"),
+      read(file),
       /ActionLink/,
       `${file} consumes the shared link treatment`,
     );
@@ -275,7 +280,7 @@ test("navigation links carry the teal interactive cue", () => {
 
 test("the interactive primitives use the documented transition", () => {
   for (const file of [buttonPrimitive, linkPrimitive]) {
-    const source = readFileSync(join(srcRoot, file), "utf8");
+    const source = read(file);
     assert.match(
       source,
       /import \{ MOTION \} from "@\/lib\/motion"/,
@@ -291,37 +296,35 @@ test("the teal hover cue only sits on something the visitor can activate", () =>
   // hover cue now has to be a control or the card a control wraps.
   const cue = "hover:border-link";
   const allowed = new Set(["ActionLink", "Card", "ImageCard", "a", "button"]);
-  const offenders: string[] = [];
+  const found: string[] = [];
 
-  for (const file of sourceFiles(srcRoot).filter((path) => !/\.test\.ts$/.test(path))) {
-    const text = readFileSync(file, "utf8");
-    const name = relative(srcRoot, file).replace(/\\/g, "/");
-
+  for (const line of scan({ root: srcRoot, include: "**/*.tsx" })) {
+    if (/\.test\.tsx?$/.test(line.file)) continue;
     for (
-      let index = text.indexOf(cue);
+      let index = line.text.indexOf(cue);
       index !== -1;
-      index = text.indexOf(cue, index + cue.length)
+      index = line.text.indexOf(cue, index + cue.length)
     ) {
-      const opening = text.lastIndexOf("<", index);
-      const tag = (opening === -1 ? "" : text.slice(opening)).match(
+      const opening = line.text.lastIndexOf("<", index);
+      const tag = (opening === -1 ? "" : line.text.slice(opening)).match(
         /^<([A-Za-z][\w.]*)/,
       )?.[1];
 
       if (!tag || !allowed.has(tag)) {
-        offenders.push(`${name}: <${tag ?? "unknown"}> carries ${cue}`);
+        found.push(`${line.file}:${line.line}: <${tag ?? "unknown"}> carries ${cue}`);
       }
     }
   }
 
   assert.deepEqual(
-    offenders,
+    found,
     [],
     "a plain container with the link's hover cue reads as a button that does nothing",
   );
 });
 
 test("buttons bring the hand cursor up, since Tailwind v4 leaves them on the arrow", () => {
-  const stylesheet = readFileSync(join(srcRoot, "app/globals.css"), "utf8");
+  const stylesheet = read("app/globals.css");
 
   assert.match(
     stylesheet,

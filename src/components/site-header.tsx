@@ -31,7 +31,7 @@ import {
   toggleMenu,
   type MenuState,
 } from "@/lib/desktop-menu";
-import { DRAWER_ROW_CLASS, LOGO_CLASS } from "@/lib/shell-policy";
+import { MOBILE_NAV_ITEM_CLASS, LOGO_CLASS } from "@/lib/shell-policy";
 import { cn } from "@/lib/utils";
 
 type DesktopMenuKey = "capabilities" | "company";
@@ -39,21 +39,13 @@ type DesktopMenuKey = "capabilities" | "company";
 /** Grace period so a pointer crossing the panel's top padding keeps it open. */
 const MENU_CLOSE_DELAY_MS = 120;
 
-/**
+/*
  * A drawer row wraps rather than running under the sheet edge, and carries its
- * own padding as the tap target.
- *
- * The drawer runs on a condensed rhythm: 4px of padding above and below the
- * line, with 2px between rows, against 8px and 4px before. The row also steps
- * down from the bar's text-lg to text-base — 2px off the type, and with it a
- * 24px line instead of 28px — so a row stands 32px where it stood 48px. The
- * 17 rows take about 245px off the list, roughly a quarter. A wrapped entry
- * such as "Structural, Mechanical & Piping" keeps its own leading, so the rows
- * still read apart without a gap added on top. The section breaks — the
- * headings and their separators — stay at their old weight, since those are
- * the pause, not the rows.
+ * own padding as the tap target. The wrap and the condensed type are the shell
+ * policy's: `MOBILE_NAV_ITEM_CLASS` is the same string as `DRAWER_ROW_CLASS`, so
+ * the row's rhythm is documented and tested beside the logo scale it shares a
+ * measurement with, rather than typed again here.
  */
-const MOBILE_NAV_ITEM_CLASS = DRAWER_ROW_CLASS;
 
 function DropdownListItem({ label, href }: NavListPage) {
   return (

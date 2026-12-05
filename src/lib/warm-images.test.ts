@@ -1,12 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { imageManifest } from "../data/image-manifest.ts";
 import { imageCandidates, IMAGE_LADDER, isVectorImage } from "./images.ts";
+import { readSource } from "./source-scan.ts";
 import { warmUrls } from "../../scripts/warm-images.mjs";
 
 const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
+const read = (path: string) => readSource(projectRoot, path) ?? "";
 const BASE = "https://bmc-dev.sentdata.pro";
 
 test("the warm list covers every rung of every photograph", () => {
@@ -57,7 +58,7 @@ test("the warm list is deduplicated", () => {
 test("the warm request asks for a format a visitor would receive", () => {
   // Cloudflare negotiates from Accept and caches the result, so an `Accept: * / *`
   // warm stores the JPEG nobody asked for and leaves the AVIF cold.
-  const source = readFileSync(`${projectRoot}/scripts/warm-images.mjs`, "utf8");
+  const source = read("scripts/warm-images.mjs");
   assert.match(source, /const BROWSER_ACCEPT\s*=\s*"image\/avif/, "the warm must advertise AVIF");
   assert.match(source, /accept:\s*BROWSER_ACCEPT/, "the warm must send that Accept header");
   assert.doesNotMatch(source, /accept:\s*"\*\/\*"/, "a wildcard Accept warms the JPEG rendition");
@@ -66,7 +67,7 @@ test("the warm request asks for a format a visitor would receive", () => {
 test("warm runs after the deployment is live", () => {
   // Warming before the publish asks a host that is still serving the previous
   // export, which caches renditions for images that may no longer exist.
-  const source = readFileSync(`${projectRoot}/scripts/deploy.mjs`, "utf8");
+  const source = read("scripts/deploy.mjs");
   const deploy = source.indexOf('"wrangler pages deploy"');
   const warm = source.indexOf("scripts\", \"warm-images.mjs\"");
   assert.ok(deploy > 0 && warm > 0, "both steps are present in deploy.mjs");
@@ -74,7 +75,7 @@ test("warm runs after the deployment is live", () => {
 });
 
 test("a warm failure does not fail a deployment that already shipped", () => {
-  const source = readFileSync(`${projectRoot}/scripts/deploy.mjs`, "utf8");
+  const source = read("scripts/deploy.mjs");
   const warmBlock = source.slice(source.indexOf("if (config.warmBase)"));
   assert.doesNotMatch(
     warmBlock,
@@ -85,7 +86,7 @@ test("a warm failure does not fail a deployment that already shipped", () => {
 });
 
 test("each deploy mode warms the host it published to", () => {
-  const source = readFileSync(`${projectRoot}/scripts/deploy.mjs`, "utf8");
+  const source = read("scripts/deploy.mjs");
   for (const mode of ["production", "main", "dev", "uat", "preview"]) {
     assert.match(source, new RegExp(`${mode}: \\{[\\s\\S]{0,400}?warmBase:`), `${mode} declares a warmBase`);
   }

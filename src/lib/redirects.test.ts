@@ -1,13 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import {
   capabilityHref,
   getCapability,
   retiredCapabilities,
 } from "../data/capabilities.ts";
+import { readSource } from "./source-scan.ts";
 
-const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
+const read = (path: string) => readSource(projectRoot, path) ?? "";
 
 /** The rule lines from the static host's redirects file, comments and blanks removed. */
 const rules = read("public/_redirects")

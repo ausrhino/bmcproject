@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { readSource } from "./source-scan.ts";
 
 /**
  * The markets band's rules live in `lib/market-selection.ts`, where events can
@@ -12,8 +13,8 @@ import { readFileSync } from "node:fs";
  * consumer, so the rules cannot be entangled again without a failing test.
  */
 
-const read = (path: string) =>
-  readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
+const read = (path: string) => readSource(projectRoot, path) ?? "";
 
 const selector = read("src/components/market-selector.tsx");
 const page = read("src/app/page.tsx");

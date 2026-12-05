@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { readSource } from "./source-scan.ts";
 
 const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
-const read = (path: string) => readFileSync(`${projectRoot}/${path}`, "utf8");
+const read = (path: string) => readSource(projectRoot, path) ?? "";
 
 /** The `<link>` a `prefetch` Photo emits, so the assertions read the element. */
 function prefetchHint(photo: string): string {

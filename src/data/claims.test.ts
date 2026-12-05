@@ -1,7 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { readSource, scan } from "../lib/source-scan.ts";
 import {
   apprentices,
   assuranceTiles,
@@ -275,9 +274,11 @@ test("the electrical capability figures publish the mandated display values", ()
 
 const sourceRoot = "src";
 const claimSetPath = "src/data/claims.ts";
-/** Generated from file metadata: its numbers are pixel sizes and byte counts,
- * not claims, so a source image that happens to be 2100px wide is not a leak. */
-const generatedPaths = new Set(["src/data/image-manifest.ts"]);
+/**
+ * The generated image manifest's numbers are pixel sizes and byte counts, not
+ * claims, so a source image that happens to be 2100px wide is not a leak. It is
+ * left out of the scan below.
+ */
 const forbiddenClaimLiterals = [
   "99%",
   "140+",
@@ -312,30 +313,27 @@ const forbiddenClaimLiterals = [
   "4021/OT",
 ];
 
-const toRepoPath = (path: string) => path.replaceAll("\\", "/");
-
-function sourceFiles(directory: string): string[] {
-  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    const path = toRepoPath(join(directory, entry.name));
-    if (entry.isDirectory()) {
-      return sourceFiles(path);
-    }
-    if (path === claimSetPath || generatedPaths.has(path) || entry.name.endsWith(".test.ts")) {
-      return [];
-    }
-    return entry.name.endsWith(".ts") || entry.name.endsWith(".tsx") ? [path] : [];
-  });
-}
+/** Every source file the claims guard scans, as repo-relative paths. */
+const scannedFiles = scan({
+  root: sourceRoot,
+  include: "**/*.{ts,tsx}",
+  exclude: [
+    "data/claims.ts",
+    "data/image-manifest.ts",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+  ],
+}).map((line) => `${sourceRoot}/${line.file}`);
 
 test("no source outside the claim set hardcodes a published claim", () => {
-  const files = sourceFiles(sourceRoot);
+  const files = [...new Set(scannedFiles)];
   assert.ok(files.length > 0, "expected to scan the source tree");
   assert.ok(files.includes("src/data/site.ts"), "the scan should reach data modules too");
   assert.ok(!files.includes(claimSetPath), "the claim set is the source of truth");
 
   const failures: string[] = [];
   for (const file of files) {
-    const source = readFileSync(file, "utf8").toLowerCase();
+    const source = (readSource(sourceRoot, file.slice(`${sourceRoot}/`.length)) ?? "").toLowerCase();
     for (const literal of forbiddenClaimLiterals) {
       const index = source.indexOf(literal.toLowerCase());
       if (index === -1) {

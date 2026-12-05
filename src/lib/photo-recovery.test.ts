@@ -1,6 +1,5 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
   RENDITION_ROLES,
@@ -10,9 +9,10 @@ import {
   sourceUrl,
   widestCandidate,
 } from "./images.ts";
+import { readSource } from "./source-scan.ts";
 
 const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
-const read = (path: string) => readFileSync(`${projectRoot}/${path}`, "utf8");
+const read = (path: string) => readSource(projectRoot, path) ?? "";
 
 const photo = read("src/components/photo.tsx");
 const zoom = read("src/components/image-zoom.tsx");

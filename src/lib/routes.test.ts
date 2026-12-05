@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
@@ -13,6 +13,7 @@ import {
 import { canonicalPath } from "./metadata.ts";
 import { collectRoutes, expandDynamicRoutes } from "./routes.ts";
 import { collectSitemapRoutes } from "./sitemap-routes.ts";
+import { readSource } from "./source-scan.ts";
 
 const appDir = fileURLToPath(new URL("../app", import.meta.url));
 const dataDir = fileURLToPath(new URL("../data", import.meta.url));
@@ -126,7 +127,7 @@ test("every page's metadata path equals the route its directory serves", () => {
   const sitemapRoutes = collectSitemapRoutes(pageFiles);
 
   for (const file of pages) {
-    const source = readFileSync(join(appDir, file), "utf8");
+    const source = readSource(appDir, file) ?? "";
     const route = routeFromPageFile(file);
     const declared = source.match(/\bpath:\s*([^,\n]+)/)?.[1]?.trim();
     assert.ok(declared, `${file} declares a metadata path`);
@@ -300,7 +301,7 @@ test("every meta description is 30-160 characters except the copy awaiting sign-
 
   for (const file of pages) {
     const path = join(appDir, file);
-    const text = readFileSync(path, "utf8");
+    const text = readSource(appDir, file) ?? "";
     const source = ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
     const description = descriptionExpression(file, source);
     const scope = await pageScope(source);

@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import ts from "typescript";
+import { readSource } from "./source-scan.ts";
 
 /**
  * Guards the accessibility behaviours that markup and CSS own: the logo
@@ -9,9 +10,13 @@ import ts from "typescript";
  * hover or keyboard focus, the two blocks that read as section headings have to
  * be headings, and the brand marks have to stay decorative so they do not join
  * a control's name. The automated audit covers the rest.
+ *
+ * The `Photo` tags these assertions read are markup, not values a module could
+ * export, so they stay source checks; they read through `source-scan.ts` so the
+ * test tree keeps one reader.
  */
-const read = (path: string) =>
-  readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
+const read = (path: string) => readSource(projectRoot, path) ?? "";
 
 const stylesheet = read("src/app/globals.css").replace(/\/\*[\s\S]*?\*\//g, "");
 const marquee = read("src/components/logo-marquee.tsx");

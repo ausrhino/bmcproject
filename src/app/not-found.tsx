@@ -9,6 +9,7 @@ import { capabilityNavigation, column } from "@/data/nav";
 import { site } from "@/data/site";
 import { IMAGE_SIZES } from "@/lib/images";
 import { mainContentId } from "@/lib/site-config";
+import { skipTarget } from "@/lib/skip-target";
 
 /**
  * The not-found route inherits the layout's title template but nothing above
@@ -50,7 +51,7 @@ const recoveryLinks = [
 
 export default function NotFound() {
   return (
-    <main id={mainContentId} tabIndex={-1}>
+    <main {...skipTarget(mainContentId)}>
       <section className="dark relative overflow-hidden bg-background text-foreground">
         <Photo
           asset={imageAsset("/assets/images/general/bmc-group-team-overlooking-industrial-facility.webp")}

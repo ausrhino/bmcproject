@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { offenders, readSource, scan } from "./source-scan.ts";
 
 /**
  * The page-section modules (ticket 226). A section, a hover card, the delivery-step
@@ -13,25 +13,15 @@ import { fileURLToPath } from "node:url";
  *
  * The tests read source rather than rendered output on purpose. They are the
  * thing the ticket asked for - a guard on the drift, not a visual check - and
- * they fail with the file that drifted instead of a screenshot.
+ * they fail with the file that drifted instead of a screenshot. Every walk goes
+ * through `source-scan.ts`.
  */
 const srcRoot = fileURLToPath(new URL("../", import.meta.url));
-const read = (file: string) => readFileSync(join(srcRoot, file), "utf8");
+const read = (file: string) => readSource(srcRoot, file) ?? "";
 
-function sourceFiles(directory: string): string[] {
-  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(directory, entry.name);
-    if (entry.isDirectory()) return sourceFiles(path);
-    return /\.(ts|tsx)$/.test(entry.name) ? [path] : [];
-  });
-}
-
-const pages = sourceFiles(join(srcRoot, "app")).filter((file) =>
-  file.endsWith("page.tsx"),
-);
-
-const relativeTo = (file: string) =>
-  relative(srcRoot, file).replace(/\\/g, "/");
+const pages = scan({ root: join(srcRoot, "app"), include: "**/page.tsx" })
+  .map((line) => line.file)
+  .filter((file, index, all) => all.indexOf(file) === index);
 
 test("PageSection owns the section rhythm: no page writes a section's padding", () => {
   // The rhythm is the padding the pages used to put on their `<section>`s: a
@@ -52,7 +42,7 @@ test("PageSection owns the section rhythm: no page writes a section's padding", 
 
   const offenders: string[] = [];
   for (const file of pages) {
-    const source = read(relativeTo(file));
+    const source = read(file);
 
     // A bespoke step lives in the opening tag of the PageSection that owns the
     // band, so drop that tag (which may span lines) before checking the rest.
@@ -64,7 +54,7 @@ test("PageSection owns the section rhythm: no page writes a section's padding", 
       const own = line.match(/className="([^"]*)"/)?.[1] ?? "";
       const allowed = insideABand.some((markup) => line.includes(markup));
       if (rhythm.test(own) && !allowed) {
-        offenders.push(`${relativeTo(file)}: ${line.trim()}`);
+        offenders.push(`${file}: ${line.trim()}`);
       }
     }
   }
@@ -75,9 +65,9 @@ test("PageSection owns the section rhythm: no page writes a section's padding", 
 test("no route page opens a bare section any more", () => {
   for (const file of pages) {
     assert.doesNotMatch(
-      read(relativeTo(file)),
+      read(file),
       /<section\b/,
-      `${relativeTo(file)} renders sections through PageSection`,
+      `${file} renders sections through PageSection`,
     );
   }
 });
@@ -93,26 +83,32 @@ test("PageSection keeps the one heading/action row", () => {
   assert.match(source, /<SectionHeading title=\{heading\} lead=\{lead\}/);
 
   const row = "flex flex-wrap items-end justify-between gap-6";
-  const offenders = sourceFiles(srcRoot)
-    .filter((file) => !/\.test\.ts$/.test(file) && !file.endsWith("page-section.tsx"))
-    .filter((file) => readFileSync(file, "utf8").includes(row))
-    .map(relativeTo);
+  const offenders = scan({
+    root: srcRoot,
+    include: "**/*.{ts,tsx}",
+    exclude: ["**/*.test.ts", "**/*.test.tsx"],
+  })
+    .filter((line) => line.text.includes(row) && !line.file.endsWith("page-section.tsx"))
+    .map((line) => line.file);
   assert.deepEqual(offenders, [], "no page re-types the heading/action row");
 });
 
 test("every hover card is an ImageCard, and nothing hand-types the lift", () => {
-  const source = sourceFiles(srcRoot).filter((file) => !/\.test\.ts$/.test(file));
+  const sourceLines = scan({
+    root: srcRoot,
+    include: "**/*.{ts,tsx}",
+    exclude: ["**/*.test.ts", "**/*.test.tsx"],
+  });
 
-  const lift = source.filter((file) =>
-    /(?:hover|group-hover):-translate-y-1/.test(read(relativeTo(file))),
+  const lift = offenders(sourceLines, /(?:hover|group-hover):-translate-y-1/).map(
+    (line) => line.file,
   );
-  assert.deepEqual(lift.map(relativeTo), [], "ImageCard owns the hover lift");
+  assert.deepEqual(lift, [], "ImageCard owns the hover lift");
 
-  const sites = source
-    .filter((file) => !file.endsWith("image-card.tsx"))
+  const sites = sourceLines
+    .filter((line) => !line.file.endsWith("image-card.tsx"))
     .reduce(
-      (count, file) =>
-        count + (read(relativeTo(file)).match(/<ImageCard\b/g)?.length ?? 0),
+      (count, line) => count + (line.text.match(/<ImageCard\b/g)?.length ?? 0),
       0,
     );
   assert.ok(sites >= 12, `the twelve hover cards render through ImageCard (found ${sites})`);
@@ -125,21 +121,21 @@ test("HowWeWorkSteps renders the one delivery grid from the one data list", () =
   assert.match(steps, /<h3\b/, "each step opens on a heading, with no printed number");
 
   for (const file of pages) {
-    const source = read(relativeTo(file));
+    const source = read(file);
     if (!source.includes("howWeWork")) continue;
     assert.match(
       source,
       /<HowWeWorkSteps\b/,
-      `${relativeTo(file)} maps howWeWork itself instead of rendering the grid`,
+      `${file} maps howWeWork itself instead of rendering the grid`,
     );
   }
 
   // The step grid is a five-card `gap-px` grid, not any five-column layout
   // (the values row on /about/ shares the column count but not the grid).
   const grid = pages.filter((file) =>
-    /gap-px[^"]*lg:grid-cols-5/.test(read(relativeTo(file))),
+    /gap-px[^"]*lg:grid-cols-5/.test(read(file)),
   );
-  assert.deepEqual(grid.map(relativeTo), [], "no page re-types the step grid");
+  assert.deepEqual(grid, [], "no page re-types the step grid");
 });
 
 test("StatStrip is the one divided figure row, and it keeps the divider option", () => {

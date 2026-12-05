@@ -21,11 +21,18 @@ export const NAV_TYPE_CLASS = "text-lg" as const;
  *
  * A wrapped entry such as "Structural, Mechanical & Piping" keeps its own
  * leading, so the rows still read apart without a gap on top. The section
- * breaks — headings and separators — stay at the bar's weight, since those are
+ * breaks - headings and separators - stay at the bar's weight, since those are
  * the pause, not the rows.
+ *
+ * `DRAWER_ROW_CLASS` is pinned by `shell.test.ts` as the class a drawer row
+ * wears; `MOBILE_NAV_ITEM_CLASS` in the header is that same string, so the
+ * drawer and any other row drawn from this module cannot drift apart.
  */
 export const DRAWER_ROW_CLASS =
   "h-auto w-full justify-start whitespace-normal py-1 text-left text-base" as const;
+
+/** The name the header gives a drawer row: the policy, not a second string. */
+export const MOBILE_NAV_ITEM_CLASS = DRAWER_ROW_CLASS;
 
 /**
  * How far an in-page anchor has to clear the taller sticky header. Kept beside

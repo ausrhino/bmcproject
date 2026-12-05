@@ -21,6 +21,7 @@ import { contactAction } from "@/data/contact";
 import { buildPageMetadata } from "@/lib/metadata";
 import { MOTION } from "@/lib/motion";
 import { mainContentId } from "@/lib/site-config";
+import { skipTarget } from "@/lib/skip-target";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Who We Are",
@@ -30,7 +31,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function AboutPage() {
   return (
-    <main id={mainContentId} tabIndex={-1}>
+    <main {...skipTarget(mainContentId)}>
       <PageHero
         title={`More than ${yearsDelivering.count} years of positive project outcomes`}
         lead={`BMC is a maintenance and construction services contractor that has successfully delivered across Victoria for more than ${yearsDelivering.count} years, with the personnel, knowledge, experience, facilities and equipment to execute projects from the ground up.`}

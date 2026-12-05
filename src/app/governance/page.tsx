@@ -6,6 +6,7 @@ import { contact } from "@/data/contact";
 import { monadelphousUrls } from "@/data/company";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
+import { skipTarget } from "@/lib/skip-target";
 
 const corporateGovernanceUrl = monadelphousUrls.corporateGovernance;
 const integrityHotlineUrl = monadelphousUrls.integrityHotline;
@@ -24,7 +25,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function GovernancePage() {
   return (
-    <main id={mainContentId} tabIndex={-1}>
+    <main {...skipTarget(mainContentId)}>
       <PageHero title="Corporate governance" />
 
       <PageSection spacing="lead">

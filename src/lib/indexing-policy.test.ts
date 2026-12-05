@@ -1,14 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { DEFAULT_LAUNCH_SITE_URL, DEPLOY_MODES, resolveLaunchSiteUrl } from "../../scripts/deploy-config.mjs";
 import { contact } from "../data/contact.ts";
 import { resolveIndexing, resolveIndexingFromEnv } from "./indexing-policy.ts";
 import { buildRobots } from "./robots.ts";
+import { readSource } from "./source-scan.ts";
 import { buildSiteSchemas } from "./structured-data.ts";
 
-const read = (path: string) =>
-  readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+const projectRoot = fileURLToPath(new URL("../..", import.meta.url));
+const read = (path: string) => readSource(projectRoot, path) ?? "";
 
 test("a build with a site URL and no flag is indexable", () => {
   const result = resolveIndexing({ siteUrl: "https://www.bmcgroup.com.au" });

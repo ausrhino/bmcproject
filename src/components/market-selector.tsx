@@ -24,6 +24,7 @@ import {
   type MarketState,
 } from "@/lib/market-selection";
 import { IMAGE_SIZES } from "@/lib/images";
+import { MARKET_PANEL_CLASS, MARKET_PANEL_LINK_CLASS } from "@/lib/market-panel";
 import { cn } from "@/lib/utils";
 import { MOTION } from "@/lib/motion";
 
@@ -39,6 +40,26 @@ const icons: Record<Market["icon"], LucideIcon> = {
 
 /** How long the outgoing photograph sits under the incoming one while it fades in. */
 const FADE_MS = 300;
+
+/**
+ * The three states a market pill can wear.
+ *
+ * The resting and pressed treatments are each one class string, so a change to
+ * the pill's shape or its fill is a change in one place. The hover treatment is
+ * a named export: the pills used to hover to a translucent wash with a cyan
+ * label, which was the last surface wearing its own interaction colour. They now
+ * read the same tokens as the outline button, so one hover language covers the
+ * whole site — and the interaction suite asserts that against this constant
+ * rather than against the markup below it.
+ */
+export const PILL_CLASS = {
+  base: `group flex items-center gap-2.5 rounded-md border px-4 py-2.5 text-sm font-medium outline-none ${MOTION} focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`,
+  active:
+    "border-pill-active bg-pill-active font-semibold text-pill-active-foreground shadow-md shadow-overlay/30",
+  resting: "border-foreground/25 bg-background/60 text-foreground backdrop-blur-sm",
+  hover:
+    "hover:border-secondary-hover-border hover:bg-secondary-hover hover:text-secondary-hover-foreground hover:shadow-md hover:shadow-overlay/30",
+} as const;
 
 /**
  * The markets band. The seven pills are pressed buttons rather than links:
@@ -168,10 +189,10 @@ export function MarketSelector({
                   dispatch({ type: "press", market: isActive ? null : market.name })
                 }
                 className={cn(
-                  `group flex items-center gap-2.5 rounded-md border px-4 py-2.5 text-sm font-medium outline-none ${MOTION} focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`,
+                  PILL_CLASS.base,
                   isActive
-                    ? "border-pill-active bg-pill-active font-semibold text-pill-active-foreground shadow-md shadow-overlay/30"
-                    : "border-foreground/25 bg-background/60 text-foreground backdrop-blur-sm hover:border-secondary-hover-border hover:bg-secondary-hover hover:text-secondary-hover-foreground hover:shadow-md hover:shadow-overlay/30",
+                    ? PILL_CLASS.active
+                    : cn(PILL_CLASS.resting, PILL_CLASS.hover),
                 )}
               >
                 <Icon
@@ -202,7 +223,7 @@ export function MarketSelector({
             /* A light card on the photograph. The panel tokens are declared once
                in :root and inherit into .dark, so this surface stays light while
                everything around it inverts (ADR 0006). */
-            <div className="rounded-[0.75rem] bg-panel px-6 py-6 text-panel-foreground shadow-lg shadow-overlay/30 sm:px-7">
+              <div className={MARKET_PANEL_CLASS}>
               <h3 className="text-base font-bold tracking-tight">
                 {sector.name}
               </h3>
@@ -224,7 +245,7 @@ export function MarketSelector({
                           ·
                         </span>
                       ) : null}
-                      <ActionLink href={item.href} className="text-panel-link">
+                      <ActionLink href={item.href} className={MARKET_PANEL_LINK_CLASS}>
                         {item.title}
                         <span className="sr-only">, {item.client}</span>
                       </ActionLink>
