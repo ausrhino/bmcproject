@@ -1,5 +1,6 @@
 "use client";
 
+import { MOTION } from "@/lib/motion";
 import { useState } from "react";
 import { Expand, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -40,7 +41,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
             <Card
               key={`${project.client}-${project.title}`}
               id={projectAnchor(project.title)}
-              className="group gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10"
+              className={`group gap-0 overflow-hidden border-border py-0 ${MOTION} hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10`}
             >
               <div className="relative h-44 overflow-hidden">
                 <button
@@ -49,7 +50,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                     setActiveIndex(index);
                     setOpen(true);
                   }}
-                  className="absolute inset-0 z-10 cursor-zoom-in rounded-md outline-none transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                  className={`absolute inset-0 z-10 cursor-zoom-in rounded-md outline-none ${MOTION} focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset`}
                   aria-label={`Open image for ${label}`}
                 >
                   <span className="sr-only">{`Open image for ${label}`}</span>
@@ -58,7 +59,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                   asset={project.image}
                   alt={project.image.alt ?? ""}
                   sizes={IMAGE_SIZES.tile}
-                  className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
+                  className={`size-full object-cover ${MOTION} group-hover:scale-105`}
                 />
                 <div className="image-caption-scrim pointer-events-none absolute inset-x-0 bottom-0 h-24" />
                 <Badge className="absolute left-3 top-3">{project.market}</Badge>

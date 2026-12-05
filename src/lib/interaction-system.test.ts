@@ -275,11 +275,13 @@ test("navigation links carry the teal interactive cue", () => {
 
 test("the interactive primitives use the documented transition", () => {
   for (const file of [buttonPrimitive, linkPrimitive]) {
+    const source = readFileSync(join(srcRoot, file), "utf8");
     assert.match(
-      readFileSync(join(srcRoot, file), "utf8"),
-      /transition-all duration-300 ease-in-out/,
-      `${file} uses the documented transition`,
+      source,
+      /import \{ MOTION \} from "@\/lib\/motion"/,
+      `${file} imports the documented transition rather than typing it`,
     );
+    assert.match(source, /\$\{MOTION\}/, `${file} applies the transition constant`);
   }
 });
 

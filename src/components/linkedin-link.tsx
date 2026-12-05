@@ -2,6 +2,7 @@ import { Linkedin } from "lucide-react";
 
 import { ActionLink } from "@/components/ui/link";
 import { cn } from "@/lib/utils";
+import { MOTION } from "@/lib/motion";
 
 /**
  * A leader's personal LinkedIn profile as an icon-only link in a card corner.
@@ -31,7 +32,7 @@ export function LinkedInLink({
       variant="text"
       srLabel={`${name} on LinkedIn`}
       className={cn(
-        "relative z-10 inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-border text-link no-underline transition-all duration-300 ease-in-out hover:border-primary hover:bg-primary hover:text-primary-foreground hover:no-underline",
+        `relative z-10 inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-border text-link no-underline ${MOTION} hover:border-primary hover:bg-primary hover:text-primary-foreground hover:no-underline`,
         className,
       )}
     >

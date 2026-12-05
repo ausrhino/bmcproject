@@ -4,7 +4,7 @@ import {
   ShieldCheck,
   Warehouse,
 } from "lucide-react";
-import { ActionLink, LinkArrow, linkVariants } from "@/components/ui/link";
+import { ActionLink, CardTextLink } from "@/components/ui/link";
 import { CapabilityCard } from "@/components/capability-card";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
@@ -39,6 +39,7 @@ import { IMAGE_SIZES } from "@/lib/images";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { MOTION } from "@/lib/motion";
 
 /** The seven markets with the sector line and up to three projects that prove it. */
 const marketSectors: MarketSector[] = markets.map((market) => ({
@@ -173,7 +174,7 @@ export default function Home() {
                     href={capabilityHref(cap.slug)}
                     variant="card"
                   >
-                    <div className="flex h-full flex-col gap-4 bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent">
+                    <div className={`flex h-full flex-col gap-4 bg-background p-6 ${MOTION} hover:bg-accent`}>
                       <div>
                         <h3 className="text-lg font-semibold tracking-tight">
                           {cap.name}
@@ -187,18 +188,10 @@ export default function Home() {
                           asset={tileImage}
                           alt=""
                           sizes={IMAGE_SIZES.card}
-                          className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
+                          className={`size-full object-cover ${MOTION} group-hover:scale-105`}
                         />
                       </div>
-                      <span
-                        className={cn(
-                          linkVariants({ variant: "text" }),
-                          "group-hover:underline",
-                        )}
-                      >
-                        View capability
-                        <LinkArrow />
-                      </span>
+                      <CardTextLink>View capability</CardTextLink>
                     </div>
                   </ActionLink>
                 );
@@ -206,7 +199,7 @@ export default function Home() {
 
               {/* Safety culture tile */}
               <ActionLink href="/how-we-work/" variant="card">
-                <div className="flex h-full flex-col justify-between gap-6 bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent">
+                <div className={`flex h-full flex-col justify-between gap-6 bg-background p-6 ${MOTION} hover:bg-accent`}>
                   <div>
                     <ShieldCheck className="size-7 text-highlight" />
                     <h3 className="mt-4 text-lg font-semibold tracking-tight">
@@ -218,21 +211,13 @@ export default function Home() {
                       work in.
                     </p>
                   </div>
-                  <span
-                    className={cn(
-                      linkVariants({ variant: "text" }),
-                      "group-hover:underline",
-                    )}
-                  >
-                    How we work
-                    <LinkArrow />
-                  </span>
+                  <CardTextLink>How we work</CardTextLink>
                 </div>
               </ActionLink>
 
               {/* Workshop capacity tile */}
               <ActionLink href="/contact/" variant="card">
-                <div className="flex h-full flex-col justify-between gap-6 bg-background p-6 transition-all duration-300 ease-in-out hover:bg-accent">
+                <div className={`flex h-full flex-col justify-between gap-6 bg-background p-6 ${MOTION} hover:bg-accent`}>
                   <div>
                     <Warehouse className="size-7 text-highlight" />
                     <h3 className="mt-4 text-lg font-semibold tracking-tight">
@@ -251,15 +236,7 @@ export default function Home() {
                       />
                     </div>
                   </div>
-                  <span
-                    className={cn(
-                      linkVariants({ variant: "text" }),
-                      "group-hover:underline",
-                    )}
-                  >
-                    Contact the team
-                    <LinkArrow />
-                  </span>
+                  <CardTextLink>Contact the team</CardTextLink>
                 </div>
               </ActionLink>
             </div>
@@ -351,7 +328,7 @@ export default function Home() {
             {howWeWork.map((step) => (
               <div
                 key={step.title}
-                className="group bg-card p-6 transition-all duration-300 ease-in-out hover:bg-accent"
+                className={`group bg-card p-6 ${MOTION} hover:bg-accent`}
               >
                 <h3 className="text-base font-semibold tracking-tight">
                   {step.title}
@@ -373,7 +350,7 @@ export default function Home() {
           <ActionLink
             href="/community/"
             variant="card"
-            className="overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10"
+            className={`overflow-hidden rounded-xl border border-border bg-card ${MOTION} hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10`}
           >
             <div className="grid md:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.2fr)]">
               <div className="relative min-h-64 overflow-hidden md:min-h-80">
@@ -383,7 +360,7 @@ export default function Home() {
                     "BMC team gathered together",
                   )}
                   sizes={IMAGE_SIZES.half}
-                  className="absolute inset-0 size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
+                  className={`absolute inset-0 size-full object-cover ${MOTION} group-hover:scale-105`}
                 />
                 <div
                   aria-hidden
@@ -402,15 +379,7 @@ export default function Home() {
                   sponsorships and support for youth organisations across Morwell
                   and Gippsland.
                 </p>
-                <span
-                  className={cn(
-                    linkVariants({ variant: "text" }),
-                    "mt-7 group-hover:underline",
-                  )}
-                >
-                  Our community
-                  <LinkArrow />
-                </span>
+                <CardTextLink className="mt-7">Our community</CardTextLink>
               </div>
             </div>
           </ActionLink>

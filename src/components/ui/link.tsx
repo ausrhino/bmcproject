@@ -7,6 +7,7 @@ import {
   type ButtonSize,
   type ButtonVariant,
 } from "@/components/ui/button";
+import { MOTION } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /**
@@ -19,7 +20,7 @@ import { cn } from "@/lib/utils";
  * sections.
  */
 const linkVariants = cva(
-  "outline-none transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  `outline-none ${MOTION} focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`,
   {
     variants: {
       variant: {
@@ -44,7 +45,7 @@ function LinkArrow({ className }: { className?: string }) {
     <span
       aria-hidden
       className={cn(
-        "inline-block transition-all duration-300 ease-in-out group-hover:translate-x-0.5",
+        `${MOTION} group-hover:translate-x-0.5`,
         className,
       )}
     >
@@ -148,5 +149,28 @@ function ActionLink({
   );
 }
 
-export { ActionLink, LinkArrow, linkVariants };
+/**
+ * The quiet text action that closes a card: "View capability", "How we work",
+ * "Open page", with the one arrow, underlined when the whole card is hovered.
+ *
+ * It sat hand-composed in six files as `linkVariants({ variant: "text" })`
+ * plus a raw `LinkArrow`, which is why it lives here: the arrow belongs to the
+ * primitive, and a card only has to name its label.
+ */
+function CardTextLink({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <span className={cn(linkVariants({ variant: "text" }), "group-hover:underline", className)}>
+      {children}
+      <LinkArrow />
+    </span>
+  );
+}
+
+export { ActionLink, CardTextLink, LinkArrow, linkVariants };
 export type { ActionLinkProps };

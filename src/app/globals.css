@@ -161,6 +161,15 @@
 }
 
 @theme inline {
+  /*
+    The arbitrary-value surface is deliberately left to Tailwind's real theme
+    keys only: the colour palette, the radius scale and the utilities below.
+    Every key that exists here becomes a valid arbitrary value, so the wildcard
+    font and text keys are gone. Left in, the text wildcard alone would make
+    any `var(--anything)` compile, which is how a colour literal or a misspelt
+    token slips into a class. The colour names are guarded by
+    `src/lib/design-tokens.test.ts`, which reads the tw-merge registry.
+  */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -202,19 +211,21 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
 
+  /* Body copy runs a touch tighter than Tailwind's default (1.5 / 1.43 / 1.56)
+     so paragraphs read as one block rather than a stack of lines. Headings set
+     their own leading. Keep this in step with the body rule below.
+
+     These three line-height entries are the only type keys kept in this block.
+     They carry no colour and no variable reference, so they cannot widen the
+     arbitrary-value surface; the `--text-*` wildcard key that would is gone. */
+  --text-sm--line-height: 1.45;
+  --text-base--line-height: 1.45;
+  --text-lg--line-height: 1.45;
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-
-  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-
-  /* Body copy runs a touch tighter than Tailwind's default (1.5 / 1.43 / 1.56)
-     so paragraphs read as one block rather than a stack of lines. Headings set
-     their own leading. Keep this in step with the body rule below. */
-  --text-sm--line-height: 1.4;
-  --text-base--line-height: 1.45;
-  --text-lg--line-height: 1.45;
 }
 
 @layer base {

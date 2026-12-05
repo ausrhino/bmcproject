@@ -11,6 +11,7 @@ import {
   siteUrl,
 } from "@/lib/site-config";
 import { buildSiteSchemas } from "@/lib/structured-data";
+import { MOTION } from "@/lib/motion";
 // @ts-ignore: Global CSS import is handled by Next.js
 import "./globals.css";
 
@@ -84,7 +85,7 @@ export default function RootLayout({
         ))}
         <a
           href={`#${mainContentId}`}
-          className="sr-only transition-all duration-300 ease-in-out focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:rounded-md focus-visible:bg-background focus-visible:px-4 focus-visible:py-3 focus-visible:text-sm focus-visible:font-semibold focus-visible:text-foreground focus-visible:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className={`sr-only ${MOTION} focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:rounded-md focus-visible:bg-background focus-visible:px-4 focus-visible:py-3 focus-visible:text-sm focus-visible:font-semibold focus-visible:text-foreground focus-visible:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
         >
           Skip to main content
         </a>

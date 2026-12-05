@@ -25,6 +25,7 @@ import {
   toggleMenu,
   type MenuState,
 } from "@/lib/desktop-menu";
+import { DRAWER_ROW_CLASS, LOGO_CLASS } from "@/lib/shell-policy";
 import { cn } from "@/lib/utils";
 
 type NavItem = {
@@ -51,8 +52,7 @@ const MENU_CLOSE_DELAY_MS = 120;
  * headings and their separators — stay at their old weight, since those are
  * the pause, not the rows.
  */
-const MOBILE_NAV_ITEM_CLASS =
-  "h-auto w-full justify-start whitespace-normal py-1 text-left text-base";
+const MOBILE_NAV_ITEM_CLASS = DRAWER_ROW_CLASS;
 
 function DropdownListItem({ title, href }: NavItem) {
   return (
@@ -301,7 +301,7 @@ export function SiteHeader() {
             asset={brandLogos.bmcPrimary}
             transform={false}
             eager
-            className="h-12 w-auto sm:h-16"
+            className={LOGO_CLASS}
           />
         </ActionLink>
 

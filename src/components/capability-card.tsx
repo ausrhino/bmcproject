@@ -1,10 +1,10 @@
 import { Photo } from "@/components/photo";
 import { Card, CardContent } from "@/components/ui/card";
-import { ActionLink, LinkArrow, linkVariants } from "@/components/ui/link";
+import { ActionLink, CardTextLink } from "@/components/ui/link";
 import { capabilityHref, type Capability } from "@/data/capabilities";
 import { brandMark } from "@/data/brand";
 import { IMAGE_SIZES } from "@/lib/images";
-import { cn } from "@/lib/utils";
+import { MOTION } from "@/lib/motion";
 
 /**
  * The photograph card the home grid and the capabilities landing page share:
@@ -15,13 +15,13 @@ import { cn } from "@/lib/utils";
 export function CapabilityCard({ capability }: { capability: Capability }) {
   return (
     <ActionLink href={capabilityHref(capability.slug)} variant="card">
-      <Card className="flex h-full min-h-[360px] flex-col gap-0 overflow-hidden border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10">
+      <Card className={`flex h-full min-h-[360px] flex-col gap-0 overflow-hidden border-border py-0 ${MOTION} hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10`}>
         <div className="relative h-48 shrink-0 overflow-hidden">
           <Photo
             asset={capability.heroImage}
             alt=""
             sizes={IMAGE_SIZES.card}
-            className="size-full object-cover transition-all duration-300 ease-in-out group-hover:scale-105"
+            className={`size-full object-cover ${MOTION} group-hover:scale-105`}
           />
           <div
             aria-hidden
@@ -38,15 +38,7 @@ export function CapabilityCard({ capability }: { capability: Capability }) {
             </p>
           </div>
           <div className="mt-3 flex items-end justify-between gap-4">
-            <span
-              className={cn(
-                linkVariants({ variant: "text" }),
-                "group-hover:underline",
-              )}
-            >
-              View capability
-              <LinkArrow />
-            </span>
+            <CardTextLink>View capability</CardTextLink>
             <Photo
               asset={brandMark}
               alt=""

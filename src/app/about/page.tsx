@@ -1,3 +1,4 @@
+import { MOTION } from "@/lib/motion";
 import type { Metadata } from "next";
 import { Card, CardContent } from "@/components/ui/card";
 import { ActionLink, LinkArrow } from "@/components/ui/link";
@@ -45,10 +46,10 @@ export default function AboutPage() {
             {guidingPrinciples.map((p) => (
               <Card
                 key={p.title}
-                className="group border-border bg-card py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10"
+                className={`group border-border bg-card py-0 ${MOTION} hover:-translate-y-1 hover:border-link hover:shadow-xl hover:shadow-primary/10`}
               >
                 <CardContent className="p-6 sm:p-7">
-                  <div className="flex size-12 items-center justify-center rounded-xl bg-secondary text-secondary-foreground transition-colors duration-300 ease-in-out group-hover:bg-primary group-hover:text-primary-foreground">
+                  <div className={`flex size-12 items-center justify-center rounded-xl bg-secondary text-secondary-foreground ${MOTION} group-hover:bg-primary group-hover:text-primary-foreground`}>
                     <p.icon aria-hidden className="size-6" />
                   </div>
                   <h3 className="mt-5 text-lg font-semibold tracking-tight">
@@ -74,7 +75,7 @@ export default function AboutPage() {
             {values.map((v) => (
               <Card
                 key={v.name}
-                className="border-border text-center transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5"
+                className={`border-border text-center ${MOTION} hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5`}
               >
                 <CardContent className="flex flex-col items-center gap-4">
                   <div className="flex size-16 items-center justify-center rounded-[1.35rem] bg-secondary text-foreground">
@@ -158,7 +159,7 @@ export default function AboutPage() {
             },
           ].map((item) => (
             <ActionLink key={item.href} href={item.href} variant="card">
-              <Card className="h-full border-border transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5">
+              <Card className={`h-full border-border ${MOTION} hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5`}>
                 <CardContent className="flex items-center justify-between gap-6">
                   <div>
                     <h3 className="text-xl font-semibold tracking-tight">

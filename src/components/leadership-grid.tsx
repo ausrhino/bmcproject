@@ -14,6 +14,7 @@ import { LinkedInLink } from "@/components/linkedin-link";
 import { PersonAvatar } from "@/components/person-avatar";
 import { people, type Person } from "@/data/people";
 import { cn } from "@/lib/utils";
+import { MOTION } from "@/lib/motion";
 
 /**
  * The contact page's leadership grid. The seven cards sit in the three-column
@@ -37,7 +38,7 @@ export function LeadershipGrid() {
           <Card
             key={person.slug}
             id={person.slug}
-            className="group relative h-full scroll-mt-28 gap-0 border-border py-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5 focus-within:border-link"
+            className={`group relative h-full scroll-mt-28 gap-0 border-border py-0 ${MOTION} hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5 focus-within:border-link`}
           >
             {/* The whole card selects the person. This cover sits above the
                 card's own content so every point inside the card reaches it,

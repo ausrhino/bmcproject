@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { ActionLink, LinkArrow, linkVariants } from "@/components/ui/link";
+import { ActionLink, CardTextLink } from "@/components/ui/link";
 import { CapabilityGallery } from "@/components/capability-gallery";
 import { Container } from "@/components/container";
 import { CtaBanner } from "@/components/cta-banner";
@@ -18,6 +18,7 @@ import {
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import { MOTION } from "@/lib/motion";
 
 export function generateStaticParams() {
   return publishedCapabilities.map((c) => ({ slug: c.slug }));
@@ -111,7 +112,12 @@ export default async function CapabilityPage({
               <p className="mt-3 text-lg text-foreground">
                 {cap.outcome}
               </p>
-              <ActionLink href="/contact/" variant="text" arrow className="mt-4">
+              <ActionLink
+                href="/contact/"
+                variant="text"
+                arrow
+                className="mt-4"
+              >
                 Contact us to get started
               </ActionLink>
             </div>
@@ -184,7 +190,7 @@ export default async function CapabilityPage({
                 href={capabilityHref(c.slug)}
                 variant="card"
               >
-                <Card className="h-full border-border transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5">
+                <Card className={`h-full border-border ${MOTION} hover:-translate-y-1 hover:border-link hover:shadow-lg hover:shadow-primary/5`}>
                   <CardContent>
                     <h3 className="text-lg font-semibold tracking-tight">
                       {c.name}
@@ -192,15 +198,7 @@ export default async function CapabilityPage({
                     <p className="mt-2 text-sm text-muted-foreground">
                       {c.tagline}
                     </p>
-                    <span
-                      className={cn(
-                        linkVariants({ variant: "text" }),
-                        "mt-4 group-hover:underline",
-                      )}
-                    >
-                      View capability
-                      <LinkArrow />
-                    </span>
+                    <CardTextLink className="mt-4">View capability</CardTextLink>
                   </CardContent>
                 </Card>
               </ActionLink>
