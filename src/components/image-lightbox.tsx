@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Photo } from "@/components/photo";
-import { PhotoFullscreen } from "@/components/photo-fullscreen";
+import { ImageViewer } from "@/components/image-viewer";
 import { brandMark } from "@/data/brand";
 import { IMAGE_SIZES, type ImageAsset } from "@/lib/images";
 import { cn } from "@/lib/utils";
@@ -87,16 +87,21 @@ export function ImageLightbox({
   /**
    * Below `lg` the viewer is the photograph and nothing else, so it is a
    * different component rather than the same card with its furniture hidden.
-   * See `PhotoFullscreen` for why a dialog is the wrong container there.
+   * See `ImageViewer` for why a dialog is the wrong container there.
    */
   if (!isDesktop) {
-    return open && image ? (
-      <PhotoFullscreen
-        image={image}
-        alt={alt}
+    return (
+      <ImageViewer
+        items={images.map((entry) => ({
+          image: entry,
+          alt: entry.alt ?? "",
+        }))}
+        position={position}
+        onPositionChange={onIndexChange}
+        open={open && image !== null}
         onClose={() => onOpenChange(false)}
       />
-    ) : null;
+    );
   }
 
   return (

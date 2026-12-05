@@ -353,27 +353,33 @@ test("the lightbox navigation is named and announced", () => {
   );
 });
 
-test("a phone opens the photograph alone, with no card around it", () => {
-  const fullscreen = read("src/components/photo-fullscreen.tsx");
+test("a phone opens the photograph alone, in a viewer above the header", () => {
+  const viewer = read("src/components/image-viewer.tsx");
   const lightbox = read("src/components/image-lightbox.tsx");
   const zoom = read("src/components/image-zoom.tsx");
 
-  // The phone viewer is deliberately not a dialog: no surface, no radius, no
-  // maximum height and no percentage chain to resolve against the wrong parent.
-  assert.doesNotMatch(fullscreen, /<Dialog\b/, "the phone viewer is not a card");
-  assert.match(fullscreen, /inset: 0/, "it covers the viewport exactly");
-  assert.match(
-    fullscreen,
-    /objectFit: "contain"/,
-    "the whole photograph fits the screen, uncropped",
-  );
-  assert.match(
-    fullscreen,
-    /aria-label=\{alt\}/,
-    "the photograph is still named for a screen reader",
-  );
+  // The viewer is a portal, not a child of the page: the sticky header is
+  // z-50 in its own stacking context, and a viewer painted inside the page
+  // renders underneath it, hiding the top of the photograph.
+  assert.match(viewer, /createPortal\(/, "the viewer leaves the page's stacking context");
+  assert.match(viewer, /document\.body/, "it portals to the body");
+  assert.match(viewer, /zIndex: 200/, "it sits above the header's z-50");
+  assert.doesNotMatch(viewer, /<Dialog\b/, "it is not a card");
 
-  // Both viewers choose it below `lg` and keep the card above it.
+  // The whole frame, never cropped or distorted.
+  assert.match(viewer, /object-contain/, "the photograph is fitted, not cropped");
+  assert.match(viewer, /sizes="100vw"/, "it asks for the widest rendition the phone needs");
+
+  // Gestures, dismissal and scroll handling.
+  assert.match(viewer, /touchAction: "none"/, "the page cannot pan behind the photograph");
+  assert.match(viewer, /Math\.hypot\(/, "two fingers pinch");
+  assert.match(viewer, /DOUBLE_TAP_MS/, "a double tap zooms");
+  assert.match(viewer, /DISMISS_SWIPE/, "a downward swipe dismisses");
+  assert.match(viewer, /PAGE_SWIPE/, "a horizontal swipe steps the set");
+  assert.match(viewer, /window\.scrollTo\(0, scrollY\)/, "the page returns to where it was");
+  assert.match(viewer, /env\(safe-area-inset-top\)/, "the close button respects the notch");
+
+  // Both call sites choose it below `lg` and keep the card above it.
   for (const [name, source] of [
     ["the lightbox", lightbox],
     ["the enlarge dialog", zoom],
@@ -383,10 +389,6 @@ test("a phone opens the photograph alone, with no card around it", () => {
       /useIsDesktop\(\)/,
       `${name} asks the viewport which presentation to show`,
     );
-    assert.match(
-      source,
-      /<PhotoFullscreen/,
-      `${name} hands a phone the bare photograph`,
-    );
+    assert.match(source, /<ImageViewer/, `${name} hands a phone the viewer`);
   }
 });

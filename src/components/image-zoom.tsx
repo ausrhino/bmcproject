@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { ActionLink } from "@/components/ui/link";
 import { Photo } from "@/components/photo";
-import { PhotoFullscreen } from "@/components/photo-fullscreen";
+import { ImageViewer } from "@/components/image-viewer";
 import { IMAGE_SIZES, imageOptions, renditionUrl, type ImageAsset } from "@/lib/images";
 import { useIsDesktop } from "@/lib/viewport";
 
@@ -128,14 +128,15 @@ export function ZoomPhoto({
             </DialogDescription>
           </DialogContent>
         </Dialog>
-      ) : open ? (
-        <PhotoFullscreen
-          image={asset}
-          alt={caption}
-          role={role}
+      ) : (
+        <ImageViewer
+          items={[{ image: asset, alt: caption, role }]}
+          position={0}
+          onPositionChange={() => {}}
+          open={open}
           onClose={() => setOpen(false)}
         />
-      ) : null}
+      )}
     </>
   );
 }
