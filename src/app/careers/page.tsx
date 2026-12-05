@@ -5,16 +5,13 @@ import { ActionLink, LinkArrow } from "@/components/ui/link";
 import { PageHero } from "@/components/page-hero";
 import { PageSection } from "@/components/page-section";
 import { SectionHeading } from "@/components/section-heading";
-import { StatStrip, type StatItem } from "@/components/stat-strip";
+import { StatStrip } from "@/components/stat-strip";
 import { capabilityHref } from "@/data/capabilities";
 import { careersRolesIntro, roleGroups } from "@/data/careers";
 import {
-  apprentices,
-  headcount,
-  monadelphous,
+  apprenticeCopy,
+  careersStats,
   workshopCopy,
-  workshopFacts,
-  yearsDelivering,
 } from "@/data/claims";
 import { contactAction } from "@/data/contact";
 import { contact } from "@/data/contact";
@@ -25,14 +22,6 @@ import { skipTarget } from "@/lib/skip-target";
 
 /** Every application call to action is the one "apply" intent. */
 const apply = contactAction("apply");
-
-/** The figures under the hero. They move into `claims.ts` with ticket 231. */
-const careersStats: StatItem[] = [
-  { value: headcount.display, label: `Local ${headcount.label}` },
-  { value: yearsDelivering.display, label: yearsDelivering.label },
-  { value: String(workshopFacts.count), label: "Morwell workshops" },
-  { value: monadelphous.peopleDisplay, label: "Monadelphous network" },
-];
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Careers",
@@ -56,7 +45,7 @@ export default function CareersPage() {
         spacing="none"
         sectionClassName="border-b border-border"
       >
-        <StatStrip stats={careersStats} label="BMC at a glance" />
+        <StatStrip stats={[...careersStats]} label="BMC at a glance" />
       </PageSection>
 
       {/* Roles */}
@@ -150,7 +139,7 @@ export default function CareersPage() {
         <div>
           <SectionHeading
             title="Start your trade where trades are respected"
-            lead={`BMC reinvests in its workforce through apprenticeships and training: ${apprentices.current} apprentices across the business today, with ${apprentices.intakeWords} new apprentices taken on each year.`}
+            lead={`BMC reinvests in its workforce through apprenticeships and training: ${apprenticeCopy.intake}.`}
           />
           <p className="mt-6 text-sm text-muted-foreground">
             You&rsquo;ll learn across {workshopCopy.count} and live sites,

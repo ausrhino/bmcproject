@@ -1,14 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Award,
-  ClipboardCheck,
-  Gauge,
-  GraduationCap,
-  Network,
-  RefreshCcw,
-  ShieldCheck,
-  Users,
-} from "lucide-react";
+import { RefreshCcw } from "lucide-react";
 import { CardContent } from "@/components/ui/card";
 import { CtaBanner } from "@/components/cta-banner";
 import { HowWeWorkSteps } from "@/components/how-we-work-steps";
@@ -19,12 +10,11 @@ import { SectionHeading } from "@/components/section-heading";
 import { Stat } from "@/components/stat";
 import {
   assuranceTiles,
-  audits,
   certificationList,
-  hydrostaticTesting,
   qualityNarrative,
   safetyNarrative,
 } from "@/data/claims";
+import { qualityBullets, safetyPillars } from "@/data/how-we-work";
 import { buildPageMetadata } from "@/lib/metadata";
 import { mainContentId } from "@/lib/site-config";
 import { skipTarget } from "@/lib/skip-target";
@@ -34,48 +24,6 @@ export const metadata: Metadata = buildPageMetadata({
   description: `Safety driven through culture and process, ${certificationList} certification, systems integration and continuous improvement. That is how BMC delivers reliably.`,
   path: "/how-we-work/",
 });
-
-const safetyPillars = [
-  {
-    icon: ShieldCheck,
-    title: "Nine golden safety rules",
-    copy: "Clear, non-negotiable rules applied across every site and every job.",
-  },
-  {
-    icon: GraduationCap,
-    title: "Qualified people",
-    copy: "Workforce qualifications, training and site-based compliance checked before work starts.",
-  },
-  {
-    icon: Users,
-    title: "Subcontractor controls",
-    copy: "Subcontractor requirements and expectations held to the same standard as our own crews.",
-  },
-  {
-    icon: ClipboardCheck,
-    title: "Independent auditing",
-    copy: `Safety systems independently audited ${audits.perYearWords}.`,
-  },
-];
-
-const qualityBullets = [
-  {
-    icon: Award,
-    copy: "Candidate welders tested under conditions replicating the actual restrictions of the work front, supervised by AS/NZS 1796 Certificate 10 qualified supervisors.",
-  },
-  {
-    icon: Network,
-    copy: "Supported by the Monadelphous Central Welding Group: technical welding support for productivity, compliance and cost.",
-  },
-  {
-    icon: ClipboardCheck,
-    copy: "Radiographic and mechanical testing performed by NATA-endorsed third parties for impartial, repeatable results.",
-  },
-  {
-    icon: Gauge,
-    copy: hydrostaticTesting,
-  },
-];
 
 export default function HowWeWorkPage() {
   return (

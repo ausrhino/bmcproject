@@ -10,15 +10,13 @@ import { PageHero } from "@/components/page-hero";
 import { PageSection } from "@/components/page-section";
 import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
-import { StatStrip, type StatItem } from "@/components/stat-strip";
+import { StatStrip } from "@/components/stat-strip";
 import {
-  apprentices,
   bsiMarkAlt,
-  headcount,
+  contactStats,
   workshopCopy,
   workshopSpecs,
   workshops,
-  yearsDelivering,
 } from "@/data/claims";
 import { contact, emailLink, phoneLink } from "@/data/contact";
 import { brandLogos } from "@/data/brand";
@@ -31,14 +29,6 @@ import { mainContentId } from "@/lib/site-config";
 import { skipTarget } from "@/lib/skip-target";
 
 const estimatingEmail = emailLink(contact.email.estimating);
-
-/** The figures under the hero. They move into `claims.ts` with ticket 231. */
-const workforceStats: StatItem[] = [
-  { value: headcount.display, label: `Local ${headcount.label}` },
-  { value: String(apprentices.current), label: "Apprentices today" },
-  { value: apprentices.intakePerYear, label: "New apprentices each year" },
-  { value: yearsDelivering.display, label: "Years of local delivery" },
-];
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact",
@@ -90,7 +80,7 @@ export default function ContactPage() {
         spacing="none"
         sectionClassName="border-b border-border"
       >
-        <StatStrip stats={workforceStats} label="BMC workforce" />
+        <StatStrip stats={[...contactStats]} label="BMC workforce" />
       </PageSection>
 
       {/* Leadership */}

@@ -4,6 +4,7 @@ import {
   Leaf,
   Trophy,
   Users,
+  type LucideIcon,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { ActionLink } from "@/components/ui/link";
@@ -12,7 +13,7 @@ import { ImageCard } from "@/components/image-card";
 import { PageHero } from "@/components/page-hero";
 import { PageSection } from "@/components/page-section";
 import { SectionHeading } from "@/components/section-heading";
-import { apprentices } from "@/data/claims";
+import { communityTiles } from "@/data/claims";
 import { monadelphousUrls } from "@/data/company";
 import { communityRelationships, communitySponsorship } from "@/data/site";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -25,6 +26,9 @@ export const metadata: Metadata = buildPageMetadata({
     "BMC is proud to be part of the Morwell and broader Gippsland community: local employment, apprenticeships, sporting club sponsorships and youth support.",
   path: "/community/",
 });
+
+/** The icon for each sustainability card; the copy is the claim set's. */
+const sustainableIcons: readonly LucideIcon[] = [Leaf, Users, HeartHandshake];
 
 export default function CommunityPage() {
   return (
@@ -104,35 +108,22 @@ export default function CommunityPage() {
           align="center"
         />
         <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {[
-            {
-              icon: Leaf,
-              title: "Sustainability",
-              copy: "Locally focused community engagement, operationally driven environmental initiatives, and improvements in how we handle energy, water, resources and waste.",
-            },
-            {
-              icon: Users,
-              title: "Diversity & inclusion",
-              copy: "Equal opportunity for all people. Our workforce embraces diverse cultures, backgrounds and skillsets, supported by Indigenous Engagement, Gender Diversity and Apprenticeship programs.",
-            },
-            {
-              icon: HeartHandshake,
-              title: "Local investment",
-              copy: `${apprentices.current} apprentices across the business and ${apprentices.intakePerYear} taken on each year, building future skills for the Latrobe Valley and Morwell area.`,
-            },
-          ].map((item) => (
-            <ImageCard key={item.title} shadow="sm">
-              <CardContent>
-                <item.icon className="size-7 text-link" />
-                <h3 className="mt-4 text-lg font-semibold tracking-tight">
-                  {item.title}
-                </h3>
-                <p className="mt-2.5 text-sm text-muted-foreground">
-                  {item.copy}
-                </p>
-              </CardContent>
-            </ImageCard>
-          ))}
+          {communityTiles.map((item, index) => {
+            const Icon = sustainableIcons[index] ?? HeartHandshake;
+            return (
+              <ImageCard key={item.title} shadow="sm">
+                <CardContent>
+                  <Icon className="size-7 text-link" />
+                  <h3 className="mt-4 text-lg font-semibold tracking-tight">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm text-muted-foreground">
+                    {item.copy}
+                  </p>
+                </CardContent>
+              </ImageCard>
+            );
+          })}
         </div>
         <div className="mt-10 text-center">
           <ActionLink href="/careers/" variant="primary" arrow>

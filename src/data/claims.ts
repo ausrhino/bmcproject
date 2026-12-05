@@ -304,6 +304,70 @@ export const impactStats = [
   { value: monadelphous.peopleDisplay, label: "people across Monadelphous" },
 ] as const;
 
+/** The shape of one published figure; `StatStrip` renders these. */
+export type Stat = { value: string; label: string };
+
+/**
+ * The contact page's strip, under the hero: local headcount, the apprentice
+ * programme today and its yearly intake, then tenure. Every value is read from
+ * its claim above, so the strip cannot carry a figure the claim set does not.
+ */
+export const contactStats: readonly Stat[] = [
+  { value: headcount.display, label: `Local ${headcount.label}` },
+  { value: String(apprentices.current), label: "Apprentices today" },
+  { value: apprentices.intakePerYear, label: "New apprentices each year" },
+  { value: yearsDelivering.display, label: "Years of local delivery" },
+];
+
+/** The careers page's strip: local headcount, tenure, workshops and the group. */
+export const careersStats: readonly Stat[] = [
+  { value: headcount.display, label: `Local ${headcount.label}` },
+  { value: yearsDelivering.display, label: yearsDelivering.label },
+  { value: String(workshopFacts.count), label: "Morwell workshops" },
+  { value: monadelphous.peopleDisplay, label: "Monadelphous network" },
+];
+
+/** Every stat strip the site publishes, in the order the guard reads them. */
+export const publishedStats: ReadonlyArray<readonly Stat[]> = [
+  snapshotStats,
+  impactStats,
+  contactStats,
+  careersStats,
+];
+
+/**
+ * The apprentice claim as prose. Pages that mention the programme read this
+ * template rather than restating the numbers, so the figures are written once
+ * and the sentence stays the same on every page.
+ */
+export const apprenticeCopy = {
+  /** For a sentence that runs on into the phrase's own verb. */
+  programme: `${apprentices.current} apprentices across the business and ${apprentices.intakePerYear} taken on each year`,
+  /** e.g. "...: 16 apprentices across the business today, with three to four ...". */
+  intake: `${apprentices.current} apprentices across the business today, with ${apprentices.intakeWords} new apprentices taken on each year`,
+  localInvestment: `Building future skills for the Latrobe Valley and Morwell area, with ${apprentices.intakePerYear} new apprentices taken on each year.`,
+} as const;
+
+/**
+ * The three cards under "Sustainable, inclusive, local" on /community/. Kept
+ * here so the apprentice sentence is built from the claim above, not typed by
+ * hand on the page.
+ */
+export const communityTiles = [
+  {
+    title: "Sustainability",
+    copy: "Locally focused community engagement, operationally driven environmental initiatives, and improvements in how we handle energy, water, resources and waste.",
+  },
+  {
+    title: "Diversity & inclusion",
+    copy: "Equal opportunity for all people. Our workforce embraces diverse cultures, backgrounds and skillsets, supported by Indigenous Engagement, Gender Diversity and Apprenticeship programs.",
+  },
+  {
+    title: "Local investment",
+    copy: apprenticeCopy.localInvestment,
+  },
+] as const;
+
 /**
  * High Voltage Plant Services ratings.
  * [REVIEW] from the client's 2026 capability statement — confirm before launch.

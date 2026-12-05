@@ -2,15 +2,19 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readSource, scan } from "../lib/source-scan.ts";
 import {
+  apprenticeCopy,
   apprentices,
   assuranceTiles,
   audits,
   bsiMarkAlt,
+  careersStats,
   certificationCodes,
   certificationList,
   certificationStandardList,
   certifications,
   civil,
+  communityTiles,
+  contactStats,
   established,
   headcount,
   hydrostaticTesting,
@@ -18,6 +22,7 @@ import {
   hvPlant,
   impactStats,
   monadelphous,
+  publishedStats,
   qualityNarrative,
   safetyNarrative,
   snapshotStats,
@@ -29,11 +34,12 @@ import {
   workshops,
   yearsDelivering,
 } from "./claims.ts";
+import { qualityBullets, safetyPillars } from "./how-we-work.ts";
 
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
 
 test("no on-time delivery percentage is published", () => {
-  const published = [...snapshotStats, ...impactStats];
+  const published = publishedStats.flat();
 
   for (const item of published) {
     assert.doesNotMatch(item.value, /99%/, `unexpected 99% in ${item.value}`);
@@ -47,10 +53,10 @@ test("headcount is 180+ and every usage labels it as people", () => {
   assert.equal(headcount.display, "180+");
   assert.equal(headcount.label, "people");
 
-  const headcountRows = [...snapshotStats, ...impactStats].filter(
+  const headcountRows = publishedStats.flat().filter(
     (item) => item.value === headcount.display,
   );
-  assert.ok(headcountRows.length > 0, "headcount should appear in snapshot or impact stats");
+  assert.ok(headcountRows.length > 0, "headcount should appear in the published stats");
   for (const row of headcountRows) {
     assert.match(row.label, /people/i, `headcount label must name people: ${row.label}`);
   }
@@ -345,4 +351,92 @@ test("no source outside the claim set hardcodes a published claim", () => {
   }
 
   assert.deepEqual(failures, [], `claim literals found outside ${claimSetPath}:\n${failures.join("\n")}`);
+});
+
+test("the contact and careers strips read their figures from the claim set", () => {
+  assert.deepEqual(
+    contactStats.map((item) => [item.value, item.label]),
+    [
+      [headcount.display, `Local ${headcount.label}`],
+      [String(apprentices.current), "Apprentices today"],
+      [apprentices.intakePerYear, "New apprentices each year"],
+      [yearsDelivering.display, "Years of local delivery"],
+    ],
+  );
+  assert.deepEqual(
+    careersStats.map((item) => [item.value, item.label]),
+    [
+      [headcount.display, `Local ${headcount.label}`],
+      [yearsDelivering.display, yearsDelivering.label],
+      [String(workshopFacts.count), "Morwell workshops"],
+      [monadelphous.peopleDisplay, "Monadelphous network"],
+    ],
+  );
+});
+
+test("the apprentice sentence is one template on the claim set's figures", () => {
+  assert.ok(apprenticeCopy.programme.startsWith(String(apprentices.current)), apprenticeCopy.programme);
+  assert.ok(apprenticeCopy.programme.includes(apprentices.intakePerYear), apprenticeCopy.programme);
+  assert.ok(apprenticeCopy.intake.includes(String(apprentices.current)), apprenticeCopy.intake);
+  assert.ok(apprenticeCopy.intake.includes(apprentices.intakeWords), apprenticeCopy.intake);
+  assert.ok(
+    apprenticeCopy.localInvestment.includes(apprentices.intakePerYear),
+    apprenticeCopy.localInvestment,
+  );
+
+  const localInvestment = communityTiles.find((tile) => tile.title === "Local investment");
+  assert.ok(localInvestment, "the community cards keep a local investment tile");
+  assert.equal(localInvestment.copy, apprenticeCopy.localInvestment);
+});
+
+test("the How We Work copy lives in its data module, not the page", () => {
+  assert.deepEqual(safetyPillars.map((pillar) => pillar.title), [
+    "Nine golden safety rules",
+    "Qualified people",
+    "Subcontractor controls",
+    "Independent auditing",
+  ]);
+  for (const pillar of safetyPillars) {
+    assert.equal(typeof pillar.icon, "object", `${pillar.title} needs an icon component`);
+    assert.ok(pillar.copy.trim().length > 0, `${pillar.title} needs copy`);
+  }
+  assert.ok(
+    safetyPillars.some((pillar) => pillar.copy.includes(audits.perYearWords)),
+    "the audit frequency reads from the claim set",
+  );
+
+  const bulletCopies = qualityBullets.map((bullet) => bullet.copy);
+  assert.equal(qualityBullets.length, 4);
+  for (const bullet of qualityBullets) {
+    assert.equal(typeof bullet.icon, "object", "each bullet carries its icon");
+    assert.ok(bullet.copy.trim().length > 0);
+  }
+  assert.ok(bulletCopies.includes(hydrostaticTesting), "the hydrostatic claim is not restated");
+
+  const page = readSource(sourceRoot, "app/how-we-work/page.tsx") ?? "";
+  assert.match(page, /from "@\/data\/how-we-work"/, "/how-we-work/ imports the copy module");
+  assert.doesNotMatch(page, /\bconst (safetyPillars|qualityBullets)\b/, "no page-local copy array");
+});
+
+/**
+ * A published figure must reach a page through its stat export. A page that
+ * builds a `{ value, label }[]` itself has bypassed `claims.ts`, which is how
+ * the contact and careers strips drifted before ticket 231.
+ */
+test("no page builds its own stat strip from literals", () => {
+  const lines = scan({ root: sourceRoot, include: "app/**/page.tsx" });
+  const offenders = lines
+    .filter((line) => /^\s*(const|let)\s+\w+[^=]*=\s*\[\s*$/.test(line.text))
+    .filter((line) => {
+      const next = lines.find(
+        (candidate) => candidate.file === line.file && candidate.line === line.line + 1,
+      );
+      return next ? /\bvalue:/.test(next.text) : false;
+    })
+    .map((line) => line.where);
+
+  assert.deepEqual(
+    offenders,
+    [],`stat rows built in a page instead of an export in ${claimSetPath}:\n${offenders.join("\n")}`,
+  );
 });
