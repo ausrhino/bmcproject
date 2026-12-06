@@ -1,0 +1,79 @@
+name: backup
+
+# Gitea is the only source of truth and it runs on one local host, so losing
+# that host loses the only copy of the history. This workflow mirrors every
+# branch and tag to GitHub after each push, and once a day as a safety net for
+# a run that failed while nobody was looking.
+#
+# The mirror is one-way. Nothing is ever fetched or pulled back from GitHub,
+# issues, pull requests and the wiki are not copied, and Actions are disabled
+# on the GitHub repository so the copy can never build or deploy the site.
+# Gitea Actions remains the only thing that publishes, and ADR 0001's refusal
+# to make GitHub the deploy trigger still stands.
+#
+# A commit pushed straight to GitHub is overwritten by the next run, by design:
+# the point is an exact copy, not a second source of truth.
+#
+# This job deliberately uses no `uses:` steps. The runner fetches actions from
+# codeload.github.com, which this host cannot reach reliably, and a backup that
+# depends on a download it cannot complete is not a backup. Everything here is
+# git and the tokens Gitea already provides (ADR 0015).
+
+on:
+  push:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  # A newer run mirrors every ref anyway, so a superseded one is only waste.
+  cancel-in-progress: true
+
+env:
+  # The only place the backup target is named. The token is the repository
+  # secret BACKUP_TOKEN_GITHUB; scope it to this one repository.
+  BACKUP_REPO: ausrhino/bmcproject
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Mirror to GitHub
+        env:
+          TOKEN: ${{ secrets.BACKUP_TOKEN_GITHUB }}
+          # The workflow's own token reads this repository. Gitea also exports
+          # GITEA_TOKEN inside the job container; it is only a fallback.
+          SOURCE_TOKEN: ${{ github.token }}
+          SOURCE: ${{ github.server_url }}/${{ github.repository }}.git
+        # A mirror clone holds refs/heads/* and refs/tags/* directly, so there
+        # are no remote-tracking refs and no origin/HEAD symref to arrive on
+        # GitHub as a branch called HEAD. --prune keeps the copy exact rather
+        # than an append-only archive: a branch or tag deleted in Gitea is
+        # deleted here too. --force lets a rewritten branch propagate instead
+        # of wedging every later run on a non-fast-forward. `git push` has no
+        # --prune-tags; that option belongs to git fetch, and passing the tags
+        # refspec explicitly prunes tags just the same.
+        run: |
+          set -eu
+          if [ -z "$TOKEN" ]; then
+            echo "::error::The BACKUP_TOKEN_GITHUB repository secret is missing or empty."
+            exit 1
+          fi
+          if [ -z "$SOURCE_TOKEN" ]; then SOURCE_TOKEN="${GITEA_TOKEN:-}"; fi
+          if [ -z "$SOURCE_TOKEN" ]; then
+            echo "::error::No token available to read ${SOURCE}."
+            exit 1
+          fi
+          export GIT_TERMINAL_PROMPT=0
+          git clone --quiet --mirror \
+            "https://oauth2:${SOURCE_TOKEN}@${SOURCE#https://}" .mirror
+          git -C .mirror push --prune --force \
+            "https://x-access-token:${TOKEN}@github.com/${BACKUP_REPO}.git" \
+            'refs/heads/*:refs/heads/*' \
+            'refs/tags/*:refs/tags/*'
+          echo "Mirrored to https://github.com/${BACKUP_REPO}"

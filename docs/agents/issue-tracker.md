@@ -2,7 +2,7 @@
 
 Issues and specs for this repo live as Gitea issues in `cjdata/bmc` on the self-hosted instance at <https://gitea.tailc8505.ts.net>. The `origin` remote points there.
 
-Use the **`gitea` MCP tools** (or the REST API) for every tracker operation. `origin` is the only remote; there is no GitHub mirror, so `gh` is never the right tool here.
+Use the **`gitea` MCP tools** (or the REST API) for every tracker operation. `origin` is the only remote you read from or push to. GitHub does hold a copy of the git history (`ausrhino/bmcproject`), but it is a one-way backup written by `.gitea/workflows/backup.yml`: it carries no issues, pull requests or wiki, and the next mirror run overwrites anything committed there. So `gh` is never the right tool here.
 
 ## Conventions
 

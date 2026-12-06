@@ -148,6 +148,14 @@ In Gitea Actions the `CLOUDFLARE_API_TOKEN` repository secret must carry Pages:E
 
 The capability statement ships inside the static export at `/downloads/BMC-Capability-Statement-2026.pdf` (`public/downloads/`). The reduced copy is 10.8 MiB, inside Pages' 25 MiB per-file limit; `src/lib/downloads.test.ts` fails the build if a replacement file is missing or over that limit. The R2 `bmc-downloads` bucket and `downloads.sentdata.pro` are no longer used by the site.
 
+## Backup
+
+The repository is mirrored to **`ausrhino/bmcproject`** on GitHub by `.gitea/workflows/backup.yml`, which runs on every push and once a day. It copies every branch and tag with a mirror clone and `git push --prune --force`, so the copy is exact rather than an archive: a branch deleted in Gitea disappears there too, and a rewritten branch propagates.
+
+The mirror is one-way and never read back. Issues, pull requests, the wiki and releases stay in Gitea alone, and `.data/` is untracked, so the raw supplied assets are not backed up by it either. Actions are disabled on the GitHub repository, so `.gitea/workflows/deploy.yml` travels as an inert file and nothing can build or deploy from the copy. Never commit to the GitHub repository: the next run overwrites it.
+
+The token is the repository secret `BACKUP_TOKEN_GITHUB`, a fine-grained GitHub token scoped to that one repository with Contents read and write, plus Workflows read and write in case a `.github/workflows/` file is ever added. It expires; an expired token stops the backup without any other symptom, so note the date when it is replaced. The reasoning is in [ADR 0015](docs/adr/0015-github-is-a-backup-mirror.md).
+
 ## Images
 
 Photographs are committed once, at up to 1920px on the longest edge. The browser is handed a small ladder and Cloudflare renders, caches and format-negotiates the rendition it picks. The ladder stops at 1280: past that too the edge falls back to a WebP larger than the source, so the source file is the widest `srcset` entry.

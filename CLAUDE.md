@@ -34,6 +34,7 @@ Premium static marketing website for BMC (a Monadelphous business) — a Morwell
 - Reference the ticket in the commit subject and PR title, e.g. `Fix tel: links (#4)`.
 - Release: `npm run uat` fast-forwards `uat` to `origin/dev` for client sign-off. After sign-off, `npm run promote` fast-forwards `main` to `origin/uat`; the main push deploys the indexable release to `bmc-prod` and tags the commit through Gitea Actions. `npm run release` preflights the version and tag, then promotes. `npm run deploy` is the manual retry. The privacy page prints the site version and build commit; see README "Version and build stamp".
 - Deploys run through Gitea Actions (`.gitea/workflows/deploy.yml`) because Cloudflare cannot read the self-hosted Gitea remote. Credentials and the workflow are in `README.md`.
+- `.gitea/workflows/backup.yml` mirrors every branch and tag to GitHub as a one-way backup (ADR 0015). GitHub is never a source, never a deploy target, and `gh` is never the tracker.
 
 ## Hard rules
 
