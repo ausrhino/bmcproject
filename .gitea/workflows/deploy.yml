@@ -30,6 +30,11 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # A job that wedges while preparing its actions used to sit in the queue
+    # until the runner's one-hour cap, blocking the next push behind it. Fifteen
+    # minutes is far beyond the normal minute-long run, so a stall now fails
+    # loudly instead of looking like a slow build.
+    timeout-minutes: 15
     steps:
       - name: Check out
         uses: actions/checkout@v4
