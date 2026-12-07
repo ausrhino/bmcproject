@@ -1,14 +1,7 @@
 import type { IconType } from "react-icons";
-import { BsFillBarChartLineFill } from "react-icons/bs";
-import {
-  FaHandshakeAngle,
-  FaHelmetSafety,
-  FaPeopleGroup,
-  FaTruckFast,
-  FaThumbsUp,
-} from "react-icons/fa6";
+import { FaHandshakeAngle, FaPeopleGroup, FaTruckFast } from "react-icons/fa6";
 import { brandLine, brandName, monadelphousUrls } from "./company.ts";
-import { imageAsset } from "./image-assets.ts";
+import { imageAsset, type ImageAsset } from "./image-assets.ts";
 import { workshopCopy } from "./claims.ts";
 import { resolveCapabilityStatementUrl } from "../lib/downloads.ts";
 
@@ -43,28 +36,35 @@ export const site = {
   capabilityStatement: capabilityStatementUrl,
 };
 
+/**
+ * The five values the client supplied artwork for. Each graphic carries its own
+ * rounded tile and ink, so a call site renders it as the tile itself and must
+ * not wrap it in a `bg-secondary` block: that would show a grey square inside a
+ * teal one. The label underneath names the value, which makes the graphic
+ * decorative and its alt text empty.
+ */
 export const values = [
   {
     name: "Safety & Wellbeing",
-    icon: FaHelmetSafety,
+    image: imageAsset("/assets/brand/icons/value-safety-wellbeing.webp"),
   },
   {
     name: "Achievement",
-    icon: BsFillBarChartLineFill,
+    image: imageAsset("/assets/brand/icons/value-achievement.webp"),
   },
   {
     name: "Integrity",
-    icon: FaHandshakeAngle,
+    image: imageAsset("/assets/brand/icons/value-integrity.webp"),
   },
   {
     name: "Loyalty",
-    icon: FaThumbsUp,
+    image: imageAsset("/assets/brand/icons/value-loyalty.webp"),
   },
   {
     name: "Teamwork",
-    icon: FaPeopleGroup,
+    image: imageAsset("/assets/brand/icons/value-teamwork.webp"),
   },
-] satisfies ReadonlyArray<{ name: string; icon: IconType }>;
+] satisfies ReadonlyArray<{ name: string; image: ImageAsset }>;
 
 export const guidingPrinciples = [
   {

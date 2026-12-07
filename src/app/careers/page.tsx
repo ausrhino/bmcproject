@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ActionLink, LinkArrow } from "@/components/ui/link";
 import { PageHero } from "@/components/page-hero";
 import { PageSection } from "@/components/page-section";
+import { Photo } from "@/components/photo";
 import { SectionHeading } from "@/components/section-heading";
 import { capabilityHref } from "@/data/capabilities";
 import { careersRolesIntro, roleGroups } from "@/data/careers";
@@ -173,9 +174,12 @@ export default function CareersPage() {
             <div className="mt-7 grid grid-cols-5 gap-2">
               {values.map((v) => (
                 <div key={v.name} className="flex flex-col items-center gap-2 text-center">
-                  <div className="flex size-10 items-center justify-center rounded-xl bg-secondary text-foreground">
-                    <v.icon className="size-7" />
-                  </div>
+                  <Photo
+                    asset={v.image}
+                    transform={false}
+                    alt=""
+                    className="h-auto w-full max-w-12 shrink-0"
+                  />
                   <span className="text-xs leading-tight text-muted-foreground">
                     {v.name}
                   </span>

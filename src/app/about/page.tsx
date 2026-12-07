@@ -76,9 +76,12 @@ export default function AboutPage() {
           {values.map((v) => (
             <ImageCard key={v.name} shadow="sm" className="text-center">
               <CardContent className="flex flex-col items-center gap-4">
-                <div className="flex size-16 items-center justify-center rounded-[1.35rem] bg-secondary text-foreground">
-                  <v.icon className="size-11" />
-                </div>
+                <Photo
+                  asset={v.image}
+                  transform={false}
+                  alt=""
+                  className="size-[4.8rem] shrink-0"
+                />
                 <p className="text-sm font-semibold tracking-tight">
                   {v.name}
                 </p>
