@@ -38,6 +38,12 @@ test("the card carries the same facts the site publishes", () => {
   assert.match(line("ADR;"), new RegExp(companyAddressParts.postalCode), "the postcode");
 });
 
+test("the saved card is named the way the client asked", () => {
+  assert.equal(CONTACT_CARD_NAME, "BMC Holdings", "the client asked for BMC Holdings on the saved card");
+  assert.equal(line("FN:"), "FN:BMC Holdings", "the name a phone shows");
+  assert.equal(line("N:"), "N:Holdings;BMC;;;", "the surname half files it under H");
+});
+
 test("the saved card shows no escape sequences a phone might print", () => {
   // A comma would have to be escaped as `\,`, and not every camera unescapes on
   // import, leaving the backslash visible in the saved contact.

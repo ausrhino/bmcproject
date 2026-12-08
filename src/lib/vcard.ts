@@ -19,12 +19,12 @@ import { contact, inboxes } from "../data/contact.ts";
  */
 
 /**
- * The saved name, split so a phone files it under the surname. A client
- * scrolling their contacts for BMC finds it under "G", beside other groups
- * rather than lost among the Bs.
+ * The saved name, split so a phone files it under the surname. The client asked
+ * for the saved card to read "BMC Holdings", so a client scrolling their
+ * contacts for BMC finds it under "H".
  */
 export const CONTACT_CARD_GIVEN = "BMC";
-export const CONTACT_CARD_FAMILY = "Group";
+export const CONTACT_CARD_FAMILY = "Holdings";
 export const CONTACT_CARD_NAME = `${CONTACT_CARD_GIVEN} ${CONTACT_CARD_FAMILY}`;
 
 /**

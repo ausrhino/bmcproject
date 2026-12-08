@@ -23,7 +23,7 @@ The client's own wording for these capabilities is transcribed from the 2026 cap
 
 ## Names
 
-- **BMC** — the name in copy, navigation, titles and metadata. Use **BMC Holdings (Vic) Pty Ltd** only where a legal name is required: the footer compliance line, Organization structured data, the governance statement's first mention, and contracts. "BMC Group" is the old display form; don't introduce it in new copy.
+- **BMC** — the name in copy, navigation, titles and metadata. Use **BMC Holdings (Vic) Pty Ltd** only where a legal name is required: the footer compliance line, Organization structured data, the governance statement's first mention, and contracts. The saved contact card the QR on the contact page encodes is **BMC Holdings**, at the client's request. "BMC Group" is the old display form; don't introduce it in new copy.
 - **Monadelphous** — the parent in copy, as in "a Monadelphous business" or "backed by Monadelphous". Use **Monadelphous Group Limited** only as the parent's legal name.
 
 ## Inboxes
