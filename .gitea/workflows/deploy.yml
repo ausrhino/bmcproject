@@ -21,11 +21,12 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: deploy-${{ github.ref }}
-  # Never cancel a production deploy: a second push to main would otherwise
-  # interrupt wrangler mid-publish. dev and uat lose only a preview rebuild.
-  cancel-in-progress: false
+# No workflow-level `concurrency`. On this Gitea a job that is only waiting for
+# a runner is cancelled by the next job that enters the group even with
+# `cancel-in-progress: false`, and a cancelled run can leave the group locked so
+# the next run never starts. The runner runs one job at a time, so its FIFO
+# task queue is the serialiser, and the tip check in the job makes a superseded
+# run exit in seconds. See docs/adr/0016-the-runner-runs-one-job-at-a-time.md.
 
 jobs:
   deploy:
@@ -39,11 +40,27 @@ jobs:
       - name: Check out
         uses: actions/checkout@v4
 
+      # Pushes queue while an earlier build runs. If this run's commit is no
+      # longer the branch tip, a newer run is already queued to deploy that tip,
+      # so stop here instead of building and publishing a stale export. The
+      # checkout action has configured origin, so this needs no extra token.
+      - name: Check this is still the branch tip
+        id: tip
+        run: |
+          TIP="$(git ls-remote origin "refs/heads/${GITHUB_REF_NAME}" | cut -f1)"
+          if [ -n "$TIP" ] && [ "$TIP" != "$GITHUB_SHA" ]; then
+            echo "::notice::${GITHUB_REF_NAME} has moved to ${TIP:0:7}; skipping this superseded run for ${GITHUB_SHA:0:7}."
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          fi
+
       # The build stamp's dirty flag comes from here, not from the build's own
       # git probe: by the time `next build` loads the config, `npm test` has
       # already let `next typegen` rewrite tsconfig.json, and the stamp would
       # blame the published tree for the toolchain's own edit.
       - name: Record checkout dirtiness
+        if: steps.tip.outputs.current == 'true'
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "BMC_BUILD_DIRTY=false" >> "$GITHUB_ENV"
@@ -53,22 +70,25 @@ jobs:
           fi
 
       - name: Set up Node
+        if: steps.tip.outputs.current == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
       - name: Install
+        if: steps.tip.outputs.current == 'true'
         run: npm ci
 
       - name: Test
+        if: steps.tip.outputs.current == 'true'
         run: npm test
 
       # A release needs a new version: the tag names what shipped, and a tag is
       # never moved. Checked before the deploy so a stale version fails before
       # anything is published.
       - name: Check the release tag is free
-        if: github.ref_name == 'main'
+        if: steps.tip.outputs.current == 'true' && github.ref_name == 'main'
         run: |
           TAG="v$(node -p 'require("./package.json").version')"
           if [ -n "$(git ls-remote --tags origin "refs/tags/$TAG")" ]; then
@@ -78,6 +98,7 @@ jobs:
           echo "Releasing $TAG."
 
       - name: Deploy
+        if: steps.tip.outputs.current == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         # The account ID comes from scripts/deploy-config.mjs, the one place it is
@@ -93,7 +114,7 @@ jobs:
       # After the deploy, so the tag only ever points at something live. The
       # checkout action has already configured the origin credentials.
       - name: Tag the release
-        if: github.ref_name == 'main'
+        if: steps.tip.outputs.current == 'true' && github.ref_name == 'main'
         run: |
           TAG="v$(node -p 'require("./package.json").version')"
           git config user.name "gitea-actions"

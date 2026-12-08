@@ -28,10 +28,10 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: backup
-  # A newer run mirrors every ref anyway, so a superseded one is only waste.
-  cancel-in-progress: true
+# No `concurrency`: this Gitea cancels a run that is only waiting for a runner
+# when a newer one enters the group, and a cancelled run can leave the group
+# locked. The mirror is idempotent and takes seconds, so queued runs are
+# harmless; the runner's FIFO queue is the serialiser (ADR 0016).
 
 env:
   # The only place the backup target is named. The token is the repository

@@ -146,6 +146,8 @@ The export is published to **Cloudflare Pages** with wrangler. Deploys run from 
 
 In Gitea Actions the `CLOUDFLARE_API_TOKEN` repository secret must carry Pages:Edit, and the runner must be registered on the Gitea host. The workflow pushes the release tag with its built-in `GITEA_TOKEN`, which needs `contents: write`; a repository switched to restricted token permissions clamps that silently, so check the setting if a tag push fails with 403. On a workstation, `wrangler login` is enough and no token is needed.
 
+The runner host has 4 vCPU and 6 GiB, so it runs **one job at a time**: `runner.capacity: 1`, `runner.fetch_timeout: 30s` and `runner.shutdown_timeout: 10m` in `/opt/gitea-runner/config.yaml`. Pushes queue in the runner's FIFO task queue and are not controlled with Gitea's `concurrency`, which cancels a run that is only waiting for a runner and can leave a run stuck in `cancelling`. A run whose branch tip has already moved exits after checkout without building or publishing. If a run does jam, `POST /api/v1/repos/cjdata/bmc/actions/runs/{id}/force-cancel` closes it; then re-dispatch the branch rather than re-running the old commit. The reasoning is in [ADR 0016](docs/adr/0016-the-runner-runs-one-job-at-a-time.md).
+
 The capability statement ships inside the static export at `/downloads/BMC-Capability-Statement-2026.pdf` (`public/downloads/`). The reduced copy is 10.8 MiB, inside Pages' 25 MiB per-file limit; `src/lib/downloads.test.ts` fails the build if a replacement file is missing or over that limit. The R2 `bmc-downloads` bucket and `downloads.sentdata.pro` are no longer used by the site.
 
 ## Backup
