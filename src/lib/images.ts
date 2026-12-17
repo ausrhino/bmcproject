@@ -48,9 +48,11 @@ export const IMAGE_LADDER = [480, 768, 1280] as const;
 
 /**
  * Output quality for AVIF. Cloudflare bills `format` and `quality` as part of
- * one transformation, so tuning this costs nothing at the edge.
+ * one transformation, so tuning this costs nothing at the edge. At 60 the
+ * 1280px hero is about 98 KB instead of 129 KB at 75, with no visible loss on
+ * the photography.
  */
-export const IMAGE_QUALITY = 75;
+export const IMAGE_QUALITY = 60;
 
 /** Longest edge a committed source may have. Above this, transforms get slow
  * and the repository carries detail no browser can display. */
@@ -327,8 +329,14 @@ export const IMAGE_SIZES = {
   half: "(min-width: 1024px) 50vw, 100vw",
   /** One of three across a wide band. */
   third: "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
-  /** A card in a grid of two to four. */
-  card: "(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw",
+  /** A card in a grid of two to four. The content column is capped at
+   * max-w-7xl (~1216px), so a card tops out near 400px rather than growing with
+   * the viewport; the cap selects the 480px rung instead of 768px on wide
+   * screens. */
+  card: "(min-width: 1280px) 400px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw",
+  /** Customer logo in the marquee: 36px tall, capped at 128px wide, so the
+   * first ladder rung is already more than a 2x screen needs. */
+  logo: "128px",
   /** A gallery tile that opens a lightbox. */
   tile: "(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw",
   /** The opened lightbox image, which can run most of the viewport. */

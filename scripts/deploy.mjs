@@ -315,6 +315,18 @@ const llms = spawnSync(
 if (llms.error) fail(`llms.txt could not start: ${llms.error.message}`);
 if (llms.status !== 0) fail(`llms.txt failed with exit code ${llms.status ?? 1}.`);
 
+// Windows builds write Next's segment prefetch files as directories with
+// backslash-separated names; flatten them so the deployed export contains the
+// dotted filenames the client requests. Linux builds already have the flat
+// files, so this is a no-op there.
+const segments = spawnSync(
+  process.execPath,
+  [join(repoRoot, "scripts", "normalize-export-segments.mjs")],
+  { stdio: "inherit", shell: false, cwd: repoRoot, env: deployEnv },
+);
+if (segments.error) fail(`export segment normalisation could not start: ${segments.error.message}`);
+if (segments.status !== 0) fail(`export segment normalisation failed with exit code ${segments.status ?? 1}.`);
+
 const account = process.env.CLOUDFLARE_ACCOUNT_ID ? ` in account ${process.env.CLOUDFLARE_ACCOUNT_ID}` : "";
 process.stdout.write(
   `\nDeploying out/ to Cloudflare Pages project "${config.project}"${account} as ${mode} (branch: ${branch}).\n\n`,

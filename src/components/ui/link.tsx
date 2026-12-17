@@ -132,7 +132,10 @@ function ActionLink({
     : {};
 
   // Pages go through the client router; files and external destinations are
-  // plain anchors so a PDF is never treated as an app route.
+  // plain anchors so a PDF is never treated as an app route. Prefetching is
+  // off: the static export's per-segment prefetch files added a burst of
+  // requests to the first load (and were the source of the Lighthouse 404s),
+  // while a click still fetches the route payload for client navigation.
   const isFile = /\.[a-z0-9]{2,5}(?:[?#]|$)/i.test(href);
   const isAppRoute = (href.startsWith("/") || href.startsWith("#")) && !isFile;
 
@@ -140,6 +143,7 @@ function ActionLink({
     return (
       <NextLink
         href={href}
+        prefetch={false}
         className={classes}
         {...props}
         {...newTabProps}

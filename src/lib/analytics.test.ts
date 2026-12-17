@@ -59,10 +59,26 @@ test("the generated analytics script carries the agreed PostHog configuration", 
   assert.match(script, /autocapture: true/);
   assert.match(script, /respect_dnt: true/);
   assert.match(script, /session_recording: \{ maskAllInputs: true \}/);
+  assert.match(script, /disable_surveys: true/);
+  assert.match(script, /capture_dead_clicks: false/);
+  assert.match(script, /capture_performance: \{ web_vitals: false, network_timing: true \}/);
+  assert.match(script, /advanced_disable_feature_flags: true/);
+  assert.match(script, /capture_heatmaps: false/);
+  assert.match(script, /disable_conversations: true/);
+  assert.doesNotMatch(
+    script,
+    /disable_external_dependency_loading: true/,
+    "the session recorder still loads as an external dependency",
+  );
   assert.match(script, /posthog\.capture\("\$pageview"\)/);
   assert.match(script, /if \(current === lastPage\) return;/);
   assert.match(script, /posthog\.capture\("lead_click"/);
   assert.match(script, /pushState/);
+  assert.match(script, /requestIdleCallback/);
+  assert.match(script, /setTimeout\(function\(\)\{[\s\S]*?\}, 2500\)/, "the idle start waits past first paint");
+  assert.match(script, /"pointerdown", "keydown", "touchstart", "scroll"/);
+  assert.match(script, /window\.addEventListener\("load", schedule, \{ once: true \}\)/);
+  assert.match(script, /queued\.push\(payload\)/);
   assert.match(script, new RegExp(contact.email.estimating.replace(/[.]/g, "\\.")));
   assert.match(script, /"https:\/\/us\.i\.posthog\.com"/);
   assert.doesNotMatch(script, /<\/script>/i);
@@ -91,14 +107,16 @@ test("ordinary navigation is not captured as a lead", () => {
   assert.equal(leadMethodForHref("#main"), null);
 });
 
-test("the privacy policy discloses PostHog and its cookies", () => {
+test("the privacy policy describes website tools without naming analytics vendors", () => {
   const privacy = read("src/app/privacy/page.tsx");
 
-  assert.match(privacy, /PostHog, a product analytics and session-recording service/);
-  assert.match(privacy, /PostHog Privacy Policy/);
+  assert.match(privacy, /We use website tools that may collect technical information/);
+  assert.match(privacy, /maintain and secure the website/);
   assert.match(privacy, /first-party cookie and browser storage/);
-  assert.match(privacy, /PostHog, Inc\. as described in section 3/);
+  assert.match(privacy, /service providers who help us operate, secure and improve the website/);
   assert.match(privacy, /Last updated: December 2026/);
+  assert.doesNotMatch(privacy, /PostHog|Cloudflare/);
+  assert.doesNotMatch(privacy, /outside Australia/);
   assert.doesNotMatch(
     privacy,
     /This website does not use advertising or tracking cookies/,

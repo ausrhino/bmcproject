@@ -332,3 +332,13 @@ test("buttons bring the hand cursor up, since Tailwind v4 leaves them on the arr
     "the base layer gives every enabled button the pointer cursor",
   );
 });
+
+test("internal links do not prefetch the static export's route segments", () => {
+  const link = read(linkPrimitive);
+
+  assert.match(
+    link,
+    /<NextLink\s+href=\{href\}\s+prefetch=\{false\}/,
+    "NextLink opts out of viewport prefetching so initial load stays quiet",
+  );
+});

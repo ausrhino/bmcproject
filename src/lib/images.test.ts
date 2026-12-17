@@ -110,6 +110,27 @@ test("every sizes preset describes a width, not a height", () => {
   }
 });
 
+test("customer raster logos use the transform ladder while vector logos stay committed", () => {
+  const raster = "/assets/brand/customer-logos/customer-logo-powercor.png";
+  const vector = "/assets/brand/customer-logos/customer-logo-apa.svg";
+
+  assert.ok(imageSrcSet(raster).includes("/cdn-cgi/image/"), "a raster logo gets a ladder");
+  assert.equal(imageSrcSet(vector), "", "an SVG logo has no transform ladder");
+  assert.equal(imageUrl(vector, 480), vector, "an SVG logo is served as committed");
+
+  const marquee = readSource(srcRoot, "components/logo-marquee.tsx") ?? "";
+  assert.match(marquee, /sizes=\{IMAGE_SIZES\.logo\}/, "the marquee asks for the logo rendition");
+  assert.doesNotMatch(
+    marquee,
+    /transform=\{false\}/,
+    "customer logos are not forced back to their full-size originals",
+  );
+});
+
+test("the capability card size caps the desktop rung instead of scaling with the viewport", () => {
+  assert.match(IMAGE_SIZES.card, /\(min-width:\s*1280px\)\s*400px/);
+});
+
 test("a full-bleed hero never asks for more than the top ladder rung", () => {
   /**
    * Above the top rung the browser can only pick the committed source, which is

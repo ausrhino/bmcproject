@@ -38,8 +38,11 @@ const NO_PHOTO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%
  * site composes a URL or a width. `lightbox` and `enlarged` are the opened
  * copies; see `RenditionRole`.
  *
- * Logos pass `transform={false}`: they are small, often vector, and a transform
- * would only add a quota entry for no visible gain.
+ * Small brand marks pass `transform={false}`: they are often vector, and a
+ * transform would only add a quota entry for no visible gain. Customer logos
+ * in the marquee are raster artwork shown at 36px, so they do use the ladder
+ * with the small `logo` size preset; vectors still resolve to the committed
+ * file because the image helpers skip them.
  *
  * `media` is for the hero photographs the phone does not show at all. Hiding one
  * with a display class would still download it — an eager image is fetched

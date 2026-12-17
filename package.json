@@ -11,7 +11,7 @@
     "test": "next typegen && tsc --noEmit && node --test \"src/**/*.test.ts\"",
     "verify": "npm run test && npm run build",
     "build": "next build",
-    "postbuild": "node scripts/generate-llms-txt.mjs",
+    "postbuild": "node scripts/generate-llms-txt.mjs && node scripts/normalize-export-segments.mjs",
     "serve": "serve out",
     "push": "node scripts/push.mjs",
     "uat": "node scripts/uat.mjs",

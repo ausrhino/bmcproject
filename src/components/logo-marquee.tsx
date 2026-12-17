@@ -1,5 +1,6 @@
 import { Photo } from "@/components/photo";
 import { customerLogos } from "@/data/site";
+import { IMAGE_SIZES } from "@/lib/images";
 import { MOTION } from "@/lib/motion";
 
 export function LogoMarquee() {
@@ -21,12 +22,12 @@ export function LogoMarquee() {
       />
       <div className="logo-marquee-track flex w-max items-center gap-16 pr-16">
         {[...customerLogos, ...customerLogos].map((logo, i) => (
-          /* each logo renders as committed: a transform would add a quota entry
-             for no visible gain on artwork this small. */
+          /* Raster logos are transformed down to the rendered size; vector
+             logos are served as committed because the image helpers skip them. */
           <Photo
             key={`${logo.name}-${i}`}
             asset={logo.image}
-            transform={false}
+            sizes={IMAGE_SIZES.logo}
             alt={logo.image.alt ?? `${logo.name} logo`}
             ariaHidden={i >= customerLogos.length}
             className={`h-9 w-auto max-w-32 object-contain opacity-60 grayscale ${MOTION} hover:opacity-100 hover:grayscale-0`}

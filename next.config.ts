@@ -45,6 +45,11 @@ const buildDirty = resolveBuildDirty(
 const nextConfig: NextConfig = {
   output: "export",
   outputFileTracingRoot: join(projectRoot),
+  experimental: {
+    // One small stylesheet would otherwise block the first paint; inlining it
+    // removes the render-blocking request the Lighthouse report flags.
+    inlineCss: true,
+  },
   images: {
     unoptimized: true,
   },
