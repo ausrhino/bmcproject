@@ -60,6 +60,7 @@ test("the generated analytics script carries the agreed PostHog configuration", 
   assert.match(script, /respect_dnt: true/);
   assert.match(script, /session_recording: \{ maskAllInputs: true \}/);
   assert.match(script, /posthog\.capture\("\$pageview"\)/);
+  assert.match(script, /if \(current === lastPage\) return;/);
   assert.match(script, /posthog\.capture\("lead_click"/);
   assert.match(script, /pushState/);
   assert.match(script, new RegExp(contact.email.estimating.replace(/[.]/g, "\\.")));

@@ -112,7 +112,13 @@ export function buildAnalyticsScript({ token, host }: { token: string; host: str
     disable_session_recording: false,
     session_recording: { maskAllInputs: true }
   });
-  function capturePageview(){ posthog.capture("$pageview"); }
+  var lastPage = null;
+  function capturePageview(){
+    var current = window.location.pathname + window.location.search;
+    if (current === lastPage) return;
+    lastPage = current;
+    posthog.capture("$pageview");
+  }
   capturePageview();
   ["pushState","replaceState"].forEach(function(method){
     var original = history[method];
