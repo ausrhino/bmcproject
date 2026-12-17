@@ -28,7 +28,7 @@ const valuesBlock = /export const values = \[([\s\S]*?)\n\] satisfies/.exec(
   read("data/site.ts"),
 )?.[1];
 
-const ICON_PATH = /imageAsset\("(\/assets\/brand\/icons\/[^"]+)"\)/g;
+const ICON_PATH = /imageAsset\(\s*"(\/assets\/brand\/icons\/[^"]+)"\s*,\s*"([^"]+)"\s*,?\s*\)/g;
 
 test("the values keep their order and each one names its own graphic", () => {
   assert.ok(valuesBlock, "data/site.ts declares the values list");
@@ -39,8 +39,12 @@ test("the values keep their order and each one names its own graphic", () => {
   );
 
   const paths = [...valuesBlock.matchAll(ICON_PATH)].map((match) => match[1]);
-  assert.equal(paths.length, 5, "each value points at one graphic");
+  assert.equal(paths.length, 5, "each value points at one graphic with descriptive alt text");
   assert.equal(new Set(paths).size, paths.length, "no graphic is reused");
+
+  for (const match of valuesBlock.matchAll(ICON_PATH)) {
+    assert.ok(match[2].trim().length > 0, `${match[1]} carries non-empty alt text`);
+  }
 });
 
 test("every value graphic is a committed file the manifest can size", () => {
@@ -59,7 +63,7 @@ test("every value graphic is a committed file the manifest can size", () => {
   }
 });
 
-test("both call sites serve the graphic as committed and label it decorative", () => {
+test("both call sites serve the graphic as committed with alt text hidden from assistive tech", () => {
   for (const file of ["app/about/page.tsx", "app/careers/page.tsx"]) {
     const source = read(file);
     assert.match(source, /asset=\{v\.image\}/, `${file} renders the value image`);
@@ -68,7 +72,9 @@ test("both call sites serve the graphic as committed and label it decorative", (
       /transform=\{false\}/,
       `${file} serves the committed file rather than an edge rendition`,
     );
-    assert.match(source, /alt=""/, `${file} marks the graphic decorative`);
+    assert.match(source, /alt=\{v\.image\.alt\}/, `${file} passes the graphic's alt text`);
+    assert.match(source, /ariaHidden/, `${file} keeps the graphic out of the accessibility tree`);
+    assert.doesNotMatch(source, /alt=""/, `${file} leaves no empty alt behind`);
     assert.doesNotMatch(
       source,
       /bg-secondary[^"]*">\s*<v\./,

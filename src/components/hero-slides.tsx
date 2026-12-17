@@ -30,13 +30,34 @@ import { cn } from "@/lib/utils";
  * at all and each frame is gated out of the markup by `Photo`'s `media` prop.
  */
 const slides = [
-  imageAsset("/assets/images/general/bmc-group-team-overlooking-industrial-facility.webp"),
-  imageAsset("/assets/images/general/bmc-group-team-on-industrial-site.webp"),
-  imageAsset("/assets/images/general/bmc-group-team-site-walkthrough.webp"),
-  imageAsset("/assets/images/general/bmc-group-team-walking-on-site.webp"),
-  imageAsset("/assets/images/general/bmc-group-team-members-on-site.webp"),
-  imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-egp-valve-skids.webp"),
-  imageAsset("/assets/images/services/civil/bmc-group-civil-road-crew-in-action.webp"),
+  imageAsset(
+    "/assets/images/general/bmc-group-team-overlooking-industrial-facility.webp",
+    "BMC team overlooking an industrial facility",
+  ),
+  imageAsset(
+    "/assets/images/general/bmc-group-team-on-industrial-site.webp",
+    "BMC team members on an industrial site",
+  ),
+  imageAsset(
+    "/assets/images/general/bmc-group-team-site-walkthrough.webp",
+    "BMC team on a site walkthrough",
+  ),
+  imageAsset(
+    "/assets/images/general/bmc-group-team-walking-on-site.webp",
+    "BMC team walking through a work site",
+  ),
+  imageAsset(
+    "/assets/images/general/bmc-group-team-members-on-site.webp",
+    "BMC team members on site",
+  ),
+  imageAsset(
+    "/assets/images/services/fabrication/bmc-group-fabrication-egp-valve-skids.webp",
+    "Fabricated valve skids for the EGP Reversal and Expansion Project",
+  ),
+  imageAsset(
+    "/assets/images/services/civil/bmc-group-civil-road-crew-in-action.webp",
+    "BMC civil road crew at work",
+  ),
 ];
 
 /** Seconds each frame holds, matching the 70s rotation in globals.css. */
@@ -112,8 +133,8 @@ export function HeroSlides() {
     <Photo
       key={asset.src}
       asset={asset}
-      alt=""
       sizes={IMAGE_SIZES.hero}
+      ariaHidden
       priority={index === 0}
       media={HERO_PHOTO_MEDIA}
       className={cn(

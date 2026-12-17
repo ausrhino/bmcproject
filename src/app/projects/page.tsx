@@ -25,6 +25,7 @@ export default function ProjectsPage() {
         title="A track record measured in decades, not deliverables"
         lead={`Having delivered exceptional results for more than ${yearsDelivering.count} years, BMC has earned a reputation for delivering technically complex projects to the highest safety and quality standards.`}
         image="/assets/images/projects/bmc-group-project-loy-yang-a-electrical-services.webp"
+        imageAlt="Electrical services work at Loy Yang A power station"
       />
 
       <PageSection
@@ -34,8 +35,8 @@ export default function ProjectsPage() {
         action={
           <Photo
             asset={brandLogos.bmcPrimary}
-            alt=""
             transform={false}
+            ariaHidden
             className="hidden h-28 w-auto shrink-0 sm:block"
           />
         }

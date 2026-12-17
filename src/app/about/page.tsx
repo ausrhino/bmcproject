@@ -36,6 +36,7 @@ export default function AboutPage() {
         title={`More than ${yearsDelivering.count} years of positive project outcomes`}
         lead={`BMC is a maintenance and construction services contractor that has successfully delivered across Victoria for more than ${yearsDelivering.count} years, with the personnel, knowledge, experience, facilities and equipment to execute projects from the ground up.`}
         image="/assets/images/general/bmc-group-team-group-photo.webp"
+        imageAlt="BMC team group photo"
       />
 
       {/* Guiding principles */}
@@ -79,7 +80,8 @@ export default function AboutPage() {
                 <Photo
                   asset={v.image}
                   transform={false}
-                  alt=""
+                  alt={v.image.alt}
+                  ariaHidden
                   className="size-[4.8rem] shrink-0"
                 />
                 <p className="text-sm font-semibold tracking-tight">

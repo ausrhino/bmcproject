@@ -27,6 +27,7 @@ export default function CapabilitiesPage() {
         title="Capabilities"
         lead={capabilitiesPage.intro}
         image="/assets/images/general/bmc-group-team-on-industrial-site.webp"
+        imageAlt="BMC team members on an industrial site"
       />
 
       <PageSection

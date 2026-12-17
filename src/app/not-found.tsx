@@ -54,8 +54,11 @@ export default function NotFound() {
     <main {...skipTarget(mainContentId)}>
       <section className="dark relative overflow-hidden bg-background text-foreground">
         <Photo
-          asset={imageAsset("/assets/images/general/bmc-group-team-overlooking-industrial-facility.webp")}
-          alt=""
+          asset={imageAsset(
+            "/assets/images/general/bmc-group-team-overlooking-industrial-facility.webp",
+            "BMC team overlooking an industrial facility",
+          )}
+          ariaHidden
           sizes={IMAGE_SIZES.hero}
           priority
           className="absolute inset-0 size-full object-cover object-center opacity-20"

@@ -20,11 +20,14 @@ export function PageHero({
   title,
   lead,
   image,
+  imageAlt,
   children,
 }: {
   title: string;
   lead?: string;
   image?: string;
+  /** What the background photograph shows; the band is decorative behind the heading. */
+  imageAlt?: string;
   children?: React.ReactNode;
 }) {
   return (
@@ -32,9 +35,9 @@ export function PageHero({
       {image ? (
         <>
           <Photo
-            asset={imageAsset(image)}
-            alt=""
+            asset={imageAsset(image, imageAlt ?? `${title} photograph`)}
             sizes={IMAGE_SIZES.hero}
+            ariaHidden
             priority
             media={HERO_PHOTO_MEDIA}
             className="absolute inset-0 size-full object-cover object-center max-md:hidden"

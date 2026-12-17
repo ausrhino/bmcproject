@@ -68,8 +68,8 @@ export function CapabilityGallery({
               </div>
               <Photo
                 asset={brandMark}
-                alt=""
                 transform={false}
+                ariaHidden
                 className="pointer-events-none absolute right-3 bottom-3 h-10 w-auto drop-shadow-lg"
               />
               <figcaption className="absolute inset-x-0 bottom-0 py-3 pl-4 pr-14 text-xs font-medium text-overlay-foreground">

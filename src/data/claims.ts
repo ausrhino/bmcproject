@@ -194,6 +194,7 @@ export const workshops: readonly Workshop[] = [
     hardstandAreaSqm: 8000,
     image: imageAsset(
       "/assets/images/locations/bmc-group-electrical-workshop-and-branch-office.webp",
+      "Electrical workshop and branch office, Morwell",
     ),
   },
   {
@@ -204,6 +205,7 @@ export const workshops: readonly Workshop[] = [
     hardstandLabel: "Laydown",
     image: imageAsset(
       "/assets/images/locations/bmc-group-fabrication-and-mechanical-workshop.webp",
+      "Fabrication and mechanical workshop, Morwell",
     ),
   },
   {
@@ -212,6 +214,7 @@ export const workshops: readonly Workshop[] = [
     floorAreaSqm: 2000,
     image: imageAsset(
       "/assets/images/locations/bmc-group-machining-and-fitting-workshop.webp",
+      "Fitting and machining workshop, Morwell",
     ),
   },
 ];

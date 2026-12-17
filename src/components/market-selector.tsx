@@ -132,7 +132,7 @@ export function MarketSelector({
           <Photo
             key={outgoing.src}
             asset={outgoing}
-            alt=""
+            alt={outgoing.alt}
             sizes={IMAGE_SIZES.hero}
             className="absolute inset-0 size-full object-cover object-center animate-out fade-out-0 duration-300 ease-in-out motion-reduce:animate-none motion-reduce:opacity-0"
           />
@@ -142,7 +142,7 @@ export function MarketSelector({
         <Photo
           key={shown.src}
           asset={shown}
-          alt=""
+          alt={shown.alt}
           sizes={IMAGE_SIZES.hero}
           className="absolute inset-0 size-full object-cover object-center animate-in fade-in-0 duration-300 ease-in-out motion-reduce:animate-none"
         />

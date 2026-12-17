@@ -8,16 +8,18 @@
  * different description passes `alt` to override it.
  */
 
-import { brandLine, parentName } from "./company.ts";
+import { brandLine, brandName, parentName } from "./company.ts";
 import { imageAsset } from "./image-assets.ts";
 
 /**
  * The mark on its own, without the wordmark. It is decorative wherever it is
- * used, so it carries no alt text: on a capability card it sits inside the
- * card's link, and a description here would be appended to that link's name.
+ * used: the image carries the brand name as alt text (so crawlers and failed
+ * loads see it), and every call site marks it `ariaHidden` so it does not join
+ * the name of the link or card it sits inside.
  */
 export const brandMark = imageAsset(
   "/assets/brand/logos/bmc-group-logo-cropped.webp",
+  brandName,
 );
 
 export const brandLogos = {

@@ -27,7 +27,8 @@ export function LogoMarquee() {
             key={`${logo.name}-${i}`}
             asset={logo.image}
             transform={false}
-            alt={i < customerLogos.length ? logo.name : ""}
+            alt={logo.image.alt ?? `${logo.name} logo`}
+            ariaHidden={i >= customerLogos.length}
             className={`h-9 w-auto max-w-32 object-contain opacity-60 grayscale ${MOTION} hover:opacity-100 hover:grayscale-0`}
           />
         ))}

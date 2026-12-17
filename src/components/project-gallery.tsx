@@ -29,7 +29,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
       : {
           position: activeIndex,
           project: projects[activeIndex],
-          alt: projects[activeIndex].image.alt ?? "",
+          alt: projects[activeIndex].image.alt ?? projects[activeIndex].title,
         };
 
   return (
@@ -59,7 +59,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                 </button>
                 <Photo
                   asset={project.image}
-                  alt={project.image.alt ?? ""}
+                  alt={project.image.alt ?? project.title}
                   sizes={IMAGE_SIZES.tile}
                   className={`size-full object-cover ${MOTION} group-hover:scale-105`}
                 />
@@ -67,8 +67,8 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                 <Badge className="absolute left-3 top-3">{project.market}</Badge>
                 <Photo
                   asset={brandMark}
-                  alt=""
                   transform={false}
+                  ariaHidden
                   className="pointer-events-none absolute right-3 bottom-3 h-10 w-auto drop-shadow-lg"
                 />
                 <div className="pointer-events-none absolute right-3 top-3 flex items-center gap-2 rounded-full border border-overlay-foreground/25 bg-overlay/85 px-3 py-1.5 text-xs font-medium text-overlay-foreground backdrop-blur-sm">

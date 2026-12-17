@@ -41,6 +41,7 @@ export default function ContactPage() {
         title="Talk to a team that delivers what they promise"
         lead="Whether it's an urgent breakdown, a shutdown scope or a multi-year program, start the conversation and we'll bring the right people."
         image="/assets/images/general/bmc-group-team-members-on-site.webp"
+        imageAlt="BMC team members on an industrial site"
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <ActionLink href={estimatingEmail.href} variant="primary" size="lg">

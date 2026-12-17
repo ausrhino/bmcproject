@@ -118,6 +118,7 @@ export const capabilities: Capability[] = [
     },
     heroImage: imageAsset(
       "/assets/images/services/fabrication/bmc-group-fabrication-egp-valve-skids.webp",
+      "Fabricated valve skids for the EGP Reversal and Expansion Project",
     ),
     gallery: [
       imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-egp-pipe-welding.webp", "EGP Reversal & Expansion Project, pipe welding"),
@@ -158,6 +159,7 @@ export const capabilities: Capability[] = [
     },
     heroImage: imageAsset(
       "/assets/images/services/civil/bmc-group-civil-concrete-pour-at-dusk.webp",
+      "BMC civil crew placing concrete during a dusk pour",
     ),
     gallery: [
       imageAsset("/assets/images/services/civil/bmc-group-civil-excavator-site-works-victoria.webp", "Webster Street APA civil works"),
@@ -199,6 +201,7 @@ export const capabilities: Capability[] = [
     },
     heroImage: imageAsset(
       "/assets/images/services/structural-mechanical-piping/bmc-group-smp-welding-sparks-close-up.webp",
+      "Welding sparks close-up during structural, mechanical and piping works",
     ),
     gallery: [
       imageAsset("/assets/images/services/structural-mechanical-piping/bmc-group-smp-welding-in-workshop.webp", "Welding in the workshop"),
@@ -245,6 +248,7 @@ export const capabilities: Capability[] = [
     },
     heroImage: imageAsset(
       "/assets/images/services/electrical-instrumentation/bmc-group-ei-substation-line-work.webp",
+      "Electrical and instrumentation crew working on substation lines",
     ),
     gallery: [
       imageAsset("/assets/images/services/electrical-instrumentation/bmc-group-ei-industrial-cable-installation.webp", "Industrial electrical installation"),
@@ -299,6 +303,7 @@ export const capabilities: Capability[] = [
     },
     heroImage: imageAsset(
       "/assets/images/services/high-voltage-plant-services/bmc-group-hv-plant-transformer-workshop-operations.webp",
+      "High-voltage transformer work in the BMC workshop",
     ),
     gallery: [
       imageAsset("/assets/images/services/high-voltage-plant-services/bmc-group-hv-plant-transformer-inspection.webp", "Transformer inspection"),
@@ -409,6 +414,7 @@ export const capabilities: Capability[] = [
     },
     heroImage: imageAsset(
       "/assets/images/services/testing-commissioning/bmc-group-tc-test-results-review.webp",
+      "Testing and commissioning technicians reviewing test results",
     ),
     gallery: [
       imageAsset("/assets/images/services/testing-commissioning/bmc-group-tc-basslink-transformer-testing.webp", "Basslink transformer testing"),
@@ -450,6 +456,7 @@ export const capabilities: Capability[] = [
     },
     heroImage: imageAsset(
       "/assets/images/services/access-solutions/bmc-group-access-rope-access-team.webp",
+      "BMC rope access crew working inside a tank",
     ),
     gallery: [
       imageAsset("/assets/images/services/access-solutions/bmc-group-access-rope-access-plant.webp", "Rope access maintenance on industrial plant"),
@@ -493,11 +500,13 @@ export const capabilities: Capability[] = [
     },
     heroImage: imageAsset(
       "/assets/images/equipment/bmc-group-plant-and-equipment-fleet.webp",
+      "BMC plant and equipment fleet at the Morwell workshop",
     ),
     // The hero is 2.1:1, which crops to a sliver in the compact home tile; the
     // workshop shot reads better at that shape.
     homeImage: imageAsset(
       "/assets/images/equipment/bmc-group-equipment-fleet-servicing-workshop.webp",
+      "Plant and equipment being serviced in the BMC workshop",
     ),
     // The heavy-vehicle servicing shot was withdrawn (consent removed by the
     // person in it) — do not restore it or re-crop it.

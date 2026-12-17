@@ -68,6 +68,7 @@ export function Photo({
   transform = true,
   media,
   alt,
+  ariaHidden = false,
   className,
   style,
 }: {
@@ -96,6 +97,12 @@ export function Photo({
   media?: string;
   /** Overrides the manifest's alt text; an empty string marks the image decorative. */
   alt?: string;
+  /**
+   * Keep a decorative image out of the accessibility tree while still giving
+   * it descriptive alt text for search engines and failed-load fallback. A
+   * screen reader skips it; a crawler and browser still read the alt.
+   */
+  ariaHidden?: boolean;
   className?: string;
   style?: CSSProperties;
 }) {
@@ -193,6 +200,7 @@ export function Photo({
       width={asset.width}
       height={asset.height}
       alt={alt ?? asset.alt ?? ""}
+      aria-hidden={ariaHidden || undefined}
       loading={priority || eager ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
       decoding="async"

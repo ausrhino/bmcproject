@@ -24,8 +24,8 @@ export function CapabilityCard({ capability }: { capability: Capability }) {
         <div className="relative h-48 shrink-0 overflow-hidden">
           <Photo
             asset={capability.heroImage}
-            alt=""
             sizes={IMAGE_SIZES.card}
+            ariaHidden
             className={`size-full object-cover ${MOTION} group-hover:scale-105`}
           />
           <div
@@ -46,8 +46,8 @@ export function CapabilityCard({ capability }: { capability: Capability }) {
             <CardTextLink>View capability</CardTextLink>
             <Photo
               asset={brandMark}
-              alt=""
               transform={false}
+              ariaHidden
               className="h-12 w-auto shrink-0"
             />
           </div>

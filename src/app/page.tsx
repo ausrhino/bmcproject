@@ -172,8 +172,8 @@ export default function Home() {
                     <div className="relative min-h-32 flex-1 overflow-hidden rounded-xl sm:min-h-24">
                       <Photo
                         asset={tileImage}
-                        alt=""
                         sizes={IMAGE_SIZES.card}
+                        ariaHidden
                         className={`size-full object-cover ${MOTION} group-hover:scale-105`}
                       />
                     </div>
@@ -268,8 +268,11 @@ export default function Home() {
             full width, rather than sitting as a card inside the column with the
             grid showing around it. */}
         <Photo
-          asset={imageAsset("/assets/images/services/fabrication/bmc-group-fabrication-egp-valve-skids.webp")}
-          alt=""
+          asset={imageAsset(
+            "/assets/images/services/fabrication/bmc-group-fabrication-egp-valve-skids.webp",
+            "Fabricated valve skids for the EGP Reversal and Expansion Project",
+          )}
+          ariaHidden
           sizes={IMAGE_SIZES.hero}
           className="absolute inset-0 size-full scale-125 object-cover object-center opacity-30"
         />

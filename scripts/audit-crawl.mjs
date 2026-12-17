@@ -216,6 +216,14 @@ async function auditPage(url, internalLinks) {
     fail(scope, "has no <h1>");
   }
 
+  const images = [...body.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0]);
+  const emptyAlt = images.filter((tag) => !/\balt="[^"]+"/i.test(tag));
+  if (emptyAlt.length === 0) {
+    pass(scope, `${images.length} image(s) carry descriptive alt text`);
+  } else {
+    fail(scope, `${emptyAlt.length} image(s) missing or have empty alt text`);
+  }
+
   const ldBlocks = [...body.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   if (ldBlocks.length === 0) {
     fail(scope, "has no JSON-LD block");

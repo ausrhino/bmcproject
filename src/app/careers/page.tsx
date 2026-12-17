@@ -36,6 +36,7 @@ export default function CareersPage() {
         title="Do work that keeps Victoria running"
         lead="We hire across civil, mechanical, electrical and instrumentation, and we grow our own through apprenticeships. Join a friendly, hands-on team delivering real projects across power, water, oil and gas and renewables, with the stability of a Tier 1 national backing and a culture people stay for."
         image="/assets/images/services/testing-commissioning/bmc-group-tc-technician-service-van.webp"
+        imageAlt="BMC testing technician beside a service van"
       />
 
       {/* Roles */}
@@ -177,7 +178,8 @@ export default function CareersPage() {
                   <Photo
                     asset={v.image}
                     transform={false}
-                    alt=""
+                    alt={v.image.alt}
+                    ariaHidden
                     className="h-auto w-full max-w-12 shrink-0"
                   />
                   <span className="text-xs leading-tight text-muted-foreground">

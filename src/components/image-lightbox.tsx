@@ -145,8 +145,8 @@ export function ImageLightbox({
             {mark ? (
               <Photo
                 asset={brandMark}
-                alt=""
                 transform={false}
+                ariaHidden
                 className="pointer-events-none absolute right-4 top-4 h-10 w-auto drop-shadow-lg"
               />
             ) : null}

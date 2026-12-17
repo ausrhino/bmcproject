@@ -147,19 +147,20 @@ test("the mobile navigation sheet supplies the description its dialog expects", 
   );
 });
 
-test("the capability card mark is decorative, because the whole card is the link", () => {
+test("the capability card mark carries alt text but is hidden from the accessibility tree", () => {
   const card = read("src/components/capability-card.tsx");
 
   assert.match(
     card,
-    /<Photo\s+asset=\{brandMark\}\s+alt=""\s+transform=\{false\}/,
-    "an alt would be appended to the card link's accessible name",
+    /<Photo\s+asset=\{brandMark\}\s+transform=\{false\}\s+ariaHidden/,
+    "the mark keeps its alt text for crawlers but stays out of the card link's accessible name",
   );
   assert.match(
     card,
     /className="h-12 w-auto shrink-0"/,
     "the mark is 48px tall, above the 40px floor ADR 0002 sets for it",
   );
+  assert.doesNotMatch(card, /alt=""/, "no image on the card has an empty alt");
 });
 
 test("the outcome panel ends in one named link to the contact page", () => {
@@ -193,8 +194,8 @@ test("the project photographs carry the mark decoratively, at the 40px floor", (
   for (const mark of [cardMark, lightboxMark]) {
     assert.match(
       mark,
-      /alt=""/,
-      "an alt would join the zoom button's accessible name, and the mark says nothing new",
+      /ariaHidden/,
+      "the mark keeps its alt text for crawlers but stays out of the zoom control's accessible name",
     );
     assert.match(mark, /transform=\{false\}/, "the mark is served as committed");
     assert.match(mark, /\bh-10\b/, "the mark is 40px tall, ADR 0002's floor");
@@ -237,8 +238,8 @@ test("the recent-works images carry the mark in the caption corner, decoratively
   assert.ok(mark, "each gallery tile renders the shared four-blade mark");
   assert.match(
     mark,
-    /alt=""/,
-    "the zoom button already names the image, so the mark stays unread",
+    /ariaHidden/,
+    "the zoom button already names the image, so the mark stays out of the accessibility tree",
   );
   assert.match(mark, /transform=\{false\}/, "the mark is served as committed");
   assert.match(mark, /\bh-10\b/, "the mark is 40px tall, ADR 0002's floor");
@@ -252,35 +253,32 @@ test("the projects page lockup is committed, decorative and leaves phones alone"
     ?.find((tag) => tag.includes("brandLogos.bmcPrimary"));
 
   assert.ok(lockup, "the section renders the lockup from the shared brand marks");
-  assert.match(lockup, /alt=""/, "the header and footer already name the business");
+  assert.match(lockup, /ariaHidden/, "the mark keeps its alt text but stays out of the heading's name");
+  assert.doesNotMatch(lockup, /alt=""/, "no empty alt on the lockup");
   assert.match(lockup, /transform=\{false\}/, "the logo is served as committed");
   assert.match(lockup, /\bhidden\b/, "phones get the heading at full width");
   assert.match(lockup, /\bsm:block\b/, "the lockup returns from the small breakpoint up");
 });
 
-test("project photographs are named by their card heading, not a duplicate alt", () => {
+test("project photographs carry their own descriptive alt text, with the title as a fallback", () => {
   const gallery = read("src/components/project-gallery.tsx");
 
-  assert.doesNotMatch(
-    gallery,
-    /project\.image\.alt \?\? label/,
-    "the fallback no longer repeats the client and title already in the heading",
-  );
   assert.equal(
-    [...gallery.matchAll(/alt=\{project\.image\.alt \?\? ""\}/g)].length,
+    [...gallery.matchAll(/alt=\{project\.image\.alt \?\? project\.title\}/g)].length,
     1,
-    "the card treats a missing alt as decorative",
+    "the card uses the photograph's description, falling back to the project title",
   );
   assert.match(
     gallery,
-    /alt: projects\[activeIndex\]\.image\.alt \?\? ""/,
-    "the opened photograph treats a missing alt as decorative too",
+    /alt: projects\[activeIndex\]\.image\.alt \?\? projects\[activeIndex\]\.title/,
+    "the opened photograph carries the same description",
   );
   assert.match(
     gallery,
     /aria-label=\{`Open image for \$\{label\}`\}/,
     "the zoom control keeps the accessible name the image no longer carries",
   );
+  assert.doesNotMatch(gallery, /alt=""|alt=\{project\.image\.alt \?\? ""\}/, "no empty alt");
 });
 
 test("the lightbox steps through its gallery from one instance", () => {
