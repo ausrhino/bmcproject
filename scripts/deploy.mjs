@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { POSTHOG_BUILD_ENV } from "./analytics-config.mjs";
 import {
   CLOUDFLARE_ACCOUNT_ID,
   DEPLOY_MODES,
@@ -62,6 +63,7 @@ const MODE_OVERRIDES = {
     project: MAIN_PROJECT,
     buildEnv: {
       ...DEPLOY_MODES.production.buildEnv,
+      ...POSTHOG_BUILD_ENV,
       NEXT_PUBLIC_SITE_URL: LAUNCH_SITE_URL,
     },
     warmBase: WARM_IMAGE_HOST,

@@ -37,14 +37,16 @@ const sections = [
     title: "3. Website data and cookies",
     paragraphs: [
       "Like most websites, our hosting infrastructure may automatically record limited technical information when you visit, such as your IP address, browser type, the pages you view and the date and time of your visit. This information is used in aggregate to maintain, secure and improve the website, and is not used to personally identify you.",
-      "This website does not use advertising or tracking cookies. Any cookies that may be set are limited to those strictly necessary for the website to function.",
+      "We also use PostHog, a product analytics and session-recording service provided by PostHog, Inc., to understand how visitors use this website. PostHog collects information such as device and browser type, approximate location, pages viewed and how you interact with a page, including clicks, scrolling and, where session recording is enabled, a replay of your visit with form and text input masked. We use this information to produce aggregated reports, heatmaps and session recordings so we can improve the website's content and usability.",
+      "PostHog uses a first-party cookie and browser storage key to recognise a visit and store your preferences. You can block or delete cookies through your browser settings; doing so will not prevent you from using the website. PostHog processes this information in accordance with the PostHog Privacy Policy at posthog.com/privacy, and data may be processed outside Australia.",
+      "This website does not use advertising cookies.",
     ],
   },
   {
     title: "4. How we use and disclose personal information",
     paragraphs: [
       "We only use personal information for the purpose for which it was provided, for example when responding to an enquiry about our services or a career opportunity.",
-      "We do not sell, rent or trade personal information. We may share information within Monadelphous where relevant to your enquiry, or disclose it where required or authorised by law.",
+      "We do not sell, rent or trade personal information. We may share information within Monadelphous where relevant to your enquiry, disclose it to service providers who help us operate and analyse the website (including PostHog, Inc. as described in section 3), or disclose it where required or authorised by law.",
     ],
   },
   {
@@ -126,7 +128,7 @@ export default function PrivacyPage() {
             </div>
 
             <p className="mt-10 text-xs font-medium text-muted-foreground">
-              Last updated: July 2026
+              Last updated: December 2026
             </p>
 
             <p className="mt-2 text-xs text-muted-foreground">

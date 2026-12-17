@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { publishedCapabilities } from "@/data/capabilities";
 import { markets } from "@/data/markets";
 import { site } from "@/data/site";
+import { buildAnalyticsScript } from "@/lib/analytics";
 import { imageBaseUrl } from "@/lib/images";
 import {
   allowIndexing,
@@ -64,6 +65,15 @@ export default function RootLayout({
 }>) {
   // The entity graph reads its sectors and capabilities from the modules that
   // own them, so a market or capability edit lands in the schema too.
+  // Build-time gate: only a release build with PostHog settings carries the
+  // analytics script at all; dev, UAT and previews render none of it.
+  const posthogToken = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
+  const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST;
+  const analyticsScript =
+    posthogToken && posthogHost
+      ? buildAnalyticsScript({ token: posthogToken, host: posthogHost })
+      : null;
+
   const siteSchemas = buildSiteSchemas({
     allowIndexing,
     siteUrl,
@@ -79,6 +89,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {analyticsScript ? (
+          <script
+            id="posthog-analytics"
+            dangerouslySetInnerHTML={{ __html: analyticsScript }}
+          />
+        ) : null}
         {/* Release builds serve every photograph from the image host, a second
             origin, so the LCP preload would otherwise wait on DNS and TLS
             there. The hint is emitted only when a host is configured; the
