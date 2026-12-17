@@ -16,7 +16,7 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildLlmsText } from "../src/lib/llms.ts";
+import { buildLlmsFullText, buildLlmsText } from "../src/lib/llms.ts";
 import { buildMarkdown, markdownPages, markdownPath, markdownRoute } from "../src/lib/markdown.ts";
 import { publishedCapabilities } from "../src/data/capabilities.ts";
 import { contact } from "../src/data/contact.ts";
@@ -34,6 +34,7 @@ import { resolveIndexingFromEnv } from "../src/lib/indexing-policy.ts";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, "out");
 const llmsFile = join(outDir, "llms.txt");
+const llmsFullFile = join(outDir, "llms-full.txt");
 
 const { allowIndexing, siteUrl } = resolveIndexingFromEnv();
 
@@ -43,7 +44,11 @@ const MD_PATHS = markdownPages(publishedCapabilities).map((page) => markdownPath
 if (!allowIndexing) {
   // Nothing to write, and any stale copy left by an earlier build in the same
   // directory must not survive.
-  await Promise.all([llmsFile, ...MD_PATHS.map((path) => join(outDir, path))].map((path) => rm(path, { force: true })));
+  await Promise.all(
+    [llmsFile, llmsFullFile, ...MD_PATHS.map((path) => join(outDir, path))].map((path) =>
+      rm(path, { force: true }),
+    ),
+  );
   console.log("llms.txt and page markdown: skipped (noindex build)");
   process.exit(0);
 }
@@ -133,6 +138,7 @@ const content = {
 };
 
 let written = 0;
+const companions = [];
 for (const page of markdownPages(publishedCapabilities)) {
   const body = buildMarkdown({ ...content, page });
   if (!body) throw new Error(`markdown: indexable build produced no text for ${page.kind}`);
@@ -140,9 +146,19 @@ for (const page of markdownPages(publishedCapabilities)) {
   const target = join(outDir, markdownPath(markdownRoute(page)));
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, body, "utf8");
+  companions.push(body);
   written += 1;
 }
 
+const fullText = buildLlmsFullText({
+  allowIndexing,
+  siteUrl,
+  site: { fullName: site.fullName, description: site.description },
+  pages: companions,
+});
+if (!fullText) throw new Error("llms-full.txt: indexable build produced no text");
+await writeFile(llmsFullFile, fullText, "utf8");
+
 console.log(
-  `llms.txt: wrote ${text.length} bytes; markdown: wrote ${written} page files`,
+  `llms.txt: wrote ${text.length} bytes; llms-full.txt: wrote ${fullText.length} bytes; markdown: wrote ${written} page files`,
 );

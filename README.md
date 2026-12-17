@@ -41,7 +41,7 @@ npm run dev                      # http://localhost:3000
 | `/governance/` | Corporate governance and the integrity hotline |
 | `/privacy/` | Privacy policy, with the site version and build stamp |
 
-The build also emits `/manifest.webmanifest`, `/robots.txt` and `/sitemap.xml`; an indexable build additionally writes `/llms.txt` and a markdown companion for every page (`/about.md`, `/index.md`, …).
+The build also emits `/manifest.webmanifest`, `/robots.txt` and `/sitemap.xml`; an indexable build additionally writes `/llms.txt`, `/llms-full.txt` (every page companion in one file) and a markdown companion for every page (`/about.md`, `/index.md`, …).
 
 The eight capabilities are Fabrication, Civil, Structural, Mechanical & Piping, Electrical & Instrumentation, High Voltage Plant Services, Testing and Commissioning Services, Access Solutions, and Plant & Equipment Servicing. Each is one entry in `src/data/capabilities.ts`: setting `published: true` is the whole edit, and the route, navigation, footer, sitemap, related cards and home grid all follow (ADR 0013). The exact names and short forms are fixed in [`GLOSSARY.md`](GLOSSARY.md).
 
@@ -93,6 +93,7 @@ Before publishing, check `.docs/CONTENT-REVIEW.md`. Several figures and all cont
 | `npm run deploy:main` | Pre-launch noindex build to the `bmc-prod` project (superseded by the workflow) |
 | `npm run deploy:uat` / `deploy:dev` | Build and publish the UAT / dev preview |
 | `npm run deploy:preview` | Build and publish a preview of the current branch |
+| `npm run audit:crawl` | Live read-only crawl audit of the launch host (robots, sitemap, llms.txt, pages, markdown, links, bots); takes an optional base URL |
 | `npm run images:manifest` | Regenerate `src/data/image-manifest.ts` after changing anything under `public/assets` |
 | `npm run images:warm` | Pre-render the image ladder on a deployed host |
 | `npm run social-image` | Regenerate the 1200x630 share card from `public/assets/` |
@@ -140,7 +141,7 @@ The export is published to **Cloudflare Pages** with wrangler. Deploys run from 
 | --- | --- | --- | --- |
 | `bmc-dev` | `dev` | `bmc-dev.sentdata.pro` | Internal preview. Noindex. |
 | `bmc-uat` | `uat` | `bmc-uat.sentdata.pro` | Client acceptance. Noindex. |
-| `bmc-prod` | `main` | `bmc.monadel.com.au` (pending DNS) | The launch project. Currently behind Cloudflare Access, noindex until launch. |
+| `bmc-prod` | `main` | `bmc.monadel.com.au` | The live launch project (17 Dec 2026). `bmc-prod.pages.dev` stays behind Cloudflare Access; the launch host is public. |
 
 `scripts/deploy-config.mjs` is the one place deploy targets are named: the hosts, the image host, the Cloudflare account and the mode-to-branch map. `scripts/deploy.mjs`, the workflow, `src/lib/images.ts` and the tests all read it (ADR 0012).
 

@@ -7,7 +7,7 @@ import { contact } from "../data/contact.ts";
 import { markets } from "../data/markets.ts";
 import { projects } from "../data/projects.ts";
 import { site } from "../data/site.ts";
-import { buildLlmsText } from "./llms.ts";
+import { buildLlmsFullText, buildLlmsText } from "./llms.ts";
 import { buildMarkdown, markdownPages, markdownPath, markdownRoute } from "./markdown.ts";
 import { AI_CRAWLERS } from "./robots.ts";
 import { readSource } from "./source-scan.ts";
@@ -103,6 +103,48 @@ test("llms.txt reads contact, ABN and the statement from the data model", () => 
   for (const market of markets) {
     assert.ok(llmsText.includes(`- ${market.name}`), `the ${market.name} sector`);
   }
+});
+
+test("llms.txt points agents at the one-file full text", () => {
+  assert.ok(
+    llmsText.includes("](https://bmc.monadel.com.au/llms-full.txt)"),
+    "the documents section links /llms-full.txt beside the capability statement",
+  );
+});
+
+test("llms-full.txt is produced only for an indexable build with pages", () => {
+  const pages = ["# Home\n\nBody."];
+
+  assert.equal(
+    buildLlmsFullText({ allowIndexing: false, siteUrl, site: siteFacts, pages }),
+    null,
+  );
+  assert.equal(buildLlmsFullText({ allowIndexing: true, siteUrl, site: siteFacts, pages: [] }), null);
+});
+
+test("llms-full.txt carries every page companion verbatim", () => {
+  const pages = markdownPages(publishedCapabilities).map((page) => {
+    const text = buildMarkdown({ ...markdownContent, page });
+    assert.ok(text, `${page.kind} has a companion`);
+    return text;
+  });
+  const fullText = buildLlmsFullText({ allowIndexing: true, siteUrl, site: siteFacts, pages }) ?? "";
+
+  assert.ok(fullText.startsWith(`# ${site.fullName}\n`), "opens on the site name");
+  assert.ok(fullText.includes(`Base URL: https://bmc.monadel.com.au/`), "states the origin");
+  assert.ok(
+    fullText.includes("Index: https://bmc.monadel.com.au/llms.txt"),
+    "points back at the map",
+  );
+
+  for (const page of pages) {
+    assert.ok(fullText.includes(page.trimEnd()), "each companion appears verbatim");
+  }
+  assert.equal(
+    fullText.split("\n---\n").length,
+    pages.length + 1,
+    "a header and one section per page",
+  );
 });
 
 test("llms.txt repeats no capability the site has not published", () => {
@@ -211,7 +253,7 @@ test("the generator modules duplicate no contact fact", () => {
 test("the robots agents and the llms.txt file are built, not hand-written", () => {
   assert.ok(AI_CRAWLERS.length >= 10, "the named agent list is kept");
 
-  for (const file of ["public/llms.txt", "public/robots.txt"]) {
+  for (const file of ["public/llms.txt", "public/llms-full.txt", "public/robots.txt"]) {
     assert.equal(
       readSource(projectRoot, file),
       null,
@@ -226,8 +268,10 @@ test("the file is written by a post-build step that honours the indexing policy"
   const script = read("scripts/generate-llms-txt.mjs");
 
   assert.match(script, /buildLlmsText/, "it generates the text, rather than retyping it");
+  assert.match(script, /buildLlmsFullText/, "it generates the full-text file from the companions");
   assert.match(script, /resolveIndexingFromEnv\(\)/, "it reads the build's indexing policy");
   assert.match(script, /["']llms\.txt["']/, "it targets out/llms.txt");
+  assert.match(script, /["']llms-full\.txt["']/, "it targets out/llms-full.txt");
   assert.match(script, /buildMarkdown\(/, "it generates the page markdown from the module");
   assert.match(script, /if \(!allowIndexing\)\s*\{[\s\S]*?rm\(/, "a noindex build removes the files");
 

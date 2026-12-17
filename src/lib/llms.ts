@@ -148,6 +148,9 @@ function listSections(input: LlmsInput): string[] {
   lines.push("## Documents", "");
   lines.push("Long-form material served as a file, not a page.", "");
   lines.push(
+    `- [Full text](${url(siteUrl, "/llms-full.txt")}): every page's markdown companion in one file, for agents that prefer a single fetch.`,
+  );
+  lines.push(
     `- [2026 combined capability statement](${capabilityStatementUrl}): BMC's full capability statement as a PDF.`,
   );
   lines.push(`- [Monadelphous](${site.monadelphousUrl}): the parent business.`);
@@ -180,4 +183,44 @@ export function buildLlmsText(input: LlmsInput): string | null {
   lines.push(...listSections(input));
 
   return `${lines.join("\n")}\n`;
+}
+
+/** The markdown companions, in page order, that `/llms-full.txt` concatenates. */
+export type LlmsFullInput = {
+  allowIndexing: boolean;
+  siteUrl: URL | null;
+  site: {
+    fullName: string;
+    description: string;
+  };
+  pages: readonly string[];
+};
+
+/**
+ * `/llms-full.txt`: every page's markdown companion in one document, so an
+ * agent can read the whole site with a single request. The page files stay
+ * verbatim, separated by a horizontal rule; the header points back at the map
+ * (`/llms.txt`) and the HTML origin. A noindex build returns `null`.
+ */
+export function buildLlmsFullText(input: LlmsFullInput): string | null {
+  const { allowIndexing, siteUrl, site, pages } = input;
+  if (!allowIndexing) return null;
+  if (pages.length === 0) return null;
+
+  const lines: string[] = [
+    `# ${site.fullName}`,
+    "",
+    `> ${site.description}`,
+    "",
+    `Base URL: ${url(siteUrl, "/")}`,
+    `Index: ${url(siteUrl, "/llms.txt")}`,
+    "Every page's markdown companion in one file, in the order the site reads them.",
+    "",
+  ];
+
+  for (const markdown of pages) {
+    lines.push("---", "", markdown.replace(/\s+$/, ""), "");
+  }
+
+  return `${lines.join("\n").replace(/\n{3,}/g, "\n\n")}\n`;
 }
