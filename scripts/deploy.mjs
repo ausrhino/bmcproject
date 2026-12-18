@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -327,6 +328,32 @@ const segments = spawnSync(
 if (segments.error) fail(`export segment normalisation could not start: ${segments.error.message}`);
 if (segments.status !== 0) fail(`export segment normalisation failed with exit code ${segments.status ?? 1}.`);
 
+// IndexNow: snapshot what the launch host currently serves before publishing,
+// so the post-deploy step can submit only pages whose content changed. A
+// capture failure skips submission rather than holding up a release. Only a
+// production deploy takes part; dev, UAT, previews and pre-launch main publish
+// without ever creating this baseline.
+const INDEXNOW_BASELINE = join(repoRoot, ".wrangler", "indexnow-baseline.json");
+let indexNowBaseline = null;
+if (mode === "production") {
+  rmSync(INDEXNOW_BASELINE, { force: true });
+  process.stdout.write("\nCapturing the live IndexNow baseline before publishing.\n");
+  const capture = spawnSync(
+    process.execPath,
+    [join(repoRoot, "scripts", "submit-indexnow.mjs"), "--capture", INDEXNOW_BASELINE],
+    { stdio: "inherit", shell: false, cwd: repoRoot, env: deployEnv },
+  );
+  if (capture.error) {
+    process.stderr.write(`\nIndexNow baseline could not start: ${capture.error.message}\n`);
+  } else if (capture.status !== 0) {
+    process.stderr.write(
+      `\nIndexNow baseline capture exited ${capture.status ?? 1}; this deploy will not submit URLs.\n`,
+    );
+  } else {
+    indexNowBaseline = INDEXNOW_BASELINE;
+  }
+}
+
 const account = process.env.CLOUDFLARE_ACCOUNT_ID ? ` in account ${process.env.CLOUDFLARE_ACCOUNT_ID}` : "";
 process.stdout.write(
   `\nDeploying out/ to Cloudflare Pages project "${config.project}"${account} as ${mode} (branch: ${branch}).\n\n`,
@@ -337,6 +364,26 @@ runBin(
   ["pages", "deploy", "out", "--project-name", config.project, "--branch", branch, "--commit-dirty=true"],
   "wrangler pages deploy",
 );
+
+// Notify IndexNow only after the new build is live. Like the image warm below,
+// a failure here is reported and never fails a deploy that already shipped.
+if (mode === "production" && indexNowBaseline) {
+  process.stdout.write("\nSubmitting changed page URLs to IndexNow.\n");
+  const indexNow = spawnSync(
+    process.execPath,
+    [join(repoRoot, "scripts", "submit-indexnow.mjs"), "--from", indexNowBaseline],
+    { stdio: "inherit", shell: false, cwd: repoRoot, env: deployEnv },
+  );
+  if (indexNow.error) {
+    process.stderr.write(`\nThe IndexNow submission could not start: ${indexNow.error.message}\n`);
+  } else if (indexNow.status !== 0) {
+    process.stderr.write(
+      "\nThe IndexNow submission failed. The deployment is unaffected and the sitemap remains\n" +
+        "the full inventory; run `npm run indexnow -- --all` if the pages need an immediate nudge.\n",
+    );
+  }
+  rmSync(indexNowBaseline, { force: true });
+}
 
 // Every photograph is a unique edge transform, rendered on first request at
 // roughly a second each. A visitor who reaches a page before its images have

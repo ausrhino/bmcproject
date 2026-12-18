@@ -12,6 +12,7 @@
  * companion, canonical and robots signals, JSON-LD, internal links, and the
  * main search and AI user agents. Exits non-zero if any required check fails.
  */
+import { INDEXNOW_KEY, indexNowKeyPath } from "../src/lib/indexnow.ts";
 import { resolveLaunchSiteUrl } from "./deploy-config.mjs";
 
 const base = (process.argv[2] ?? resolveLaunchSiteUrl()).replace(/\/+$/, "");
@@ -116,6 +117,27 @@ async function checkRobots() {
     pass("robots.txt", `advertises ${sitemap}`);
   } else {
     fail("robots.txt", `does not advertise ${sitemap}`);
+  }
+}
+
+async function checkIndexNow() {
+  const path = indexNowKeyPath();
+  const { res, body } = await fetchText(path);
+  if (res.status !== 200) {
+    fail("indexnow", `key file ${path} expected 200, got ${res.status}`);
+    return;
+  }
+  pass("indexnow", `${path} HTTP 200`);
+  const type = header(res, "content-type");
+  if (!type.includes("text/plain")) {
+    fail("indexnow", `key file expected text/plain, got ${type}`);
+  } else {
+    pass("indexnow", "key file is text/plain");
+  }
+  if (body.trim() === INDEXNOW_KEY) {
+    pass("indexnow", "key file contains the configured IndexNow key");
+  } else {
+    fail("indexnow", "key file does not contain the configured IndexNow key");
   }
 }
 
@@ -330,6 +352,7 @@ async function checkBots() {
 
 console.log(`Crawl audit: ${base}\n`);
 await checkRobots();
+await checkIndexNow();
 const routes = await readSitemap();
 const llms = await checkLlms();
 

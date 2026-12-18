@@ -26,6 +26,7 @@
     "images:manifest": "node scripts/generate-image-manifest.mjs",
     "images:warm": "node scripts/warm-images.mjs",
     "audit:crawl": "node scripts/audit-crawl.mjs",
+    "indexnow": "node scripts/submit-indexnow.mjs",
     "hooks:install": "git config core.hooksPath .githooks",
     "prepare": "node -e \"try{require('child_process').execSync('git config core.hooksPath .githooks',{stdio:'ignore'})}catch{}\""
   },

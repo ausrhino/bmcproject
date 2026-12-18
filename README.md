@@ -41,7 +41,7 @@ npm run dev                      # http://localhost:3000
 | `/governance/` | Corporate governance and the integrity hotline |
 | `/privacy/` | Privacy policy, with the site version and build stamp |
 
-The build also emits `/manifest.webmanifest`, `/robots.txt` and `/sitemap.xml`; an indexable build additionally writes `/llms.txt`, `/llms-full.txt` (every page companion in one file) and a markdown companion for every page (`/about.md`, `/index.md`, …).
+The build also emits `/manifest.webmanifest`, `/robots.txt`, `/sitemap.xml` and the IndexNow key file `/dbd99d47460e4abb8e22629ac05f5c48.txt`; an indexable build additionally writes `/llms.txt`, `/llms-full.txt` (every page companion in one file) and a markdown companion for every page (`/about.md`, `/index.md`, …).
 
 The eight capabilities are Fabrication, Civil, Structural, Mechanical & Piping, Electrical & Instrumentation, High Voltage Plant Services, Testing and Commissioning Services, Access Solutions, and Plant & Equipment Servicing. Each is one entry in `src/data/capabilities.ts`: setting `published: true` is the whole edit, and the route, navigation, footer, sitemap, related cards and home grid all follow (ADR 0013). The exact names and short forms are fixed in [`GLOSSARY.md`](GLOSSARY.md).
 
@@ -93,7 +93,8 @@ Before publishing, check `.docs/CONTENT-REVIEW.md`. Several figures and all cont
 | `npm run deploy:main` | Pre-launch noindex build to the `bmc-prod` project (superseded by the workflow) |
 | `npm run deploy:uat` / `deploy:dev` | Build and publish the UAT / dev preview |
 | `npm run deploy:preview` | Build and publish a preview of the current branch |
-| `npm run audit:crawl` | Live read-only crawl audit of the launch host (robots, sitemap, llms.txt, pages, markdown, links, bots); takes an optional base URL |
+| `npm run audit:crawl` | Live read-only crawl audit of the launch host (robots, sitemap, IndexNow key, llms.txt, pages, markdown, links, bots); takes an optional base URL |
+| `npm run indexnow` | Compare the local export with the live site (or `--from <file>`), or `--all` to seed every current page; add `--dry-run` to print the URLs without posting |
 | `npm run images:manifest` | Regenerate `src/data/image-manifest.ts` after changing anything under `public/assets` |
 | `npm run images:warm` | Pre-render the image ladder on a deployed host |
 | `npm run social-image` | Regenerate the 1200x630 share card from `public/assets/` |
@@ -151,6 +152,14 @@ The runner host has 4 vCPU and 6 GiB, so it runs **one job at a time**: `runner.
 
 The capability statement ships inside the static export at `/downloads/BMC-Capability-Statement-2026.pdf` (`public/downloads/`). The reduced copy is 10.8 MiB, inside Pages' 25 MiB per-file limit; `src/lib/downloads.test.ts` fails the build if a replacement file is missing or over that limit. The R2 `bmc-downloads` bucket and `downloads.sentdata.pro` are no longer used by the site.
 
+### IndexNow
+
+The Bing-generated IndexNow key is hosted at `https://bmc.monadel.com.au/dbd99d47460e4abb8e22629ac05f5c48.txt` (`public/dbd99d47460e4abb8e22629ac05f5c48.txt`). It is a public ownership token, not a secret. To rotate it, replace the constant in `src/lib/indexnow.ts` and the file under `public/`; `src/lib/indexnow.test.ts` fails if the file name and contents disagree.
+
+A production deploy notifies `https://api.indexnow.org/indexnow` (which shares the submission with Bing and other participating engines; Google does not take part) only about pages whose published copy changed. Before `wrangler pages deploy` it snapshots the live sitemap and each page's markdown companion, and after publishing it compares their hashes with the new export's: added and changed pages are submitted by their URLs, and removed routes by their old URLs so engines recrawl the redirect or 404. The companions come from `src/data/`, so build hashes, layout churn and version bumps do not submit anything. Only `production` deploys take part; dev, UAT, previews and pre-launch `main` never submit. Capture and submission failures are reported as warnings and never fail a deploy, and the script refuses any host but the launch origin. See [ADR 0017](docs/adr/0017-indexnow-notifies-production-content-changes.md).
+
+After the key file is live, `npm run indexnow -- --all --dry-run` lists the current sitemap URLs and `npm run indexnow -- --all` submits them once as the launch seed. Do not run `--all` on every release; ordinary releases submit only changed pages.
+
 ## Backup
 
 The repository is mirrored to **`ausrhino/bmcproject`** on GitHub by `.gitea/workflows/backup.yml`, which runs on every push and once a day. It copies every branch and tag with a mirror clone and `git push --prune --force`, so the copy is exact rather than an archive: a branch deleted in Gitea disappears there too, and a rewritten branch propagates.
@@ -186,6 +195,6 @@ The full rules and their reasoning are in [`CLAUDE.md`](CLAUDE.md) and [`docs/ad
 
 - [`CLAUDE.md`](CLAUDE.md) - repo conventions, hard rules and delivery process
 - [`GLOSSARY.md`](GLOSSARY.md) - the vocabulary the site publishes, and where each term's data lives
-- [`docs/adr/`](docs/adr/) - the fourteen architecture decisions, from the branch model to the page section module
+- [`docs/adr/`](docs/adr/) - the architecture decisions, from the branch model to the page section module
 - [`.docs/`](.docs/README.md) - supplied source material, the 2026 capability statement and `CONTENT-REVIEW.md`
 - [The capability statement](/downloads/BMC-Capability-Statement-2026.pdf) - the client-facing PDF, shipped with the site
